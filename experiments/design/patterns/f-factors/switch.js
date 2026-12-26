@@ -36,6 +36,7 @@ window.factorPicker = (() => {
 
   function legend(key,mode,trait){
     if(mode===0) return `<div class="legend row">● 今年の米　 ○ 去年の米　<span class="push mono">${trait.scale.join('–')}${trait.unit}</span></div>`;
+    if(mode===1&&factorExamples.golden) return '<div class="legend row"><span>◇ 通常品種因子</span><em>◆ 黄金品種因子</em><span class="push">発現度・伝達率　0–100%</span></div>';
     if(mode===1) return '<div class="legend row">由来品種ごとの因子<span class="push">発現度・伝達率　<span class="mono">0–100%</span></span></div>';
     const keys=page==='all'?Object.keys(charts):launch;
     return `<div class="legend row">
@@ -59,10 +60,13 @@ window.factorPicker = (() => {
     return `<button class="bundle" data-group="${id}" aria-expanded="${open}" aria-label="${crop}の${name}${sign}、${data.length}個">
       <svg width="16" height="16" aria-hidden="true"><path d="M5 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
       ${name} ${sign}<span class="push">${data.length} 個</span></button>
-      ${open?data.map(([,expression,transmission],i)=>{
+      ${open?data.map(([,expression,transmission,gold],i)=>{
         const copy=factorList.copy(data,i,direction,trait.index);
+        const mark=factorExamples.golden?(gold?'<em aria-label="黄金">◆</em>':'<span aria-label="通常">◇</span>'):'';
+        const trace=factorExamples.golden&&!trait.index&&!year&&!direction&&i<2&&!document.querySelector('#dense').checked;
+        const origin=trace?`<a href="../f-lineage/index.html?badges&gold&copy=${i+1}#D" aria-label="${copy.label}の継承元へ" title="${copy.label}の継承元へ">${copy.label} ↗</a>`:copy.label;
         return `<div class="factor-line" aria-current="${factorList.selected(year+1,copy.id)}">
-          <span>${copy.label}</span>${gauge(expression)}${gauge(transmission)}
+          <span>${mark}${origin}</span>${gauge(expression)}${gauge(transmission)}
         </div>`;
       }).join(''):''}`;
   }
@@ -70,7 +74,7 @@ window.factorPicker = (() => {
     const {name,crops}=trait;
     const heading='<div class="factor-line headings"><span>由来品種</span><span>発現度</span><span>伝達率</span></div>';
     return `<div class="holdings">${crops.map(({groups,count},i)=>{
-      if(count) return `<div>${heading}${group(i,0,groups[0],trait)}${group(i,1,groups[1],trait)}</div>`;
+      if(count) return `<div class="${count>8?'crowded':''}">${heading}${group(i,0,groups[0],trait)}${group(i,1,groups[1],trait)}</div>`;
       return `<div class="no-factors">
         <svg width="116" height="116" viewBox="-58 -58 116 116" aria-hidden="true">
           <circle r="48" stroke="#aaa" fill="none" stroke-dasharray="3 5"/>

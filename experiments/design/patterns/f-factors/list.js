@@ -1,5 +1,17 @@
 // 因子一覧。選択中の項目と一覧の読み位置を別々に覚えておく。
 const factorList=(()=>{
+  const gold=factorExamples.golden;
+  if(gold){
+    document.body.classList.add('gold');
+    document.querySelector('#dense').nextSibling.textContent=' 今年を120個の例に替える';
+    document.querySelector('[data-page=launch]').textContent='黄金入り　A・C';
+    document.querySelector('[data-page=all]').textContent='全四形式';
+    const link=document.querySelector('#example');
+    link.href='switch.html#list';
+    link.textContent='通常のみの例';
+    document.title='通常・黄金品種因子 ｜ 将来版の試作';
+  }
+  const goldTotal=(traits,i)=>traits.reduce((n,t)=>n+t.crops[i].goldCount,0);
   const labels=['二作比較','今年の米','去年の米'];
   const routes=['list','year','last'];
   const categories=[...new Set(factorExamples.choices.map(t=>t.category))];
@@ -14,12 +26,13 @@ const factorList=(()=>{
 
   function kernels(group,sign){
     const count=group.length;
-    return `<span class="kernels k${sign}" aria-label="${sign?'マイナス':'プラス'}${count}個">
-      ${count?group.map(()=>'<i></i>').join(''):'<span>―</span>'}
+    const goldCount=group.filter(row=>row[3]).length;
+    return `<span class="kernels k${sign}" aria-label="${sign?'マイナス':'プラス'}${count}個${gold?'、うち黄金'+goldCount+'個':''}">
+      ${count?group.map(row=>row[3]?'<i class="gem"></i>':'<i></i>').join(''):'<span>―</span>'}
     </span>`;
   }
   function matrix(traits){
-    const columns=i=>`<div class="harvest-head"><strong>${i?'○':'●'}　${labels[i+1]}<small>${total(traits,i)} 個</small></strong>
+    const columns=i=>`<div class="harvest-head"><strong>${i?'○':'●'}　${labels[i+1]}<small>${gold?`${total(traits,i)}個<em>◆${goldTotal(traits,i)}</em>`:total(traits,i)+' 個'}</small></strong>
       <div class="crop-grid"><span>収穫値</span><span>＋</span><span>−</span></div></div>`;
     return `<div class="matrix">
       <div class="matrix-head"><b>項目</b>${columns(0)}${columns(1)}</div>
@@ -35,7 +48,7 @@ const factorList=(()=>{
         </button>`;
       }).join('')}
     </div>
-    <div class="list-note row"><span class="kernels"><i></i></span>籾一粒で因子1個　　― 保有なし<span class="push">行を選んで内訳へ</span>${icon('right',16)}</div>`;
+    <div class="list-note row">${gold?'<span class="kernels" style="width:16px"><i></i></span>通常品種因子　<em>◆ 黄金品種因子</em>　― 保有なし':'<span class="kernels"><i></i></span>籾一粒で因子1個　　― 保有なし'}<span class="push">行を選んで内訳へ</span>${icon('right',16)}</div>`;
   }
 
   function gauge(n){
@@ -69,7 +82,7 @@ const factorList=(()=>{
           const [,expression,transfer]=row;
           const {id,label}=copy(group,group.indexOf(row),sign,t.index);
           return `<button class="record ${stacked?'nested':''}" data-entry="${id}" data-inspect="${t.index}" aria-current="${position().row===id}">
-            <b>${title}</b><span>${label}</span>
+            <b>${title}</b><span class="origin">${gold?(row[3]?'<em aria-label="黄金">◆</em>':'<i aria-label="通常">◇</i>'):''}${label}</span>
             ${gauge(expression)}${gauge(transfer)}${chevron}</button>`;
         }).join('');
       }).join('');
@@ -85,7 +98,7 @@ const factorList=(()=>{
     const folded=stacks.some(key=>state.folded.has(key));
     return `<div class="record-filter">
       ${sections.map((category,i)=>`<button data-filter="${i}" aria-pressed="${state.filter===i}">${category}</button>`).join('')}
-      <strong class="push">${count} 個</strong>
+      <strong class="push">${count} 個${gold?`　<em>◆ ${goldTotal(rows,scope-1)}</em>`:''}</strong>
     </div>
     <div class="record-sheet">
       <div class="record columns"><span>因子</span><span>由来品種</span><span>発現度</span><span>伝達率</span></div>
@@ -93,7 +106,7 @@ const factorList=(()=>{
         ${entries}
       </div>
     </div>
-    <div class="list-note row">${icon('info',16)}伝達率は種籾を採るときに残る確率です。
+    <div class="list-note row">${gold?'<span>◇ 通常品種因子</span>　<em>◆ 黄金品種因子</em>':icon('info',16)+'伝達率は種籾を採るときに残る確率です。'}
       ${stacks.length?`<button class="push" data-fold-all>${folded?'すべて展開':'重なりを畳む'}</button>`:
         `<span class="push">行を選んで内訳へ</span>${icon('right',16)}`}
     </div>`;
@@ -108,7 +121,7 @@ const factorList=(()=>{
       </div>
       ${scope?ledger(traits):matrix(traits)}
     </main>`;
-    return {main,label:labels[scope],menu:panelPicker.markup(labels,scope,menuSymbols),
+    return {main,breakdown:gold?`通常 ${total(traits,0)-goldTotal(traits,0)}　黄金 ${goldTotal(traits,0)}`:'',label:labels[scope],menu:panelPicker.markup(labels,scope,menuSymbols),
       help:`<span class="row list-guide">${icon('book')}収穫時の記録　／　${scope?labels[scope]:'今年と去年'}</span>`};
   }
 

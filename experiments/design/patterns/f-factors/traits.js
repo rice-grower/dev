@@ -1,6 +1,6 @@
 // 表示を見比べるための固定例。育種のシミュレーションや品種の初期値とは別。
-// 各年とも［＋の組, −の組］。各行は［由来品種, 発現度, 伝達率］。
-// 基本例では同じ方向で由来を重ねない。72個の例だけ重ね掛けを試す。
+// 各年とも［＋の組, −の組］。各行は［由来品種, 発現度, 伝達率, 黄金なら true］。
+// 通常のみの基本例では、同じ方向で由来を重ねない。
 const factorExamples = (() => {
   const data = [
     ['食味','甘み','SWEETNESS',50,
@@ -33,6 +33,17 @@ const factorExamples = (() => {
     ['生育特性','生育速度','GROWTH RATE',0,
       [[['笹舟',82,72]],[]],[[],[['大地',80,46]]]]
   ];
+  // 黄金の将来例。山霞①②は「一縷の血脈」の同じ二本。逓減前の効果が大きい順に並べてある。
+  const golden=!!document.querySelector('#dense')&&new URLSearchParams(location.search).has('gold');
+  if(golden){
+    data[0][4]=[
+      [['山霞',16,84,true],['山霞',10,62],['風待',86,64],['笹舟',66,92],['大地',44,36,true]],
+      [['月白',94,84,true],['玉響',84,38],['笹舟',25,56]]
+    ];
+    for(const [i,year,k] of [[2,4,1],[3,4,0],[8,4,0],[10,4,0],[1,5,0],[6,5,1],[10,5,0]]){
+      data[i][year][k][0][3]=true;
+    }
+  }
   const choices=data.map(([category,name])=>({category,name}));
   const signed=(n,digits=0)=>(n===0?'±':n<0?'−':'+')+Math.abs(n).toFixed(digits);
 
@@ -43,9 +54,11 @@ const factorExamples = (() => {
     return [0,1].map(k=>{
       const n=index+3*k;
       const origin=origins[n%6];
-      return [[origin,98-(n%4)*6,24+n*7%75],
+      const group=[[origin,98-(n%4)*6,24+n*7%75],
         [origin,70-(n%5)*10,91-n*3%45],
         [origins[(n+1)%6],index===0&&k===0?0:50+n*9%50,index===0&&k===0?100:38+n*17%60]];
+      if(golden) group.push([origins[(n+2)%6],64+n%4*8,46,true],[origins[(n+3)%6],40,88,true]);
+      return group;
     });
   }
 
@@ -56,22 +69,27 @@ const factorExamples = (() => {
     const scale=growth?[-3,3]:yieldCount?[0,40]:[0,100];
     const multiplier=growth?1:yieldCount?3:5;
     const show=n=>growth?signed(n):String(n);
-    const inputs=[dense?denseCrop(index):now,index===0&&alternate?[[['山霞',0,100]],[]]:last];
+    const inputs=[dense?denseCrop(index):now,index===0&&alternate?[[['山霞',0,100,golden]],[]]:last];
     const crops=inputs.map(groups=>{
-      const amounts=groups.map(group=>group.reduce((sum,[origin,expression],i)=>{
+      // 同一由来は固定例で最大2個、必ず隣り合う。基準効果は仮値。
+      const effects=groups.map(group=>group.map(([origin,expression,,gold],i)=>{
         const second=i>0&&origin===group[i-1][0];
-        return sum+expression*(second ? 0.8 : 1);
-      },0));
-      const net=(amounts[0]-amounts[1])/100;
+        return expression*(gold?1.5:1)*(second?0.8:1);
+      }));
+      const sumBySign=onlyGold=>effects.map((values,k)=>values.reduce((sum,v,i)=>
+        sum+(onlyGold&&!groups[k][i][3]?0:v),0)/100);
+      const amounts=sumBySign(false),goldAmounts=sumBySign(true);
+      const goldCount=groups.flat().filter(row=>row[3]).length;
+      const net=Math.round((amounts[0]-amounts[1])*1000)/1000;
       const raw=net*multiplier;
       const delta=unit?Math.sign(raw)*Math.round(Math.abs(raw)):Math.round(raw*10)/10;
       const score=Math.round((standard+delta)*10)/10;
       const count=groups.flat().length;
       const state=!count?'因子なし':!amounts.some(Boolean)?'保有・未発現':
         !net?'正負が相殺':net>0?'＋方向に発現':'−方向に発現';
-      return {groups,amounts:amounts.map(n=>n/100),score,display:show(score),state,count,
+      return {groups,amounts,goldAmounts,goldCount,score,display:show(score),state,count,
         total:signed(net,2),diff:signed(delta,Number.isInteger(delta)?0:1),
-        countText:'＋ '+groups[0].length+'個　− '+groups[1].length+'個'};
+        countText:'＋ '+groups[0].length+'個　− '+groups[1].length+'個'+(golden?'　◆ 黄金 '+goldCount+'個':'')};
     });
     const difference=Math.round((crops[0].score-crops[1].score)*10)/10;
     const directions=growth?['生育が早まる','生育が遅れる']:yieldCount?['収量が増える','収量が減る']:
@@ -82,5 +100,5 @@ const factorExamples = (() => {
     return {index,name,code,category,standard:show(standard),scale,unit,crops,directions,note,
       diff:signed(difference,Number.isInteger(difference)?0:1),same:difference===0};
   }
-  return {choices,read};
+  return {choices,read,golden};
 })();

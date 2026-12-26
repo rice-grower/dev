@@ -1,5 +1,11 @@
 # F 案の因子パネル　甘みはどちらも50
 
+## 将来例　通常品種因子と黄金品種因子
+
+[二作比較](switch.html?gold#list) · [三つの視点](switch.html?gold#views) · [四面の画像](images/gold-panels.png) · [今年の120個](switch.html?gold#max) · [理論と手法・試遊の問い](../../runs/08-mac/README.md)
+
+[保有因子](switch.html?gold#held)の山霞①と②から、それぞれの継承元を辿れる。以下は通常品種因子のみの試作。
+
 ## 因子一覧から一個を追う
 
 [初期表示の二作比較から操作](switch.html#list) · [三面の画像](images/list-overview.png) · [理論と手法・試遊の問い](../../runs/06-mac/README.md)

@@ -4,6 +4,10 @@
 
 2026-12-26　ブランチ `2026-12-26` で準備を開始。改名後の `agenters-v.1` で、Mac 白黒ワイヤーフレーム第1稿から[理論と手法の組み合わせ](patterns/README.md)を試作。所感を稲のそばに移して配置を再比較し、Mac 版は左から稲と所感、計測面、右ナビの [F 案](patterns/e-panels/switch.html#F) を採用した。
 
+**第8回**　[通常と黄金が混ざる二作](patterns/f-factors/switch.html?gold#list) · [四面の比較](patterns/f-factors/images/gold-panels.png) · [昇格した一粒を辿る](patterns/f-lineage/index.html?badges&gold#D) · [理論と手法・試遊の問い](runs/08-mac/README.md)
+
+**第7回**　[配合理論のバッジ付き](patterns/f-lineage/index.html?badges) · [一縷の血脈の白黒四案](patterns/f-lineage/index.html) · [比較画像](patterns/f-lineage/images/comparison.png) · [理論と手法](patterns/f-lineage/README.md) · [同じ甘み＋①を辿る](runs/07-mac/README.md)
+
 **第6回**　[因子一覧を操作する](patterns/f-factors/switch.html#list) · [一覧から内訳までの三面](patterns/f-factors/images/list-overview.png) · [72個の例](patterns/f-factors/switch.html#max) · [理論と手法・試遊の問い](runs/06-mac/README.md)
 
 **右下の操作**　[山霞の三画面](patterns/e-panels/switch.html#F3) · [ボタンの比較](patterns/e-panels/images/f-menu-actions.png) · [パネルが一つの場合](../../docs/visuals/HARVEST.md#山霞の三画面で位置をそろえる)

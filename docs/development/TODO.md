@@ -28,6 +28,12 @@
 - [x] [山霞の三画面](../../experiments/design/patterns/e-panels/switch.html#F3)でも右下のパネル選択を同じ位置に置き、親の記録と採取確認では非活性にする。
 - [x] [因子の三画面](../visuals/HARVEST.md#因子の三画面で右下から対象を替える)の右下に［因子を選ぶ］を追加。上部と同じ12種類から選び、視点と図を保つ。
 - [x] [因子一覧と内訳の往復](../visuals/HARVEST.md#因子一覧と内訳を行き来する)を試作。二作比較、分類別の絞り込み、重ね掛けの開閉、元の行への復帰を確認した。
+- [x] [継承元を辿る四案](../../experiments/design/patterns/f-lineage/README.md)を同じ一個・同じ継承履歴で並べ、適用した理論と手法を記録。
+- [x] [成立した配合理論のバッジ](../visuals/HARVEST.md#配合理論のバッジと手掛かり)と、親や祖先を強調したまま四案を切り替える操作を試作。
+- [x] [特殊配合が成立した一作にだけ添える印](../visuals/HARVEST.md#稲の下に添える特殊配合の印)を、なし・一つ・二つで比較。
+- [x] [特殊配合の印を最大4個表示する案](../../experiments/design/patterns/f-lineage/images/crests-counts.png)を試作し、二段と比較して[横一列を採用](../visuals/HARVEST.md#稲の下に添える特殊配合の印)。
+- [x] [通常・黄金が混在する将来例](../../experiments/design/runs/08-mac/README.md)を試作。二作比較から山霞①②の継承元へ進み、採取時の昇格を表示。
+- [ ] [第7回の試遊](../../experiments/design/runs/07-mac/README.md)で、発現度0％の代と実際に渡した親を辿れるか確かめる。
 - [ ] [第6回の試遊](../../experiments/design/runs/06-mac/README.md)で、籾の数と発現の強さを読み分けられるか、72個の例で同じ一個を追えるか確かめる。
 - [ ] [第5回の試遊](../../experiments/design/runs/05-mac/README.md)で、相殺・因子なし・保有していて未発現の違いを読み取れるか確かめる。
 - [ ] F 案で初回版の候補 E-3 と E-1 を試遊し、図を替える操作と数値の表示モードを区別できるか確かめる。初回の搭載範囲は検証の負担も踏まえて決める。

@@ -1,0 +1,20 @@
+/* 将来例のみ。収穫値や伝達率の長さに区分の色を混ぜない。 */
+.gold{--gold:#ffda84}
+.gold em{font-style:normal;color:var(--gold)}
+.gold .kernels{gap:2px}
+.gold .kernels i{width:8px;height:14px;transform:rotate(18deg)}
+.gold .kernels .gem{width:10px;height:16px;transform:none;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--gold);box-shadow:none}
+.gold .k1 .gem{background:repeating-linear-gradient(45deg,var(--gold) 0 3px,#95702c 3px 5px)}
+.gold .factor-line{height:24px;font-size:13px;grid-template-columns:88px 1fr 1fr;padding:0 8px}
+.gold .factor-line>span:first-child{display:flex;align-items:center;gap:4px}
+.gold .factor-line a{color:inherit;text-underline-offset:3px}
+.gold .factor-line a:hover,.gold .factor-line a:focus-visible{color:var(--gold)}
+.gold .crowded .factor-line{height:20px}
+.gold .diagram .gold-track{stroke:var(--gold);stroke-width:4px}
+.gold .footnote{font-variant-numeric:tabular-nums}
+.gold .harvest-head strong{gap:4px;font-size:14px;white-space:nowrap;margin-inline:8px}
+.gold .harvest-head strong small{font-size:12px}
+.gold .harvest-head strong small em{margin-left:8px}
+.gold .matrix-row .kernels+.kernels{border-left:1px solid #494949}
+.gold .record .origin{display:flex;gap:4px}
+.gold .record .origin i{font-style:normal;color:#ddd}

@@ -1,0 +1,60 @@
+/* F案の中央と同じ幅。四案比較では見出しと図だけを等倍で並べる。 */
+.lineage-board{padding:12px 24px 24px;width:1200px;display:grid;grid-template-columns:repeat(2,564px);gap:12px 24px}
+.lineage-board .tile{border-radius:0}
+.lineage-board .tile:hover{background:transparent;outline:2px solid #888;outline-offset:4px}
+.lineage-board .factorCaption{height:52px}
+.lineage-board .factorCaption small{margin-left:auto;font-size:14px}
+.lineage-board .factorCaption svg{margin-left:0}
+.printing .lineage-board .factorCaption svg{display:none}
+.trace{display:block;background:#252525;color:white;box-shadow:inset 0 0 0 1px #606060}
+.trace text{fill:#f6f6f6;dominant-baseline:central;font-size:15px}
+.trace .num{font:600 16px var(--mono);letter-spacing:0}
+.trace .chart-label{paint-order:stroke;stroke:#282828;stroke-width:3px}
+.trace .quiet{font-size:13px;fill:#c8c8c8}
+.trace .meta{font-size:14px;fill:#d0d0d0}
+.trace .role{font-size:13px;fill:#ddd}
+.trace .name{font-size:18px;font-weight:600;letter-spacing:.04em}
+.trace .title{font:600 22px var(--serif);letter-spacing:.06em}
+.trace .invert{fill:#222}
+.trace .selectable{cursor:pointer}
+.trace .selectable:hover .backdrop,.trace .selectable:focus-visible .backdrop{stroke:white;stroke-width:2}
+.trace .selectable:focus-visible{outline:none}
+.trace .wire{stroke:#fafafa;stroke-width:3;fill:none;stroke-linejoin:round}
+.trace .kin{stroke:#999;stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.trace .hair{stroke:#525252;fill:none}
+.lineage-title{height:64px;gap:16px}
+.lineage-title h1{font:600 28px/40px var(--serif);letter-spacing:.08em}
+.lineage-title strong{font-size:19px}
+.lineage-title span{font-size:14px;color:#ccc}
+.lineage-nav{height:64px;justify-content:space-between;gap:12px}
+.lineage-nav button{border:1px solid #777;border-radius:4px;height:40px;padding:0 16px;font-size:15px}
+.lineage-nav button:disabled{border-color:#4c4c4c}
+.lineage-nav strong{font-size:16px}
+.lineage-nav small{font:13px var(--mono);color:#ccc;margin-right:12px}
+.lineage-detail{display:flex;align-items:center;height:40px;border-top:1px solid #555;font-size:14px;color:#dedede;gap:8px}
+.lineage-detail b{font:15px var(--mono);color:#fff}
+.lineage-detail .push{white-space:nowrap}
+.lineage-detail svg{flex-shrink:0}
+.lineage-menu{position:relative}
+.lineage-menu .primary{gap:16px}
+.lineage-menu [aria-expanded=true] svg{transform:rotate(180deg)}
+.lineage-menu section{position:absolute;right:0;bottom:calc(100% + 8px);width:360px;padding:12px;background:white;box-shadow:0 8px 24px #0003,0 0 0 1px #0003;border-radius:8px;z-index:5}
+.lineage-menu section p{font-size:14px;padding:4px 8px 12px;border-bottom:1px solid #ccc}
+.lineage-menu section button{width:100%;border-radius:4px;gap:12px}
+.lineage-menu section button[aria-pressed=true]{background:#eee}
+.lineage-menu section button:is(:hover,:focus-visible){background:#222;color:white}
+.lineage-menu section small{margin-left:auto;font-size:14px}
+.vF .panel-picker{margin-left:16px}
+.vF .waypoint[aria-current] small{font-size:13px}
+.vF .bookmark p{font-size:16px}
+.tools a{color:#444;margin-left:12px}
+@media(max-width:840px){
+  .lineage-board{width:564px;padding:0;grid-template-columns:1fr}
+  .tools{padding-inline:12px}
+}
+
+/* 黄金は昇格した種籾から。配合理論の手掛かりは本線の隣を通す。 */
+.trace .wire.golden{stroke:#ffda84;stroke-width:4}
+.trace .facet,.trace .gilded{fill:#ffda84}
+.lineage-title .rank-gold{color:#ffda84}
+.to-holdings{color:inherit;font-size:15px;text-underline-offset:4px}

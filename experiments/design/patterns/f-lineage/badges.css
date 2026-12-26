@@ -1,0 +1,77 @@
+#badge-tools{display:flex;align-items:center;justify-content:center;gap:16px;font-size:14px;margin:-4px auto 8px;color:#444}
+#badge-tools a{color:#222;text-underline-offset:4px}
+.printing #badge-tools{display:none}
+.badge-plot{position:relative;width:564px;height:432px}
+.lineage-switches{display:flex;border:1px solid #808080;border-radius:4px}
+.lineage-switches button{width:36px;height:22px;justify-content:center;position:relative}
+.lineage-switches button::before{content:"";position:absolute;inset:-4px 0}
+.lineage-switches button+button{border-left:1px solid #808080}
+.metered main .lineage-switches button[aria-pressed=true]{background:#fafafa;color:#181818}
+.badge-plot>button.tile{position:absolute;inset:0}
+.badge-caption{width:100%;cursor:zoom-in;text-align:left}
+.lineage-board .badge-caption:hover{background:#ddd}
+[data-tone=pride]{--light:#e3c1ff;--tint:#523765;--edge:#b682d8}
+[data-tone=pulse]{--light:#ffb7b0;--tint:#602e32;--edge:#e17c75}
+[data-tone=meeting]{--light:#a7eddb;--tint:#194c47;--edge:#62bfab}
+[data-tone=pact]{--light:#ffdb91;--tint:#624417;--edge:#eab659}
+.badge-plot button.theory-tag{position:absolute;width:80px;height:24px;border-radius:4px;justify-content:center;
+ border:1px solid var(--edge);font:600 13px/20px -apple-system,"Hiragino Sans",sans-serif;letter-spacing:.02em;
+ color:var(--light);background:var(--tint);touch-action:manipulation}
+.badge-plot button.theory-tag.lit,.metered .badge-plot button.theory-tag:not(:disabled):hover{
+ background:var(--light);border-color:var(--light);color:#161616}
+.badge-plot .theory-tag[aria-pressed=true]{outline:1px solid var(--light);outline-offset:2px}
+.badge-plot button.theory-tag:focus-visible{outline:2px solid white;outline-offset:2px}
+.badge-plot .trace .related .backdrop,.badge-plot .trace .related .relative{
+ fill:color-mix(in srgb,var(--tint) 40%,#272727);stroke:var(--edge);stroke-width:2}
+.badge-plot .trace .related .name,.badge-plot .trace .related .title,.badge-plot .trace .related .kin-name{fill:var(--light)}
+.badge-plot .trace .related.ancestor :is(.backdrop,.relative){stroke-width:3;stroke:var(--light);fill:var(--tint)}
+.badge-plot .trace .related.kin{stroke:var(--light);stroke-width:2}
+.badge-plot .trace .echo{fill:none;stroke:none;stroke-width:3;stroke-linejoin:round}
+.badge-plot .trace .echo.related{stroke:var(--edge)}
+.badge-plot .trace .related .link-mark{fill:var(--light)}
+.badge-plot .trace .link-mark{fill:transparent}
+.badge-plot .trace .row-stat{font:600 14px var(--mono)}
+.trace .ancestry{display:none;pointer-events:none}
+.common-origin .trace .ancestry{display:block;stroke:var(--light);stroke-dasharray:4 4;fill:none;stroke-width:2}
+.common-origin .trace .ancestry circle{fill:var(--light);stroke:none}
+@media(max-width:840px){#badge-tools{flex-wrap:wrap;gap:4px;padding:8px;text-align:center}}
+
+/* 特殊配合が成立したときだけ、稲の左下の余白に印を置く。 */
+[data-tone=balance]{--light:#ffe4a3;--tint:#62481e;--edge:#deb96d}
+[data-tone=fracture]{--light:#eef4ff;--tint:#364e76;--edge:#b9cef1}
+.special-crests{position:absolute;bottom:16px;left:36px;width:184px;display:flex;justify-content:center;gap:12px}
+.special-crests .crest{width:84px;flex-direction:column;gap:4px;align-items:center;color:#503313;font:600 16px/20px var(--serif);letter-spacing:.04em}
+.special-crests .crest[data-tone=fracture]{color:#273955}
+.special-crests .crest svg{filter:drop-shadow(0 2px 2px #35220b30)}
+.special-crests .crest span{background:#fff;padding:0 4px}
+.special-crests .crest>*{pointer-events:none}
+.special-crests .crest:not(:disabled):hover{background:transparent}
+.special-crests .crest.lit svg{filter:drop-shadow(0 0 4px var(--edge));transform:translateY(-2px)}
+.special-crests .crest[aria-pressed=true] span{text-decoration:underline;text-underline-offset:4px}
+.crest-samples{display:flex;align-items:center;gap:4px}
+.crest-samples button{padding:4px 12px;justify-content:center;border:1px solid #bbb;border-radius:4px;background:#f8f8f8}
+.crest-samples button[aria-pressed=true]{background:#242424;color:white;border-color:#242424}
+body:has(.lineage-board) .crest-samples{display:none}
+#badge-tools{flex-wrap:wrap}
+
+
+/* この一作にだけ付く三つ目と四つ目。左下の茎の位置は全例で固定。 */
+[data-tone=accord]{--light:#caefdf;--tint:#174c42;--edge:#80c6a7}
+[data-tone=equity]{--light:#e5d7fc;--tint:#4d3569;--edge:#c1a1e4}
+.special-crests .crest[data-tone=accord]{color:#184b39}
+.special-crests .crest[data-tone=equity]{color:#49345a}
+.special-crests:is([data-count="3"],[data-count="4"]) .crest span{white-space:nowrap;padding:0}
+.special-crests[data-count="3"]{width:224px;left:12px;gap:8px}
+.special-crests[data-count="3"] .crest{width:68px;font-size:15px;letter-spacing:0}
+.special-crests[data-count="3"] svg{width:56px;height:56px}
+.special-crests[data-count="4"] svg{width:48px;height:48px}
+.special-crests.single-row[data-count="4"]{width:236px;left:8px;gap:4px}
+.special-crests.single-row[data-count="4"] .crest{width:56px;font-size:13px;letter-spacing:0}
+.special-crests.grid{display:grid;grid-template-columns:repeat(2,72px);width:148px;left:36px;gap:4px;bottom:12px}
+.special-crests.grid .crest{width:72px;font-size:15px;line-height:16px;letter-spacing:0}
+/* 横に三つ以上置く場合のみ、図版左下の十字が紋や名前に重ならないようにする。 */
+.motif:has(.single-row:is([data-count="3"],[data-count="4"])) .plate>path:first-of-type{
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,50% 50%,0 50%)}
+.motif:has(.special-crests.grid) .plate>path:nth-last-child(2){display:none}
+.motif:has(.special-crests.grid) .plate>text:last-child{transform:translate(224px,-474px)}
+.crest-samples{flex-wrap:wrap;justify-content:center}

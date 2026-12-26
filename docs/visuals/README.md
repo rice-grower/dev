@@ -6,6 +6,16 @@
 
 ## 次の試作で大切にすること
 
+**2026-12-27　黄金品種因子を含む将来例**　[二作比較から操作](../../experiments/design/patterns/f-factors/switch.html?gold#list) · [四面の画像](../../experiments/design/patterns/f-factors/images/gold-panels.png) · [昇格した一作](../../experiments/design/patterns/f-lineage/images/gold-promotion.png) · [初回版との区別](HARVEST.md#通常品種因子と黄金品種因子)
+
+**特殊配合の紋は横一列を採用。**　[採用理由と余白の扱い](HARVEST.md#稲の下に添える特殊配合の印) · [D 案で操作](../../experiments/design/patterns/f-lineage/index.html?badges&special=4#D) · [1〜4個の比較](../../experiments/design/patterns/f-lineage/images/crests-counts.png) · [二段との比較](../../experiments/design/patterns/f-lineage/images/crests-layouts.png)
+
+**特殊配合が成立した一作だけに紋を添える。**　[稲の下の三状態](../../experiments/design/patterns/f-lineage/images/crests-comparison.png) · [D 案で操作](../../experiments/design/patterns/f-lineage/index.html?badges&special=2#D) · [紋に触れた全景](../../experiments/design/patterns/f-lineage/images/crests-active.png) · [表示方針](HARVEST.md#稲の下に添える特殊配合の印)
+
+**配合理論のバッジ**　[四案を操作](../../experiments/design/patterns/f-lineage/index.html?badges) · [通常時](../../experiments/design/patterns/f-lineage/images/badges.png) · [「名族の矜持」に触れたとき](../../experiments/design/patterns/f-lineage/images/badges-lit.png) · [ゲーム内の手掛かりと攻略サイトでの種明かし](HARVEST.md#配合理論のバッジと手掛かり)
+
+**2026-12-27　継承元を辿る「一縷の血脈」**　[四案を並べて操作](../../experiments/design/patterns/f-lineage/index.html) · [比較画像](../../experiments/design/patterns/f-lineage/images/comparison.png) · [発現度0％の代を選んだ全景](../../experiments/design/patterns/f-lineage/images/zero.png) · [理論と手法](../../experiments/design/patterns/f-lineage/README.md) · [試遊の問い](../../experiments/design/runs/07-mac/README.md)
+
 **[考えるのは米のことだけでいい。](PRINCIPLES.md#ui設計の基本理念)**　[因子一覧のワイヤー](../../experiments/design/patterns/f-factors/switch.html#list)から気になる一行を開き、同じ場所に戻れるようにした。次は、甘みが同じ二作で籾の印から何に気づくか、[試遊で確かめる](../../experiments/design/runs/06-mac/README.md)。
 
 **因子一覧の初期表示は［二作比較］に決定。**　[二作比較・一作の一覧・甘みの内訳を並べる](../../experiments/design/patterns/f-factors/images/list-overview.png) · [今年の22個](../../experiments/design/patterns/f-factors/switch.html#year) · [去年の12個](../../experiments/design/patterns/f-factors/switch.html#last) · [重ね掛けを含む72個](../../experiments/design/patterns/f-factors/switch.html#max) · [一覧と内訳の往復](HARVEST.md#因子一覧と内訳を行き来する)
@@ -180,7 +190,7 @@
 | 比較対象 | 未着手 | 未着手 | 未着手 | [相手を替える・解除する・入れ替える](HARVEST.md#どの米と比べるか)操作で起点と差の向き、親の時点が分かるか。[原初の面影](RECORDS.md#どの始まりに戻るか)で選んだ枝の始まりを開けるか |
 | 旧知の一粒 | 未着手 | 未着手 | 未着手 | [季節の一作](HARVEST.md#候補を探す)を無視しても相手が変わらず、紹介・比較・登録を区別できるか |
 | 比較方法 | [甘みを開いた後](../../experiments/design/patterns/f-factors/switch.html)を試作。絞り込み・透かし合わせは未着手 | 未着手 | 未着手 | [透かし合わせと共通点](HARVEST.md#二つの輪郭を読む)で、同じ甘み50から内訳を開けるか |
-| 因子・継承元 | [公開因子の一覧](../../experiments/design/patterns/f-factors/switch.html#list)から[三つの視点](../../experiments/design/patterns/f-factors/switch.html#views)への往復を試作。継承元は未着手 | 未着手 | 未着手 | 同じ由来の一個を追えるか。今後、由来品種と実際に渡した親を見分けられるか |
+| 因子・継承元 | [公開因子の一覧](../../experiments/design/patterns/f-factors/switch.html#list)と[三つの視点](../../experiments/design/patterns/f-factors/switch.html#views)の往復を試作。[継承元の四案](HARVEST.md#一縷の血脈)は別の一作で比較。[黄金入りの将来例](../../experiments/design/runs/08-mac/README.md)は山霞①②を一覧から継承元まで接続 | 未着手 | 未着手 | 同じ由来の二個を区別し、発現度0％の親も辿れるか |
 | [採取確認](../../experiments/design/patterns/e-panels/images/f-menu-collect.png) | 完了（F 案を採用） | 未着手 | 未着手 | 1〜4単位を選び、保留と確定を見分けられるか |
 | 採取後の種籾 | 未着手 | 未着手 | 未着手 | [採取後の記録](HARVEST.md#一度だけ種籾を採る)で在庫、星、残らなかった因子も辿れるか |
 | 収穫と採取の印 | 未着手 | 未着手 | 未着手 | 「百尺竿頭」の項目、「一芸相伝」の一行、[「盟約の契り」の二行](HARVEST.md#盟約の契り)を読み返せるか。[欠けて満つ](RECORDS.md#採ったときと後で分かったこと)を伏せたまま、採取前後の星を比べられるか |

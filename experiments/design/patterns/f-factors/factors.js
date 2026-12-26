@@ -13,6 +13,7 @@
   const picker = window.factorPicker; // switch.html のみ。四案の比較は元の状態で残す。
   const printing = new URLSearchParams(location.search).has('export');
   document.body.classList.toggle('printing', printing);
+  const gold=picker&&factorExamples.golden;
   let view = 2;
   let hint = false;
 
@@ -29,17 +30,22 @@
   const rows = (data,emphasis) => `<div class="ledger">${data.map(([key,a,b],i)=>
     `<div class="${emphasis.includes(i)?'emphasis':''}"><span>${a}</span><b>${key}</b><span>${b}</span></div>`).join('')}</div>`;
 
+  const extent=()=>gold&&trait.crops.some(c=>Math.max(...c.amounts)>3)?6:3;
   function bars(){
     return split + both((i,x)=>{
-      const [up,down]=trait.crops[i].amounts.map(n=>n*32);
+      const unit=96/extent();
+      const [up,down]=trait.crops[i].amounts.map(n=>n*unit);
+      const [plus,minus]=trait.crops[i].goldAmounts.map(n=>n*unit);
       return [-3,-2,-1,0,1,2,3].map(t=>{
         const y=134-t*32;
         return line(`M${x-84} ${y}h${t?116:184}`,t?'guide':'baseline')+
-          label(x-96,y+5,(t>0?'+':'')+t,'tick','end');
+          label(x-96,y+5,(t>0?'+':'')+t*extent()/3,'tick','end');
       }).join('') +
       line(`M${x} 38v192`, 'dashed') +
       `<rect x="${x-26}" y="${134-up}" width="52" height="${up}" fill="#fafafa"/>
        <rect x="${x-26}" y="134" width="52" height="${down}" fill="url(#shade)"/>` +
+      (gold?`<rect x="${x-26}" y="${134-up}" width="52" height="${plus}" fill="#f2c86c"/>
+       <rect x="${x-26}" y="${134+down-minus}" width="52" height="${minus}" fill="url(#goldShade)"/>`:'')+
       line(`M${x-28} 134h56`,!up&&!down?'zero':'seam') +
       label(x+40,140-Math.max(up,24),value(i,0),'digit','start') +
       label(x+40,140+Math.max(down,24),value(i,1),'digit','start') +
@@ -51,9 +57,12 @@
     return split + both((i,x)=>{
       const route = i ? 'dashed' : 'route';
       const input = (dx,sign) => {
-        const u=x+dx;
+        const u=x+dx,k=dx<0?0:1;
+        const fraction=trait.crops[i].goldAmounts[k]/(trait.crops[i].amounts[k]||1);
         return `<rect x="${u-52}" y="20" width="104" height="72" rx="4" class="${i?'empty':'source'}"/>`+
-          label(u,45,trait.name+' '+sign,trait.name.length>=5?'long-direction':'direction')+label(u,76,value(i,dx<0?0:1),'digit');
+          label(u,45,trait.name+' '+sign,trait.name.length>=5?'long-direction':'direction')+label(u,76,value(i,k),'digit')+
+          (fraction?`<rect x="${u-48}" y="84" width="96" height="4" fill="#eee"/>
+            <rect x="${u-48}" y="84" width="${96*fraction}" height="4" fill="#f2c86c"/>`:'');
       };
       return input(-60,'＋') + input(60,'−') +
         line(`M${x-60} 92v12q0 24 24 24h72q24 0 24-24V92M${x} 128v40`,route)+
@@ -68,13 +77,15 @@
     return [direction(0),direction(1)].map((name,k)=>{
       const y=20+128*k;
       return label(12,y+16,name,trait.name.length>=5?'long-direction':'direction','start')+
-        [0,1,2,3].map(t=>label(128+112*t,y+16,t,'tick')+
+        [0,1,2,3].map(t=>label(128+112*t,y+16,t*extent()/3,'tick')+
           line(`M${128+112*t} ${y+24}v76`,'guide')).join('') +
         both(i=>{
-          const v=y+44+i*36, n=112*trait.crops[i].amounts[k];
+          const v=y+44+i*36, n=336/extent()*trait.crops[i].amounts[k];
+          const part=336/extent()*trait.crops[i].goldAmounts[k];
           return label(24,v+5,i?'○  去年':'●  今年','series','start')+
             line(`M128 ${v}h336`,'divider')+
             line(`M128 ${v}h${n}`,'route')+
+            (part?line(`M${128+n-part} ${v}h${part}`,'gold-track'):'')+
             (i?line(`M128 ${v}h336`,'compare-line'):'')+
             `<circle cx="${128+n}" cy="${v}" r="7" fill="${i?'#282828':'white'}" stroke="white" stroke-width="2"/>`+
             label(538,v+6,value(i,k),'digit','end');
@@ -157,6 +168,8 @@
       `今年と去年の${name}の差は ${diff}${unit} です。`,
       picker?'伝達率は、種籾を採るときにその因子が残る確率です。':'保有している因子が、すべて種籾に残るとは限りません。',
       trait.note][mode];
+    const parts=trait.crops.map(c=>c.goldAmounts.map(v=>v.toFixed(2)).join(' / '));
+    const breakdown=gold&&mode===2?`<em>◆ 黄金分（＋ / −）</em>今年　${parts[0]}　　去年　${parts[1]}`:factorCaption;
     const clue=trait.index===0?'同じ甘さの米でも、同じように甘くなるとは限らない。':
       '今年の一膳に現れたものと、種籾に残りやすいものを比べてみよう。';
     return `<main>
@@ -167,16 +180,17 @@
         </div>
         ${picker?picker.legend(key,mode,trait):''}
         ${panel(key,mode)}
-        <div class="footnote row">${icon(hint?'light':'info')}${hint?clue:factorCaption}</div>
+        <div class="footnote row">${icon(hint?'light':'info')}${hint?clue:breakdown}</div>
       </main>`;
   }
 
   function full(key,list=null){
-    const observation=picker&&document.querySelector('#dense').checked?
+    const named=gold&&!document.querySelector('#dense').checked;
+    const observation=named?'ひと口目は、ほのかな甘み。<br>あとから、香りが追いかけてきます。':picker&&document.querySelector('#dense').checked?
       'ひと口目は控えめな甘み。<br>去年の一膳と比べてみたくなります。':
       'ひと口目の甘みも、後に残る香りも、<br>去年の一膳を思い出します。';
     const motif = figure(0,0).replace('</svg>',`</svg><div class="bookmark">${icon('grain',24)}
-      <div>今回の収穫<strong>今年の米　／　収穫時</strong><p>${observation}</p></div></div>`);
+      <div>今回の収穫<strong>${named?'稲光こまち　／　第12世代':'今年の米　／　収穫時'}</strong><p>${observation}</p></div></div>`);
     return `<article class="window indexed metered vF">
       <header class="row"><div class="lights"><i></i><i></i><i></i></div>${icon('book')}農業手帳<span class="rule"></span><strong>収穫結果</strong>
         <span class="push">第一圃場</span><span class="rule"></span>${icon('calendar',17)}今年の収穫</header>
@@ -189,7 +203,7 @@
           <div class="waypoint row">${icon('fold')}<div>採取確認<small>未採取</small></div></div>
         </div>
         <div class="memory">${icon('compare')}<div>比較相手<strong>去年の米　収穫時</strong></div></div>
-        <div class="memory">${icon('branch')}<div>比較項目<strong class="trait-memory">${list?'公開因子　全12種類':trait.category+' ／ '+trait.name}</strong></div></div>
+        <div class="memory">${icon('branch')}<div>${gold&&list?'今年の内訳':'比較項目'}<strong class="trait-memory">${list?.breakdown||(list?'公開因子　全12種類':trait.category+' ／ '+trait.name)}</strong></div></div>
       </aside>
       <footer class="row">
         ${list?list.help:`<button data-hint aria-pressed="${hint}">${icon('light')}${hint?'ヒントを閉じる':'余白の叡智'}</button>
@@ -227,6 +241,9 @@
   document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs><pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse">
       <rect width="6" height="6" fill="#555"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="white" stroke-width="2"/>
+    </pattern>
+    <pattern id="goldShade" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#674d22"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#ffda84" stroke-width="2"/>
     </pattern></defs></svg>`);
   if(picker) picker.init(render,mode=>{view=mode; hint=false;});
   document.addEventListener('click',e=>{
