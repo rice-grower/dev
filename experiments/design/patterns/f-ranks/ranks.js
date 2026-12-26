@@ -21,8 +21,10 @@ window.rankStudy=(()=>{
    {origin:'大地',name:'甘み＋',grade:2,branch:0},
    {origin:'月白',name:'甘み−',grade:1,branch:1}
  ];
- const trace=(i,l=level)=>`../f-lineage/index.html?badges&gold&ranks=${l}&copy=${i+1}#D`;
- const list=(l=level)=>`../f-factors/switch.html?gold&ranks=${l}#list`;
+ const ripe=!gallery&&query.has('ripe');
+ const variant=ripe?'&ripe':'';
+ const trace=(i,l=level)=>`../f-lineage/index.html?badges&gold&ranks=${l}${variant}&copy=${i+1}#D`;
+ const list=(l=level)=>`../f-factors/switch.html?gold&ranks=${l}${variant}#list`;
  function rail(current=-1){
    return `<section class="rank-links"><h3>今年の甘み　／　継承元</h3>${[3,2,0].map(i=>{
      const {grade,origin,name}=tracks[i];
@@ -58,25 +60,84 @@ window.rankStudy=(()=>{
  const front=`<g class="jade"><path d="${shortOutline}" fill="url(#jade)" stroke="#176d47" stroke-width="1.6"/>
    <path d="M328 680Q340 570 232 495Q303 520 320 573Q338 623 328 680Z" fill="#dded58" opacity=".32"/>
    <path d="${shortVeins}" stroke="#e0f898" fill="none" stroke-width="1" opacity=".84"/></g>`;
- function plant(l=level){
+ // 短い右葉の先はそのまま、付け根の幅を茎の反りに合わせる比較案。
+ function sheath(rise=0){
+   const side=t=>`M${324+9*t+rise*5} 690 C${342+22*t+rise*(44+12*t)} 540 ${359+20*t} 339 469 297`;
+   return blade(side(1)+` C359 339 ${342+44*rise} 540 ${324+5*rise} 690Z`,side(.42)+side(.75));
+ }
+ function plant(l=level,extra=[],{curve,rise,layers='front'}={}){
    let n=0;
-   const count=Math.round(order.length*(l===1 ? .65 : .85));
+   const ratio=[0,.65,.85,.85][l];
+   const count=Math.round(order.length*ratio);
+   let tip=null;
    const art=panicle({
+     extra,curve,rise,layered:layers!=='front',
+     right:layers==='wrap'?sheath(rise):null,
+     onTip:curve?position=>{tip=position;}:null,
      leaf:l===3?jade:blade(outline,veins),
      front:l===3?front:null,
      nextHull(){
+       // 密度比較でも元の84粒は固定。追加分だけで同じ比率に近づける。
+       if(n>=order.length){
+         const i=n++;
+         return Math.round((i+1)*ratio)>Math.round(i*ratio)?'ripe'+i%3:'hull';
+       }
        const number=order[n++];
        return number<count?'ripe'+number%3:'hull';
      }
    });
-   return figure(0,0,art).replaceAll('収穫した稲穂',names[l]+'品種');
+   return figure(0,0,art,tip).replaceAll('収穫した稲穂',names[l]+'品種');
  }
+ const extra=[
+   [151,141,73,222,77,348,7],
+   [229,102,146,191,136,336,7],
+   [286,166,200,228,195,345,7],
+   [244,105,208,148,187,231,4],
+   [309,217,294,287,277,339,4]
+ ];
+ const base=84;
+ const grades=[100,120,125,130];
+ // 画面上での試作。穂首より先は重みで下がり、末端ほど深く垂れる。
+ // 枝の制御点から粒の向きを再計算し、籾の形・葉・茎の根元は変えない。
+ function bend(count,arched){
+   const load=Math.min(1.15,((count-base)/25)**2);
+   const rise=arched?load:0;
+   // 穂首が右へ張る分だけ枝元も右へ。穂先は重みでさらに下がる。
+   function curve(x,y){
+     const neck=Math.max(0,(x-195)/120);
+     return [
+       x+load*(-25+.16*(y-188)+.05*(240-x))+rise*(6+39*neck*neck),
+       y+load*(12+.27*(318-x)-.024*(y-150))+rise*(.12*(y-250))
+     ];
+   }
+   return {curve,rise};
+ }
+
+ function specimen(l,ratio=grades[l],{bow=true,arch=true,layers='wrap'}={}){
+   const count=Math.round(base*ratio/100);
+   let left=count-base;
+   const branches=[];
+   for(const [x,y,a,b,c,d,size] of extra){
+     if(!left) break;
+     const grains=Math.min(size,left);
+     branches.push([x,y,a,b,c,d,grains]);
+     left-=grains;
+   }
+   const pose=bow?bend(count,arch):undefined;
+   return {count,art:plant(l,branches,{...pose,layers})};
+ }
+ function currentPlant(){
+   return ripe?specimen(level).art:plant(level);
+ }
+ if(gallery?.hasAttribute("data-density")) return {specimen,grades,names};
  if(gallery){
    gallery.innerHTML=[1,2,3].map(l=>`<section><header><small>0${l}</small><b>${names[l]}</b>${['','黄金色の籾　約65％','黄金色の籾　約85％','白輝に、緑の葉を二枚'][l]}</header>${plant(l)}
     <footer><a href="${list(l)}">因子一覧</a><a href="${trace(0,l)}">継承元</a></footer></section>`).join('');
  }else{
    document.body.classList.add('ranked');
-   document.querySelector('nav').insertAdjacentHTML('afterend',`<div class="rank-samples"><a href="../f-ranks/index.html">三株を並べる</a>　今年の稲　
+   document.body.classList.toggle('ripe',ripe);
+   const compare=ripe?'density.html?bow&arch&wrap#four':'index.html';
+   document.querySelector('nav').insertAdjacentHTML('afterend',`<div class="rank-samples"><a href="../f-ranks/${compare}">${ripe?"四株":"三株"}を並べる</a>　今年の稲　
    ${[1,2,3].map(l=>`<button data-level="${l}" aria-pressed="${l===level}">${names[l]}</button>`).join('')}</div>`);
    // 試作用の切替。選択中の世代・パネル・読み位置は動かさない。
    document.querySelector('.rank-samples').addEventListener('click',e=>{
@@ -87,7 +148,7 @@ window.rankStudy=(()=>{
      document.querySelectorAll('[data-level]').forEach(el=>el.setAttribute('aria-pressed',el===b));
      document.querySelectorAll('.motif .plate').forEach(el=>{
        const tmp=document.createElement('template');
-       tmp.innerHTML=plant();
+       tmp.innerHTML=currentPlant();
        el.replaceWith(tmp.content.querySelector('.plate'));
      });
      document.querySelectorAll('a[href*="ranks="]').forEach(el=>{
@@ -97,5 +158,5 @@ window.rankStudy=(()=>{
      });
    });
  }
- return {names,inks,tracks,trace,list,plant,rail,symbol,mark,legend};
+ return {names,inks,tracks,trace,list,plant:currentPlant,rail,symbol,mark,legend};
 })();

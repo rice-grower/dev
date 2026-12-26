@@ -2,6 +2,8 @@
 
 **初回は [D　継承線と両親](index.html?badges#D) で開き、[C　継承記録表](index.html?badges#C) に切り替えられる。** 両方に[配合理論のバッジと強調表示](../../../../docs/visuals/HARVEST.md#配合理論のバッジと手掛かり)を搭載する。A・B は後から追加する。[四形式の採用方針](../../../../docs/visuals/HARVEST.md#一縷の血脈)に沿い、ここでは比較のため四形式を試せる。
 
+[実った稲華と継承線](index.html?badges&gold&ranks=3&ripe&special=4#D) · [系譜ツリー](index.html?badges&gold&ranks=3&ripe#B) · [画面の比較](../../runs/09-mac/README.md#実った稲華と一縷の血脈)
+
 [白銀・白輝・稲華の混在例](index.html?badges&gold&ranks=3#D) · [三株を並べる](../f-ranks/index.html) · [第9回の記録](../../runs/09-mac/README.md)
 
 ## 将来例　同じ山霞から来た二粒

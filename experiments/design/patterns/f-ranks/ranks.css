@@ -29,3 +29,18 @@
 .ranked .origin .rank-icon{align-self:center}
 .ranked .harvest-head strong small em{margin-left:4px}
 .ranked:has(#dense:checked) .harvest-head strong{margin-inline:4px}
+.density-options label{display:flex;align-items:center;gap:4px;font-size:14px;cursor:pointer}
+.density-options a{color:inherit;font-size:14px;margin-right:16px;text-underline-offset:4px}
+.density-options button[aria-pressed=true]{background:#292929;color:#fff}
+.density-base{text-align:center;font-size:14px;color:#555;padding-bottom:12px}
+#specimens.four{display:grid;grid-template-columns:repeat(4,minmax(0,368px))}
+@media(max-width:1392px){
+  #specimens.four header{padding:0 12px;gap:8px;font-size:13px}
+  #specimens.four b{font-size:24px;letter-spacing:2px}
+}
+@media(max-width:1167px){
+  #specimens.four{grid-template-columns:repeat(2,minmax(0,368px))}
+}
+@media(max-width:591px){
+  #specimens.four{grid-template-columns:minmax(0,368px)}
+}

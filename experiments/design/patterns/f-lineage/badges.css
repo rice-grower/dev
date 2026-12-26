@@ -75,3 +75,15 @@ body:has(.lineage-board) .crest-samples{display:none}
 .motif:has(.special-crests.grid) .plate>path:nth-last-child(2){display:none}
 .motif:has(.special-crests.grid) .plate>text:last-child{transform:translate(224px,-474px)}
 .crest-samples{flex-wrap:wrap;justify-content:center}
+/* 実った穂先の下は紋のために空け、格を図番号の隣に添える。 */
+.ripe .motif:has(.special-crests) .plate>path:last-of-type{display:none}
+.ripe .motif:has(.special-crests) .plate>text:last-child{
+  transform:translate(280px,-534px);font-size:16px;letter-spacing:2px
+}
+.ripe .special-crests.single-row{bottom:12px}
+.ripe .special-crests.single-row:not([data-count="4"]) svg{width:52px;height:52px}
+.ripe .special-crests.single-row[data-count="4"] svg{width:44px;height:44px}
+/* 比較用の二段表示でも、穂先の下に収める。 */
+.ripe .special-crests.grid{bottom:8px;gap:0}
+.ripe .special-crests.grid .crest{gap:0;font-size:13px}
+.ripe .special-crests.grid svg{width:28px;height:28px}

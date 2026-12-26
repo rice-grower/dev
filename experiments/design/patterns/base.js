@@ -30,19 +30,27 @@ function blade(d,veins){
    <path d="${veins}" stroke="#777" stroke-width=".88" fill="none"/>`;
 }
 function panicle(study=null){
- const blades=[
+ const longLeaves=[
   study?.leaf || blade('M334 692 Q344 336 426 92 Q390 178 377 242 Q321 425 327 692Z',
     'M332 688Q337 331 424 97 M336 464Q355 248 417 121 M332 530Q324 373 401 168'),
   blade('M342 682 Q320 454 227 417 Q152 382 66 481 Q168 364 276 485 Q333 548 342 682Z',
     'M342 676Q278 281 68 480 M124 432Q261 379 320 565 M113 443Q231 386 307 535 M146 429Q245 399 303 526'),
-  blade('M326 690 C350 500 371 345 469 297 Q371 314 345 481 Q326 571 326 690Z',
+ ].join('');
+ const shortLeaves=[
+  study?.right || blade('M326 690 C350 500 371 345 469 297 Q371 314 345 481 Q326 571 326 690Z',
     'M327 684Q350 337 465 298 M355 450Q383 323 457 302 M349 499Q396 341 444 313'),
   study?.front || blade('M328 688 C333 583 279 536 229 493 Q303 520 320 573 Q338 623 328 688Z',
     'M328 688Q340 570 233 496 M328 639Q330 552 253 510')
  ].join('');
  // A drooping rachis, secondary branches and individually angled hulls.
- const stalk=`<path d="M332 692 C331 520 362 95 217 100 Q113 96 48 364 Q119 102 217 103 C352 98 323 520 324 692Z" fill="white" stroke="#282828" stroke-width="2"/>
- <path d="M328 686Q333 429 316 308 M323 559l12 1 M323 555l12 1" fill="none" stroke="#666"/>`;
+ const point=study?.curve??((x,y)=>[x,y]);
+ const rise=study?.rise??0;
+ const shoulder=68*rise;
+ const marks=rise?`M328 692C${327+shoulder} 520 ${point(357,96)} ${point(217,102)}
+   M${323+32*rise} 559l11 ${1+rise*2} M${323+33*rise} 555l11 ${1+rise*2}`:
+   `M328 686Q333 429 ${point(316,308)} M323 559l12 1 M323 555l12 1`;
+ const stalk=`<path d="M332 692 C${331+shoulder} 520 ${point(362,95)} ${point(217,100)} Q${point(113,96)} ${point(48,364)} Q${point(119,102)} ${point(217,103)} C${point(352,98)} ${323+shoulder} 520 324 692Z" fill="white" stroke="#282828" stroke-width="2"/>
+ <path d="${marks}" fill="none" stroke="#666"/>`;
  const branches=[
   [310,238,294,54,161,96],[292,177,235,39,121,149],[267,120,162,38,96,225],
   [226,101,119,93,63,277],[186,110,85,150,37,327],[152,140,62,214,51,391],
@@ -50,8 +58,10 @@ function panicle(study=null){
   [225,108,146,162,102,384],[303,200,252,118,164,361],
   [308,219,253,176,224,336],[313,250,278,217,259,303]
  ];
- const ears=branches.map(([x,y,a,b,c,d],j)=>{
-  const count=6+(j%3);
+ if(study?.extra) branches.push(...study.extra);
+ const ears=branches.map(([x0,y0,a0,b0,c0,d0,grains],j)=>{
+  const [x,y]=point(x0,y0),[a,b]=point(a0,b0),[c,d]=point(c0,d0);
+  const count=grains??(6+j%3);
   let shapes='';
   const stems=series(count,i=>{
    const t=.19+.81*i/(count-1), u=1-t, s=(i+j)%2?1:-1;
@@ -59,12 +69,18 @@ function panicle(study=null){
    const angle=Math.atan2(-(u*(a-x)+t*(c-a)),u*(b-y)+t*(d-b));
    const r=angle*.70+(i===count-1?0:s*(.35+.12*Math.sin(i*j)));
    const xx=px-16*Math.sin(r), yy=py+16*Math.cos(r);
-   shapes+=`<use href="#${study?study.nextHull():'hull'}" transform="translate(${xx} ${yy}) rotate(${r*180/Math.PI}) scale(${.94+.12*Math.cos(i+j)})"/>`;
+   const size=.94+.12*Math.cos(i+j);
+   // 先端の籾の芒（2,38）まで品種名の引き出し線を伸ばす。
+   if(study?.onTip&&j===5&&i===count-1){
+     study.onTip([xx+size*(2*Math.cos(r)-38*Math.sin(r)),yy+size*(2*Math.sin(r)+38*Math.cos(r))]);
+   }
+   shapes+=`<use href="#${study?study.nextHull():'hull'}" transform="translate(${xx} ${yy}) rotate(${r*180/Math.PI}) scale(${size})"/>`;
    return `M${px} ${py} Q${px} ${py+6} ${xx} ${yy}`;
   });
   return `<path d="M${x} ${y} Q${a} ${b} ${c} ${d} ${stems}" fill="none" stroke="#555" stroke-width="1.32"/>${shapes}`;
  }).join('');
- return blades+stalk+ears;
+ // 根元で左右の短い葉が茎を包み、長い葉はその奥に伸びる。
+ return study?.layered?longLeaves+stalk+shortLeaves+ears:longLeaves+shortLeaves+stalk+ears;
 }
 const hull=`<g id="hull" stroke-linecap="round" stroke-linejoin="round">
  <path d="M0 0 Q-5 2 -4 5 C-12 21 -4 29 1 33 C10 26 10 13 4 5 L4 0 L1 2Z" fill="#fff" stroke="#222" stroke-width="1.35"/>
@@ -85,7 +101,8 @@ function mark(saved){
  <path d="${saved?'M-36 31C-66 -6 10 -73 42 -33 C75 8 -7 68 -37 30Q-46 20 -41 6':'M-32 36C-80 1 14 -80 45 -30Q61 1 20 34'}" stroke="${saved?'#222':'#888'}" stroke-width="${saved?3.4:1.6}" fill="none" stroke-linecap="round"/>
  </g>`;
 }
-function figure(page,saved,drawing=earDrawing){
+function figure(page,saved,drawing=earDrawing,tip=null){
+ const leader=tip?`M124 592H20V${Math.min(556,tip[1]+24)}L${tip}`:'M124 532H20V464L46 438';
  const parent=page===1;
  const label=parent?'導入種籾':page===2?'採取する一粒':saved?'採取済み':'収穫した稲穂';
  const art=parent?`<circle cx="224" cy="308" r="156" fill="#fff" stroke="#bbb"/>
@@ -102,7 +119,7 @@ function figure(page,saved,drawing=earDrawing){
  <path d="M24 36h16m-8 -8v16 M24 616h16m-8 -8v16 M412 616h16m-8 -8v16" stroke="#888"/>
  <text x="52" y="42" fill="#666" font-size="13" letter-spacing="2" style="font-family:var(--mono)">FIG. 0${parent?'1':'2'}　/　${parent?'SEED':'PANICLE'}</text>
  ${art}
- ${parent?'':`<path d="${page===2||saved?'M40 532H88L110 541':'M124 532H20V464L46 438'}" stroke="#555" fill="none"/><text x="40" y="516" font-size="14">${label}</text>`}
+ ${parent?'':`<path d="${page===2||saved?'M40 532H88L110 541':leader}" stroke="#555" fill="none"/><text x="40" y="${tip?576:516}" font-size="14">${label}</text>`}
  </svg>
  ${parent?button('元の一作へ','return','fold','fold'):''}</div>`;
 }

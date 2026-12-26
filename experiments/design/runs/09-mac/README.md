@@ -8,6 +8,50 @@
 
 **マスターとこまちの判断**　今は黄金色を増やして稲華の葉を二枚にした案を採用する。通常の稲が色付いたら、[通常を含む四株で再比較する](../../../../docs/visuals/HARVEST.md#白銀白輝稲華の描き分け)。
 
+## 粒数だけを変えたら
+
+[通常の線画・白銀・白輝・稲華を切り替える](../../patterns/f-ranks/density.html) · [稲華の比較画像](../../patterns/f-ranks/images/density.png) · [線画で比較](../../patterns/f-ranks/images/density-line.png)
+
+現行の84粒を100％として、125％は105粒、135％は端数を丸めて113粒。元の粒と葉の位置、粒の大きさ、格ごとの黄金色の割合を保ち、枝を足して穂の隙間を埋めた。格ごとの粒数や収量ボーナスとの連動は未決定。通常の線画も同じ輪郭で比べる。
+
+## 格ごとに粒数を変えたら
+
+[通常を含む四株](../../patterns/f-ranks/density.html#four) · [四株の比較画像](../../patterns/f-ranks/images/density-four.png) · [特別認定の三株](../../patterns/f-ranks/density.html#grades) · [三株の比較画像](../../patterns/f-ranks/images/density-grades.png)
+
+通常100％（84粒）を基準に、白銀120％（101粒）、白輝125％（105粒）、稲華130％（109粒）を試した。端数は四捨五入。黄金色の籾はそれぞれ66粒、89粒、93粒で、稲華だけ緑の葉を二枚残した。割合は絵の粒数を比較するための仮値。四株の左端は通常品種の線画。通常の配色は未定。
+
+## 実るほど頭を垂れる稲穂
+
+[四株の撓みを切り替える](../../patterns/f-ranks/density.html?bow#four) · [実りに応じて穂を垂らす](../../patterns/f-ranks/images/bow-four.png) · [粒数だけ変えた四株](../../patterns/f-ranks/images/density-four.png)
+
+通常の84粒を基準に、増えた粒数に応じて穂首をしならせ、穂先ほど深く下げる。葉と茎の根元は固定し、籾の色や大きさはそのままに、枝の曲線に沿って一粒ずつ向きを変えた。［実りに合わせて穂を垂らす］を外すと同じ粒数で元の姿に戻る。葉の縁を越えて垂れる穂先が重みを伝えるか、実際の表示サイズで見比べる。曲がり具合は見た目の試作。
+
+### 茎を凛と反らせたら
+
+[四株で反りを切り替える](../../patterns/f-ranks/density.html?bow&arch#four) · [四株の画像](../../patterns/f-ranks/images/arch-four.png) · [稲華の二案](../../patterns/f-ranks/density.html#arch-pair) · [二案の画像](../../patterns/f-ranks/images/arch-pair.png)
+
+通常の84粒を基準に、実りが増えるほど茎の中ほどが右に張り、穂首から左へ返って穂先が深く垂れる。根元と葉の位置は固定した。［茎を反らせる］を外すと前の案に戻る。稲華の二案はどちらも109粒、黄金色は93粒、緑の葉は二枚。茎の張りで穂の重みと稲の凛とした姿を両立できるか見比べる。
+
+### 葉の間から茎が伸びるように
+
+[四株で重なりを切り替える](../../patterns/f-ranks/density.html?bow&arch&layers#four) · [稲華の新旧二案](../../patterns/f-ranks/images/layers-pair.png) · [根元の三案を拡大](../../patterns/f-ranks/images/layers-detail.png)
+
+**根元の描き方は③「葉の付け根で包む」を採用。** [通常・白銀・白輝・稲華の四株](../../patterns/f-ranks/images/layers-wrap.png)を同じ縮尺で並べた。通常品種は彩色前の線画。［根元の重なり］で、茎が株の中心から伸びて見えるかを比べる。穂の重み、茎の反り、粒数は共通。
+
+1. [茎が手前](../../patterns/f-ranks/images/arch-four.png)は前稿。四枚の葉より手前に茎を描く。
+2. [茎が葉の間](../../patterns/f-ranks/images/layers-four.png)はマスターの案。左右の長い葉、茎、左右の短い葉の順に奥から描く。形や位置は変えない。
+3. [葉の付け根で包む](../../patterns/f-ranks/images/layers-wrap.png)はこまちの追加案。同じ重なりで右の短い葉の付け根を茎の反りに沿わせた。[四株で見る](../../patterns/f-ranks/density.html?bow&arch&wrap#four)。
+
+## 実った稲華と一縷の血脈
+
+根元を葉で包んだ稲華を継承元に載せた。109粒のうち93粒が黄金色。左の株は第12世代の収穫時の姿を保ち、中央で山霞由来の甘み＋①を親へ辿る。特別認定と特殊配合の成立は別々の仮例。紋があるときは「稲華品種」を図番号の隣に移し、垂れた穂先の下に紋の余白を取った。
+
+| 形式 | 操作する | 画像 |
+| --- | --- | --- |
+| D　継承線と両親 | [紋四つを横一列に](../../patterns/f-lineage/index.html?badges&gold&ranks=3&ripe&special=4#D) | [継承線と両親](../../patterns/f-lineage/images/ripe-lineage.png) |
+| B　系譜ツリー | [紋なしで親を辿る](../../patterns/f-lineage/index.html?badges&gold&ranks=3&ripe#B) | [系譜ツリー](../../patterns/f-lineage/images/ripe-tree.png) |
+| C　継承記録表 | [発現度と伝達率を比べる](../../patterns/f-lineage/index.html?badges&gold&ranks=3&ripe&special=4#C) | [継承記録表](../../patterns/f-lineage/images/ripe-ledger.png) |
+
 ## 一株と一粒を分けて見る
 
 左の絵は**今年の稲自身の格**を示すと仮定した。画面の外の［今年の稲］で三株を切り替えられる。白銀では84粒中55粒（約65％）をまばらに色付け、白輝では同じ株に16粒を加えた。稲華の穂は白輝と同じ71粒（約85％）。右の長い葉と手前の短い葉が、根元の深緑から葉先の黄緑へ変わる。
