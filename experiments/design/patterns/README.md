@@ -2,7 +2,7 @@
 
 [デザイン実験](../README.md) · [第1稿](../../../docs/visuals/mac-01/index.html) · [四案を見比べる](index.html) · [D・E を並べる](index.html#DE) · [E・F を並べる](e-panels/switch.html#EF)
 
-**Mac 版は [F 案](e-panels/switch.html#F) を採用。** 左の稲と所感から、中央の計測面、右の索引へ。[原寸画像](e-panels/images/f-note.png) · [採用理由](../runs/04-mac/README.md#採用理由)
+**Mac 版は [F 案](e-panels/switch.html#F) を採用。** 左の稲と所感から、中央の計測面、右の索引へ。[三画面を並べて操作する](e-panels/switch.html#F3) · [三画面の原寸画像](e-panels/images/f-overview.png) · [採用理由](../runs/04-mac/README.md#採用理由)
 
 [第2回の E 案の三画面を並べる](index.html#E3) · [原寸画像](images/e-overview.png) · [第1稿の三画面](../../../docs/visuals/mac-01/overview.png)
 

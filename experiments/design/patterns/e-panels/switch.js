@@ -17,15 +17,19 @@ const defaults = [3,1]; // 食味・米粒
 const storageKey = 'rice-grower.wireframe.e.charts';
 let page = 0;
 let view, expanded;
+let fromTrio = false;
 let choices = [...defaults];
 
 function readView(){
   const parts=location.hash.slice(1).split('-');
-  view=['E','F','EF'].includes(parts[0]) ? parts[0] : 'F';
+  view=['E','F','EF','F3'].includes(parts[0]) ? parts[0] : 'F';
+  fromTrio=view==='F3';
+  if (fromTrio) choices=[...defaults];
   expanded=parts.includes('all');
   render();
 }
 function selectView(next,all){
+  if (next!=='F') fromTrio=next==='F3';
   view=next;
   expanded=all;
   const hash=view+(all?'-all':'');
@@ -77,33 +81,39 @@ function layout(){
   sheet.style.transform='scale('+scale+')';
 }
 
+function placeObservation(win){
+  const plot=win.querySelector('.bench');
+  if (plot && notePosition.value==='panel') return;
+  if (plot) win.querySelector('.panel-note').remove();
+  const note=document.createElement('p');
+  note.className='crop-note';
+  note.textContent=summary.replace('、','、\n');
+  win.querySelector('.bookmark strong').after(note);
+  win.classList.add('note-by-rice');
+}
+
 function render(){
   const pair=view==='EF';
-  sheet.className=pair?'pair':'single';
-  sheet.innerHTML=Array.from(view,id=>{
+  const trio=view==='F3';
+  sheet.className=trio?'overview':pair?'pair':'single';
+  sheet.innerHTML=trio ? threeScreens('F',i=>variantScreen('F',i,initial(),switchablePlot)) :
+    Array.from(view,id=>{
     const html=variantScreen(id,page,state,switchablePlot);
     if (!pair) return html;
     const title=id==='E'?'E 案　計測面 → 稲 → 右ナビ':'F 案　稲 → 計測面 → 右ナビ';
     return `<section aria-label="${id} 案"><button class="case-title" data-view="${id}">${title}<span>↗</span></button>${html}</section>`;
   }).join('');
-  const hasObservation = page===0 && state.tab<2;
-  notePosition.disabled = !hasObservation;
-  if (hasObservation && notePosition.value==='rice') {
-    for (const win of sheet.querySelectorAll('.window')) {
-      const note=win.querySelector('.panel-note');
-      note.className='crop-note';
-      note.textContent=note.textContent.replace('、','、\n');
-      win.querySelector('.bookmark strong').after(note);
-      win.classList.add('note-by-rice');
-    }
-  }
+  notePosition.disabled = !sheet.querySelector('.bench');
+  sheet.querySelectorAll('.window').forEach(placeObservation);
   document.querySelectorAll('nav [data-view]').forEach(b=>{
     b.setAttribute('aria-pressed',String(b.dataset.view===view));
   });
   document.querySelectorAll('[data-set]').forEach(b=>{
     b.setAttribute('aria-pressed',String((b.dataset.set==='all')===expanded));
   });
-  help.textContent=pair ? '左右の操作は連動します。案名または E / F キーで拡大、Esc で比較に戻ります。' :
+  help.textContent=trio ? '画面を選ぶか、1〜3 キーで場面を開きます。各場面は初期状態から始まります。' :
+    fromTrio ? 'Esc で F 案の三画面に戻ります。' :
+    pair ? '左右の操作は連動します。案名または E / F キーで拡大、Esc で比較に戻ります。' :
     page!==0 || state.tab>1 ?
     '収穫結果の「食味」「米粒」でグラフを切り替えられます。' :
     '図の上のボタンで表示を切り替えます。　E / F　配置を切り替え　　Esc　左右に並べる';
@@ -114,6 +124,10 @@ document.addEventListener('click',event=>{
   const b=event.target.closest('[data-chart],[data-action],[data-set],[data-view],#reset');
   if (!b || b.disabled) return;
   const {chart,action,set,view:next}=b.dataset;
+  if (view==='F3' && action?.startsWith('page')) {
+    openScene(Number(action.slice(4)));
+    return;
+  }
   if (next || set) {
     selectView(next || view,set ? set==='all' : expanded);
     if (!event.detail && next) document.querySelector('nav [data-view="'+next+'"]').focus();
@@ -138,10 +152,21 @@ document.addEventListener('click',event=>{
     (win.querySelector(selector) || win.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
   }
 });
+function openScene(i){
+  state=initial();
+  page=i;
+  selectView('F',expanded);
+}
 document.addEventListener('keydown',event=>{
   if (event.metaKey || event.ctrlKey || event.altKey || event.repeat || event.target instanceof HTMLSelectElement) return;
   const key=event.key.toUpperCase();
-  if (key==='E'||key==='F'||key==='ESCAPE') selectView(key==='ESCAPE'?'EF':key,expanded);
+  if (view==='F3' && ['1','2','3'].includes(key)) openScene(Number(key)-1);
+  if (view==='F3' && (key==='ENTER'||key===' ') && event.target.matches?.('.sample')) {
+    event.preventDefault();
+    event.target.click();
+  }
+  if (key==='ESCAPE') selectView(fromTrio?'F3':'EF',expanded);
+  if (key==='E'||key==='F') selectView(key,expanded);
 });
 pickerStyle.addEventListener('change',render);
 notePosition.addEventListener('change',render);

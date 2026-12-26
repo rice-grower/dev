@@ -120,6 +120,7 @@ const frame=`<svg class="frame" width="688" height="436" viewBox="0 0 688 436" f
 const taste=[['甘み',79.5,75],['旨み',75,75],['香り',62,65],['粘り',79.2,75],['硬さ',50,50],['ほぐれやすさ',55,55]];
 const grain=[['大きさ',55,55],['形状',36.5,40],['強度',60,60],['艶',70,70]];
 const factors=[['甘み ＋',90,90],['粘り ＋',85,85],['形状 −',70,65],['香り −',60,70]];
+// One observation for this harvest, shared across pages and tabs.
 const summary='甘みと粘りが増し、香りは少し控えめです。';
 const initial=()=>({advanced:false,tab:0,item:0,quantity:1,saved:0,compareParent:false});
 let state=initial();
@@ -163,7 +164,7 @@ function panel(s){
  const body=s.tab===3?factorTable(false):s.tab===2?
  `<div class="details">${[['収量','35'],['作期','中生'],['生育速度','補正なし'],['成長期間','20週'],['作付週','第13週'],['収穫週','第33週']].map(([a,b])=>`<p>${a}<b>${b}</b></p>`).join('')}</div><p class="row panel-note">${icon('calendar')}この作の収穫可能期間は第33〜38週です。</p>`:
  `<div class="chart-area">${chart(rows,s)}${readout(rows,s)}</div>
- <p class="row panel-note">${icon('grain',24)}${s.tab?'形状は標準より低く、大きさと艶は標準どおりです。':summary}</p>`;
+ <p class="row panel-note">${icon('grain',24)}${summary}</p>`;
  return `<div class="row section"><div class="row tabs">${tabs.map((t,i)=>button(t,'tab'+i,s.tab===i?'selected':'')).join('')}</div>
  ${s.tab<2?`<div class="row switch">${button('エンジョイ','simple',s.advanced?'':'selected')}${button('アドバンス','advanced',s.advanced?'selected':'')}</div>`:''}</div>${body}`;
 }

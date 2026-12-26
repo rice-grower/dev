@@ -175,3 +175,19 @@
 .metered.indexed .amount{min-width:112px}
 .metered.indexed .balance{margin-left:12px;padding-left:24px;min-width:144px}
 .metered.indexed .warning{padding:12px 16px}
+
+/* Three-screen boards at the Mac 01 scale. */
+.sample{position:relative;cursor:zoom-in}
+.sample>div[inert]{pointer-events:none}
+.caption{display:flex;align-items:center;gap:24px;font-size:34px;height:80px}
+.sample:is(:focus-visible,:hover) .window{outline:4px solid #555}
+.board{width:3840px;height:1200px;padding:80px;background:#eee}
+.board-head{height:132px;display:flex;align-items:baseline;gap:44px}
+.board-head h2{font:600 56px var(--serif);letter-spacing:.08em}
+.board-head p{font:36px var(--mono);letter-spacing:.08em}
+.board-head span{font-size:36px;color:#444}
+.trio{display:flex;gap:40px}
+.board .caption{height:auto;margin-top:44px;gap:28px;align-items:baseline}
+.board .caption b{font-size:40px;font-weight:600}
+.board .caption .mono{font-size:36px}
+.board .caption span:last-child{font-size:30px;color:#444}

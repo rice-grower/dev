@@ -8,13 +8,15 @@
 
 **Mac 版は F 案を採用。** 稲の名前の下に所感を移すと、農業手帳に書き留めた「今年の一作」として読めるようになった。左で稲と所感を眺め、中央で気になる数値を確かめ、右の索引から親の記録や採取確認へ進む。
 
-[![F 案で見る山霞の初収穫。左に稲と所感、中央に計測面、右に索引。](../../experiments/design/patterns/e-panels/images/f-note.png)](../../experiments/design/patterns/e-panels/images/f-note.png)
+[![F 案で見る山霞の初収穫。左から収穫結果、親の記録、採取確認。](../../experiments/design/patterns/e-panels/images/f-overview.png)](../../experiments/design/patterns/e-panels/images/f-overview.png)
+
+[F 案の三画面を並べて開く](../../experiments/design/patterns/e-panels/switch.html#F3) · [原寸画像](../../experiments/design/patterns/e-panels/images/f-overview.png)　[所感は一作につき一つ](HARVEST.md#所感は一作につき一つ)。収穫結果、親の記録、採取確認で同じ文面を使い回す。各画面を選ぶか数字キー 1〜3 で拡大して操作し、Esc で一覧に戻る。
 
 [F 案を操作する](../../experiments/design/patterns/e-panels/switch.html#F) · [採用理由](../../experiments/design/runs/04-mac/README.md#採用理由) · [E・F を並べて操作する](../../experiments/design/patterns/e-panels/switch.html#EF) · [レーダーで比較](../../experiments/design/patterns/e-panels/images/ef-radar.png) · [横軸で比較](../../experiments/design/patterns/e-panels/images/ef-axis.png)
 
 **初収穫はレーダー（E-3）で開く。** E-3 は計測パネルの形式を指す。[初回版の二形式案](../../experiments/design/patterns/e-panels/switch.html) · [将来の四形式案](../../experiments/design/patterns/e-panels/switch.html#all) · [表示方針と未決事項](HARVEST.md#計測パネルの表示形式)
 
-**切り替えは[高さ24pxのアイコンのみ](../../experiments/design/patterns/e-panels/images/sizes.png)で進める。** Mac の収穫結果には[稲の名前の下に所感を添える配置](../../experiments/design/patterns/e-panels/README.md#稲の名前の下に所感を添える)を採用した。[操作画面](../../experiments/design/patterns/e-panels/switch.html)の［所感］で元の位置と見比べられる。
+**切り替えは[高さ24pxのアイコンのみ](../../experiments/design/patterns/e-panels/images/sizes.png)で進める。** Mac の収穫結果には[稲の名前の下に所感を添える配置](../../experiments/design/patterns/e-panels/README.md#稲の名前の下に所感を添える)を採用した。[操作画面](../../experiments/design/patterns/e-panels/switch.html)の［収穫の所感］で元の位置と見比べられる。
 
 **スマホ版の検討メモ　右手は吊革、操作は左手。** 通勤電車で座れず、右手で吊革につかまり、左手でスマホを持っている場面を想定する。左の親指だけで収穫結果を見比べ、親の記録から戻り、採取数を変えて保留できるか。持ち替えたくなる場所、指で隠れる数字、誤って確定しそうな操作を実機で確かめたい。iPhone を含むスマホ版のナビの位置は未定。
 
@@ -165,10 +167,10 @@
 | 旧知の一粒 | 未着手 | 未着手 | 未着手 | [季節の一作](HARVEST.md#候補を探す)を無視しても相手が変わらず、紹介・比較・登録を区別できるか |
 | 比較方法 | 未着手 | 未着手 | 未着手 | [透かし合わせと共通点](HARVEST.md#二つの輪郭を読む)で、同じ甘み50から内訳を開けるか |
 | 因子・継承元 | 未着手 | 未着手 | 未着手 | [三つの視点](HARVEST.md#同じ50を読み解く)を行き来し、値の近い祖先と実際の継承元を見分けられるか |
-| [採取確認](../../experiments/design/patterns/images/f-collect.png) | 完了（F 案を採用） | 未着手 | 未着手 | 1〜4単位を選び、保留と確定を見分けられるか |
+| [採取確認](../../experiments/design/patterns/e-panels/images/f-collect.png) | 完了（F 案を採用） | 未着手 | 未着手 | 1〜4単位を選び、保留と確定を見分けられるか |
 | 採取後の種籾 | 未着手 | 未着手 | 未着手 | [採取後の記録](HARVEST.md#一度だけ種籾を採る)で在庫、星、残らなかった因子も辿れるか |
 | 収穫と採取の印 | 未着手 | 未着手 | 未着手 | 「百尺竿頭」の項目、「一芸相伝」の一行、[「盟約の契り」の二行](HARVEST.md#盟約の契り)を読み返せるか。[欠けて満つ](RECORDS.md#採ったときと後で分かったこと)を伏せたまま、採取前後の星を比べられるか |
-| [親の記録](../../experiments/design/patterns/images/f-parent.png) | 完了（F 案を採用） | 未着手 | 未着手 | 初代と第2世代を区別し、折り目から同じ比較に戻れるか |
+| [親の記録](../../experiments/design/patterns/e-panels/images/f-parent.png) | 完了（F 案を採用） | 未着手 | 未着手 | 初代と第2世代を区別し、折り目から同じ比較に戻れるか |
 | 履歴との往来 | 未着手 | 未着手 | 未着手 | [望郷の頁](HARVEST.md#寄り道から戻る)で元の判断に戻り、相手を替えた場合だけ比較が変わるか |
 | 最初の手帳・導入品種 | 未着手 | 未着手 | 未着手 | 「草創の一項」の「さて、どんな米をつくろうか。」から［種籾を迎える］へ。6品種の紹介から詳細へ進み、初めて数値や星を見られるか |
 | 第一圃場 | 未着手 | 未着手 | 未着手 | 未作付から作付・配合・片親の待機・種籾の確認へ。使えない操作の理由が分かり、作付や収穫の時期まで進めるか |

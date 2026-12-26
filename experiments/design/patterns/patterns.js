@@ -130,3 +130,16 @@ function applyAction(action, state, page){
   else if (action==='advanced'||action==='simple') state.advanced=action==='advanced';
   return page;
 }
+
+// Match the original Mac 01 board at 1:1, including its caption positions.
+function threeScreens(id,draw) {
+  return `<div class="board">
+    <div class="board-head"><h2>山霞の初収穫</h2><span>農業手帳　／　1年目の秋</span><p class="push">MAC　/　1200 × 800　/　${id}</p></div>
+    <div class="trio">${names.map((name,i)=>`
+      <div class="sample" role="button" tabindex="0" data-action="page${i}" aria-label="${id} 案の${name}を開く">
+        <div inert>${draw(i)}</div>
+        <div class="caption"><span class="mono">0${i+1}</span><b>${name}</b><span>${note[i]}</span></div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
