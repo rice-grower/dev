@@ -52,6 +52,30 @@
 | B　系譜ツリー | [紋なしで親を辿る](../../patterns/f-lineage/index.html?badges&gold&ranks=3&ripe#B) | [系譜ツリー](../../patterns/f-lineage/images/ripe-tree.png) |
 | C　継承記録表 | [発現度と伝達率を比べる](../../patterns/f-lineage/index.html?badges&gold&ranks=3&ripe&special=4#C) | [継承記録表](../../patterns/f-lineage/images/ripe-ledger.png) |
 
+## ブランド名の縦印
+
+**2026-12-27　[17px固定で印の高さを変える案](../../patterns/f-lineage/images/brand-17-lengths.png)を採用。** [ブランド名は最大8文字](../../../../docs/visuals/HARVEST.md#ブランド名の縦印)。短い名前でも上下の余白が広がりすぎず、長い名前でも文字の大きさを保てる。稲のそばに自分の印が入った絵を見て、マスターの一言は「なんかスゲェ、本百姓感があるな笑」。
+
+### 位置と大きさの比較
+
+[右肩の C 案と図番号の下の C′ 案](../../patterns/f-lineage/images/brand-positions.png) · [C′ 案の全景](../../patterns/f-lineage/images/brand-below.png)
+
+静止画の比較用にブランド名を「稲光こまち」、品種名を「初恋」、一粒の呼び名を「初霜」とした。C′ は印の大きさを保ち、図番号の下、左端から外枠まで20pxに置いた。
+
+[C′ と C″ の比較](../../patterns/f-lineage/images/brand-sizes.png) · [C″ の全景](../../patterns/f-lineage/images/brand-large.png)
+
+C″ は左端の余白20pxと印の上端を固定し、文字を16pxから20pxに拡大。五文字の「稲光こまち」で印の外枠は幅46px、高さ123px。右下の角が稲華の籾にわずかに重なる位置を試した。
+
+[5〜8文字の比較](../../patterns/f-lineage/images/brand-lengths.png)では、文字の大きさ、字間、外枠の幅、左端と上端を固定。1文字増えるごとに下へ21px伸びる。全景は[6文字「稲光こまち姫」](../../patterns/f-lineage/images/brand-6.png)、[7文字「稲光こまちの夢」](../../patterns/f-lineage/images/brand-7.png)、[8文字「稲光こまちの初恋」](../../patterns/f-lineage/images/brand-8.png)。8文字では印の下辺が籾の上にかかる。
+
+[8文字の二案と5文字の基準](../../patterns/f-lineage/images/brand-8-compare.png) · [印を固定した全景](../../patterns/f-lineage/images/brand-8-fit.png)
+
+「稲光こまちの初恋」を、5文字版と同じ幅46px・高さ123pxの印に収めた。字間1px、縦一列のまま、文字サイズを20pxから1pxずつ下げると12pxで収まった。稲穂との重なりは5文字版と同じ。画面全体での読みやすさも見て決める。
+
+[7文字版の印を基準にした比較](../../patterns/f-lineage/images/brand-7-fit-compare.png)では、20pxの「稲光こまちの夢」と同じ幅46px・高さ165px、字間1pxで、[8文字の「稲光こまちの初恋」](../../patterns/f-lineage/images/brand-8-in-7.png)が17pxで収まった。4文字の「稲光小町」も17pxで揃え、[高さ165pxの中央に置く例](../../patterns/f-lineage/images/brand-4-in-7.png)と[高さ90pxに縮める例](../../patterns/f-lineage/images/brand-4-short.png)を並べた。
+
+[17px固定で4〜8文字を比較](../../patterns/f-lineage/images/brand-17-lengths.png)。字間1px、外枠の幅46px、左端と上端を揃え、1文字増えるごとに印を下へ18px伸ばした。外枠の高さは[4文字で90px](../../patterns/f-lineage/images/brand-4-short.png)、[5文字で108px](../../patterns/f-lineage/images/brand-17-5.png)、[6文字で126px](../../patterns/f-lineage/images/brand-17-6.png)、[7文字で144px](../../patterns/f-lineage/images/brand-17-7.png)、[8文字で162px](../../patterns/f-lineage/images/brand-17-8.png)。稲華の絵では6文字あたりから印の右下が籾にかかる。
+
 ## 一株と一粒を分けて見る
 
 左の絵は**今年の稲自身の格**を示すと仮定した。画面の外の［今年の稲］で三株を切り替えられる。白銀では84粒中55粒（約65％）をまばらに色付け、白輝では同じ株に16粒を加えた。稲華の穂は白輝と同じ71粒（約85％）。右の長い葉と手前の短い葉が、根元の深緑から葉先の黄緑へ変わる。
