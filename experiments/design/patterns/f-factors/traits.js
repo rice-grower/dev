@@ -1,6 +1,6 @@
 // 表示を見比べるための固定例。育種のシミュレーションや品種の初期値とは別。
 // 各年とも［＋の組, −の組］。各行は［由来品種, 発現度, 伝達率］。
-// 同じ方向では由来を重ねず、通常因子で補正なしの例だけを使う。
+// 基本例では同じ方向で由来を重ねない。72個の例だけ重ね掛けを試す。
 const factorExamples = (() => {
   const data = [
     ['食味','甘み','SWEETNESS',50,
@@ -36,16 +36,32 @@ const factorExamples = (() => {
   const choices=data.map(([category,name])=>({category,name}));
   const signed=(n,digits=0)=>(n===0?'±':n<0?'−':'+')+Math.abs(n).toFixed(digits);
 
-  function read(index,alternate){
+  // 一覧の負荷確認用。別の一作として、各方向に同一由来2個と別由来1個を置く。
+  // 同一由来は発現度の高い順。第4.4節の仮係数だけを反映し、相性等は省く。
+  function denseCrop(index){
+    const origins=['山霞','風待','笹舟','月白','玉響','大地'];
+    return [0,1].map(k=>{
+      const n=index+3*k;
+      const origin=origins[n%6];
+      return [[origin,98-(n%4)*6,24+n*7%75],
+        [origin,70-(n%5)*10,91-n*3%45],
+        [origins[(n+1)%6],index===0&&k===0?0:50+n*9%50,index===0&&k===0?100:38+n*17%60]];
+    });
+  }
+
+  function read(index,alternate,dense=false){
     const [category,name,code,standard,now,last]=data[index];
     const growth=name==='生育速度', yieldCount=name==='収量';
     const unit=growth?'週':yieldCount?'単位':'';
     const scale=growth?[-3,3]:yieldCount?[0,40]:[0,100];
     const multiplier=growth?1:yieldCount?3:5;
     const show=n=>growth?signed(n):String(n);
-    const inputs=[now,index===0&&alternate?[[['山霞',0,100]],[]]:last];
+    const inputs=[dense?denseCrop(index):now,index===0&&alternate?[[['山霞',0,100]],[]]:last];
     const crops=inputs.map(groups=>{
-      const amounts=groups.map(group=>group.reduce((sum,row)=>sum+row[1],0));
+      const amounts=groups.map(group=>group.reduce((sum,[origin,expression],i)=>{
+        const second=i>0&&origin===group[i-1][0];
+        return sum+expression*(second ? 0.8 : 1);
+      },0));
       const net=(amounts[0]-amounts[1])/100;
       const raw=net*multiplier;
       const delta=unit?Math.sign(raw)*Math.round(Math.abs(raw)):Math.round(raw*10)/10;

@@ -171,27 +171,31 @@
       </main>`;
   }
 
-  function full(key){
+  function full(key,list=null){
+    const observation=picker&&document.querySelector('#dense').checked?
+      'ひと口目は控えめな甘み。<br>去年の一膳と比べてみたくなります。':
+      'ひと口目の甘みも、後に残る香りも、<br>去年の一膳を思い出します。';
     const motif = figure(0,0).replace('</svg>',`</svg><div class="bookmark">${icon('grain',24)}
-      <div>今回の収穫<strong>今年の米　／　収穫時</strong><p>ひと口目の甘みも、後に残る香りも、<br>去年の一膳を思い出します。</p></div></div>`);
+      <div>今回の収穫<strong>今年の米　／　収穫時</strong><p>${observation}</p></div></div>`);
     return `<article class="window indexed metered vF">
       <header class="row"><div class="lights"><i></i><i></i><i></i></div>${icon('book')}農業手帳<span class="rule"></span><strong>収穫結果</strong>
         <span class="push">第一圃場</span><span class="rule"></span>${icon('calendar',17)}今年の収穫</header>
       ${motif}
-      ${instrument(key,view)}
+      ${list?list.main:instrument(key,view)}
       <aside class="rail"><h2>${icon('book')}この一作</h2><p class="sub">第一圃場　／　今年</p>
         <div class="rail-links">
           <div class="waypoint row">${icon('seed')}<div>親の記録<small>導入時・収穫時</small></div></div>
-          <div class="waypoint row" aria-current="page">${icon('grain')}<div>収穫結果<small class="${trait.name.length>=5?'long-trait':''}">${trait.name}　${views[view]}</small></div></div>
+          <div class="waypoint row" aria-current="page">${icon('grain')}<div>収穫結果<small class="${trait.name.length>=5?'long-trait':''}">${list?'因子一覧　'+list.label:trait.name+'　'+views[view]}</small></div></div>
           <div class="waypoint row">${icon('fold')}<div>採取確認<small>未採取</small></div></div>
         </div>
         <div class="memory">${icon('compare')}<div>比較相手<strong>去年の米　収穫時</strong></div></div>
-        <div class="memory">${icon('branch')}<div>比較項目<strong class="trait-memory">${trait.category} ／ ${trait.name}</strong></div></div>
+        <div class="memory">${icon('branch')}<div>比較項目<strong class="trait-memory">${list?'公開因子　全12種類':trait.category+' ／ '+trait.name}</strong></div></div>
       </aside>
       <footer class="row">
-        <button data-hint aria-pressed="${hint}">${icon('light')}${hint?'ヒントを閉じる':'余白の叡智'}</button>
-        ${picker?traitNavigator.footerSelector():''}
-        ${picker?picker.panelMenu(views,view):`
+        ${list?list.help:`<button data-hint aria-pressed="${hint}">${icon('light')}${hint?'ヒントを閉じる':'余白の叡智'}</button>
+        ${picker?`<button class="push" data-list>${icon('left')}因子一覧</button>`:''}`}
+        ${picker?traitNavigator.footerSelector(!!list):''}
+        ${list?list.menu:picker?picker.panelMenu(views,view):`
           <button class="outline push" data-view="${view===0?1:0}">${views[view===0?1:0]}</button>
           <button class="primary" data-view="${view===2?1:2}">${views[view===2?1:2]}を見る ${icon('right')}</button>`}
       </footer>
@@ -210,6 +214,7 @@
     trait=picker?traitNavigator.current():factorExamples.read(0,test.checked);
     if(picker){
       sheet.innerHTML=picker.render(full,instrument);
+      if(factorList.visible) factorList.restore();
       fit();
       return;
     }

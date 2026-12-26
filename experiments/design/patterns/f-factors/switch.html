@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>因子の切り替え ｜ 発現結果・保有因子・発現効果</title>
+<title>因子一覧 ｜ 発現結果・保有因子・発現効果</title>
 <link rel="stylesheet" href="../base.css">
 <link rel="stylesheet" href="../patterns.css">
 <link rel="stylesheet" href="../e-panels/switch.css">
@@ -10,8 +10,10 @@
 <link rel="stylesheet" href="../panel-picker.css">
 <link rel="stylesheet" href="switch.css">
 <link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="list.css">
 <body>
 <nav aria-label="試作の表示">
+  <button data-page="list">因子一覧</button>
   <button data-page="launch">初回版　A・C</button>
   <button data-page="all">将来版　全四形式</button>
   <button data-page="views">三つの視点を並べる</button>
@@ -21,14 +23,16 @@
 </nav>
 <div id="stage"><div id="sheet"></div></div>
 <div class="tools">
+  <label><input type="checkbox" id="dense"> 今年を72個の例に替える</label>
   <label><input type="checkbox" id="tabs" checked> 全景に上部タブを表示</label>
-  <span>← → で因子を切り替え　／　内訳は試作用の仮値です。</span>
+  <span>内訳では ← → で因子を切り替え、Esc で一覧へ　／　数値は仮例です。</span>
   <label><input type="checkbox" id="test"> 去年の甘みを「保有・未発現」に替えて試す</label>
 </div>
 <script src="../base.js"></script>
 <script src="traits.js"></script>
 <script src="explore.js"></script>
 <script src="../panel-picker.js"></script>
+<script src="list.js"></script>
 <script src="switch.js"></script>
 <script src="factors.js"></script>
 </body>

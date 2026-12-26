@@ -4,7 +4,8 @@ const traitNavigator = (() => {
   const categories=[...new Set(items.map(t=>t.category))];
   const arrow=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 2l6 6-6 6"/></svg>`;
   let index=0,refresh;
-  const current=()=>factorExamples.read(index,document.querySelector('#test').checked);
+  const read=i=>factorExamples.read(i,document.querySelector('#test').checked,document.querySelector('#dense').checked);
+  const current=()=>read(index);
   function heading(t){
     return `<div class="instrument mono">${icon('grain',16)} ${t.category}　/　${String(index+1).padStart(2,'0')} OF 12　/　${t.code} <i></i></div>`;
   }
@@ -15,21 +16,25 @@ const traitNavigator = (() => {
         <strong class="${t.name.length>=5?'wide-name':''}">${t.name}</strong>${arrow}
       </button>
       <button data-step="1" aria-label="次の因子">${arrow}</button>
-      <div class="trait-list" role="group" aria-label="表示する因子" hidden>
+      ${choices()}
+    </div>`;
+  }
+  function choices(){
+    return `<div class="trait-list" role="group" aria-label="表示する因子" hidden>
         <div class="list-top">因子を選ぶ <span>全12種類</span></div>
         ${categories.map(category=>`<div class="trait-section">
           <b>${category}</b>
           <div>${items.map(({name,category:group},i)=>group!==category?'':`<button data-trait="${i}" aria-pressed="${index===i}">${index===i?icon('check',16):''}${name}</button>`).join('')}</div>
         </div>`).join('')}
-      </div>
-    </div>`;
+      </div>`;
   }
-  function footerSelector(){
+  function footerSelector(withList=false){
     return `<div class="trait-footer push">
       <button class="primary" data-menu aria-expanded="false">
         因子を選ぶ
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </button>
+      ${withList?choices():''}
     </div>`;
   }
   function close(restore=false){
@@ -59,7 +64,12 @@ const traitNavigator = (() => {
     const containers='.trait-select,.trait-footer';
     const which=Array.from(document.querySelectorAll(containers)).indexOf(box);
     index=step?(index+Number(step)+items.length)%items.length:Number(b.dataset.trait);
+    const fromList=!!document.querySelector('.catalog');
     refresh();
+    if(fromList){
+      document.querySelector('.trait-footer [data-menu]').focus({preventScroll:true});
+      return true;
+    }
     const focus=step?`[data-step="${step}"]`:'[data-menu]';
     document.querySelectorAll(containers)[which].querySelector(focus).focus({preventScroll:true});
     return true;
@@ -88,12 +98,12 @@ const traitNavigator = (() => {
         e.preventDefault();
         const pos=Number(e.target.dataset.trait??index);
         list.querySelector(`[data-trait="${(pos+dir+items.length)%items.length}"]`).focus();
-      }else if(['ArrowLeft','ArrowRight'].includes(e.key)&&!e.target.closest('nav,input')){
+      }else if(['ArrowLeft','ArrowRight'].includes(e.key)&&!e.target.closest('nav,input')&&!document.querySelector('.catalog')){
         e.preventDefault();
         const main=e.target.closest('main')||document.querySelector('main');
         main.querySelector(`[data-step="${e.key==='ArrowLeft'?-1:1}"]`).click();
       }
     });
   }
-  return {current,heading,selector,footerSelector,handle,init,reset:()=>{index=0;}};
+  return {read,current,heading,selector,footerSelector,handle,init,select:i=>{index=i;},reset:()=>{index=0;}};
 })();

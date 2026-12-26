@@ -8,6 +8,10 @@
 
 ［E 三画面］で収穫結果、親の記録、採取確認を横に並べる。画面を選ぶか数字キー 1〜3 で操作を始め、Esc で三画面に戻る。原寸画像は `index.html?print=E3` を第1稿と同じ 3840 × 1200 で出力した。
 
+## 第6回　F 案で因子一覧から一個を追う
+
+[二作比較](f-factors/switch.html#list) · [今年の米](f-factors/switch.html#year) · [去年の米](f-factors/switch.html#last) · [三面の比較画像](f-factors/images/list-overview.png) · [72個の例](f-factors/switch.html#max) · [理論と手法・試遊の問い](../runs/06-mac/README.md)
+
 ## 第5回　F 案で二つの甘み50を比べる
 
 [三視点を並べて12種類の因子を切り替える](f-factors/switch.html#views) · [甘み](f-factors/images/explore-trio.png) · [粘り](f-factors/images/explore-sticky.png)

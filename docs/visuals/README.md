@@ -6,7 +6,9 @@
 
 ## 次の試作で大切にすること
 
-**[考えるのは米のことだけでいい。](PRINCIPLES.md#ui設計の基本理念)**　次は一作の公開因子を見渡す一覧。気になる因子を開いて、見比べていた場所へ戻れるかを確かめる。
+**[考えるのは米のことだけでいい。](PRINCIPLES.md#ui設計の基本理念)**　[因子一覧のワイヤー](../../experiments/design/patterns/f-factors/switch.html#list)から気になる一行を開き、同じ場所に戻れるようにした。次は、甘みが同じ二作で籾の印から何に気づくか、[試遊で確かめる](../../experiments/design/runs/06-mac/README.md)。
+
+**因子一覧の初期表示は［二作比較］に決定。**　[二作比較・一作の一覧・甘みの内訳を並べる](../../experiments/design/patterns/f-factors/images/list-overview.png) · [今年の22個](../../experiments/design/patterns/f-factors/switch.html#year) · [去年の12個](../../experiments/design/patterns/f-factors/switch.html#last) · [重ね掛けを含む72個](../../experiments/design/patterns/f-factors/switch.html#max) · [一覧と内訳の往復](HARVEST.md#因子一覧と内訳を行き来する)
 
 **因子の三画面**　右下に［因子を選ぶ］と［パネルを選ぶ］を並べた。[全景を操作](../../experiments/design/patterns/f-factors/switch.html) · [三画面の比較](../../experiments/design/patterns/f-factors/images/trait-trio.png) · [因子の選択](../../experiments/design/patterns/f-factors/images/trait-picker.png) · [パネルの選択](../../experiments/design/patterns/f-factors/images/trait-panel.png)
 
@@ -178,7 +180,7 @@
 | 比較対象 | 未着手 | 未着手 | 未着手 | [相手を替える・解除する・入れ替える](HARVEST.md#どの米と比べるか)操作で起点と差の向き、親の時点が分かるか。[原初の面影](RECORDS.md#どの始まりに戻るか)で選んだ枝の始まりを開けるか |
 | 旧知の一粒 | 未着手 | 未着手 | 未着手 | [季節の一作](HARVEST.md#候補を探す)を無視しても相手が変わらず、紹介・比較・登録を区別できるか |
 | 比較方法 | [甘みを開いた後](../../experiments/design/patterns/f-factors/switch.html)を試作。絞り込み・透かし合わせは未着手 | 未着手 | 未着手 | [透かし合わせと共通点](HARVEST.md#二つの輪郭を読む)で、同じ甘み50から内訳を開けるか |
-| 因子・継承元 | [三視点で12種類を切り替える](../../experiments/design/patterns/f-factors/switch.html#views)試作。保有一覧と継承元は未着手 | 未着手 | 未着手 | [三つの視点](HARVEST.md#同じ50を読み解く)を行き来し、値の近い祖先と実際の継承元を見分けられるか |
+| 因子・継承元 | [公開因子の一覧](../../experiments/design/patterns/f-factors/switch.html#list)から[三つの視点](../../experiments/design/patterns/f-factors/switch.html#views)への往復を試作。継承元は未着手 | 未着手 | 未着手 | 同じ由来の一個を追えるか。今後、由来品種と実際に渡した親を見分けられるか |
 | [採取確認](../../experiments/design/patterns/e-panels/images/f-menu-collect.png) | 完了（F 案を採用） | 未着手 | 未着手 | 1〜4単位を選び、保留と確定を見分けられるか |
 | 採取後の種籾 | 未着手 | 未着手 | 未着手 | [採取後の記録](HARVEST.md#一度だけ種籾を採る)で在庫、星、残らなかった因子も辿れるか |
 | 収穫と採取の印 | 未着手 | 未着手 | 未着手 | 「百尺竿頭」の項目、「一芸相伝」の一行、[「盟約の契り」の二行](HARVEST.md#盟約の契り)を読み返せるか。[欠けて満つ](RECORDS.md#採ったときと後で分かったこと)を伏せたまま、採取前後の星を比べられるか |

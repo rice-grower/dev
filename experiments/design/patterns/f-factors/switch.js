@@ -28,7 +28,10 @@ window.factorPicker = (() => {
     const showTabs=()=>document.body.classList.toggle('without-tabs',!tabs.checked);
     tabs.addEventListener('change',showTabs);
     showTabs();
-    panelPicker.init(index=>{setView(index);refresh();});
+    panelPicker.init(index=>{
+      if(factorList.visible) factorList.changeScope(index);
+      else {setView(index);refresh();}
+    });
   }
 
   function legend(key,mode,trait){
@@ -48,22 +51,26 @@ window.factorPicker = (() => {
   function gauge(n){
     return `<span class="rate"><i style="--rate:${n}%"></i>${n}%</span>`;
   }
-  function group(crop,sign,data,name){
+  function group(year,direction,data,trait){
     if(!data.length) return '';
+    const name=trait.name,crop=year?'去年':'今年',sign=direction?'−':'＋';
     const id=name+crop+sign;
     const open=!folded.has(id);
     return `<button class="bundle" data-group="${id}" aria-expanded="${open}" aria-label="${crop}の${name}${sign}、${data.length}個">
       <svg width="16" height="16" aria-hidden="true"><path d="M5 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
       ${name} ${sign}<span class="push">${data.length} 個</span></button>
-      ${open?data.map(([name,expression,transmission])=>`<div class="factor-line">
-        <span>${name}</span>${gauge(expression)}${gauge(transmission)}
-      </div>`).join(''):''}`;
+      ${open?data.map(([,expression,transmission],i)=>{
+        const copy=factorList.copy(data,i,direction,trait.index);
+        return `<div class="factor-line" aria-current="${factorList.selected(year+1,copy.id)}">
+          <span>${copy.label}</span>${gauge(expression)}${gauge(transmission)}
+        </div>`;
+      }).join(''):''}`;
   }
-  function holdings({name,crops}){
+  function holdings(trait){
+    const {name,crops}=trait;
     const heading='<div class="factor-line headings"><span>由来品種</span><span>発現度</span><span>伝達率</span></div>';
     return `<div class="holdings">${crops.map(({groups,count},i)=>{
-      const year=i?'去年':'今年';
-      if(count) return `<div>${heading}${group(year,'＋',groups[0],name)}${group(year,'−',groups[1],name)}</div>`;
+      if(count) return `<div>${heading}${group(i,0,groups[0],trait)}${group(i,1,groups[1],trait)}</div>`;
       return `<div class="no-factors">
         <svg width="116" height="116" viewBox="-58 -58 116 116" aria-hidden="true">
           <circle r="48" stroke="#aaa" fill="none" stroke-dasharray="3 5"/>
@@ -76,6 +83,7 @@ window.factorPicker = (() => {
 
   function readHash(){
     const hash=location.hash.slice(1);
+    factorList.route(hash);
     page=pages.includes(hash)?hash:'launch';
     setView(hash==='result'?0:hash==='held'?1:2);
     if(page==='compare'||page==='views') folded.clear();
@@ -83,16 +91,28 @@ window.factorPicker = (() => {
     if(hash==='C'||hash==='A') active=hash;
   }
   function init(render,select){
-    traitNavigator.init(render);
+    traitNavigator.init(()=>{
+      if(factorList.visible) factorList.inspect(traitNavigator.current().index);
+      else render();
+    });
     initPanels();
+    factorList.init(render,(view,scope,row)=>{
+      if(scope&&row){
+        const sign=row.split('-')[1]==='0'?'＋':'−';
+        folded.delete(traitNavigator.current().name+(scope===1?'今年':'去年')+sign);
+      }
+      select(view);
+    });
     refresh=render;
     setView=select;
     readHash();
     window.addEventListener('hashchange',()=>{readHash();refresh();});
   }
   function render(full,instrument){
-    tabs.disabled=['views','compare'].includes(page);
-    document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===page));
+    tabs.disabled=factorList.visible||['views','compare'].includes(page);
+    const currentPage=factorList.visible?'list':page;
+    document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===currentPage));
+    if(factorList.visible) return full(active,factorList.screen());
     if(!['views','compare'].includes(page)) return full(active);
     const panels=page==='views'?
       [['result','発現結果',0],['held','保有因子',1],[active,'発現効果',2]]:
@@ -103,6 +123,7 @@ window.factorPicker = (() => {
     </div>`).join('')}</div>`;
   }
   function handle(b,keyboard){
+    if(factorList.handle(b,keyboard)) return true;
     if(traitNavigator.handle(b,keyboard)) return true;
     const d=b.dataset;
     const trio=b.closest('.trio');
@@ -117,12 +138,18 @@ window.factorPicker = (() => {
     }else if(d.group){
       if(!folded.delete(d.group)) folded.add(d.group);
       focus=`[data-group="${d.group}"]`;
+    }else if(d.page==='list'){
+      if(['views','compare'].includes(page)) page='launch';
+      history.replaceState(null,'','#list');
+      factorList.back();
+      return true;
     }else if(d.page || open || b.hasAttribute('data-reset')){
       if(b.hasAttribute('data-reset')){
         folded.clear();
         document.querySelector('#test').checked=false;
         active='A';
         traitNavigator.reset();
+        factorList.reset();
       }
       history.replaceState(null,'','#'+(open||d.page||'launch'));
       readHash();

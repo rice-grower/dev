@@ -1,5 +1,18 @@
 # F 案の因子パネル　甘みはどちらも50
 
+## 因子一覧から一個を追う
+
+[初期表示の二作比較から操作](switch.html#list) · [三面の画像](images/list-overview.png) · [理論と手法・試遊の問い](../../runs/06-mac/README.md)
+
+| 入口 | 探し方 | 全景 |
+| --- | --- | --- |
+| [二作比較](switch.html#list) | 12種類を見渡す。＋の列は白い籾、−の列は斜線の籾。甘みとほぐれやすさを見比べる | [全景](images/list-compare.png) |
+| [今年の米](switch.html#year) | 22個を分類で絞り、由来品種と発現度・伝達率を読む | [全景](images/list-year.png) |
+| [去年の米](switch.html#last) | 12個。画面外のチェックで発現度0％の甘み＋を加え、13個になることを確かめる | [全景](images/list-last.png) |
+| [今年を72個に替えた例](switch.html#max) | 山霞の甘み＋①と②を畳む。組の見出しや［重なりを畳む］で開閉する | [全景](images/list-max.png) |
+
+上部タブか右下の［パネルを選ぶ］で比較と各年の一覧を切り替える。行を押すと［保有因子］が開く。別の項目に寄り道しても、右下の［因子一覧］か Esc で出発した行へ。メニューを開いているときの Esc はメニューだけを閉じる。行にフォーカスがあれば ↑ ↓ で移動し、Enter で開ける。画面を読み込み直すと位置の記録は消える。
+
 ## 右下から因子とパネルを選ぶ
 
 [発現結果](switch.html#result) · [保有因子](switch.html#held) · [発現効果](switch.html) · [三画面の比較画像](images/trait-trio.png)
@@ -26,7 +39,7 @@
 2. ［発現効果］を C に替え、左右の矢印で隣の項目へ。図と視点を保ったまま一周できる。キーボードの ← → も使える。選択メニューを開いたときは矢印で候補へ移動し、Enter で選択、Esc で閉じる。
 3. [発現結果の全景](images/explore-result.png)・[保有因子の全景](images/explore-held.png)・[発現効果の全景](images/explore-a.png)で選択部の場所を比べる。[ほぐれやすさ](images/explore-long.png)のように長い名前でも、左右のボタンが動かないようにした。
 
-[一貫性](../../theories/considerations/consistency.md)と[フィッツの法則](../../theories/principles/fitts.md)を意識して矢印の位置を固定し、[まとまり](../../theories/principles/grouping.md)を利用して12種類を4分類に分けた。矢印は同じ場所で順に比較するため、因子名は離れた項目を直接選ぶため。個別の保有数を調べる一覧は今後の検討。
+[一貫性](../../theories/considerations/consistency.md)と[フィッツの法則](../../theories/principles/fitts.md)を意識して矢印の位置を固定し、[まとまり](../../theories/principles/grouping.md)を利用して12種類を4分類に分けた。矢印は同じ場所で順に比較するため、因子名は離れた項目を直接選ぶため。個別の保有数は[因子一覧](switch.html#list)で確認する。
 
 甘み以外の各値も表示用の仮例。第11.34節に合わせ、食味6項目はどちらの年も同じ結果にした。収量は実数量、生育速度は標準からの週数補正を表示する。収量の横軸の40はこの二作の表示範囲。栽培時の収量上限ではない。
 
