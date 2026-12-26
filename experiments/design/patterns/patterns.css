@@ -1,0 +1,177 @@
+/* A — full-page botanical plate, observation first, notebook rules. */
+.vA main{width:664px;margin:24px 0 0 48px;display:flex;flex-direction:column}
+.vA .identity{height:80px;gap:20px}
+.vA h1{font:600 64px/1.2 var(--serif);letter-spacing:.12em}
+.vA .generation{font:600 20px var(--serif);letter-spacing:.12em}
+.vA .tag{border:none;border-left:1px solid #888;border-radius:0;letter-spacing:.16em}
+.vA .observation{height:60px;padding:4px 0 0 4px;font:20px/1.6 var(--serif);letter-spacing:.08em}
+.vA .stats{order:2;grid-template-columns:96px 164px 152px 1fr;height:88px;margin:8px 0 0;border-bottom:4px double #aaa}
+.vA .stat{padding:0 16px}
+.vA .stat:first-child{padding:0}
+.vA .stat:last-child{padding-right:0}
+.vA .panel{border-top:2px solid;height:396px;padding:0}
+.vA .section{height:52px}
+.vA .section h2{font:600 22px var(--serif)}
+.vA .tabs{gap:24px}
+.vA .tabs button{height:52px;padding:0 4px}
+.vA .switch{background:none;border:0}
+.vA .switch button{border-radius:0}
+.vA .chart-area{height:340px;gap:24px}
+.vA .measure h2{font-family:var(--serif)}
+.vA td{height:44px}
+.vA .panel-note{height:52px;font:16px var(--serif)}
+.vA .factors,.vA .details{height:288px}
+.vA .amount b{font:600 64px var(--serif)}
+.vA .stepper{height:112px}
+.vA .slots{margin-bottom:4px}
+.vA .line{height:52px}
+.vA .warning{padding:12px 16px;margin-top:12px}
+.vA .motif{width:472px;isolation:isolate}
+.vA .motif:before{position:absolute;content:"";inset:92px 24px auto 0;height:448px;border-radius:50%;background:#f0f0f0;z-index:-1}
+.vA .plate rect,.vA .plate>path:first-of-type{display:none}
+.vA .plate{transform-origin:bottom center;transform:scale(1.04)}
+.vA .plate text:first-of-type{transform:translateY(20px)}
+.vA .vertical{position:absolute;right:32px;top:64px;font:16px var(--serif);letter-spacing:.24em;writing-mode:vertical-rl;background:white;padding:12px 8px;border:1px solid #999}
+.vA .vertical span{display:inline-block;height:20px;border-right:1px solid;margin:8px}
+.vA .fold{border-radius:0}
+.vA .outline,.vA .primary{border-radius:0}
+.vA footer{background:white;border-color:#ddd}
+.vA footer .primary{font-family:var(--serif);letter-spacing:.08em}
+
+/* B — shared instrument surface, aligned columns and two marks per scale. */
+.metered main{margin:0;width:740px;background:#202020;color:#fafafa;height:668px;padding:24px 36px;--sub:#cecece;--line:#636363}
+.metered .instrument{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.12em;color:#ccc}
+.metered .instrument i{flex:1;height:8px;background:repeating-linear-gradient(90deg,#888 0 1px,transparent 1px 8px)}
+.metered .identity{height:76px}
+.metered h1{font:600 40px/1.2 -apple-system,"Hiragino Sans",sans-serif}
+.metered .tag,.metered .outline{border-radius:2px}
+.metered .stats{height:80px;border-color:#777;margin:0 0 16px;grid-template-columns:96px 160px 148px 1fr}
+.metered .stat{padding:0 16px}
+.metered .stat:first-child{padding-left:0}
+.metered .panel{padding:0;background:#2d2d2d;height:432px;border:1px solid #686868}
+.metered .section{height:56px;padding:0 20px;background:#363636}
+.metered .tabs button{height:56px;color:#ccc}
+.metered .tabs .selected{color:white;border-color:white}
+.metered .switch{border-color:#808080;background:#222}
+.metered .switch button.selected{background:#fff;color:#222}
+.metered main button:disabled{color:#999}
+.metered main button:not(:disabled):hover{background:#555;color:white}
+.metered main button:focus-visible{outline-color:white}
+.metered .panel-note{height:56px;padding:0 20px}
+.metered .bench,.metered .details,.metered .factors{width:100%;height:316px;padding:0 20px}
+.metered .bench .legend{justify-content:flex-start;height:44px}
+.metered .legend button{color:white}
+.metered .legend button span{font-size:18px}
+.metered .legend .mono{font-size:12px;color:#ccc}
+.metered .bench-row{display:grid;grid-template-columns:100px 1fr 64px 72px 64px;align-items:center;text-align:right;gap:8px;width:100%;padding:0 8px;font:16px var(--mono);font-variant-numeric:tabular-nums}
+.metered .bench-row>span:first-child,.metered .bench-head,.metered .inspect{font:14px -apple-system,"Hiragino Sans",sans-serif}
+.metered .bench-row>span:first-child{text-align:left}
+.metered .bench-head{height:24px;color:#ccc}
+.metered .scale{display:flex;justify-content:space-between;font-size:11px}
+.metered .strips{height:240px;display:grid;grid-auto-rows:1fr}
+.metered .strips .bench-row{border-top:1px solid #515151}
+.metered .bench-row.chosen{background:#484848;box-shadow:inset 4px 0 #fff}
+.metered .band{position:relative;height:20px;background:repeating-linear-gradient(90deg,#666 0 1px,transparent 1px 25%);border-right:1px solid #666}
+.metered .band:before,.metered .fill{position:absolute;left:0;top:8px;height:4px;background:#555;width:100%;content:""}
+.metered .fill{background:#b4b4b4}
+.metered .ring,.metered .point{width:16px;height:16px;border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid white;background:#262626}
+.metered .point{width:8px;height:8px;background:white;border:0;box-shadow:0 0 0 1.5px #222}
+.metered .inspect{grid-column:3/-1;font-size:13px;color:#ccc}
+.metered .factors{padding-top:20px}
+.metered .details p,.metered th,.metered td,.metered .line{border-color:#666}
+.metered .meter{background:#505050}
+.metered .meter i{background:#fff}
+.metered .factors td:last-child .meter i{background:repeating-linear-gradient(-45deg,white 0 2px,transparent 2px 4px);border-color:#fff}
+.metered .stepper{height:144px;gap:16px}
+.metered .balance,.metered .amount{font-size:14px;text-align:center}
+.metered .amount small{display:block;font-size:14px}
+.metered .balance{padding-left:40px;border-left:1px solid #888;margin-left:24px;min-width:180px}
+.metered .balance b{display:block;font:32px/2.4 var(--mono)}
+.metered .slots{margin:0 24px 16px}
+.metered .slots i{height:20px;background:#404040;border-color:#888}
+.metered .slots .on{background:white}
+.metered .line{margin:0 24px;height:68px;border-top:1px solid #666}
+.metered .warning{margin:20px 24px;background:#404040}
+.vB .motif{width:460px}
+.vB footer .primary{border-radius:2px}
+
+/* C — persistent index and compact measurement page. */
+.indexed .rail{position:absolute;left:0;top:48px;width:224px;height:668px;background:#f5f5f5;border-right:1px solid #ccc;padding:40px 16px 24px}
+.indexed .rail h2{display:flex;align-items:center;gap:12px;font-size:20px;margin-left:12px}
+.indexed .field{margin:8px 0 0 12px;color:#555;font-size:14px}
+.indexed .rail-links{margin:40px 0 72px;position:relative;display:grid;gap:24px}
+.indexed .rail-links:before{position:absolute;left:26px;top:44px;bottom:44px;content:"";border-left:1px dashed #999}
+.indexed .waypoint{background:white;position:relative;width:100%;height:84px;padding:0 16px;text-align:left;border:1px solid #bbb;border-radius:8px;gap:12px;font-weight:600}
+.indexed .waypoint small,.indexed .memory strong{display:block;font-size:13px;margin-top:4px;font-weight:400}
+.indexed .waypoint[aria-current]{background:#222;color:white;border-color:#222}
+.indexed .waypoint svg:last-child{margin-left:auto}
+.indexed .waypoint:disabled:not([aria-current]){color:#333;border-style:dashed}
+.indexed .memory{border-top:1px solid #ccc;padding:16px 0 16px 8px;display:flex;gap:12px;font-size:13px;color:#555}
+.indexed .memory strong{font-size:14px;font-weight:600;color:#222}
+.vC main{margin-left:256px;width:568px}
+.vC .identity{height:64px}
+.vC h1{font-size:40px}
+.indexed .stats{grid-template-columns:72px 124px 128px 1fr}
+.vC .stats{margin:12px 0 20px}
+.indexed .stat{padding:0 12px}
+.indexed .stat:first-child{padding-left:0}
+.indexed .stat:last-child{padding-right:0}
+.indexed .stat dd{font-size:15px}
+.indexed .stat b{font-size:22px}
+.indexed .stars{font-size:16px;letter-spacing:1px}
+.vC .panel{background:#fafafa;border:1px solid #aaa;padding:0 16px;border-radius:12px}
+.indexed .tabs{gap:8px}
+.indexed .tabs button{font-size:15px}
+.vC .section{gap:8px}
+.vC .panel-note{height:60px}
+.indexed .switch button{padding:4px 8px}
+.vC .chart-area{grid-template-columns:276px 1fr;gap:12px}
+.vC .chart-area .plot{transform-origin:left center;transform:scale(.825)}
+.vC .compact .mini{width:100%;display:grid;grid-template-columns:88px 1fr 1fr 1fr;gap:4px;font-size:14px;font-variant-numeric:tabular-nums;text-align:right;align-items:center;height:40px;border-bottom:1px solid #ddd}
+.vC .mini span:first-child{text-align:left}
+.vC .mini.chosen{background:#e4e4e4}
+.vC .measure{padding:8px 0 8px 16px}
+.vC .measure .note{font-size:14px}
+.indexed .factors :is(td,th){padding-inline:8px}
+.indexed .factors .meter{width:80px;margin-right:12px}
+.vC .warning{padding:12px}
+.indexed .motif{width:364px}
+.indexed .plate{position:absolute;bottom:0;height:auto}
+.indexed .bookmark{position:absolute;top:64px;left:28px;display:flex;gap:12px;align-items:center;font-size:14px;color:#555}
+.indexed .bookmark strong{display:block;font-size:18px;color:#222;margin-top:4px}
+.indexed footer{padding-left:24px;gap:12px!important}
+.indexed footer .primary{min-width:224px}
+.indexed .fold{border-radius:0 0 0 8px}
+.vC .stepper{height:120px}
+.vC .slots{margin-bottom:4px}
+
+/* D–F — move whole columns, keeping C's 224px index and 364px plate. */
+.metered.indexed {
+  display:grid;
+  grid-template-columns:224px 612px 364px;
+  grid-template-rows:48px 668px 84px;
+  grid-template-areas:"head head head" "index data plate" "foot foot foot";
+}
+.metered.indexed.vE {
+  grid-template-columns:612px 364px 224px;
+  grid-template-areas:"head head head" "data plate index" "foot foot foot";
+}
+.metered.indexed.vF {
+  grid-template-columns:364px 612px 224px;
+  grid-template-areas:"head head head" "plate data index" "foot foot foot";
+}
+.metered.indexed header{grid-area:head}
+.metered.indexed footer{grid-area:foot;position:static}
+.metered.indexed .rail{grid-area:index;position:relative;inset:auto}
+.metered.indexed .waypoint{gap:8px;padding-right:12px}
+.metered.indexed .waypoint small{text-wrap:balance}
+:is(.vE,.vF) .rail{border-color:transparent;box-shadow:inset 1px 0 #ccc}
+.metered.indexed .motif{grid-area:plate;position:relative;inset:auto}
+.metered.indexed main{grid-area:data;width:auto;min-width:0;padding:24px}
+.metered.indexed .section{padding:0 16px;gap:8px}
+.metered.indexed .bench-row{grid-template-columns:88px 1fr 52px 60px 52px}
+.metered.indexed .bench,.metered.indexed .factors{padding-inline:16px}
+.metered.indexed .stepper{gap:12px}
+.metered.indexed .amount{min-width:112px}
+.metered.indexed .balance{margin-left:12px;padding-left:24px;min-width:144px}
+.metered.indexed .warning{padding:12px 16px}

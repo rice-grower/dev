@@ -1,0 +1,41 @@
+body{background:#e8e8e8}
+nav{gap:24px;padding:12px 16px}
+nav strong{font:600 20px var(--serif);letter-spacing:.06em}
+nav .row{gap:4px}
+nav button{border-radius:4px;padding:8px 12px;justify-content:center}
+nav button:not([aria-pressed=true]):not(:disabled):hover{background:#fff}
+nav [aria-pressed=true]:hover{background:#444!important}
+nav #key{border:1px solid #aaa}
+#notes{max-width:1200px;margin:0 auto 16px;padding:12px 24px;background:white;border-left:4px solid #222;font-size:14px}
+#notes p{padding:4px 0}
+#notes b{display:inline-block;width:176px}
+.tools{padding:0 12px}
+.tools button{text-decoration:underline;text-underline-offset:4px}
+.compare{display:grid;gap:40px;grid-template-columns:repeat(2,1200px)}
+.sample{position:relative;cursor:zoom-in}
+.sample>div[inert]{pointer-events:none}
+.caption{display:flex;align-items:center;gap:24px;font-size:34px;height:80px}
+.caption small{color:#555;font-size:28px}
+.sample:is(:focus-visible,:hover) .window{outline:4px solid #555}
+.print{width:3200px;height:1792px;overflow:hidden}
+.print .compare{grid-template-columns:repeat(4,1200px);gap:52px}
+.print #sheet{transform:scale(.625);margin:48px}
+.print.pair{width:2536px;height:2816px}
+.print.pair .compare{grid-template-columns:repeat(2,1200px);gap:40px}
+.print.pair #sheet{transform:none}
+.print .window{box-shadow:0 0 0 1px #aaa}
+.print nav,.print .tools,.export nav,.export .tools{display:none}
+.export .window{box-shadow:none;border-radius:0}
+.export #stage{margin:0}
+.export{background:white}
+.board-export nav,.board-export .tools{display:none}
+.board{width:3840px;height:1200px;padding:80px;background:#eee}
+.board-head{height:132px;display:flex;align-items:baseline;gap:44px}
+.board-head h2{font:600 56px var(--serif);letter-spacing:.08em}
+.board-head p{font:36px var(--mono);letter-spacing:.08em}
+.board-head span{font-size:36px;color:#444}
+.trio{display:flex;gap:40px}
+.board .caption{height:auto;margin-top:44px;gap:28px;align-items:baseline}
+.board .caption b{font-size:40px;font-weight:600}
+.board .caption .mono{font-size:36px}
+.board .caption span:last-child{font-size:30px;color:#444}
