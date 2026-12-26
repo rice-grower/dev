@@ -17,7 +17,9 @@
 - [x] **[親の記録](../visuals/mac-01/parent.png)**　初代の山霞を開き、折り目から第2世代の収穫へ戻る。比較中の項目と未採取の状態を保てるか、[一作の流れ](../visuals/RECORDS.md#紙上でつなぐ一作)を辿る。
 - [x] **[採取の確認](../visuals/mac-01/collect.png)**　1単位から数量を変え、保留して戻る場合と確定する場合を描く。保留では丸が消え、保存成功後にだけ朱の丸が一つ残る。
 - [x] 三画面の配置をマスターと見比べ、[右ナビの E 案を暫定採用](../visuals/README.md#次の試作で大切にすること)。
-- [ ] E の計測パネルを詰め、[F と読みやすさを比較](../../experiments/design/patterns/index.html#EF)する。最初に目が行った場所と、次の操作に迷った場所を記す。端末別の進捗と作例は[画面づくりの一覧](../visuals/README.md)に残す。
+- [x] E の計測パネルを [E-1〜E-4 の四案](../../experiments/design/patterns/e-panels/README.md)で試作し、適用した理論と手法を記録する。
+- [x] [初期表示を E-3 に決定](../visuals/HARVEST.md#計測パネルの表示形式)。[初回版の二形式案](../../experiments/design/patterns/e-panels/switch.html)と[将来の四形式案](../../experiments/design/patterns/e-panels/switch.html#all)を切り替えて試せるようにする。
+- [ ] 初回版の候補 E-3 と E-1 を試遊し、図を替える操作と数値の表示モードを区別できるか確かめる。[F の配置](../../experiments/design/patterns/index.html#EF)でも読みやすさを比較する。初回の搭載範囲は検証の負担も踏まえて決める。
 
 ## 2　Mac で一度目の収穫まで動かす
 

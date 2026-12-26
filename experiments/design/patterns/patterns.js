@@ -1,6 +1,6 @@
 'use strict';
 // Each treatment shares the Mac 01 state, artwork, input names and operations.
-function variantScreen(id, p, s) {
+function variantScreen(id, p, s, measure = comparisonRows) {
   if (id === '0') return screen(p,s);
   const parent = p === 1;
   const rightIndex = id === 'E' || id === 'F';
@@ -28,7 +28,7 @@ function variantScreen(id, p, s) {
     win.classList.add('metered');
     const stamp = parent ? '01　/　SEED' : p === 2 ? '02　/　SELECT' : '02　/　CROP';
     el('.identity').insertAdjacentHTML('beforebegin',`<div class="instrument mono">${icon('grain',16)} YAMAGASUMI　 /　 ${stamp}<i></i></div>`);
-    if (!p && s.tab < 2) el('.chart-area').outerHTML = comparisonRows(s);
+    if (!p && s.tab < 2) el('.chart-area').outerHTML = measure(s);
     if (p===2) {
       const held = el('.line');
       el('.stepper').insertAdjacentHTML('beforeend',`<div class="balance">${held.innerHTML}</div>`);
@@ -105,4 +105,28 @@ function compactRows(rows,s) {
     ${rows.map(([k,x,y],i)=>`<button class="mini ${s.item===i?'chosen':''}" data-action="item${i}">
     <span>${k}</span><b>${x.toFixed(1)}</b><span>${y.toFixed(1)}</span><span>${delta(x,y)}</span></button>`).join('')}
   </div>`;
+}
+
+// Shared mock interactions. The caller owns the active page and the crop state.
+function applyAction(action, state, page){
+  if (action.startsWith('page')){
+    const target=Number(action.slice(4));
+    if (state.saved && target===2) return page;
+    if (target===2 && page!==2) state.quantity=1;
+    page=target;
+  } else if (action==='return') page=0;
+  else if (action==='parent') page=1;
+  else if (action==='compare'){
+    state.compareParent=page===1||!state.compareParent;
+    if (state.tab>1) {state.tab=0;state.item=0}
+    page=0;
+  } else if (action==='quantity' && !state.saved) {state.quantity=1;page=2}
+  else if (action==='take' && page===2 && !state.saved) {state.saved=state.quantity;page=0}
+  else if (action==='minus') state.quantity=Math.max(1,state.quantity-1);
+  else if (action==='plus') state.quantity=Math.min(4,state.quantity+1);
+  else if (action==='max') state.quantity=4;
+  else if (action.startsWith('tab')) {state.tab=Number(action.slice(3));state.item=0}
+  else if (action.startsWith('item')) state.item=Number(action.slice(4));
+  else if (action==='advanced'||action==='simple') state.advanced=action==='advanced';
+  return page;
 }

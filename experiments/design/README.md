@@ -4,6 +4,10 @@
 
 2026-12-26　ブランチ `2026-12-26` で準備を開始。改名後の `agenters-v.1` で、Mac 白黒ワイヤーフレーム第1稿から[理論と手法の組み合わせ](patterns/README.md)を試作。B と C を組み合わせた [E 案（右ナビ）](patterns/index.html#E) を Mac の次の試作に暫定採用。F は情報の見やすさを比べるために残す。
 
+**表示形式の切り替え**　[初回版案の E-3 と E-1](patterns/e-panels/switch.html) · [将来の四形式](patterns/e-panels/switch.html#all) · [マスターと決めた方針](../../docs/visuals/HARVEST.md#計測パネルの表示形式)
+
+**第3回**　[E-1〜E-4 の計測パネル](patterns/e-panels/images/panels.png) · [四案を並べて操作](patterns/e-panels/index.html) · [適用した理論と手法](patterns/e-panels/README.md) · [比較記録](runs/03-mac/README.md)
+
 **第2回**　[D・E の三画面](patterns/images/de-overview.png) · [左右の索引を比較](patterns/index.html#DE) · [E・F の三画面](patterns/images/ef-overview.png) · [稲と計測面の位置を比較](patterns/index.html#EF) · [比較記録](runs/02-mac/README.md)
 
 **第1回**　[第1稿と三案の一覧画像](patterns/images/overview.png) · [切り替えて操作する HTML](patterns/index.html) · [比較記録](runs/01-mac/README.md)

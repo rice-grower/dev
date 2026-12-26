@@ -1,0 +1,37 @@
+nav a{font-size:14px;color:#444;text-underline-offset:4px}
+nav label{font-size:14px}
+nav select{font:inherit;color:inherit;background:white;border:1px solid #aaa;border-radius:4px;padding:4px 8px}
+.metered .bench .legend{gap:8px;font-size:13px;white-space:nowrap}
+.metered .legend button[data-only]{padding-inline:0;gap:4px}
+.metered .legend .mono{margin-left:0;font-size:11px}
+.metered .diverging .legend .mono{display:none}
+.diverging :is(.key-minus,.key-plus){gap:4px}
+.chart-picker{margin-left:auto;display:flex;align-items:center;border:1px solid #838383;border-radius:4px;background:#222}
+.metered .legend .chart-picker button{justify-content:center;gap:4px;height:30px;padding:0 8px;color:#ddd;font-size:13px;font-weight:500}
+.chart-picker button+button{border-left:1px solid #737373}
+.chart-picker button:first-child{border-radius:3px 0 0 3px}
+.chart-picker button:last-child{border-radius:0 3px 3px 0}
+.metered main .legend .chart-picker button[aria-pressed=true]{background:#fafafa;color:#181818;font-weight:600}
+.chart-picker button:focus-visible{z-index:1}
+/* The compact control is 24px high. Keep a 32px pointer target in the 44px legend. */
+.metered .legend .chart-picker:not(.original) button{position:relative;height:22px;font-size:12px}
+.chart-picker:not(.original) button::before{content:"";position:absolute;inset:-5px 0}
+.metered .legend .chart-picker.icons button{width:36px}
+.chart-picker.icons button:is(:hover,:focus-visible)::after{
+  content:attr(aria-label);position:absolute;right:0;bottom:calc(100% + 8px);z-index:2;
+  background:#fff;color:#181818;border-radius:4px;padding:4px 8px;box-shadow:0 2px 8px #0006;
+  pointer-events:none;font-size:13px;font-weight:500;animation:show-name .12s .3s both
+}
+@keyframes show-name{from{opacity:0}to{opacity:1}}
+.metered .bench .inspect{font:16px var(--mono);padding-right:4px}
+.metered .bench button:is(:hover,:focus-visible) .inspect{font:13px -apple-system,"Hiragino Sans",sans-serif}
+.metered .bench button:is(:hover,:focus-visible) .inspect:before{content:"値を見る　"}
+
+/* Keep the panicle fixed. Only the heading and the observation share this space. */
+.note-by-rice .bookmark{top:40px;align-items:flex-start}
+.note-by-rice .bookmark>svg{margin-top:12px}
+.crop-note{margin-top:8px;font:500 16px/24px var(--serif);white-space:pre-line;color:#333}
+.note-by-rice .bench{height:372px}
+.note-by-rice .split{height:312px}
+.note-by-rice .radar,.note-by-rice .focus-readout{align-self:center}
+.note-by-rice .strips{height:288px}

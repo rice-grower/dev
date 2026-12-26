@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>稲星霜 ｜ 山霞の初収穫　E 案の計測パネル比較</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../patterns.css">
+  <link rel="stylesheet" href="panels.css">
+</head>
+<body>
+  <nav aria-label="比較の設定">
+    <strong>山霞の初収穫</strong>
+    <div class="row" id="views">
+      <button data-view="panels">パネル比較</button>
+      <button data-view="windows">全体比較</button>
+      <button data-view="1">E-1</button><button data-view="2">E-2</button>
+      <button data-view="3">E-3</button><button data-view="4">E-4</button>
+    </div>
+    <div class="row">
+      <button id="reference" data-action="compare"></button>
+      <button aria-controls="recipes" aria-expanded="false" id="reveal">理論と手法を見る</button>
+      <button id="reset">最初に戻す</button>
+    </div>
+  </nav>
+  <aside id="recipes" hidden>
+    <p><b>E-1　絶対値</b>近接・類同と表組み数字。共通の横軸で収穫と標準の位置を比べる。</p>
+    <p><b>E-2　差の向き</b>視覚的階層と明暗の対比。差ゼロを中央に置き、棒の方向と模様で増減を示す。</p>
+    <p><b>E-3　全体の形</b>類同と共通領域。収穫と標準を線と点で分け、同じ順の数表を添える。</p>
+    <p><b>E-4　一項目</b>視覚的階層と再認。文字の大きさで選択値を際立たせ、ほかの値も一覧に残す。</p>
+  </aside>
+  <div id="stage"><div id="sheet"></div></div>
+  <div class="tools" id="help"></div>
+  <script src="../base.js"></script>
+  <script src="../patterns.js"></script>
+  <script src="measures.js"></script>
+  <script src="panels.js"></script>
+</body>
+</html>

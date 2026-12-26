@@ -1,0 +1,75 @@
+body{background:#ebebeb}
+nav{gap:24px;padding:12px}
+nav strong{font:600 20px var(--serif);letter-spacing:.04em}
+nav .row{gap:4px}
+nav button{padding:8px 12px;border-radius:4px}
+nav button[aria-pressed=true]:hover{background:#444}
+nav button:not([aria-pressed=true]):hover{background:white}
+nav #reveal{border:1px solid #aaa}
+#recipes{max-width:1160px;margin:0 auto 12px;padding:12px 20px;background:#fff;border-left:4px solid #222;font-size:14px}
+#recipes b{display:inline-block;width:168px}
+#recipes p{padding:4px}
+#help{padding-inline:12px}
+#sheet{width:max-content}
+#sheet:is(.panels,.windows){display:grid;grid-template-columns:repeat(2,auto);gap:20px 28px}
+.case-title{width:100%;height:44px;font:600 20px var(--mono);letter-spacing:.04em}
+.case-title span{font:18px -apple-system,sans-serif;color:#555;margin-left:auto}
+.case-title:hover span{color:black}
+.windows .case-title{height:68px;font-size:32px}
+.windows .case-title span{font-size:28px}
+.metered.indexed.cutout{display:block}
+.metered.indexed.cutout main{width:564px;height:432px;padding:0}
+.cutout .panel{box-shadow:0 4px 12px #0001}
+.export nav,.export #help,.export #recipes,.export .case-title span{display:none}
+.export #stage{margin:0}
+.export #sheet.panels{padding:16px 32px 32px}
+.export #sheet.windows{padding:32px 48px 48px;gap:40px}
+.export .single .window{border-radius:0;box-shadow:none}
+.export .case-title{pointer-events:none}
+
+/* E-2 · the midline is zero difference, independent of the absolute value. */
+.metered .diverging .legend{gap:20px;font-size:14px}
+.diverging :is(.key-minus,.key-plus){display:flex;align-items:center;gap:8px}
+.diverging :is(.key-minus,.key-plus):before{content:"";width:20px;height:10px}
+.diverging .band{background:linear-gradient(to right,transparent calc(50% - 1px),#eee calc(50% - 1px),#eee calc(50% + 1px),transparent calc(50% + 1px)),repeating-linear-gradient(90deg,#616161 0 1px,transparent 1px 25%);height:28px}
+.diverging .band:before{height:1px;top:50%;background:#606060}
+.diverging .offset{position:absolute;top:8px;height:12px}
+.diverging .plus,.diverging .key-plus:before{left:50%;background:white}
+.diverging .minus,.diverging .key-minus:before{right:50%;box-sizing:border-box;background:repeating-linear-gradient(-45deg,#eee 0 2px,#444 2px 4px);border:1px solid #eee}
+.diverging .zero{left:50%;top:50%;transform:translate(-50%,-50%);height:10px;width:10px!important;background:#333;border:2px solid white;border-radius:50%}
+.diverging .bench-row>span:last-child:not(.inspect){font-weight:600}
+.diverging .scale{position:relative;height:16px}
+.diverging .scale span{position:absolute;top:0;transform:translateX(-50%)}
+.diverging .scale span:nth-child(2){left:25%}
+.diverging .scale span:nth-child(3){left:50%;color:white}
+.diverging .scale span:nth-child(4){left:75%}
+.diverging .scale span:last-child{left:100%}
+
+/* E-3 and E-4 · identical numeric column widths and selection behavior. */
+.split{height:264px;display:grid;grid-template-columns:256px 1fr;gap:12px}
+.readings{display:grid;grid-template-rows:24px;grid-auto-rows:1fr}
+.entry{height:100%;width:100%;display:grid;grid-template-columns:84px 48px 48px 52px;align-items:center;justify-content:space-between;gap:0;border-top:1px solid #555;text-align:right;font:14px var(--mono);font-variant-numeric:tabular-nums;padding:0 4px 0 8px}
+.entry>span:first-child{font:14px -apple-system,"Hiragino Sans",sans-serif;text-align:left;white-space:nowrap}
+.entry.heading,.entry.heading span:first-child{font:13px -apple-system,"Hiragino Sans",sans-serif;color:#ccc;border:0}
+.entry[aria-pressed=true]{box-shadow:inset 4px 0 white;background:#484848}
+.entry .inspect{grid-column:2/-1}
+.radar{position:relative}
+.radar svg{width:256px;height:264px}
+.radar .base polygon{fill:none;stroke:#ccc;stroke-width:1.6;stroke-dasharray:4 3}
+.radar .base circle{fill:#2d2d2d;stroke:#fff;stroke-width:1.5}
+.radar .crop polygon{fill:#ffffff16;stroke:white;stroke-width:2}
+.radar .crop circle{fill:white;stroke:#222;stroke-width:1.2}
+.radar .axis{padding:4px;color:#ddd;font-size:13px;border-radius:0}
+.radar .axis[aria-pressed=true]{background:white;color:#222;font-weight:600}
+
+/* E-4 · selected item, 0–100 ruler, reference and signed delta. */
+.focus-readout{border-right:1px solid #616161;padding:12px 20px 8px 8px}
+.focus-name{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:600}
+.focus-name .mono{color:#bbb;font-size:12px;font-weight:400}
+.focus-value{font:500 68px/1.15 var(--mono);letter-spacing:-.06em;margin:8px 0 4px}
+.rule-meter{width:224px;height:60px;margin-left:-8px}
+.rule-meter text{font:11px var(--mono);fill:#ccc}
+.focus-pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #686868;padding-top:8px}
+.focus-pair span{font-size:13px;color:#ccc}
+.focus-pair span+span{padding-left:16px;border-left:1px solid #686868}
+.focus-pair b{display:block;font:500 22px/1.4 var(--mono);color:white}

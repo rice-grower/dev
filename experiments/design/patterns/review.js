@@ -95,26 +95,8 @@ function choose(k){
   render();
 }
 function act(action){
-  if (action.startsWith('page')){
-    if (id==='E3') id='E';
-    const target=Number(action.slice(4));
-    if (state.saved && target===2) return;
-    if (target===2 && page!==2) state.quantity=1;
-    page=target;
-  } else if (action==='return') page=0;
-  else if (action==='parent') page=1;
-  else if (action==='compare'){
-    state.compareParent=page===1||!state.compareParent;
-    if (state.tab>1) {state.tab=0;state.item=0}
-    page=0;
-  } else if (action==='quantity' && !state.saved) {state.quantity=1;page=2}
-  else if (action==='take' && page===2 && !state.saved) {state.saved=state.quantity;page=0}
-  else if (action==='minus') state.quantity=Math.max(1,state.quantity-1);
-  else if (action==='plus') state.quantity=Math.min(4,state.quantity+1);
-  else if (action==='max') state.quantity=4;
-  else if (action.startsWith('tab')) {state.tab=Number(action.slice(3));state.item=0}
-  else if (action.startsWith('item')) state.item=Number(action.slice(4));
-  else if (action==='advanced'||action==='simple') state.advanced=action==='advanced';
+  if (id==='E3' && action.startsWith('page')) id='E';
+  page=applyAction(action,state,page);
   render();
 }
 key.onclick=()=>{

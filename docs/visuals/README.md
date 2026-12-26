@@ -2,7 +2,7 @@
 
 [デザインの基本理念](PRINCIPLES.md) · [作品紹介](../../README.md) · [こまちのアイデア帳](../../idea/README.md)
 
-**2026-12-26 更新**　[初回版の構想書](../development/README.md#構想と開発の進め方)を `f9364bc` まで照合。[初回版の収穫演出](HARVEST.md#盟約の契り)と、配合理論書の導入後に[命名の前後を読み返す例](RECORDS.md#収穫に帰ってくる名前)を分けて記録した。Mac の三画面は配置の比較まで完了。実機での試遊はこれから。
+**2026-12-26 更新**　[初回版の構想書](../development/README.md#構想と開発の進め方)を `f9364bc` まで照合。[初回版の収穫演出](HARVEST.md#盟約の契り)と、配合理論書の導入後に[命名の前後を読み返す例](RECORDS.md#収穫に帰ってくる名前)を分けて記録した。Mac は三画面の配置を比較し、収穫結果の計測パネルを四案試作。実機での試遊はこれから。
 
 ## 次の試作で大切にすること
 
@@ -10,7 +10,11 @@
 
 [E 案の三画面を並べて開く](../../experiments/design/patterns/index.html#E3) · [第1稿と同じ寸法の原寸画像](../../experiments/design/patterns/images/e-overview.png)
 
-**Mac は右ナビの [E 案](../../experiments/design/patterns/index.html#E) をベースに進める。** 左から計測面、稲の図版、ナビゲーション。マスターは画面構成では E が好みで、ナビは右のほうが使いやすそうと感じた。情報の見やすさでは [F 案](../../experiments/design/patterns/index.html#F) が有力。次は E の配置を保ち、[F と見比べながら](../../experiments/design/patterns/index.html#EF)計測パネルを詰める。
+**Mac は右ナビの [E 案](../../experiments/design/patterns/index.html#E) をベースに進める。** 左から計測面、稲の図版、ナビゲーション。マスターは画面構成では E が好みで、ナビは右のほうが使いやすそうと感じた。情報の見やすさでは [F 案](../../experiments/design/patterns/index.html#F) が有力。F の配置での比較は引き続き検討する。
+
+**初収穫は E-3 レーダーで開く。** 上の三画面は配置を比較したときの見本。新しい[収穫結果](../../experiments/design/patterns/e-panels/images/rice-note.png)ではグラフの上で形式を選べる。[初回版の二形式案](../../experiments/design/patterns/e-panels/switch.html) · [将来の四形式案](../../experiments/design/patterns/e-panels/switch.html#all) · [表示方針と未決事項](HARVEST.md#計測パネルの表示形式)
+
+**切り替えは[高さ24pxのアイコンのみ](../../experiments/design/patterns/e-panels/images/sizes.png)で進める。** Mac の収穫結果には[稲の名前の下に所感を添える配置](../../experiments/design/patterns/e-panels/README.md#稲の名前の下に所感を添える)を採用した。[操作画面](../../experiments/design/patterns/e-panels/switch.html)の［所感］で元の位置と見比べられる。
 
 **スマホ版の検討メモ　右手は吊革、操作は左手。** 通勤電車で座れず、右手で吊革につかまり、左手でスマホを持っている場面を想定する。左の親指だけで収穫結果を見比べ、親の記録から戻り、採取数を変えて保留できるか。持ち替えたくなる場所、指で隠れる数字、誤って確定しそうな操作を実機で確かめたい。iPhone を含むスマホ版のナビの位置は未定。
 
@@ -33,6 +37,8 @@
 **次の試遊で聞くこと**　親の頁だと最初にどこで分かったか。採取を保留したいとき、どこへ目が行ったか。[収穫結果で確かめること](HARVEST.md#次のラフで確かめること)も参照。
 
 ### Mac 白黒ワイヤーフレームの比較案
+
+**第3回**　山霞の「香り」を選び、横軸、差の棒、レーダー、選択値の拡大を見比べる。[計測パネルの四案](../../experiments/design/patterns/e-panels/images/panels.png) · [画面全体](../../experiments/design/patterns/e-panels/images/windows.png) · [適用した理論と手法](../../experiments/design/patterns/e-panels/README.md) · [比較記録](../../experiments/design/runs/03-mac/README.md)
 
 **F 案**　E の右索引を固定し、稲と計測面を入れ替えた。三画面の情報の読みやすさを比べるために残す。[E・F の比較画像](../../experiments/design/patterns/images/ef-overview.png) · [同じ状態で切り替える](../../experiments/design/patterns/index.html#EF)
 
@@ -154,7 +160,7 @@
 
 | 画面 | Mac | iPhone | iPad | 確かめたいこと |
 | --- | --- | --- | --- | --- |
-| [収穫結果](../../experiments/design/patterns/images/e-harvest.png) | 完了（E 案を暫定採用） | 未着手 | 未着手 | [パネルの基本情報](HARVEST.md#収穫直後に見えるもの)を名前・偏愛の一項の有無で見比べ、採取を後日に回せるか |
+| [収穫結果](../../experiments/design/patterns/e-panels/images/switch-radar.png) | E 案で[形式の切り替え](../../experiments/design/patterns/e-panels/switch.html)を試作 | 未着手 | 未着手 | 図と表示モードを選び分けられるか。[パネルの基本情報](HARVEST.md#収穫直後に見えるもの)を名前・偏愛の一項の有無で見比べ、採取を後日に回せるか |
 | 比較対象 | 未着手 | 未着手 | 未着手 | [相手を替える・解除する・入れ替える](HARVEST.md#どの米と比べるか)操作で起点と差の向き、親の時点が分かるか。[原初の面影](RECORDS.md#どの始まりに戻るか)で選んだ枝の始まりを開けるか |
 | 旧知の一粒 | 未着手 | 未着手 | 未着手 | [季節の一作](HARVEST.md#候補を探す)を無視しても相手が変わらず、紹介・比較・登録を区別できるか |
 | 比較方法 | 未着手 | 未着手 | 未着手 | [透かし合わせと共通点](HARVEST.md#二つの輪郭を読む)で、同じ甘み50から内訳を開けるか |

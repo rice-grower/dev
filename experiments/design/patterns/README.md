@@ -8,6 +8,14 @@
 
 ［E 三画面］で収穫結果、親の記録、採取確認を横に並べる。画面を選ぶか数字キー 1〜3 で操作を始め、Esc で三画面に戻る。原寸画像は `index.html?print=E3` を第1稿と同じ 3840 × 1200 で出力した。
 
+## 第3回　E の計測パネルを四通りで比べる
+
+**初期表示は E-3 レーダー。** [初回版案の二形式](e-panels/switch.html) · [将来の四形式](e-panels/switch.html#all) · [切り替えボタン付きの比較画像](e-panels/images/switch-pair.png)
+
+[![E-1 横軸、E-2 差の棒、E-3 レーダー、E-4 選択値の拡大](e-panels/images/panels.png)](e-panels/images/panels.png)
+
+[四案を連動させる](e-panels/index.html) · [稲と右ナビを含めた一覧画像](e-panels/images/windows.png) · [各案の原寸画像と理論・手法](e-panels/README.md) · [比較条件と記録](../runs/03-mac/README.md)
+
 ## 第2回の追加案　右の索引を固定して稲と計測面を入れ替える
 
 [![左が E、右が F。山霞の収穫結果](images/ef-harvest.png)](images/ef-overview.png)
