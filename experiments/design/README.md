@@ -4,6 +4,12 @@
 
 2026-12-26　ブランチ `2026-12-26` で準備を開始。改名後の `agenters-v.1` で、Mac 白黒ワイヤーフレーム第1稿から[理論と手法の組み合わせ](patterns/README.md)を試作。所感を稲のそばに移して配置を再比較し、Mac 版は左から稲と所感、計測面、右ナビの [F 案](patterns/e-panels/switch.html#F) を採用した。
 
+**右下の操作**　[山霞の三画面](patterns/e-panels/switch.html#F3) · [ボタンの比較](patterns/e-panels/images/f-menu-actions.png) · [パネルが一つの場合](../../docs/visuals/HARVEST.md#山霞の三画面で位置をそろえる)
+
+**因子の切り替え**　[三つの視点を並べる](patterns/f-factors/switch.html#views) · [12種類の選択メニュー](patterns/f-factors/images/explore-menu.png) · [操作と比較の手順](patterns/f-factors/README.md)
+
+**第5回**　[初回の A・C](patterns/f-factors/switch.html) · [保有因子と並べる](patterns/f-factors/switch.html#compare) · [将来の四形式](patterns/f-factors/switch.html#all) · [F 案で甘み50の二作を並べる](patterns/f-factors/index.html) · [因子パネル四案](patterns/f-factors/images/comparison.png) · [適用した理論と手法](patterns/f-factors/README.md) · [比較記録](runs/05-mac/README.md)
+
 **第4回**　[同じ計測パネルで E と F を並べる](patterns/e-panels/switch.html#EF) · [レーダー](patterns/e-panels/images/ef-radar.png) · [横軸](patterns/e-panels/images/ef-axis.png) · [比較記録](runs/04-mac/README.md)
 
 **表示形式の切り替え**　[初回版案の E-3 と E-1](patterns/e-panels/switch.html) · [将来の四形式](patterns/e-panels/switch.html#all) · [マスターと決めた方針](../../docs/visuals/HARVEST.md#計測パネルの表示形式)

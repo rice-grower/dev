@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>因子の切り替え ｜ 発現結果・保有因子・発現効果</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../patterns.css">
+<link rel="stylesheet" href="../e-panels/switch.css">
+<link rel="stylesheet" href="factors.css">
+<link rel="stylesheet" href="../panel-picker.css">
+<link rel="stylesheet" href="switch.css">
+<link rel="stylesheet" href="explore.css">
+<body>
+<nav aria-label="試作の表示">
+  <button data-page="launch">初回版　A・C</button>
+  <button data-page="all">将来版　全四形式</button>
+  <button data-page="views">三つの視点を並べる</button>
+  <button data-page="compare">A・C・保有因子を並べる</button>
+  <button data-reset>初期表示に戻す</button>
+  <a href="index.html">元の四案</a>
+</nav>
+<div id="stage"><div id="sheet"></div></div>
+<div class="tools">
+  <label><input type="checkbox" id="tabs" checked> 全景に上部タブを表示</label>
+  <span>← → で因子を切り替え　／　内訳は試作用の仮値です。</span>
+  <label><input type="checkbox" id="test"> 去年の甘みを「保有・未発現」に替えて試す</label>
+</div>
+<script src="../base.js"></script>
+<script src="traits.js"></script>
+<script src="explore.js"></script>
+<script src="../panel-picker.js"></script>
+<script src="switch.js"></script>
+<script src="factors.js"></script>
+</body>
+</html>

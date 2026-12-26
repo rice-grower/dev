@@ -92,6 +92,18 @@ function placeObservation(win){
   win.classList.add('note-by-rice');
 }
 
+function placePanelPicker(win){
+  const tabs=Array.from(win.querySelectorAll('.tabs [data-action^="tab"]'));
+  const labels=tabs.length ? tabs.map(button=>button.textContent) :
+    [win.querySelector('.panel h2').textContent];
+  const symbols=[
+    'M12 2 21 7V17L12 22 3 17V7Z M12 6 18 9 16 15 12 18 6 15 7 10Z',
+    icons.seed,icons.grain,icons.branch
+  ];
+  win.querySelector('footer').insertAdjacentHTML('beforeend',
+    panelPicker.markup(labels,tabs.findIndex(button=>button.classList.contains('selected')),symbols));
+}
+
 function render(){
   const pair=view==='EF';
   const trio=view==='F3';
@@ -105,6 +117,8 @@ function render(){
   }).join('');
   notePosition.disabled = !sheet.querySelector('.bench');
   sheet.querySelectorAll('.window').forEach(placeObservation);
+  // 比較用の E・F 並列版には当時のフッターを残す。
+  if(view==='F'||trio) sheet.querySelectorAll('.vF').forEach(placePanelPicker);
   document.querySelectorAll('nav [data-view]').forEach(b=>{
     b.setAttribute('aria-pressed',String(b.dataset.view===view));
   });
@@ -119,6 +133,11 @@ function render(){
     '図の上のボタンで表示を切り替えます。　E / F　配置を切り替え　　Esc　左右に並べる';
   layout();
 }
+
+panelPicker.init(index=>{
+  if(state.tab!==index) page=applyAction('tab'+index,state,page);
+  render();
+});
 
 document.addEventListener('click',event=>{
   const b=event.target.closest('[data-chart],[data-action],[data-set],[data-view],#reset');
@@ -158,7 +177,7 @@ function openScene(i){
   selectView('F',expanded);
 }
 document.addEventListener('keydown',event=>{
-  if (event.metaKey || event.ctrlKey || event.altKey || event.repeat || event.target instanceof HTMLSelectElement) return;
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.repeat || event.target instanceof HTMLSelectElement) return;
   const key=event.key.toUpperCase();
   if (view==='F3' && ['1','2','3'].includes(key)) openScene(Number(key)-1);
   if (view==='F3' && (key==='ENTER'||key===' ') && event.target.matches?.('.sample')) {

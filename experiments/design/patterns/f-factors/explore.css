@@ -1,0 +1,44 @@
+/* 固定幅で、最長の「ほぐれやすさ」に切り替えても矢印を動かさない。 */
+.metered main .identity{gap:8px}
+.trait-select{position:relative;display:grid;grid-template-columns:36px 172px 36px;align-items:center;gap:4px}
+.trait-select>button{height:40px;justify-content:center;border-radius:4px}
+.trait-select [data-step]{border:1px solid #777;height:36px}
+.trait-select [data-step="-1"] svg{transform:rotate(180deg)}
+.trait-select [data-menu]{gap:12px;white-space:nowrap}
+.trait-select [data-menu] svg{transform:rotate(90deg);width:12px;color:#ddd}
+.trait-select [data-menu][aria-expanded=true] svg{transform:rotate(-90deg)}
+.trait-select [data-menu] strong{font-size:30px;letter-spacing:.04em}
+.trait-select [data-menu] .wide-name{font-size:22px;letter-spacing:0}
+.trait-list{position:absolute;z-index:5;left:0;top:calc(100% + 8px);width:496px;background:#f7f7f7;color:#222;padding:8px 20px 12px;border-radius:8px;box-shadow:0 12px 40px #0009,0 0 0 1px #0004}
+.list-top{display:flex;align-items:center;justify-content:space-between;height:44px;font-weight:600}
+.list-top span{font-size:13px;font-weight:400;color:#555}
+.trait-section{display:grid;grid-template-columns:88px 1fr;align-items:start;border-top:1px solid #ccc;padding:8px 0}
+.trait-section>b{font-size:14px;color:#555;line-height:36px;font-weight:500}
+.trait-section>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.trait-section button{font-size:15px;height:36px;justify-content:center;white-space:nowrap;gap:4px;border-radius:4px}
+.trait-section [aria-pressed=true]{background:#222;color:white;font-weight:600}
+.metered main .trait-section button:focus-visible{outline-color:#222;outline-offset:0}
+.vF .rail-links .waypoint .long-trait{font-size:12px}
+.score .long-label{font-size:14px}
+.score .compact-value{font-size:40px}
+.score small{margin-left:-8px;font-size:15px}
+.diagram .long-direction{font-size:13px}
+.trio .instrument{height:20px}
+.trio main{position:relative}
+.trio [data-view][aria-pressed=true]{cursor:default}
+.trio .trait-list{z-index:8}
+.trio .view-switch button{white-space:nowrap}
+.trio .view-switch{flex-shrink:0}
+.trio .identity{gap:8px}
+.trio .reading{z-index:0}
+.tools a{color:inherit}
+.vF .rail .memory .trait-memory{font-size:13px;white-space:nowrap}
+.trait-select [data-menu] strong{line-height:40px}
+
+/* 右下は山霞の三画面と同じ並び。因子名とフッターで同じ選択肢を使う。 */
+.trait-footer{position:relative}
+.trait-footer .primary{gap:16px}
+.trait-footer [data-menu][aria-expanded=true] svg{transform:rotate(180deg)}
+.trait-footer .trait-list{inset:auto 0 calc(100% + 8px) auto;background:white;box-shadow:0 8px 24px #0003,0 0 0 1px #0003}
+.trait-footer .trait-section button{height:36px;padding:0 4px}
+.trait-footer .trait-section button:is(:hover,:focus-visible){color:white;background:#555;outline-offset:0}

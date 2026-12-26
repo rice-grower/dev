@@ -1,0 +1,12 @@
+.panel-picker{position:relative}
+.indexed footer:has(.panel-picker){padding-right:16px}
+.indexed footer .panel-picker .primary{min-width:192px;padding:0 16px;gap:16px}
+.panel-picker .primary[aria-expanded=true] svg{transform:rotate(180deg)}
+#panel-options{position:absolute;bottom:calc(100% + 8px);right:0;z-index:4;width:100%;padding:8px;
+  background:#fff;border-radius:8px;box-shadow:0 8px 24px #0003,0 0 0 1px #0003}
+#panel-options button{width:100%;padding:0 12px;gap:12px;font-size:16px;border-radius:4px}
+#panel-options button[aria-pressed=true]{font-weight:600;background:#eaeaea}
+#panel-options button[aria-pressed=true] svg:last-child{margin-left:auto}
+#panel-options button:is(:hover,:focus-visible){background:#222;color:white}
+#panel-options button:focus-visible{outline-offset:0}
+.indexed footer .panel-picker .primary:disabled{background:#e9e9e9;color:#747474;border-color:#ccc;cursor:default}

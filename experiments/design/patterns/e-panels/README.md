@@ -1,10 +1,14 @@
 # E・F 案の計測パネル　山霞の初収穫
 
-**Mac 版は [F 案](switch.html#F) で開く。** [採用理由](../../runs/04-mac/README.md#採用理由) · [原寸画像](images/f-note.png)
+**Mac 版は [F 案](switch.html#F) で開く。** [採用理由](../../runs/04-mac/README.md#採用理由) · [原寸画像](images/f-menu-harvest.png)
 
 ## F 案で山霞の一作を辿る
 
-[三画面を並べる](switch.html#F3) · [一覧画像](images/f-overview.png) · [収穫結果](images/f-note.png) · [親の記録](images/f-parent.png) · [採取確認](images/f-collect.png)
+[三画面を並べる](switch.html#F3) · [一覧画像](images/f-menu-overview.png) · [収穫結果](images/f-menu-harvest.png) · [親の記録](images/f-menu-parent.png) · [採取確認](images/f-menu-collect.png)
+
+[右下の操作を拡大](images/f-menu-actions.png) · [メニューを開いた状態](images/f-menu-open.png) · [共通ルール](../../../../docs/visuals/HARVEST.md#山霞の三画面で位置をそろえる)
+
+右下の［パネルを選ぶ］と上部タブは連動する。収穫結果では四つから選べる。親の記録・採取確認ではパネルが一つなので、同じ場所に非活性で残す。比較・採取の操作はその左隣。旧版の [F 三画面](images/f-overview.png)と E・F の配置比較は当時のボタン配置を残した。
 
 ［F 三画面］では、山霞の初収穫、導入時の親、種籾を1単位選んだ状態を同じ縮尺で見比べる。画面を選ぶか数字キー 1〜3 で開き、Esc で一覧に戻る。一覧から開くたびに各場面の初期状態で始まる。画像は `switch.html?export#F3` を従来の E 案と同じ 3840 × 1200 で出力した。
 

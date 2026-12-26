@@ -1,0 +1,28 @@
+/* 凡例と図の選択は計測パネルと同じ 24px の chart-picker を共用。 */
+.metered .identity{height:60px}
+.metered .legend{height:40px;justify-content:start;gap:16px;border-top:1px solid #606060;color:#ddd}
+.metered .legend .mono{font-size:13px}
+.metered .chart-picker button::after{white-space:nowrap}
+.footnote{height:44px;font-size:14px}
+.holdings{display:grid;grid-template-columns:1fr 1fr}
+.holdings>div+div{border-left:1px solid #666}
+.factor-line{display:grid;align-items:center;grid-template-columns:64px 1fr 1fr;gap:8px;height:32px;padding:0 12px;font-size:14px}
+.headings{font-size:13px;color:#ddd;height:28px}
+.headings span:not(:first-child){text-align:center}
+.bundle{width:100%;font-size:13px;height:24px;background:#454545;padding:0 12px;gap:4px;font-weight:600}
+.bundle .push{font-weight:400}
+.bundle[aria-expanded=true] svg{transform:rotate(90deg)}
+.rate{display:grid;grid-template-columns:1fr 32px;align-items:center;text-align:right;gap:4px;font:13px var(--mono)}
+.rate i{height:8px;background:linear-gradient(to right,#eee var(--rate),#555 var(--rate))}
+.rate:last-child i{background:repeating-linear-gradient(135deg,#eee 0 2px,#777 2px 4px) left / var(--rate) 100% no-repeat,#555}
+.no-factors{display:grid;justify-items:center;align-content:center;height:100%;gap:16px;color:#ddd;font:500 16px/24px var(--serif);text-align:center}
+.trio{display:flex;gap:24px;padding:16px 24px 24px}
+.trio main{width:612px;padding:24px}
+.trio [data-open]{height:48px;font-size:21px;font-weight:600;width:100%;justify-content:space-between}
+.printing [data-open] svg{visibility:hidden}
+@media(max-width:980px){.trio{flex-direction:column;padding:0}}
+
+/* 全景の右下で視点を選ぶ。三面比較はそれぞれの見出しから全景へ。 */
+.window .panel-picker{margin-left:16px}
+.view-title,.without-tabs .window .view-switch{display:none}
+.without-tabs .window .view-title{display:block;font-size:20px;font-weight:600;letter-spacing:.08em}

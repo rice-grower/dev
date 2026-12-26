@@ -1,0 +1,70 @@
+/* F の窓と稲は共通。比較するのは中央の 564 × 456 のみ。 */
+.printing :is(nav,.tools){display:none}
+.printing .window{border-radius:0;box-shadow:none}
+.tools label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.tools input{accent-color:#222}
+.factor-board{width:1200px;padding:16px 24px 24px;display:grid;grid-template-columns:repeat(2,564px);gap:12px 24px}
+.tile{display:block;width:564px;text-align:left;cursor:zoom-in}
+.factorCaption{height:56px;display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600}
+.factorCaption b{font:600 19px/32px var(--mono);background:#222;color:white;width:32px;text-align:center}
+.factorCaption small{color:#555;font-size:15px;font-weight:500}
+.factorCaption svg{margin-left:auto}
+.printing .factorCaption svg{visibility:hidden}
+.reading{width:564px;height:456px;display:grid;grid-template-rows:112px 268px 74px;background:#292929;color:#fafafa;border:1px solid #757575;position:relative}
+.pair{display:grid;grid-template-columns:1fr 1fr;background:#333;border-bottom:1px solid #686868}
+.pair>div+div{border-left:1px solid #646464}
+.crop{display:flex;align-items:center;gap:12px;padding:12px 20px 0;font-size:16px;font-weight:600}
+.crop i{flex:1;border-top:1px solid #bbb}
+.pair>div+div i{border-top-style:dashed}
+.crop small,.findings small{font-size:13px;color:#ddd;font-weight:400}
+.score{display:flex;align-items:center;justify-content:center;gap:16px;height:72px}
+.score strong{font:600 52px/64px var(--mono);letter-spacing:-.04em}
+.score span{font-size:16px;color:#eee}
+.findings{border-top:1px solid #686868;border-bottom:none;text-align:center}
+.findings>div{display:grid;align-content:center;gap:4px}
+.findings strong{font-size:17px;letter-spacing:.05em}
+.findings small{font:14px/20px var(--mono)}
+.diagram{width:562px;height:268px}
+.diagram text{fill:#fff}
+.diagram path{fill:none;stroke:#888}
+.diagram .guide{stroke:#626262;stroke-dasharray:2 4}
+.diagram .dashed{stroke:#ccc;stroke-dasharray:5 4}
+.diagram .divider{stroke:#575757}
+.diagram .baseline,.diagram .zero{stroke:#eee;stroke-width:1.5}
+.diagram .zero{stroke-width:3}
+.diagram .seam{stroke:#222;stroke-width:2}
+.diagram .tick{fill:#bbb;font:13px var(--mono)}
+.diagram .series{font-size:15px}
+.diagram .direction{font-size:15px;font-weight:600}
+.diagram .digit{font:600 19px var(--mono)}
+.diagram .total{font:600 28px var(--mono)}
+.diagram .route{stroke:#eee;stroke-width:3}
+.diagram .compare-line{stroke:#ccc;stroke-dasharray:6 5}
+.diagram .source,.diagram .empty{fill:#414141;stroke:#aaa}
+.diagram .empty{fill:none;stroke-dasharray:5 4}
+.ledger{display:grid;grid-auto-rows:1fr;padding:12px 20px}
+.ledger>div{display:grid;grid-template-columns:1fr 152px 1fr;align-items:center;text-align:center;color:#ddd}
+.ledger>div+div{border-top:1px solid #555}
+.ledger b{font-size:15px;font-weight:500}
+.ledger span{font:16px/1.5 var(--mono)}
+.ledger .emphasis{background:#404040;color:#fff}
+.ledger .emphasis span{font-size:20px;font-weight:600}
+.ledger .emphasis b{font-weight:600}
+.vF .instrument{height:20px}
+.view-switch{display:flex;gap:4px;border:1px solid #808080;border-radius:6px;padding:4px}
+.view-switch button{padding:4px 12px;color:#ccc;font-size:15px;border-radius:3px}
+.view-switch button[aria-pressed=true]{background:#fafafa;color:#222;font-weight:600}
+.footnote{height:68px;font-size:15px;color:#eee;gap:12px}
+.vF .motif .bookmark{top:40px;align-items:flex-start}
+.bookmark>svg{margin-top:12px}
+.bookmark p{margin-top:8px;font:500 16px/24px var(--serif);color:#333}
+.vF .rail>p{margin:8px 12px}
+.vF .rail-links .waypoint:not([aria-current]){color:#555;background:#f9f9f9}
+.vF .rail-links .waypoint small{white-space:nowrap}
+.vF footer .primary{border-radius:8px}
+.vF footer [data-hint][aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:840px){
+  .factor-board{width:564px;grid-template-columns:1fr;padding:0}
+  nav{padding:8px;gap:4px}
+  nav button{padding:8px}
+}

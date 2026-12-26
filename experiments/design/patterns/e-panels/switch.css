@@ -40,3 +40,8 @@ nav select{font:inherit;color:inherit;background:white;border:1px solid #aaa;bor
 .note-by-rice .split{height:312px}
 .note-by-rice .radar,.note-by-rice .focus-readout{align-self:center}
 .note-by-rice .strips{height:288px}
+
+/* 右ナビの真下はパネルの選択。採取・比較は一つ左に揃える。 */
+.vF[data-page] footer .panel-picker{margin-left:16px}
+.vF[data-page] footer:has(.panel-picker)>*{flex-shrink:0}
+.vF[data-page] footer:has(.panel-picker)>.primary{border-radius:8px}

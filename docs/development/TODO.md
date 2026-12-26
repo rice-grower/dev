@@ -21,6 +21,14 @@
 - [x] [初期表示を E-3 に決定](../visuals/HARVEST.md#計測パネルの表示形式)。[初回版の二形式案](../../experiments/design/patterns/e-panels/switch.html)と[将来の四形式案](../../experiments/design/patterns/e-panels/switch.html#all)を切り替えて試せるようにする。
 - [x] 稲に所感を添えた同じ計測パネルを F にも適用し、[E・F を並べて操作](../../experiments/design/patterns/e-panels/switch.html#EF)できるようにする。
 - [x] 第4回の比較で、左に稲と所感、中央に計測面、右に索引を置く [F 案を Mac 版に採用](../../experiments/design/runs/04-mac/README.md#採用理由)。
+- [x] F 案で[甘み50の二作を比べる因子パネル](../../experiments/design/patterns/f-factors/README.md)を四案試作し、理論と手法を記録する。
+- [x] [因子パネルの初回は A・C、初期表示は A](../visuals/HARVEST.md#因子パネルの表示形式)に決定。[将来の四形式と保有因子](../../experiments/design/patterns/f-factors/switch.html#all)も試作した。
+- [x] [発現結果・保有因子・発現効果](../../experiments/design/patterns/f-factors/switch.html#views)それぞれに、公開12種類を前後移動・直接選択できる操作を試作する。
+- [x] F 案の右下に[パネルを選ぶメニュー](../visuals/HARVEST.md#右下からパネルを選ぶ)を試作。比較の結果、上部タブを併用する案を採用。
+- [x] [山霞の三画面](../../experiments/design/patterns/e-panels/switch.html#F3)でも右下のパネル選択を同じ位置に置き、親の記録と採取確認では非活性にする。
+- [x] [因子の三画面](../visuals/HARVEST.md#因子の三画面で右下から対象を替える)の右下に［因子を選ぶ］を追加。上部と同じ12種類から選び、視点と図を保つ。
+- [ ] 一作が持つ公開因子の一覧を試作する。気になる項目から[三つの視点](../visuals/HARVEST.md#同じ50を読み解く)を開き、一覧に戻っても見ていた行を探し直さずに済むか確かめる。
+- [ ] [第5回の試遊](../../experiments/design/runs/05-mac/README.md)で、相殺・因子なし・保有していて未発現の違いを読み取れるか確かめる。
 - [ ] F 案で初回版の候補 E-3 と E-1 を試遊し、図を替える操作と数値の表示モードを区別できるか確かめる。初回の搭載範囲は検証の負担も踏まえて決める。
 
 ## 2　Mac で一度目の収穫まで動かす
