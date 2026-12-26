@@ -103,7 +103,10 @@ const measures = [comparisonRows,differences,radar,focusReading];
 
 document.addEventListener('pointerdown',e=>{
   const button=e.target.closest('[data-only]');
-  if(button) button.closest('.plot').dataset.only=button.dataset.only;
+  if (!button) return;
+  const pair=button.closest('.pair');
+  const plots=pair ? pair.querySelectorAll('.plot') : [button.closest('.plot')];
+  for (const plot of plots) plot.dataset.only=button.dataset.only;
 });
 function release(){document.querySelectorAll('.plot[data-only]').forEach(plot=>delete plot.dataset.only)}
 for (const event of ['pointerup','pointercancel','blur']) window.addEventListener(event,release);

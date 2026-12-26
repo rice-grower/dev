@@ -16,10 +16,12 @@
 - [x] **[収穫結果](../visuals/mac-01/harvest.png)**　[山霞の初作](../visuals/HARVEST.md#初めての一作は山霞で試す)を Mac のウインドウに合わせて描く。第33週の実績と品種標準を食味の六軸で見比べ、収量35、採取上限4単位、期限を読み取れるようにする。
 - [x] **[親の記録](../visuals/mac-01/parent.png)**　初代の山霞を開き、折り目から第2世代の収穫へ戻る。比較中の項目と未採取の状態を保てるか、[一作の流れ](../visuals/RECORDS.md#紙上でつなぐ一作)を辿る。
 - [x] **[採取の確認](../visuals/mac-01/collect.png)**　1単位から数量を変え、保留して戻る場合と確定する場合を描く。保留では丸が消え、保存成功後にだけ朱の丸が一つ残る。
-- [x] 三画面の配置をマスターと見比べ、[右ナビの E 案を暫定採用](../visuals/README.md#次の試作で大切にすること)。
+- [x] 第2回の比較で[右ナビの E 案を暫定採用](../../experiments/design/runs/02-mac/README.md)。
 - [x] E の計測パネルを [E-1〜E-4 の四案](../../experiments/design/patterns/e-panels/README.md)で試作し、適用した理論と手法を記録する。
 - [x] [初期表示を E-3 に決定](../visuals/HARVEST.md#計測パネルの表示形式)。[初回版の二形式案](../../experiments/design/patterns/e-panels/switch.html)と[将来の四形式案](../../experiments/design/patterns/e-panels/switch.html#all)を切り替えて試せるようにする。
-- [ ] 初回版の候補 E-3 と E-1 を試遊し、図を替える操作と数値の表示モードを区別できるか確かめる。[F の配置](../../experiments/design/patterns/index.html#EF)でも読みやすさを比較する。初回の搭載範囲は検証の負担も踏まえて決める。
+- [x] 稲に所感を添えた同じ計測パネルを F にも適用し、[E・F を並べて操作](../../experiments/design/patterns/e-panels/switch.html#EF)できるようにする。
+- [x] 第4回の比較で、左に稲と所感、中央に計測面、右に索引を置く [F 案を Mac 版に採用](../../experiments/design/runs/04-mac/README.md#採用理由)。
+- [ ] F 案で初回版の候補 E-3 と E-1 を試遊し、図を替える操作と数値の表示モードを区別できるか確かめる。初回の搭載範囲は検証の負担も踏まえて決める。
 
 ## 2　Mac で一度目の収穫まで動かす
 

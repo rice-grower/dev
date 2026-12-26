@@ -1,4 +1,9 @@
+nav{gap:8px 16px}
 nav a{font-size:14px;color:#444;text-underline-offset:4px}
+#sheet.pair{display:flex;gap:40px}
+.pair .case-title{height:68px;font:600 28px -apple-system,"Hiragino Sans",sans-serif}
+.pair .case-title span{font-size:28px}
+.export #sheet.pair{padding:24px 48px 48px}
 nav label{font-size:14px}
 nav select{font:inherit;color:inherit;background:white;border:1px solid #aaa;border-radius:4px;padding:4px 8px}
 .metered .bench .legend{gap:8px;font-size:13px;white-space:nowrap}

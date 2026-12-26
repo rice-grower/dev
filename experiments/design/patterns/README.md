@@ -1,12 +1,16 @@
 # 山霞の初収穫　理論と手法の組み合わせ
 
-[デザイン実験](../README.md) · [第1稿](../../../docs/visuals/mac-01/index.html) · [四案を見比べる](index.html) · [D・E を並べる](index.html#DE) · [E・F を並べる](index.html#EF)
+[デザイン実験](../README.md) · [第1稿](../../../docs/visuals/mac-01/index.html) · [四案を見比べる](index.html) · [D・E を並べる](index.html#DE) · [E・F を並べる](e-panels/switch.html#EF)
 
-**Mac の次の試作は右ナビの [E 案](index.html#E) がベース。** 情報の見やすさは F と比べる。[マスターの所感と次の比較](../runs/02-mac/README.md#確認と採否)
+**Mac 版は [F 案](e-panels/switch.html#F) を採用。** 左の稲と所感から、中央の計測面、右の索引へ。[原寸画像](e-panels/images/f-note.png) · [採用理由](../runs/04-mac/README.md#採用理由)
 
-[E 案の三画面を並べる](index.html#E3) · [原寸画像](images/e-overview.png) · [第1稿の三画面](../../../docs/visuals/mac-01/overview.png)
+[第2回の E 案の三画面を並べる](index.html#E3) · [原寸画像](images/e-overview.png) · [第1稿の三画面](../../../docs/visuals/mac-01/overview.png)
 
 ［E 三画面］で収穫結果、親の記録、採取確認を横に並べる。画面を選ぶか数字キー 1〜3 で操作を始め、Esc で三画面に戻る。原寸画像は `index.html?print=E3` を第1稿と同じ 3840 × 1200 で出力した。
+
+## 第4回　稲に所感を添えて E と F を再比較
+
+[左右を連動させる](e-panels/switch.html#EF) · [レーダーの比較画像](e-panels/images/ef-radar.png) · [横軸の比較画像](e-panels/images/ef-axis.png) · [比較条件と記録](../runs/04-mac/README.md)
 
 ## 第3回　E の計測パネルを四通りで比べる
 

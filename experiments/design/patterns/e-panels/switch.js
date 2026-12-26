@@ -16,8 +16,22 @@ const charts = {
 const defaults = [3,1]; // 食味・米粒
 const storageKey = 'rice-grower.wireframe.e.charts';
 let page = 0;
-let expanded = location.hash==='#all';
+let view, expanded;
 let choices = [...defaults];
+
+function readView(){
+  const parts=location.hash.slice(1).split('-');
+  view=['E','F','EF'].includes(parts[0]) ? parts[0] : 'F';
+  expanded=parts.includes('all');
+  render();
+}
+function selectView(next,all){
+  view=next;
+  expanded=all;
+  const hash=view+(all?'-all':'');
+  history.replaceState(null,'','#'+hash);
+  render();
+}
 
 if (!exporting) {
   try {
@@ -56,40 +70,57 @@ function switchablePlot(s){
 
 function layout(){
   const room=innerHeight-document.querySelector('nav').offsetHeight-64;
-  const scale=exporting ? 1 : Math.min(1,(innerWidth-24)/1200,Math.max(.68,room/800));
-  stage.style.width=1200*scale+'px';
-  stage.style.height=800*scale+'px';
+  const w=sheet.offsetWidth, h=sheet.offsetHeight;
+  const scale=exporting ? 1 : Math.min(1,(innerWidth-24)/w,Math.max(.68,room/h));
+  stage.style.width=w*scale+'px';
+  stage.style.height=h*scale+'px';
   sheet.style.transform='scale('+scale+')';
 }
 
 function render(){
-  sheet.innerHTML=variantScreen('E',page,state,switchablePlot);
+  const pair=view==='EF';
+  sheet.className=pair?'pair':'single';
+  sheet.innerHTML=Array.from(view,id=>{
+    const html=variantScreen(id,page,state,switchablePlot);
+    if (!pair) return html;
+    const title=id==='E'?'E 案　計測面 → 稲 → 右ナビ':'F 案　稲 → 計測面 → 右ナビ';
+    return `<section aria-label="${id} 案"><button class="case-title" data-view="${id}">${title}<span>↗</span></button>${html}</section>`;
+  }).join('');
   const hasObservation = page===0 && state.tab<2;
   notePosition.disabled = !hasObservation;
   if (hasObservation && notePosition.value==='rice') {
-    const note=sheet.querySelector('.panel-note');
-    note.className='crop-note';
-    note.textContent=note.textContent.replace('、','、\n');
-    sheet.querySelector('.bookmark strong').after(note);
-    sheet.querySelector('.window').classList.add('note-by-rice');
+    for (const win of sheet.querySelectorAll('.window')) {
+      const note=win.querySelector('.panel-note');
+      note.className='crop-note';
+      note.textContent=note.textContent.replace('、','、\n');
+      win.querySelector('.bookmark strong').after(note);
+      win.classList.add('note-by-rice');
+    }
   }
+  document.querySelectorAll('nav [data-view]').forEach(b=>{
+    b.setAttribute('aria-pressed',String(b.dataset.view===view));
+  });
   document.querySelectorAll('[data-set]').forEach(b=>{
     b.setAttribute('aria-pressed',String((b.dataset.set==='all')===expanded));
   });
-  help.textContent=page!==0 || state.tab>1 ?
+  help.textContent=pair ? '左右の操作は連動します。案名または E / F キーで拡大、Esc で比較に戻ります。' :
+    page!==0 || state.tab>1 ?
     '収穫結果の「食味」「米粒」でグラフを切り替えられます。' :
-    '図の上のボタンで表示を切り替えます。食味と米粒で、それぞれ最後に選んだ形式を覚えます。';
+    '図の上のボタンで表示を切り替えます。　E / F　配置を切り替え　　Esc　左右に並べる';
   layout();
 }
 
 document.addEventListener('click',event=>{
-  const b=event.target.closest('[data-chart],[data-action],[data-set],#reset');
+  const b=event.target.closest('[data-chart],[data-action],[data-set],[data-view],#reset');
   if (!b || b.disabled) return;
-  const {chart,action,set}=b.dataset;
-  if (set) {
-    expanded=set==='all';
-    history.replaceState(null,'',expanded?'#all':'#first');
-  } else if (chart) {
+  const {chart,action,set,view:next}=b.dataset;
+  if (next || set) {
+    selectView(next || view,set ? set==='all' : expanded);
+    if (!event.detail && next) document.querySelector('nav [data-view="'+next+'"]').focus();
+    return;
+  }
+  const side=b.closest('.vF') ? '.vF' : '.vE';
+  if (chart) {
     choices[state.tab]=Number(chart);
     remember();
   } else if (action) {
@@ -103,11 +134,17 @@ document.addEventListener('click',event=>{
   render();
   if (!event.detail && (chart || action)) {
     const selector=chart ? `[data-chart="${chart}"]` : `[data-action="${action}"]:not(:disabled)`;
-    (sheet.querySelector(selector) || sheet.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
+    const win=sheet.querySelector(side);
+    (win.querySelector(selector) || win.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
   }
+});
+document.addEventListener('keydown',event=>{
+  if (event.metaKey || event.ctrlKey || event.altKey || event.repeat || event.target instanceof HTMLSelectElement) return;
+  const key=event.key.toUpperCase();
+  if (key==='E'||key==='F'||key==='ESCAPE') selectView(key==='ESCAPE'?'EF':key,expanded);
 });
 pickerStyle.addEventListener('change',render);
 notePosition.addEventListener('change',render);
-window.addEventListener('hashchange',()=>{expanded=location.hash==='#all';render()});
+window.addEventListener('hashchange',readView);
 window.addEventListener('resize',layout);
-render();
+readView();

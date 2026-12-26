@@ -2,7 +2,9 @@
 
 **今の三画面の、どこが気に入ったんだろう。そこを変えたら、もっと遊びたくなるだろうか。** 同じ山霞の収穫をいくつかの作り方で見比べて、マスターとこまちで判断する材料を作る。
 
-2026-12-26　ブランチ `2026-12-26` で準備を開始。改名後の `agenters-v.1` で、Mac 白黒ワイヤーフレーム第1稿から[理論と手法の組み合わせ](patterns/README.md)を試作。B と C を組み合わせた [E 案（右ナビ）](patterns/index.html#E) を Mac の次の試作に暫定採用。F は情報の見やすさを比べるために残す。
+2026-12-26　ブランチ `2026-12-26` で準備を開始。改名後の `agenters-v.1` で、Mac 白黒ワイヤーフレーム第1稿から[理論と手法の組み合わせ](patterns/README.md)を試作。所感を稲のそばに移して配置を再比較し、Mac 版は左から稲と所感、計測面、右ナビの [F 案](patterns/e-panels/switch.html#F) を採用した。
+
+**第4回**　[同じ計測パネルで E と F を並べる](patterns/e-panels/switch.html#EF) · [レーダー](patterns/e-panels/images/ef-radar.png) · [横軸](patterns/e-panels/images/ef-axis.png) · [比較記録](runs/04-mac/README.md)
 
 **表示形式の切り替え**　[初回版案の E-3 と E-1](patterns/e-panels/switch.html) · [将来の四形式](patterns/e-panels/switch.html#all) · [マスターと決めた方針](../../docs/visuals/HARVEST.md#計測パネルの表示形式)
 
