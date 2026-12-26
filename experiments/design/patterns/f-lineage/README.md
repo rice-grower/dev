@@ -1,6 +1,12 @@
 # 一縷の血脈　山霞由来の甘み＋①を辿る
 
+**初回は [D　継承線と両親](index.html?badges#D) で開き、[C　継承記録表](index.html?badges#C) に切り替えられる。** 両方に[配合理論のバッジと強調表示](../../../../docs/visuals/HARVEST.md#配合理論のバッジと手掛かり)を搭載する。A・B は後から追加する。[四形式の採用方針](../../../../docs/visuals/HARVEST.md#一縷の血脈)に沿い、ここでは比較のため四形式を試せる。
+
+[白銀・白輝・稲華の混在例](index.html?badges&gold&ranks=3#D) · [三株を並べる](../f-ranks/index.html) · [第9回の記録](../../runs/09-mac/README.md)
+
 ## 将来例　同じ山霞から来た二粒
+
+この線で見るのは一粒が渡った経路と採取時の昇格。[初回の品種確立権](../../../../docs/visuals/RECORDS.md#品種確立権を得た枝)は枝の記録で扱う。「山霞由来」は因子の出自を示し、山霞が[特別認定](../../../../docs/development/VARIETIES.md#特別認定の特典表)を受けたという意味は持たない。
 
 [黄金の①](index.html?badges&gold&copy=1#D) · [通常の②](index.html?badges&gold&copy=2#D) · [第8世代の採取で昇格](images/gold-promotion.png) · [二粒の内訳](../f-factors/switch.html?gold#held) · [第8回の記録](../../runs/08-mac/README.md)
 

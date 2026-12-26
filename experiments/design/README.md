@@ -4,6 +4,8 @@
 
 2026-12-26　ブランチ `2026-12-26` で準備を開始。改名後の `agenters-v.1` で、Mac 白黒ワイヤーフレーム第1稿から[理論と手法の組み合わせ](patterns/README.md)を試作。所感を稲のそばに移して配置を再比較し、Mac 版は左から稲と所感、計測面、右ナビの [F 案](patterns/e-panels/switch.html#F) を採用した。
 
+**第9回**　[白銀・白輝・稲華を並べる](patterns/f-ranks/index.html) · [因子一覧](patterns/f-factors/switch.html?gold&ranks=3#list) · [継承元](patterns/f-lineage/index.html?badges&gold&ranks=3#D) · [理論と手法・試遊の問い](runs/09-mac/README.md)
+
 **第8回**　[通常と黄金が混ざる二作](patterns/f-factors/switch.html?gold#list) · [四面の比較](patterns/f-factors/images/gold-panels.png) · [昇格した一粒を辿る](patterns/f-lineage/index.html?badges&gold#D) · [理論と手法・試遊の問い](runs/08-mac/README.md)
 
 **第7回**　[配合理論のバッジ付き](patterns/f-lineage/index.html?badges) · [一縷の血脈の白黒四案](patterns/f-lineage/index.html) · [比較画像](patterns/f-lineage/images/comparison.png) · [理論と手法](patterns/f-lineage/README.md) · [同じ甘み＋①を辿る](runs/07-mac/README.md)
@@ -18,7 +20,7 @@
 
 **第4回**　[同じ計測パネルで E と F を並べる](patterns/e-panels/switch.html#EF) · [レーダー](patterns/e-panels/images/ef-radar.png) · [横軸](patterns/e-panels/images/ef-axis.png) · [比較記録](runs/04-mac/README.md)
 
-**表示形式の切り替え**　[初回版案の E-3 と E-1](patterns/e-panels/switch.html) · [将来の四形式](patterns/e-panels/switch.html#all) · [マスターと決めた方針](../../docs/visuals/HARVEST.md#計測パネルの表示形式)
+**表示形式の切り替え**　[初回版の E-3 と E-1](patterns/e-panels/switch.html) · [将来の四形式](patterns/e-panels/switch.html#all) · [マスターと決めた方針](../../docs/visuals/HARVEST.md#計測パネルの表示形式)
 
 **第3回**　[E-1〜E-4 の計測パネル](patterns/e-panels/images/panels.png) · [四案を並べて操作](patterns/e-panels/index.html) · [適用した理論と手法](patterns/e-panels/README.md) · [比較記録](runs/03-mac/README.md)
 

@@ -2,13 +2,19 @@
 
 [デザインの基本理念](PRINCIPLES.md) · [作品紹介](../../README.md) · [こまちのアイデア帳](../../idea/README.md)
 
-**2026-12-26 更新**　[初回版の構想書](../development/README.md#構想と開発の進め方)を `f9364bc` まで照合。[初回版の収穫演出](HARVEST.md#盟約の契り)と、配合理論書の導入後に[命名の前後を読み返す例](RECORDS.md#収穫に帰ってくる名前)を分けて記録した。Mac は三画面の配置を比較し、収穫結果の計測パネルを四案試作。実機での試遊はこれから。
+**2026-12-27 更新**　[初回版の構想書](../development/README.md#構想と開発の進め方)を `5dd0689` まで照合。[初回版の収穫演出](HARVEST.md#盟約の契り)と、配合理論書の導入後に[命名の前後を読み返す例](RECORDS.md#収穫に帰ってくる名前)を分けて記録した。Mac は三画面の配置を比較し、収穫結果の計測パネルを四案試作。実機での試遊はこれから。
 
 ## 次の試作で大切にすること
 
-**2026-12-27　黄金品種因子を含む将来例**　[二作比較から操作](../../experiments/design/patterns/f-factors/switch.html?gold#list) · [四面の画像](../../experiments/design/patterns/f-factors/images/gold-panels.png) · [昇格した一作](../../experiments/design/patterns/f-lineage/images/gold-promotion.png) · [初回版との区別](HARVEST.md#通常品種因子と黄金品種因子)
+**初回から自分の品種を立てられる。**　[系譜で獲得・行使・失効を追う](RECORDS.md#品種確立権を得た枝) · [甘み48の比較](HARVEST.md#自分の米が基準になる日) · [将来の特別認定と特典表](../development/VARIETIES.md#特別認定の特典表)
 
-**特殊配合の紋は横一列を採用。**　[採用理由と余白の扱い](HARVEST.md#稲の下に添える特殊配合の印) · [D 案で操作](../../experiments/design/patterns/f-lineage/index.html?badges&special=4#D) · [1〜4個の比較](../../experiments/design/patterns/f-lineage/images/crests-counts.png) · [二段との比較](../../experiments/design/patterns/f-lineage/images/crests-layouts.png)
+**2026-12-27　継承元は初回から D・C に[配合理論のバッジと強調表示](HARVEST.md#配合理論のバッジと手掛かり)を搭載。**　[初期表示の D で両親を辿る](../../experiments/design/patterns/f-lineage/index.html?badges#D) · [C で数値を比べる](../../experiments/design/patterns/f-lineage/index.html?badges#C) · [四形式の採用方針](HARVEST.md#一縷の血脈)
+
+**2026-12-27　白銀・白輝・稲華の描き分け**　[三株の比較](../../experiments/design/patterns/f-ranks/index.html) · [因子一覧](../../experiments/design/patterns/f-factors/switch.html?gold&ranks=3#list) · [継承元](../../experiments/design/patterns/f-lineage/index.html?badges&gold&ranks=3#D) · [二枚の葉と三つの印](../../experiments/design/runs/09-mac/README.md) · [通常の稲を彩色したら四株で再比較](HARVEST.md#白銀白輝稲華の描き分け)
+
+**2026-12-27　黄金品種因子を含む将来例**　認定元の格による効果差は未反映。　[二作比較から操作](../../experiments/design/patterns/f-factors/switch.html?gold#list) · [四面の画像](../../experiments/design/patterns/f-factors/images/gold-panels.png) · [昇格した一作](../../experiments/design/patterns/f-lineage/images/gold-promotion.png) · [初回版との区別](HARVEST.md#通常品種因子と黄金品種因子)
+
+**将来追加する特殊配合の紋は横一列を採用。**　[採用理由と余白の扱い](HARVEST.md#稲の下に添える特殊配合の印) · [D 案で操作](../../experiments/design/patterns/f-lineage/index.html?badges&special=4#D) · [1〜4個の比較](../../experiments/design/patterns/f-lineage/images/crests-counts.png) · [二段との比較](../../experiments/design/patterns/f-lineage/images/crests-layouts.png)
 
 **特殊配合が成立した一作だけに紋を添える。**　[稲の下の三状態](../../experiments/design/patterns/f-lineage/images/crests-comparison.png) · [D 案で操作](../../experiments/design/patterns/f-lineage/index.html?badges&special=2#D) · [紋に触れた全景](../../experiments/design/patterns/f-lineage/images/crests-active.png) · [表示方針](HARVEST.md#稲の下に添える特殊配合の印)
 
@@ -38,7 +44,7 @@
 
 [F 案を操作する](../../experiments/design/patterns/e-panels/switch.html#F) · [採用理由](../../experiments/design/runs/04-mac/README.md#採用理由) · [E・F を並べて操作する](../../experiments/design/patterns/e-panels/switch.html#EF) · [レーダーで比較](../../experiments/design/patterns/e-panels/images/ef-radar.png) · [横軸で比較](../../experiments/design/patterns/e-panels/images/ef-axis.png)
 
-**初収穫はレーダー（E-3）で開く。** E-3 は計測パネルの形式を指す。[初回版の二形式案](../../experiments/design/patterns/e-panels/switch.html) · [将来の四形式案](../../experiments/design/patterns/e-panels/switch.html#all) · [表示方針と未決事項](HARVEST.md#計測パネルの表示形式)
+**計測パネルは初回から E-3・E-1 を搭載。** 食味はレーダー、米粒は横軸で開く。[初回版の二形式](../../experiments/design/patterns/e-panels/switch.html) · [将来の四形式](../../experiments/design/patterns/e-panels/switch.html#all) · [表示形式の採用方針](HARVEST.md#計測パネルの表示形式)
 
 **切り替えは[高さ24pxのアイコンのみ](../../experiments/design/patterns/e-panels/images/sizes.png)で進める。** Mac の収穫結果には[稲の名前の下に所感を添える配置](../../experiments/design/patterns/e-panels/README.md#稲の名前の下に所感を添える)を採用した。[操作画面](../../experiments/design/patterns/e-panels/switch.html)の［収穫の所感］で元の位置と見比べられる。
 
@@ -83,7 +89,7 @@
 | 同じ場面のラフを描く | 作成中 | 甘みの比較部分を試作。画面全体の操作と配置はこれから |
 | マスターと見比べる | 完了 | 名前の上置きと[第12稿](moodboard-12.png)の書き出しを確認。余白の方針を記録した |
 | 画面ごとのワイヤーフレーム | 作成中 | [画面ごとの進捗](#画面ごとの進捗)で Mac・iPhone・iPad の情報配置と操作を個別に確認する |
-| キービジュアル | 未着手 | [タイトルに込めた想い](../../README.md#タイトルに込めた想い)と、初回版のどんな遊びが伝わるかを見比べる |
+| キービジュアル | 未着手 | [タイトルに込めた想い](../../README.md#タイトルに込めた想い)と[ルカが大切にしたい三つの入口](PRINCIPLES.md#ルカが大切にしたい三つの入口)を読み返し、初回版のどんな遊びが伝わるかを見比べる |
 | 静止画モックアップ | 未着手 | 気に入った方向で代表画面に色・文字・実際の表示例を入れる |
 | 紙上で試遊 | 未着手 | 収穫から比較、採取、次の親選びをたどる。[三膳目の付箋](../../idea/README.md#三膳目の付箋)も試し、操作に詰まった時間と米選びに迷った時間を分けて記録する |
 
@@ -190,7 +196,7 @@
 | 比較対象 | 未着手 | 未着手 | 未着手 | [相手を替える・解除する・入れ替える](HARVEST.md#どの米と比べるか)操作で起点と差の向き、親の時点が分かるか。[原初の面影](RECORDS.md#どの始まりに戻るか)で選んだ枝の始まりを開けるか |
 | 旧知の一粒 | 未着手 | 未着手 | 未着手 | [季節の一作](HARVEST.md#候補を探す)を無視しても相手が変わらず、紹介・比較・登録を区別できるか |
 | 比較方法 | [甘みを開いた後](../../experiments/design/patterns/f-factors/switch.html)を試作。絞り込み・透かし合わせは未着手 | 未着手 | 未着手 | [透かし合わせと共通点](HARVEST.md#二つの輪郭を読む)で、同じ甘み50から内訳を開けるか |
-| 因子・継承元 | [公開因子の一覧](../../experiments/design/patterns/f-factors/switch.html#list)と[三つの視点](../../experiments/design/patterns/f-factors/switch.html#views)の往復を試作。[継承元の四案](HARVEST.md#一縷の血脈)は別の一作で比較。[黄金入りの将来例](../../experiments/design/runs/08-mac/README.md)は山霞①②を一覧から継承元まで接続 | 未着手 | 未着手 | 同じ由来の二個を区別し、発現度0％の親も辿れるか |
+| 因子・継承元 | [公開因子の一覧](../../experiments/design/patterns/f-factors/switch.html#list)と[三つの視点](../../experiments/design/patterns/f-factors/switch.html#views)の往復を試作。[継承元の四案](HARVEST.md#一縷の血脈)は別の一作で比較。[黄金入りの将来例](../../experiments/design/runs/08-mac/README.md)は山霞①②を一覧から継承元まで接続。[三段階の例](../../experiments/design/runs/09-mac/README.md)は大地＋と月白−も辿れる | 未着手 | 未着手 | 同じ由来の二個を区別し、発現度0％の親も辿れるか |
 | [採取確認](../../experiments/design/patterns/e-panels/images/f-menu-collect.png) | 完了（F 案を採用） | 未着手 | 未着手 | 1〜4単位を選び、保留と確定を見分けられるか |
 | 採取後の種籾 | 未着手 | 未着手 | 未着手 | [採取後の記録](HARVEST.md#一度だけ種籾を採る)で在庫、星、残らなかった因子も辿れるか |
 | 収穫と採取の印 | 未着手 | 未着手 | 未着手 | 「百尺竿頭」の項目、「一芸相伝」の一行、[「盟約の契り」の二行](HARVEST.md#盟約の契り)を読み返せるか。[欠けて満つ](RECORDS.md#採ったときと後で分かったこと)を伏せたまま、採取前後の星を比べられるか |
@@ -199,6 +205,7 @@
 | 最初の手帳・導入品種 | 未着手 | 未着手 | 未着手 | 「草創の一項」の「さて、どんな米をつくろうか。」から［種籾を迎える］へ。6品種の紹介から詳細へ進み、初めて数値や星を見られるか |
 | 第一圃場 | 未着手 | 未着手 | 未着手 | 未作付から作付・配合・片親の待機・種籾の確認へ。使えない操作の理由が分かり、作付や収穫の時期まで進めるか |
 | 種籾帳・御贔屓 | 未着手 | 未着手 | 未着手 | [一粒ずつ選ぶ場合とおまかせ](HARVEST.md#種籾帳から親を選ぶ)で件数と数量、実際に使う親と最後の1単位を確認できるか |
+| ブランド設立・品種確立 | [紙上例](RECORDS.md#品種確立権を得た枝)・ワイヤー未着手 | 未着手 | 未着手 | 権利を得た日と行使できる最終週を読み、確立した日の枝と見比べられるか |
 | 系譜・種籾 | 未着手 | 未着手 | 未着手 | [同名や在庫ゼロの米](RECORDS.md#手元からなくなった米を探す)を探し、両親のどちらから遡っても同じ「礎」に辿り着けるか |
 | 能力変遷・因子の行方 | 未着手 | 未着手 | 未着手 | [経過世代と経過年月](RECORDS.md#同じ一粒を辿る)を切り替え、選んだ経路の親との差、子に渡った因子、[四つの時間](RECORDS.md#系譜の四つの時間)を読めるか |
 | 秘めたる力 | 未着手 | 未着手 | 未着手 | [星霜の一頁](RECORDS.md#星は何をいつ測ったか)で収穫時と採取時を見分け、星が同数でも「青天の霹靂」の前後を読めるか |

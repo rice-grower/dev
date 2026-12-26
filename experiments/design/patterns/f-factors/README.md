@@ -1,6 +1,10 @@
 # F 案の因子パネル　甘みはどちらも50
 
+[白銀・白輝・稲華の混在例](switch.html?gold&ranks=3#list) · [三株を並べる](../f-ranks/index.html) · [第9回の記録](../../runs/09-mac/README.md)
+
 ## 将来例　通常品種因子と黄金品種因子
+
+◆は白銀・白輝・稲華に共通の昇格印。この見本は黄金の基準発現効果を一律1.5とした仮例で、[認定元の格による効果差](../../../../docs/development/VARIETIES.md#特別認定の特典表)は含まない。
 
 [二作比較](switch.html?gold#list) · [三つの視点](switch.html?gold#views) · [四面の画像](images/gold-panels.png) · [今年の120個](switch.html?gold#max) · [理論と手法・試遊の問い](../../runs/08-mac/README.md)
 

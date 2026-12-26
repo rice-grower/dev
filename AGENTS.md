@@ -37,10 +37,11 @@ Sol は主に iPhone、こまちは Mac。作業を始めるとき、`concepts/`
 
 ### Sol の構想をどこから読むか
 
-2026-12-26　初回版の構想書が完成。[開発側の照合](docs/development/README.md#構想と開発の進め方)は完成稿 `fe84e27` と、その後の「百代の初恋」の修正 `f9364bc` まで。次回は壁打ちリポジトリでこの版からの `Rice-Grower/README.md` と `Rice-Grower/docs/` の差分を確認する。過去の「次の壁打ち」は議事の記録。現在の判断時期は `15a-questions.md` に従う。以下のファイル名は `concepts/docs/` 内。
+2026-12-26　初回版の構想書が完成。[開発側の照合](docs/development/README.md#構想と開発の進め方)は品種確立権と特別認定を含む `5dd0689` まで（2026-12-27）。次回は壁打ちリポジトリでこの版からの `Rice-Grower/README.md` と `Rice-Grower/docs/` の差分を確認する。過去の「次の壁打ち」は議事の記録。現在の判断時期は `15a-questions.md` に従う。以下のファイル名は `concepts/docs/` 内。
 
 - **作品の芯**は第1章と第2.4節。配合・配合理論が遊びの基盤。
 - **初回版の範囲**は `12h-scope.md` の⑥。規則の索引は `12g-foundations.md`、初作・週の進行・三つの完成は12b〜12d。保存・配信は⑨（12s・12t・12x）。将来の案は `creative.md` と15b、変更の経緯は `16-history.md`。第11章の物語や検証例だけを根拠に初回の機能を増やさない。
+- **自分の品種を立てる**のは初回から。第9.2・9.5・9.10節と[系譜の権利・期限・一筆](docs/visuals/RECORDS.md#品種確立権を得た枝)を確認する。第9.11節の[白銀・白輝・稲華の特典表](docs/development/VARIETIES.md#特別認定の特典表)はマスターの将来案。親の格と因子の通常／黄金区分を分ける。親の行使期限も格付け期限も、その親の確立権獲得週から数える。
 - **導入6品種**は第3.5節と⑧（`12m-varieties.md`、`12n-testing.md`、`12o-versions.md`）。[初作の照合値と版管理](docs/development/VARIETIES.md)で品種標準・固定条件の試算・実際の収穫を区別する。
 - **試作と公開判断**は `12p-roadmap.md` と [開発側の照合メモ](docs/development/README.md#構想と開発の進め方)から。⑨（12q〜12x）は開発・保存・配信、⑩（12y〜12zf）は処理・履歴・表示の分離、⑪（12zg）は月白と笹舟の二作、⑫（12zh）は検証計画。設計・開発の具体案は下の[マスターからの申し送り](#小さく作る小さくリリース小出し追加)に従って扱う。
 - **画面の検討**は⑥の収録範囲と⑦（12i〜12l）、⑩の6（12zd）、⑪の「三日坊主」を照合する。[収穫から配合まで](docs/visuals/HARVEST.md) と [系譜・星・時間の進行と再開](docs/visuals/RECORDS.md) に確認した版と未決事項を残し、[画面ごとの進捗](docs/visuals/README.md#画面ごとの進捗) は Mac・iPhone・iPad 別に記す。第12稿は見た目の参考。[次の試作の方針](docs/visuals/README.md#次の試作で大切にすること)を参照。Mac は[第4回で採用した F 案](experiments/design/runs/04-mac/README.md#採用理由)。左の稲と所感で一作を読み、中央で数値を確かめ、右の索引から記録を辿る。[所感は収穫時に一作につき一つ](docs/visuals/HARVEST.md#所感は一作につき一つ)生成し、画面やタブをまたいで使い回す。スマホは「右手は吊革、操作は左手」を念頭に置く。スマホの配置は未定。[F 案の操作見本](experiments/design/patterns/e-panels/switch.html#F)は固定値で、保存成功時の朱の丸は白黒の実線で代用。初期比較は品種標準、赤丸は採取の保存成功時。初回版の構想完成を受けて[キービジュアルの題材](docs/visuals/PRINCIPLES.md#キービジュアルを作る時期)も検討できる。

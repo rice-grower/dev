@@ -1,5 +1,5 @@
 // 表示を見比べるための固定例。育種のシミュレーションや品種の初期値とは別。
-// 各年とも［＋の組, −の組］。各行は［由来品種, 発現度, 伝達率, 黄金なら true］。
+// 各年とも［＋の組, −の組］。各行は［由来品種, 発現度, 伝達率, 黄金なら true、三段階の試作では認定の格 1〜3］。
 // 通常のみの基本例では、同じ方向で由来を重ねない。
 const factorExamples = (() => {
   const data = [
@@ -40,8 +40,12 @@ const factorExamples = (() => {
       [['山霞',16,84,true],['山霞',10,62],['風待',86,64],['笹舟',66,92],['大地',44,36,true]],
       [['月白',94,84,true],['玉響',84,38],['笹舟',25,56]]
     ];
-    for(const [i,year,k] of [[2,4,1],[3,4,0],[8,4,0],[10,4,0],[1,5,0],[6,5,1],[10,5,0]]){
-      data[i][year][k][0][3]=true;
+    if(window.rankStudy){
+      const [plus,minus]=data[0][4];
+      [plus[0][3],plus[4][3],minus[0][3]]=[3,2,1];
+    }
+    for(const [i,year,k,grade] of [[2,4,1,2],[3,4,0,1],[8,4,0,3],[10,4,0,1],[1,5,0,3],[6,5,1,1],[10,5,0,2]]){
+      data[i][year][k][0][3]=window.rankStudy?grade:true;
     }
   }
   const choices=data.map(([category,name])=>({category,name}));
@@ -57,7 +61,7 @@ const factorExamples = (() => {
       const group=[[origin,98-(n%4)*6,24+n*7%75],
         [origin,70-(n%5)*10,91-n*3%45],
         [origins[(n+1)%6],index===0&&k===0?0:50+n*9%50,index===0&&k===0?100:38+n*17%60]];
-      if(golden) group.push([origins[(n+2)%6],64+n%4*8,46,true],[origins[(n+3)%6],40,88,true]);
+      if(golden) group.push([origins[(n+2)%6],64+n%4*8,46,window.rankStudy?1+n%3:true],[origins[(n+3)%6],40,88,window.rankStudy?1+(n+1)%3:true]);
       return group;
     });
   }
@@ -69,7 +73,7 @@ const factorExamples = (() => {
     const scale=growth?[-3,3]:yieldCount?[0,40]:[0,100];
     const multiplier=growth?1:yieldCount?3:5;
     const show=n=>growth?signed(n):String(n);
-    const inputs=[dense?denseCrop(index):now,index===0&&alternate?[[['山霞',0,100,golden]],[]]:last];
+    const inputs=[dense?denseCrop(index):now,index===0&&alternate?[[['山霞',0,100,window.rankStudy?1:golden]],[]]:last];
     const crops=inputs.map(groups=>{
       // 同一由来は固定例で最大2個、必ず隣り合う。基準効果は仮値。
       const effects=groups.map(group=>group.map(([origin,expression,,gold],i)=>{
@@ -89,7 +93,7 @@ const factorExamples = (() => {
         !net?'正負が相殺':net>0?'＋方向に発現':'−方向に発現';
       return {groups,amounts,goldAmounts,goldCount,score,display:show(score),state,count,
         total:signed(net,2),diff:signed(delta,Number.isInteger(delta)?0:1),
-        countText:'＋ '+groups[0].length+'個　− '+groups[1].length+'個'+(golden?'　◆ 黄金 '+goldCount+'個':'')};
+        countText:'＋ '+groups[0].length+'個　− '+groups[1].length+'個'+(golden?(window.rankStudy?'　昇格 ':'　◆ 黄金 ')+goldCount+'個':'')};
     });
     const difference=Math.round((crops[0].score-crops[1].score)*10)/10;
     const directions=growth?['生育が早まる','生育が遅れる']:yieldCount?['収量が増える','収量が減る']:

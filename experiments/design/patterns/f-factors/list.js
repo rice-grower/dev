@@ -1,6 +1,6 @@
 // 因子一覧。選択中の項目と一覧の読み位置を別々に覚えておく。
 const factorList=(()=>{
-  const gold=factorExamples.golden;
+  const gold=factorExamples.golden, study=window.rankStudy;
   if(gold){
     document.body.classList.add('gold');
     document.querySelector('#dense').nextSibling.textContent=' 今年を120個の例に替える';
@@ -10,6 +10,13 @@ const factorList=(()=>{
     link.href='switch.html#list';
     link.textContent='通常のみの例';
     document.title='通常・黄金品種因子 ｜ 将来版の試作';
+    document.querySelector('#sample-note').textContent=
+      '← → で因子を切り替え、Esc で一覧へ　／　黄金は仮値1.5。白銀・白輝・稲華の効果差は未反映です。';
+  }
+  if(study){
+    document.title='白銀・白輝・稲華 ｜ 因子一覧';
+    document.querySelector('[data-page=launch]').textContent='三段階　A・C';
+    document.querySelector('#sample-note').textContent='見た目の比較用。昇格分は仮値1.5で共通。稲の格と因子の格は別々に表示します。';
   }
   const goldTotal=(traits,i)=>traits.reduce((n,t)=>n+t.crops[i].goldCount,0);
   const labels=['二作比較','今年の米','去年の米'];
@@ -27,12 +34,12 @@ const factorList=(()=>{
   function kernels(group,sign){
     const count=group.length;
     const goldCount=group.filter(row=>row[3]).length;
-    return `<span class="kernels k${sign}" aria-label="${sign?'マイナス':'プラス'}${count}個${gold?'、うち黄金'+goldCount+'個':''}">
-      ${count?group.map(row=>row[3]?'<i class="gem"></i>':'<i></i>').join(''):'<span>―</span>'}
+    return `<span class="kernels k${sign}" aria-label="${sign?'マイナス':'プラス'}${count}個${study?group.map(row=>'、'+study.names[row[3]||0]).join(''):gold?'、うち黄金'+goldCount+'個':''}">
+      ${count?group.map(row=>study&&row[3]?study.mark(row[3]):row[3]?'<i class="gem"></i>':'<i></i>').join(''):'<span>―</span>'}
     </span>`;
   }
   function matrix(traits){
-    const columns=i=>`<div class="harvest-head"><strong>${i?'○':'●'}　${labels[i+1]}<small>${gold?`${total(traits,i)}個<em>◆${goldTotal(traits,i)}</em>`:total(traits,i)+' 個'}</small></strong>
+    const columns=i=>`<div class="harvest-head"><strong>${i?'○':'●'}　${labels[i+1]}<small>${gold?`${total(traits,i)}個<em>${study?"昇格 ":"◆"}${goldTotal(traits,i)}</em>`:total(traits,i)+' 個'}</small></strong>
       <div class="crop-grid"><span>収穫値</span><span>＋</span><span>−</span></div></div>`;
     return `<div class="matrix">
       <div class="matrix-head"><b>項目</b>${columns(0)}${columns(1)}</div>
@@ -48,7 +55,7 @@ const factorList=(()=>{
         </button>`;
       }).join('')}
     </div>
-    <div class="list-note row">${gold?'<span class="kernels" style="width:16px"><i></i></span>通常品種因子　<em>◆ 黄金品種因子</em>　― 保有なし':'<span class="kernels"><i></i></span>籾一粒で因子1個　　― 保有なし'}<span class="push">行を選んで内訳へ</span>${icon('right',16)}</div>`;
+    <div class="list-note row">${study?study.legend+"　― 保有なし":gold?'<span class="kernels" style="width:16px"><i></i></span>通常品種因子　<em>◆ 黄金品種因子</em>　― 保有なし':'<span class="kernels"><i></i></span>籾一粒で因子1個　　― 保有なし'}<span class="push">行を選んで内訳へ</span>${icon('right',16)}</div>`;
   }
 
   function gauge(n){
@@ -82,7 +89,7 @@ const factorList=(()=>{
           const [,expression,transfer]=row;
           const {id,label}=copy(group,group.indexOf(row),sign,t.index);
           return `<button class="record ${stacked?'nested':''}" data-entry="${id}" data-inspect="${t.index}" aria-current="${position().row===id}">
-            <b>${title}</b><span class="origin">${gold?(row[3]?'<em aria-label="黄金">◆</em>':'<i aria-label="通常">◇</i>'):''}${label}</span>
+            <b>${title}</b><span class="origin">${study?study.mark(row[3]):gold?(row[3]?'<em aria-label="黄金">◆</em>':'<i aria-label="通常">◇</i>'):''}${label}</span>
             ${gauge(expression)}${gauge(transfer)}${chevron}</button>`;
         }).join('');
       }).join('');
@@ -98,7 +105,7 @@ const factorList=(()=>{
     const folded=stacks.some(key=>state.folded.has(key));
     return `<div class="record-filter">
       ${sections.map((category,i)=>`<button data-filter="${i}" aria-pressed="${state.filter===i}">${category}</button>`).join('')}
-      <strong class="push">${count} 個${gold?`　<em>◆ ${goldTotal(rows,scope-1)}</em>`:''}</strong>
+      <strong class="push">${count} 個${gold?`　<em>${study?"昇格":"◆"} ${goldTotal(rows,scope-1)}</em>`:''}</strong>
     </div>
     <div class="record-sheet">
       <div class="record columns"><span>因子</span><span>由来品種</span><span>発現度</span><span>伝達率</span></div>
@@ -106,7 +113,7 @@ const factorList=(()=>{
         ${entries}
       </div>
     </div>
-    <div class="list-note row">${gold?'<span>◇ 通常品種因子</span>　<em>◆ 黄金品種因子</em>':icon('info',16)+'伝達率は種籾を採るときに残る確率です。'}
+    <div class="list-note row">${study?study.legend:gold?'<span>◇ 通常品種因子</span>　<em>◆ 黄金品種因子</em>':icon('info',16)+'伝達率は種籾を採るときに残る確率です。'}
       ${stacks.length?`<button class="push" data-fold-all>${folded?'すべて展開':'重なりを畳む'}</button>`:
         `<span class="push">行を選んで内訳へ</span>${icon('right',16)}`}
     </div>`;
@@ -121,7 +128,7 @@ const factorList=(()=>{
       </div>
       ${scope?ledger(traits):matrix(traits)}
     </main>`;
-    return {main,breakdown:gold?`通常 ${total(traits,0)-goldTotal(traits,0)}　黄金 ${goldTotal(traits,0)}`:'',label:labels[scope],menu:panelPicker.markup(labels,scope,menuSymbols),
+    return {main,breakdown:gold?`通常 ${total(traits,0)-goldTotal(traits,0)}　${study?"昇格":"黄金"} ${goldTotal(traits,0)}`:'',label:labels[scope],menu:panelPicker.markup(labels,scope,menuSymbols),
       help:`<span class="row list-guide">${icon('book')}収穫時の記録　／　${scope?labels[scope]:'今年と去年'}</span>`};
   }
 

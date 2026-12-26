@@ -20,13 +20,29 @@
  document.body.classList.toggle('printing',printing);
  const query=new URLSearchParams(location.search);
  const gold=badges&&query.has('gold');
- if(gold) paths[1][0][2]=10;
- let copy=gold&&query.get('copy')==='2'?1:0,step=0;
- const promoted=()=>gold&&copy===0;
- const rank=i=>promoted()&&i<2?'◆ 黄金':'◇ 通常';
- const stage=i=>promoted()&&i===2?'収穫時は通常、種籾採取で黄金に昇格':rank(i)+'品種因子';
+ if(gold){
+   paths[1][0][2]=10;
+   document.querySelector('#sample-note').textContent=
+     '将来の仮例。◆は黄金品種因子の印です。白銀・白輝・稲華は認定元の親品種の格です。';
+ }
+ const study=gold&&window.rankStudy;
+ if(study){
+   // 大地＋、月白−はそれぞれ山霞①、②と同じ親を通る別の因子。
+   const extra=(branch,values)=>paths[branch].map(([g,n,,, ...rest],i)=>[g,n,...values[i],...rest]);
+   paths.push(extra(0,[[44,36],[40,40],[36,48],[32,50]]),extra(1,[[94,84],[91,78],[88,80],[80,76]]));
+   document.querySelector('#sample-note').textContent='種籾採取で昇格した因子の仮例。稲の格は今年の一作を示します。';
+   document.querySelector('.tools a').href=study.list();
+ }
+ let copy=gold&&paths[query.get('copy')-1]?query.get('copy')-1:0,step=0;
+ const selectedTrack=()=>study.tracks[copy];
+ const branchIndex=()=>study?selectedTrack().branch:copy;
+ const origin=()=>study?selectedTrack().origin:'山霞';
+ const promoted=()=>gold&&(study?selectedTrack().grade>0:copy===0);
+ const promotion=()=>study?study.names[selectedTrack().grade]:'黄金';
+ const rank=i=>promoted()&&i<2?(study?promotion():'◆ 黄金'):'◇ 通常';
+ const stage=i=>promoted()&&i===2?'収穫時は通常、種籾採取で'+promotion()+'に昇格':rank(i)+'品種因子';
  const wireClass=i=>promoted()&&i<=2?'wire golden':'wire';
- const name=()=>'甘み＋'+'①②'[copy];
+ const name=()=>study?selectedTrack().name:'甘み＋'+'①②'[copy];
  const chain=()=>paths[copy];
  const generation=g=>'第'+g+'世代';
  const opposite=role=>role==='基幹親'?'提供親':'基幹親';
@@ -42,7 +58,7 @@
    const gilded=promoted()&&i<2;
    return `<g transform="translate(${x} ${y})">
      ${dot(0,0,active?18:14,active?'#fff':'#292929','#f4f4f4')}
-     ${gilded?dot(0,0,active?16:12,'#362e1c','#ffda84')+line('M0 -10L8 0L0 10L-8 0Z','facet'):`<path d="M-6 7Q-10 -2 7 -9Q11 6 -6 7Z" fill="${active?'#222':'#fafafa'}"/>
+     ${gilded&&study?dot(0,0,active?16:12,'#232323',study.inks[selectedTrack().grade])+study.symbol(selectedTrack().grade):gilded?dot(0,0,active?16:12,'#362e1c','#ffda84')+line('M0 -10L8 0L0 10L-8 0Z','facet'):`<path d="M-6 7Q-10 -2 7 -9Q11 6 -6 7Z" fill="${active?'#222':'#fafafa'}"/>
      <path d="M-7 9L3 -4" stroke="${active?'white':'#222'}" fill="none"/>`}
    </g>`;
  }
@@ -63,7 +79,7 @@
  }
  // 白露のもう一方の親は朝霧。甘み＋①の継承線にこの枝を混ぜない。
  function otherBranch(p){
-   if(!badges||copy!==0) return '';
+   if(!badges||branchIndex()!==0) return '';
    const routes={
      1:'M544 172H548Q556 172 556 180V412Q556 422 546 422H154Q144 422 144 412',
      3:'M548 188Q556 188 556 196V412Q556 422 546 422H212Q202 422 202 412'
@@ -89,7 +105,7 @@
      line('M0 48H564')+spine(52)+
      rows.map(([g,n,e,t,role],i)=>{
        const y=96+i*92;
-       const caption=promoted()&&i===2?'採取で黄金へ':i===0?'今回の収穫':i===3?'突然変異で発生':role+'として伝達';
+       const caption=promoted()&&i===2?'採取で'+promotion()+'へ':i===0?'今回の収穫':i===3?'突然変異で発生':role+'として伝達';
        return target(i,backdrop(i,80,y-40,468,80)+grain(52,y,i)+
          txt(96,y-(badges?26:16),generation(g),'quiet')+txt(172,y-(badges?26:16),caption,'quiet')+
          txt(96,y+(badges?-4:12),n,'title')+(e===0?tag(204,y+(badges?-4:12),'未発現'): '')+
@@ -148,8 +164,10 @@
      graph+=line(rows.map((r,i)=>(i?'L':'M')+px(i)+' '+py(r[k])).join(' '),k===2?'wire':'kin');
      rows.forEach((r,i)=>{
        const x=px(i),y=py(r[k]);
+       const near=study&&Math.abs(r[2]-r[3])<24;
+       const below=near?(k===2?r[2]<=r[3]:r[3]<r[2]):k===3&&r[k]>80;
        graph+=(k===2?dot(x,y,5,'#fff'):box(x-4,y-4,8,8,'#282828','#eee'))+
-         txt(x,y+(k===3&&r[k]>80?18:-18),r[k]+'%','num chart-label','middle');
+         txt(x,y+(below?18:-18),r[k]+'%','num chart-label','middle');
      });
    }
    if(badges) return graph+box(0,192,564,40,'#383838')+
@@ -158,7 +176,8 @@
        const y=256+i*48;
        return target(i,box(px(i)-3,40,6,8,'transparent','none',0,'link-mark')+
          line(`M12 ${y-24}H552`)+backdrop(i,8,y-22,548,44)+
-         (promoted()&&i<=2?txt(84,y,i===2?'↑':'◆','gilded','middle'):'')+
+         (study&&promoted()&&i<2?`<g transform="translate(84 ${y}) scale(.72)">${study.symbol(selectedTrack().grade)}</g>`:
+          promoted()&&i<=2?txt(84,y,i===2?'↑':'◆','gilded','middle'):'')+
          txt(20,y,generation(g),'meta')+txt(100,y,n,'name')+txt(264,y,e+'%','num','end')+
          txt(332,y,t+'%','num','end'));
      }).join('');
@@ -185,9 +204,9 @@
       const kin=i?box(376,y-32,172,64,'#292929','#626262',4,'relative')+
         txt(388,y-12,generation(og)+'　'+opposite(role),'quiet')+
         txt(388,y+12,on,'meta kin-name'):promoted()?
-        box(376,y-32,172,64,'#342e21','#ac8b46',4)+
-        txt(462,y-12,'第8世代・種籾採取時','quiet','middle')+
-        txt(462,y+12,'通常 → ◆ 黄金','gilded','middle'):txt(462,y,'―','quiet','middle');
+        box(376,y-32,172,64,study?'#303030':'#342e21',study?study.inks[selectedTrack().grade]:'#ac8b46',4)+
+        txt(462,y-12,generation(chain()[2][0])+'・種籾採取時','quiet','middle')+
+        txt(462,y+12,'通常 → '+(study?'':'◆ ')+promotion(),'gilded','middle'):txt(462,y,'―','quiet','middle');
       if(badges) return `<g data-partner="${i}">${kin}</g>`+
          target(i,grain(40,y,i)+backdrop(i,64,y-40,276,80,true)+
            txt(76,y-16,generation(g),'quiet')+txt(152,y-16,n,'name')+
@@ -212,11 +231,11 @@
 
  function board(){
    if(badges) return `<div class="lineage-board">${patterns.map(([key,title],i)=>
-     `<div><button class="factorCaption badge-caption" data-open="${key}"><b>${key}</b>${title}<small>${name()}　／　山霞由来</small>${icon('right')}</button>
+     `<div><button class="factorCaption badge-caption" data-open="${key}"><b>${key}</b>${title}<small>${name()}　／　${origin()}由来</small>${icon('right')}</button>
        ${diagram(i)}</div>`).join('')}</div>`;
    return `<div class="lineage-board">${patterns.map(([key,title],i)=>
      `<button class="tile" data-open="${key}">
-       <span class="factorCaption"><b>${key}</b>${title}<small>${name()}　／　山霞由来</small>${icon('right')}</span>
+       <span class="factorCaption"><b>${key}</b>${title}<small>${name()}　／　${origin()}由来</small>${icon('right')}</span>
        ${diagram(i)}
      </button>`).join('')}</div>`;
  }
@@ -237,7 +256,7 @@
    const status=['今回の収穫', '子の「'+chain()[0][1]+'」に渡した', '子の「'+chain()[1][1]+'」に渡した','突然変異でこの因子が発生'][step];
    return `<main>
      <div class="instrument mono">${icon('branch',16)} 継承元　/　LINEAGE　/　${patterns[p][0]}　${patterns[p][1]} <i></i>${badges?switches(p):''}</div>
-     <div class="row lineage-title"><h1>一縷の血脈</h1><strong class="push">${name()}</strong>${gold?`<span class="${promoted()?'rank-gold':''}">${rank(0)}品種因子</span>`:''}<span>山霞由来</span></div>
+     <div class="row lineage-title"><h1>一縷の血脈</h1><strong class="push">${name()}</strong>${gold?`<span class="${promoted()?'rank-gold':''}">${study&&promoted()?study.mark(selectedTrack().grade):""}${rank(0)}品種因子</span>`:''}<span>${origin()}由来</span></div>
      ${diagram(p)}
      <div class="row lineage-nav">
        <button data-move="-1" ${step===0?'disabled':''}>${icon('left',16)}子へ戻る</button>
@@ -253,13 +272,15 @@
    const symbols=[icons.grain,icons.branch,icons.book,icons.compare];
    return `<div class="lineage-menu push"><button class="primary" data-factors aria-expanded="false" aria-controls="copies">因子を選ぶ
      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 13l6-6 6 6" stroke="currentColor" stroke-width="2"/></svg></button>
-     <section id="copies" hidden><p>山霞由来　／　今年の甘み＋　2個</p>
-     ${paths.map((r,i)=>`<button data-copy="${i}" aria-pressed="${i===copy}">${gold?(i?'◇ ':'◆ '):''}甘み＋${'①②'[i]}　${r[1][1]}から
+     <section id="copies" hidden><p>${study?'今年の甘み　／　継承元の例　4個':'山霞由来　／　今年の甘み＋　2個'}</p>
+     ${paths.map((r,i)=>`<button data-copy="${i}" aria-pressed="${i===copy}">${study?
+       study.mark(study.tracks[i].grade)+study.tracks[i].origin+'　'+study.tracks[i].name:
+       (gold?(i?'◇ ':'◆ '):'')+'甘み＋'+'①②'[i]+'　'+r[1][1]+'から'}
       <small>${r[0][2]}% ／ ${r[0][3]}%</small>${i===copy?icon('check',16):''}</button>`).join('')}
      </section></div>${panelPicker.markup(patterns.map(r=>r[1]),p,symbols)}`;
  }
  function full(p){
-   const motif=figure(0,0).replace('</svg>',`</svg><div class="bookmark">${icon('grain',24)}
+   const motif=(window.rankStudy?rankStudy.plant():figure(0,0)).replace('</svg>',`</svg><div class="bookmark">${icon('grain',24)}
      <div>今回の収穫<strong>稲光こまち　／　第12世代</strong><p>ひと口目は、ほのかな甘み。<br>あとから、香りが追いかけてきます。</p></div></div>
      ${badges?specialCrests.markup():''}`);
    return `<article class="window indexed metered vF">
@@ -272,11 +293,11 @@
          <div class="waypoint row" aria-current="page">${icon('grain')}<div>収穫結果<small>保有因子　／　継承元</small></div></div>
          <div class="waypoint row">${icon('fold')}<div>採取確認<small>未採取</small></div></div>
        </div>
-       <div class="memory">${icon('fold')}<div>出発点<strong>稲光こまち　収穫時</strong></div></div>
-       <div class="memory">${icon('branch')}<div>選んだ因子<strong>${name()}　山霞由来</strong></div></div>
+       ${study?study.rail(copy):`<div class="memory">${icon('fold')}<div>出発点<strong>稲光こまち　収穫時</strong></div></div>
+       <div class="memory">${icon('branch')}<div>選んだ因子<strong>${name()}　山霞由来</strong></div></div>`}
      </aside>
      <footer class="row"><button data-open="">${icon('compare')}四案を並べる</button>
-       ${gold?'<a class="to-holdings" href="../f-factors/switch.html?gold#held">保有因子へ</a>':''}
+       ${study?`<a class="to-holdings" href="${study.list()}">因子一覧へ</a>`:gold?'<a class="to-holdings"  href="../f-factors/switch.html?gold#held">保有因子へ</a>':''}
        <button data-first ${step===0?'disabled':''}>${icon('fold')}出発点に戻る</button>${menus(p)}</footer>
    </article>`;
  }
@@ -291,7 +312,8 @@
    nav.innerHTML=[['','四案を並べる'],...patterns].map(([k,title],i)=>
      `<button data-open="${k}" aria-pressed="${i===p+1}">${k?k+'　':''}${title}</button>`).join('');
    sheet.innerHTML=p===-1?board():full(p);
-   if(badges) theoryBadges.reset(copy);
+   if(study) document.body.style.setProperty('--selected',study.inks[selectedTrack().grade]);
+   if(badges) theoryBadges.reset(branchIndex());
    fit();
    if(focus) document.querySelector(focus)?.focus({preventScroll:true});
  }
@@ -342,7 +364,7 @@
    const dir={ArrowUp:-1,ArrowDown:1}[e.key];
    if(document.querySelector('#copies:not([hidden])')){
      if(e.key==='Escape'){e.preventDefault();menu(false,true);}
-     if(dir){e.preventDefault();document.querySelectorAll('[data-copy]')[1-Number(e.target.dataset.copy??copy)].focus();}
+     if(dir){e.preventDefault();document.querySelectorAll('[data-copy]')[(Number(e.target.dataset.copy??copy)+dir+paths.length)%paths.length].focus();}
      return;
    }
    if(e.target.matches('[data-factors]')&&e.key==='ArrowUp'){e.preventDefault();menu(true,true);return;}

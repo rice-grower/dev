@@ -169,7 +169,7 @@
       picker?'伝達率は、種籾を採るときにその因子が残る確率です。':'保有している因子が、すべて種籾に残るとは限りません。',
       trait.note][mode];
     const parts=trait.crops.map(c=>c.goldAmounts.map(v=>v.toFixed(2)).join(' / '));
-    const breakdown=gold&&mode===2?`<em>◆ 黄金分（＋ / −）</em>今年　${parts[0]}　　去年　${parts[1]}`:factorCaption;
+    const breakdown=gold&&mode===2?`<em>${window.rankStudy?"昇格":"◆ 黄金"}分（＋ / −）</em>今年　${parts[0]}　　去年　${parts[1]}`:factorCaption;
     const clue=trait.index===0?'同じ甘さの米でも、同じように甘くなるとは限らない。':
       '今年の一膳に現れたものと、種籾に残りやすいものを比べてみよう。';
     return `<main>
@@ -189,7 +189,7 @@
     const observation=named?'ひと口目は、ほのかな甘み。<br>あとから、香りが追いかけてきます。':picker&&document.querySelector('#dense').checked?
       'ひと口目は控えめな甘み。<br>去年の一膳と比べてみたくなります。':
       'ひと口目の甘みも、後に残る香りも、<br>去年の一膳を思い出します。';
-    const motif = figure(0,0).replace('</svg>',`</svg><div class="bookmark">${icon('grain',24)}
+    const motif = (window.rankStudy?rankStudy.plant():figure(0,0)).replace('</svg>',`</svg><div class="bookmark">${icon('grain',24)}
       <div>今回の収穫<strong>${named?'稲光こまち　／　第12世代':'今年の米　／　収穫時'}</strong><p>${observation}</p></div></div>`);
     return `<article class="window indexed metered vF">
       <header class="row"><div class="lights"><i></i><i></i><i></i></div>${icon('book')}農業手帳<span class="rule"></span><strong>収穫結果</strong>
@@ -202,8 +202,8 @@
           <div class="waypoint row" aria-current="page">${icon('grain')}<div>収穫結果<small class="${trait.name.length>=5?'long-trait':''}">${list?'因子一覧　'+list.label:trait.name+'　'+views[view]}</small></div></div>
           <div class="waypoint row">${icon('fold')}<div>採取確認<small>未採取</small></div></div>
         </div>
-        <div class="memory">${icon('compare')}<div>比較相手<strong>去年の米　収穫時</strong></div></div>
-        <div class="memory">${icon('branch')}<div>${gold&&list?'今年の内訳':'比較項目'}<strong class="trait-memory">${list?.breakdown||(list?'公開因子　全12種類':trait.category+' ／ '+trait.name)}</strong></div></div>
+        ${window.rankStudy&&named?rankStudy.rail():`<div class="memory">${icon('compare')}<div>比較相手<strong>去年の米　収穫時</strong></div></div>
+        <div class="memory">${icon('branch')}<div>${gold&&list?'今年の内訳':'比較項目'}<strong class="trait-memory">${list?.breakdown||(list?'公開因子　全12種類':trait.category+' ／ '+trait.name)}</strong></div></div>`}
       </aside>
       <footer class="row">
         ${list?list.help:`<button data-hint aria-pressed="${hint}">${icon('light')}${hint?'ヒントを閉じる':'余白の叡智'}</button>

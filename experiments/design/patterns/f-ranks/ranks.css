@@ -1,0 +1,31 @@
+#specimens{width:100%;margin:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:16px;background:#eaeae7}
+#specimens section{width:368px;background:white;max-width:100%}
+#specimens header,#specimens footer{display:flex;align-items:center;padding:0 24px;gap:16px;height:72px;font-size:14px}
+#specimens header{border-bottom:1px solid #ddd}
+#specimens b{font:600 28px var(--serif);letter-spacing:4px;margin-right:auto}
+#specimens small{font:14px var(--mono);color:#666}
+#specimens .motif{position:relative;inset:auto;width:100%;height:auto}
+#specimens .plate{display:block;height:auto}
+#specimens footer{position:static;background:#292929;color:white;justify-content:space-around;height:48px}
+#specimens a,.rank-samples a{color:inherit;text-underline-offset:4px}
+.rank-samples{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;font-size:14px}
+.rank-samples [data-level]{background:white;border-radius:4px;padding:4px 16px;text-decoration:none}
+.rank-samples [aria-pressed=true],.rank-samples [data-level]:hover{background:#282828;color:white}
+.printing .rank-samples{display:none}
+.ranked .rank-icon{display:inline-block;width:16px;height:16px;flex:none;vertical-align:middle}
+.ranked .kernels .rank-icon{width:13px}
+.ranked .indexed .rail-links{margin-bottom:32px}
+.ranked .rank-links{border-top:1px solid #bbb;padding:16px 4px 0}
+.rank-links h3{font-size:14px;margin:0 0 12px 4px}
+.rank-links a{display:flex;align-items:center;gap:12px;padding:8px 4px;color:#222;text-decoration:none;font-size:14px;border-radius:4px}
+.rank-links a>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#262626}
+.rank-links a>svg{margin-left:auto}
+.rank-links a:hover,.rank-links a[aria-current=true]{background:#dfdfdf}
+.ranked .trace .wire.golden{stroke:var(--selected)}
+.ranked .trace .gilded{fill:var(--selected)}
+.ranked .lineage-title .rank-gold{color:var(--selected)}
+.ranked .rank-icon+span{margin-left:4px}
+.ranked #copies button .rank-icon{background:#282828;border-radius:50%;width:20px;height:20px;padding:2px}
+.ranked .origin .rank-icon{align-self:center}
+.ranked .harvest-head strong small em{margin-left:4px}
+.ranked:has(#dense:checked) .harvest-head strong{margin-inline:4px}

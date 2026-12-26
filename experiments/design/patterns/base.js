@@ -29,15 +29,15 @@ function blade(d,veins){
  return `<path d="${d}" fill="#fafafa" stroke="#333" stroke-width="1.6"/>
    <path d="${veins}" stroke="#777" stroke-width=".88" fill="none"/>`;
 }
-function panicle(){
+function panicle(study=null){
  const blades=[
-  blade('M334 692 Q344 336 426 92 Q390 178 377 242 Q321 425 327 692Z',
+  study?.leaf || blade('M334 692 Q344 336 426 92 Q390 178 377 242 Q321 425 327 692Z',
     'M332 688Q337 331 424 97 M336 464Q355 248 417 121 M332 530Q324 373 401 168'),
   blade('M342 682 Q320 454 227 417 Q152 382 66 481 Q168 364 276 485 Q333 548 342 682Z',
     'M342 676Q278 281 68 480 M124 432Q261 379 320 565 M113 443Q231 386 307 535 M146 429Q245 399 303 526'),
   blade('M326 690 C350 500 371 345 469 297 Q371 314 345 481 Q326 571 326 690Z',
     'M327 684Q350 337 465 298 M355 450Q383 323 457 302 M349 499Q396 341 444 313'),
-  blade('M328 688 C333 583 279 536 229 493 Q303 520 320 573 Q338 623 328 688Z',
+  study?.front || blade('M328 688 C333 583 279 536 229 493 Q303 520 320 573 Q338 623 328 688Z',
     'M328 688Q340 570 233 496 M328 639Q330 552 253 510')
  ].join('');
  // A drooping rachis, secondary branches and individually angled hulls.
@@ -59,7 +59,7 @@ function panicle(){
    const angle=Math.atan2(-(u*(a-x)+t*(c-a)),u*(b-y)+t*(d-b));
    const r=angle*.70+(i===count-1?0:s*(.35+.12*Math.sin(i*j)));
    const xx=px-16*Math.sin(r), yy=py+16*Math.cos(r);
-   shapes+=`<use href="#hull" transform="translate(${xx} ${yy}) rotate(${r*180/Math.PI}) scale(${.94+.12*Math.cos(i+j)})"/>`;
+   shapes+=`<use href="#${study?study.nextHull():'hull'}" transform="translate(${xx} ${yy}) rotate(${r*180/Math.PI}) scale(${.94+.12*Math.cos(i+j)})"/>`;
    return `M${px} ${py} Q${px} ${py+6} ${xx} ${yy}`;
   });
   return `<path d="M${x} ${y} Q${a} ${b} ${c} ${d} ${stems}" fill="none" stroke="#555" stroke-width="1.32"/>${shapes}`;
@@ -85,7 +85,7 @@ function mark(saved){
  <path d="${saved?'M-36 31C-66 -6 10 -73 42 -33 C75 8 -7 68 -37 30Q-46 20 -41 6':'M-32 36C-80 1 14 -80 45 -30Q61 1 20 34'}" stroke="${saved?'#222':'#888'}" stroke-width="${saved?3.4:1.6}" fill="none" stroke-linecap="round"/>
  </g>`;
 }
-function figure(page,saved){
+function figure(page,saved,drawing=earDrawing){
  const parent=page===1;
  const label=parent?'導入種籾':page===2?'採取する一粒':saved?'採取済み':'収穫した稲穂';
  const art=parent?`<circle cx="224" cy="308" r="156" fill="#fff" stroke="#bbb"/>
@@ -95,7 +95,7 @@ function figure(page,saved){
  <path d="M179 400L113 466H40" stroke="#555" fill="none"/><circle cx="179" cy="400" r="4" fill="#333"/>
  <text x="40" y="490" font-size="15">山霞の種籾</text>
  <text x="224" y="564" font-size="18" text-anchor="middle" style="font-family:var(--serif)">いつもの食卓に、いつもの一膳。</text>`
- :earDrawing+(page===2||saved?mark(saved):'');
+ :drawing+(page===2||saved?mark(saved):'');
  return `<div class="motif">
  <svg class="plate" viewBox="0 0 464 668" role="img" aria-label="${label}の線画">
  <rect x="24" y="36" width="408" height="588" fill="url(#dots)"/>

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="explore.css">
 <link rel="stylesheet" href="list.css">
 <link rel="stylesheet" href="gold.css">
+<link rel="stylesheet" href="../f-ranks/ranks.css">
 <body>
 <nav aria-label="試作の表示">
   <button data-page="list">因子一覧</button>
@@ -26,10 +27,11 @@
 <div class="tools">
   <label><input type="checkbox" id="dense"> 今年を72個の例に替える</label>
   <label><input type="checkbox" id="tabs" checked> 全景に上部タブを表示</label>
-  <span>内訳では ← → で因子を切り替え、Esc で一覧へ　／　数値は仮例です。</span>
+  <span id="sample-note">内訳では ← → で因子を切り替え、Esc で一覧へ　／　数値は仮例です。</span>
   <label><input type="checkbox" id="test"> 去年の甘みを「保有・未発現」に替えて試す</label>
 </div>
 <script src="../base.js"></script>
+<script src="../f-ranks/ranks.js"></script>
 <script src="traits.js"></script>
 <script src="explore.js"></script>
 <script src="../panel-picker.js"></script>

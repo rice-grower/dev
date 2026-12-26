@@ -36,6 +36,7 @@ window.factorPicker = (() => {
 
   function legend(key,mode,trait){
     if(mode===0) return `<div class="legend row">● 今年の米　 ○ 去年の米　<span class="push mono">${trait.scale.join('–')}${trait.unit}</span></div>`;
+    if(mode===1&&window.rankStudy) return `<div class="legend row">${rankStudy.legend}<span class="push">発現度・伝達率　0–100%</span></div>`;
     if(mode===1&&factorExamples.golden) return '<div class="legend row"><span>◇ 通常品種因子</span><em>◆ 黄金品種因子</em><span class="push">発現度・伝達率　0–100%</span></div>';
     if(mode===1) return '<div class="legend row">由来品種ごとの因子<span class="push">発現度・伝達率　<span class="mono">0–100%</span></span></div>';
     const keys=page==='all'?Object.keys(charts):launch;
@@ -62,9 +63,12 @@ window.factorPicker = (() => {
       ${name} ${sign}<span class="push">${data.length} 個</span></button>
       ${open?data.map(([,expression,transmission,gold],i)=>{
         const copy=factorList.copy(data,i,direction,trait.index);
-        const mark=factorExamples.golden?(gold?'<em aria-label="黄金">◆</em>':'<span aria-label="通常">◇</span>'):'';
-        const trace=factorExamples.golden&&!trait.index&&!year&&!direction&&i<2&&!document.querySelector('#dense').checked;
-        const origin=trace?`<a href="../f-lineage/index.html?badges&gold&copy=${i+1}#D" aria-label="${copy.label}の継承元へ" title="${copy.label}の継承元へ">${copy.label} ↗</a>`:copy.label;
+        const mark=window.rankStudy?rankStudy.mark(gold):factorExamples.golden?(gold?'<em aria-label="黄金">◆</em>':'<span aria-label="通常">◇</span>'):'';
+        const sample=factorExamples.golden&&!trait.index&&!year&&!document.querySelector('#dense').checked;
+        const track=direction?(i===0?3:null):({0:0,1:1,4:2})[i];
+        const trace=window.rankStudy&&track!=null?rankStudy.trace(track):
+          !direction&&i<2?`../f-lineage/index.html?badges&gold&copy=${i+1}#D`:null;
+        const origin=sample&&trace?`<a href="${trace}" aria-label="${copy.label}の継承元へ" title="${copy.label}の継承元へ">${copy.label} ↗</a>`:copy.label;
         return `<div class="factor-line" aria-current="${factorList.selected(year+1,copy.id)}">
           <span>${mark}${origin}</span>${gauge(expression)}${gauge(transmission)}
         </div>`;

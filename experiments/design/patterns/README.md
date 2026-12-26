@@ -8,6 +8,10 @@
 
 ［E 三画面］で収穫結果、親の記録、採取確認を横に並べる。画面を選ぶか数字キー 1〜3 で操作を始め、Esc で三画面に戻る。原寸画像は `index.html?print=E3` を第1稿と同じ 3840 × 1200 で出力した。
 
+## 第9回　白銀・白輝・稲華と因子の印
+
+[三株の比較](f-ranks/index.html) · [因子一覧](f-factors/switch.html?gold&ranks=3#list) · [継承元](f-lineage/index.html?badges&gold&ranks=3#D) · [試作の記録](../runs/09-mac/README.md)
+
 ## 第8回　通常品種因子と黄金品種因子
 
 [因子一覧から操作](f-factors/switch.html?gold#list) · [四面の比較](f-factors/images/gold-panels.png) · [昇格した一粒](f-lineage/images/gold-promotion.png) · [理論と手法](../runs/08-mac/README.md)
@@ -36,7 +40,7 @@
 
 ## 第3回　E の計測パネルを四通りで比べる
 
-**初期表示は E-3 レーダー。** [初回版案の二形式](e-panels/switch.html) · [将来の四形式](e-panels/switch.html#all) · [切り替えボタン付きの比較画像](e-panels/images/switch-pair.png)
+**初期表示は E-3 レーダー。** [初回版の二形式](e-panels/switch.html) · [将来の四形式](e-panels/switch.html#all) · [切り替えボタン付きの比較画像](e-panels/images/switch-pair.png)
 
 [![E-1 横軸、E-2 差の棒、E-3 レーダー、E-4 選択値の拡大](e-panels/images/panels.png)](e-panels/images/panels.png)
 
