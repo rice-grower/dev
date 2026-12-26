@@ -139,7 +139,9 @@ Android でどこまで Swift のコードを再利用できるかは未検証�
 
 ## 次に環境を整えるとき
 
-1. Xcode の選択先とライセンスの状態、利用できる SDK、Swift と XcodeGen のバージョンを確認する。選定時の Mac には Xcode 26.3 があり、選択先は Command Line Tools。Xcode のライセンス未同意で SDK 一覧の確認まで進めなかった。
+2026-12-26　[試作の準備](TODO.md#準備)で再確認。macOS 15.8.3 で `xcode-select -p` は `/Applications/Xcode.app/Contents/Developer`。Xcode 26.3、Swift 6.2.4、XcodeGen 2.49.1。`xcodebuild -showsdks` で macOS・iOS・iOS Simulator の各 SDK 26.2 を確認した。シミュレータでの起動と実機ビルドはこれから。
+
+1. 環境が変わったら Xcode の選択先、利用できる SDK、Swift と XcodeGen のバージョンを確認する。選定時は Command Line Tools が選ばれ、Xcode のライセンス未同意で SDK 一覧の確認まで進めなかった。
 2. ゲームロジックの小さな Swift パッケージを作り、`swift test` で画面から独立して検証できることを確かめる。
 3. XcodeGen の `project.yml` に各端末の最低対応バージョンを設定し、プロジェクトを生成する。生成後の設定を確認し、同じパッケージを使って Mac の実機と iPhone・iPad のシミュレータで起動を確かめる。
 4. 再現できた環境、コマンド、結果、つまずいた点と解決方法をここに追記する。ほかのアプリにも使える知見は Agenters への共有候補として区別する。

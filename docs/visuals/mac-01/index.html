@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稲星霜 ｜ 山霞の初収穫・Mac ワイヤーフレーム 01</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202020;--line:#c3c3c3;--sub:#575757;--mono:"SF Mono",Menlo,monospace;--serif:"Hiragino Mincho ProN","Yu Mincho",serif}
+body{margin:0;color:var(--ink);background:#e7e7e7;font:16px/1.5 -apple-system,"Hiragino Sans",sans-serif}
+h1,h2,p,figure{margin:0}
+button{font:inherit;color:inherit;background:none;padding:0;border:none;cursor:pointer}
+button:disabled{color:#777;cursor:default}
+button:focus-visible{outline:3px double black;outline-offset:3px}
+button:not(:disabled):hover{background:#eee}
+button:active:not(:disabled){transform:translateY(1px)}
+svg{display:block}
+.row,button{display:flex;align-items:center;gap:8px}
+.push{margin-left:auto}
+.mono{font-family:var(--mono);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.sub{color:var(--sub);font-size:14px}
+nav,.tools{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px}
+nav{padding:16px;min-height:68px}
+nav button,.tools button{font-size:14px;padding:8px 16px;border-radius:6px}
+nav button[aria-pressed=true]{background:#282828;color:white}
+.tools{font-size:13px;margin:12px auto;color:#444}
+.tools button{font-weight:600}
+#stage{margin:auto;position:relative}
+#sheet{position:absolute;top:0;left:0;transform-origin:top left}
+.window{position:relative;width:1200px;height:800px;overflow:hidden;border-radius:16px;background:white;box-shadow:0 0 0 1px #0003,0 12px 32px #0001}
+header{height:48px;padding:0 28px 0 20px;border-bottom:1px solid var(--line);background:#f6f6f6;font-size:14px}
+.lights{display:flex;gap:8px;margin-right:16px}
+.lights i{width:12px;height:12px;border:1px solid #a0a0a0;border-radius:50%;background:#d2d2d2}
+header .rule{height:20px;border-left:1px solid var(--line);margin:0 12px}
+header strong{font-weight:600}
+header .date{font-variant-numeric:tabular-nums}
+main{width:688px;margin:24px 0 0 40px}
+.identity{height:60px;gap:16px}
+h1{font:600 48px/1.2 var(--serif);letter-spacing:.08em}
+.generation{font-size:17px;font-weight:600;letter-spacing:.08em}
+.tag{font-size:14px;border:1px solid #999;padding:4px 12px;border-radius:4px;line-height:20px}
+.outline,.primary{height:44px;padding:0 20px;border-radius:8px;border:1px solid #858585;justify-content:center;gap:12px;font-weight:500}
+.primary{background:var(--ink);color:white;border-color:var(--ink);height:48px;padding:0 24px;font-size:17px}
+.primary:not(:disabled):hover{background:#404040}
+.outline:disabled{border-color:#ccc}
+.stats{display:grid;grid-template-columns:108px 172px 160px 1fr;height:84px;border-block:1px solid #868686;margin:16px 0 20px;align-items:center}
+.stat{padding:0 20px;display:grid;gap:4px;white-space:nowrap}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat:first-child{padding-left:4px}
+.stat:last-child{padding-right:0}
+.stat dt{font-size:13px;color:var(--sub);letter-spacing:.04em}
+.stat dd{margin:0;font-weight:500;font-size:16px;line-height:28px;font-variant-numeric:tabular-nums}
+.stat b{font:600 26px/28px var(--mono)}
+.stars{font-size:18px;letter-spacing:2px}
+.panel{height:436px;position:relative;padding:0 24px}
+.frame{position:absolute;inset:0;pointer-events:none}
+.section{height:64px;border-bottom:1px solid var(--line);gap:24px}
+.section h2{font-size:19px;font-weight:600;letter-spacing:.04em}
+.tabs{gap:16px}
+.tabs button{font-size:16px;height:64px;padding:4px 8px;border-bottom:3px solid transparent;font-weight:500;color:#575757}
+.tabs button.selected{border-color:var(--ink);color:var(--ink);font-weight:700}
+.switch{margin-left:auto;font-size:13px;gap:0;border:1px solid #aaa;border-radius:6px;padding:2px;background:#f4f4f4}
+.switch button{border-radius:4px;padding:4px 12px}
+.switch button.selected{background:#303030;color:white}
+.chart-area{height:308px;display:grid;align-items:center;grid-template-columns:332px auto;gap:16px}
+.plot{position:relative;width:332px}
+.legend{justify-content:center;gap:20px;font-size:14px}
+.legend button{gap:8px;padding:4px;color:#333}
+.legend button:active{transform:none}
+.plot[data-only=base] .crop,.plot[data-only=crop] .base{opacity:0}
+.axis{position:absolute;font-weight:500;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;padding:2px 4px;border-radius:4px}
+.axis:not(:disabled):active{transform:translate(-50%,-50%)}
+.axis.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:0 4px;height:36px;border-bottom:1px solid #ddd;font-weight:400}
+th{font-size:13px;color:var(--sub);border-color:#909090}
+th:first-child,td:first-child{text-align:left}
+td:nth-child(2){font-weight:650}
+td:first-child button{width:100%;height:100%;font-size:14px;justify-content:space-between}
+tr:last-child td{border-bottom:0}
+tr.current{background:#eee}
+.measure{padding:12px 12px 12px 24px;border-left:1px solid #ccc}
+.measure h2{font-weight:600;font-size:22px}
+.measure .number{font:500 48px/1.5 var(--mono);letter-spacing:-.06em}
+.measure .note{font-size:15px;line-height:1.8;margin-top:12px}
+.panel-note{height:64px;gap:12px;border-top:1px solid var(--line);font-size:15px}
+.factors{height:308px;padding:12px 0}
+.factors td,.factors th{height:56px;padding:0 12px}
+.factors th{height:44px}
+.factors td:first-child{font-size:17px;font-weight:600}
+.factors td:nth-child(2){font-weight:400}
+.meter{display:inline-block;vertical-align:middle;width:104px;height:8px;background:#e4e4e4;margin-right:16px;text-align:left}
+.meter i{display:block;height:100%;background:#454545}
+.factors td:last-child .meter i{background:repeating-linear-gradient(-45deg,#444 0 1.5px,transparent 1.5px 4px);border:1px solid #666}
+.details{display:grid;grid-template-columns:1fr 1fr;height:308px;align-content:center;column-gap:40px}
+.details p,.line{display:flex;align-items:center;justify-content:space-between;height:56px;border-bottom:1px solid #ddd}
+.details b{font-weight:600;font-variant-numeric:tabular-nums}
+footer{position:absolute;bottom:0;width:100%;height:84px;padding:0 40px;background:#fafafa;border-top:1px solid #aaa;gap:16px!important}
+footer button:not(.primary,.outline){height:44px;padding:0 8px;font-size:15px}
+.status{font-size:15px;font-weight:500;gap:12px}
+.motif{position:absolute;right:0;top:48px;width:464px;height:668px;overflow:hidden}
+.plate{width:100%;height:100%}
+.fold{position:absolute;right:0;top:0;padding:12px 44px 12px 20px;border-bottom:1px solid #999;border-left:1px solid #999;background:white;border-bottom-left-radius:8px;font-size:15px;font-weight:600}
+.fold:after{position:absolute;content:"";top:0;right:0;border:14px solid #aaa;border-top-color:#eee;border-right-color:#eee}
+.stepper{gap:16px;justify-content:center;height:128px}
+.stepper .outline{width:48px;height:48px;padding:0}
+.stepper .max{width:80px}
+.amount{min-width:140px;text-align:center}
+.amount b{font:500 64px/1.2 var(--mono);letter-spacing:-.06em}
+.slots{gap:8px;margin-bottom:12px}
+.slots i{background:#eee;border:1px solid #bbb;height:8px;flex:1}
+.slots i.on{background:var(--ink);border-color:var(--ink)}
+.warning{margin-top:16px;gap:16px;padding:12px 20px;background:#f1f1f1;align-items:flex-start;line-height:1.8}
+.warning svg{margin-top:4px}
+.warning strong{font-weight:600}
+.faded{color:var(--sub)}
+/* The review board sits outside the Mac windows. */
+.board{width:3840px;height:1200px;padding:80px;background:#eee}
+.board-head{height:132px;display:flex;align-items:baseline;gap:44px}
+.board-head h2{font:600 56px var(--serif);letter-spacing:.08em}
+.board-head p{font:36px var(--mono);letter-spacing:.08em}
+.board-head span{font-size:36px;color:#444}
+.trio{display:flex;gap:40px}
+.board .window{pointer-events:none}
+.board .sample>div[inert]{pointer-events:none}
+.board .sample{position:relative;cursor:pointer}
+.board .sample:hover .window{box-shadow:0 0 0 4px #333}
+.caption{margin-top:44px;display:flex;gap:28px;align-items:baseline}
+.caption b{font-size:40px;font-weight:600}
+.caption .mono{font-size:36px}
+.caption span:last-child{font-size:30px;color:#444}
+.export nav,.export .tools{display:none}
+.export .window:not(.board .window){border-radius:0;box-shadow:none}
+.export #stage{margin:0}
+.export{background:white}
+@media print{nav,.tools{display:none}body{background:white}}
+</style>
+<nav aria-label="見本を選択"></nav>
+<div id="stage"><div id="sheet"></div></div>
+<div class="tools"><span id="help"></span><button id="reset">↻　最初に戻す</button></div>
+<script>
+'use strict';
+const names=['収穫結果','親の記録','採取確認'];
+const note=['品種標準と比べる','導入時の一粒を辿る','来年に残す数を決める'];
+const ink='#202020';
+const icons={
+ book:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
+ right:'M4 12H20M13 5L20 12L13 19',left:'M20 12H4M11 5L4 12L11 19',
+ branch:'M5 9V14Q5 19 10 19H16 M5 9Q5 5 10 5H16 M5 9V19 M19 2a3 3 0 1 0 0 6a3 3 0 1 0 0-6 M19 16a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+ calendar:'M3 5H21V21H3ZM3 10H21M7 3V7M17 3V7',
+ fold:'M7 4H20V17L15 22H4V4H7M15 22V16H20M9 9H16M9 13H12',
+ compare:'M5 7H21L17 3M19 17H3L7 21',
+ pencil:'M4 15L16 3L21 8L9 20L3 21ZM14 5L19 10',
+ light:'M9 21H15M9 17C9 13 5 13 5 9a7 7 0 1 1 14 0C19 13 15 13 15 17Z',
+ info:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM12 11V17M12 7V7.5',
+ plus:'M4 12H20M12 4V20',minus:'M4 12H20',check:'M3 12L9 18L21 5',
+ seed:'M4 20C-1 8 11 2 21 3C22 13 16 23 4 20ZM4 20L15 9',
+ grain:'M3 21L18 6M14 10Q12 3 21 3Q21 11 14 10ZM10 14Q5 12 7 5Q12 7 10 14ZM10 14Q17 12 19 17Q12 19 10 14Z',
+};
+function icon(key,size=20){
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[key]}"/></svg>`;
+}
+function button(label,action='',style='',symbol=''){
+ return `<button class="${style}" ${action?'data-action="'+action+'"':'disabled'}>${symbol?icon(symbol):''}${label}</button>`;
+}
+// Specimen drawings use a common 464 × 668 registration grid.
+const series=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
+function blade(d,veins){
+ return `<path d="${d}" fill="#fafafa" stroke="#333" stroke-width="1.6"/>
+   <path d="${veins}" stroke="#777" stroke-width=".88" fill="none"/>`;
+}
+function panicle(){
+ const blades=[
+  blade('M334 692 Q344 336 426 92 Q390 178 377 242 Q321 425 327 692Z',
+    'M332 688Q337 331 424 97 M336 464Q355 248 417 121 M332 530Q324 373 401 168'),
+  blade('M342 682 Q320 454 227 417 Q152 382 66 481 Q168 364 276 485 Q333 548 342 682Z',
+    'M342 676Q278 281 68 480 M124 432Q261 379 320 565 M113 443Q231 386 307 535 M146 429Q245 399 303 526'),
+  blade('M326 690 C350 500 371 345 469 297 Q371 314 345 481 Q326 571 326 690Z',
+    'M327 684Q350 337 465 298 M355 450Q383 323 457 302 M349 499Q396 341 444 313'),
+  blade('M328 688 C333 583 279 536 229 493 Q303 520 320 573 Q338 623 328 688Z',
+    'M328 688Q340 570 233 496 M328 639Q330 552 253 510')
+ ].join('');
+ // A drooping rachis, secondary branches and individually angled hulls.
+ const stalk=`<path d="M332 692 C331 520 362 95 217 100 Q113 96 48 364 Q119 102 217 103 C352 98 323 520 324 692Z" fill="white" stroke="#282828" stroke-width="2"/>
+ <path d="M328 686Q333 429 316 308 M323 559l12 1 M323 555l12 1" fill="none" stroke="#666"/>`;
+ const branches=[
+  [310,238,294,54,161,96],[292,177,235,39,121,149],[267,120,162,38,96,225],
+  [226,101,119,93,63,277],[186,110,85,150,37,327],[152,140,62,214,51,391],
+  [299,194,197,77,144,272],[263,123,167,100,105,331],
+  [225,108,146,162,102,384],[303,200,252,118,164,361],
+  [308,219,253,176,224,336],[313,250,278,217,259,303]
+ ];
+ const ears=branches.map(([x,y,a,b,c,d],j)=>{
+  const count=6+(j%3);
+  let shapes='';
+  const stems=series(count,i=>{
+   const t=.19+.81*i/(count-1), u=1-t, s=(i+j)%2?1:-1;
+   const px=u*u*x+2*t*u*a+t*t*c, py=u*u*y+2*t*u*b+t*t*d;
+   const angle=Math.atan2(-(u*(a-x)+t*(c-a)),u*(b-y)+t*(d-b));
+   const r=angle*.70+(i===count-1?0:s*(.35+.12*Math.sin(i*j)));
+   const xx=px-16*Math.sin(r), yy=py+16*Math.cos(r);
+   shapes+=`<use href="#hull" transform="translate(${xx} ${yy}) rotate(${r*180/Math.PI}) scale(${.94+.12*Math.cos(i+j)})"/>`;
+   return `M${px} ${py} Q${px} ${py+6} ${xx} ${yy}`;
+  });
+  return `<path d="M${x} ${y} Q${a} ${b} ${c} ${d} ${stems}" fill="none" stroke="#555" stroke-width="1.32"/>${shapes}`;
+ }).join('');
+ return blades+stalk+ears;
+}
+const hull=`<g id="hull" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 0 Q-5 2 -4 5 C-12 21 -4 29 1 33 C10 26 10 13 4 5 L4 0 L1 2Z" fill="#fff" stroke="#222" stroke-width="1.35"/>
+ <path d="M-3 5L3 6M-2 7Q-9 20 1 32M1 7Q5 20 1 32M3 8Q9 20 2 30M1 33L2 38" fill="none" stroke="#666" stroke-width=".84"/>
+</g>`;
+function seed(scale=1){
+ const hatch=series(19,i=>`M${-53+i*5} ${-106+i*10}l92 -48`);
+ return `<g transform="rotate(34) scale(${scale})" stroke-width="1.8">
+ <path d="M-6 -123Q-88 -63 -60 51Q-45 109 -10 116L-6 126L6 127L12 115Q58 89 62 4Q70 -82 -6 -123Z" stroke="#252525" fill="white"/>
+ <path d="M-6 -123L-8 -151M-7 114L0 109L12 115 M-10 115L12 120M-6 -120Q13 -79 3 -10Q-16 81 0 112" stroke="#333" fill="none"/>
+ <path d="${series(7,i=>`M-6 -122 C${-120+i*38} -14 ${-29+i*14} 99 0 112`)}" fill="none" stroke="#777" stroke-width=".85"/>
+ <path d="${hatch}" clip-path="url(#sliver)" stroke-width=".9" stroke="#999"/>
+ </g>`;
+}
+function mark(saved){
+ return `<g transform="translate(142 556)">
+ ${seed(.27)}
+ <path d="${saved?'M-36 31C-66 -6 10 -73 42 -33 C75 8 -7 68 -37 30Q-46 20 -41 6':'M-32 36C-80 1 14 -80 45 -30Q61 1 20 34'}" stroke="${saved?'#222':'#888'}" stroke-width="${saved?3.4:1.6}" fill="none" stroke-linecap="round"/>
+ </g>`;
+}
+function figure(page,saved){
+ const parent=page===1;
+ const label=parent?'導入種籾':page===2?'採取する一粒':saved?'採取済み':'収穫した稲穂';
+ const art=parent?`<circle cx="224" cy="308" r="156" fill="#fff" stroke="#bbb"/>
+ <circle cx="224" cy="308" r="164" stroke="#aaa" fill="none" stroke-dasharray="1 6" stroke-width="6"/>
+ <path d="M224 106V523 M37 308H410" stroke="#aaa" stroke-dasharray="5 6"/>
+ <g transform="translate(224 308)">${seed(1.09)}</g>
+ <path d="M179 400L113 466H40" stroke="#555" fill="none"/><circle cx="179" cy="400" r="4" fill="#333"/>
+ <text x="40" y="490" font-size="15">山霞の種籾</text>
+ <text x="224" y="564" font-size="18" text-anchor="middle" style="font-family:var(--serif)">いつもの食卓に、いつもの一膳。</text>`
+ :earDrawing+(page===2||saved?mark(saved):'');
+ return `<div class="motif">
+ <svg class="plate" viewBox="0 0 464 668" role="img" aria-label="${label}の線画">
+ <rect x="24" y="36" width="408" height="588" fill="url(#dots)"/>
+ <path d="M24 36h16m-8 -8v16 M24 616h16m-8 -8v16 M412 616h16m-8 -8v16" stroke="#888"/>
+ <text x="52" y="42" fill="#666" font-size="13" letter-spacing="2" style="font-family:var(--mono)">FIG. 0${parent?'1':'2'}　/　${parent?'SEED':'PANICLE'}</text>
+ ${art}
+ ${parent?'':`<path d="${page===2||saved?'M40 532H88L110 541':'M124 532H20V464L46 438'}" stroke="#555" fill="none"/><text x="40" y="516" font-size="14">${label}</text>`}
+ </svg>
+ ${parent?button('元の一作へ','return','fold','fold'):''}</div>`;
+}
+const earDrawing=panicle();
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${hull}
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".88" fill="#c9c9c9"/></pattern>
+<clipPath id="sliver"><path d="M-6 -122 Q100 -42 16 103Q60 -40 -6 -122Z"/></clipPath>
+</defs></svg>`);
+const frame=`<svg class="frame" width="688" height="436" viewBox="0 0 688 436" fill="none" aria-hidden="true">
+ <path d="M17 1H671L687 17V419L671 435H17L1 419V17Z" stroke="#333" stroke-width="1.6"/>
+ <path d="M8 28V20L20 8H28 M660 428H668L680 416V408" stroke="#888"/>
+ <path d="M1 84V112M687 324V352" stroke="#222" stroke-width="4"/>
+</svg>`;
+// Fixed public values from the Yamagasumi first-crop worksheet.
+const taste=[['甘み',79.5,75],['旨み',75,75],['香り',62,65],['粘り',79.2,75],['硬さ',50,50],['ほぐれやすさ',55,55]];
+const grain=[['大きさ',55,55],['形状',36.5,40],['強度',60,60],['艶',70,70]];
+const factors=[['甘み ＋',90,90],['粘り ＋',85,85],['形状 −',70,65],['香り −',60,70]];
+const summary='甘みと粘りが増し、香りは少し控えめです。';
+const initial=()=>({advanced:false,tab:0,item:0,quantity:1,saved:0,compareParent:false});
+let state=initial();
+const delta=(a,b)=>(a===b?'±':a>b?'＋':'−')+Math.abs(a-b).toFixed(1);
+function reference(s){return s.compareParent?'親の導入時':'品種標準'}
+function chart(rows,s){
+ const n=rows.length;
+ const point=(i,r)=>[166+Math.sin(i*Math.PI*2/n)*r,136-Math.cos(i*Math.PI*2/n)*r];
+ const pts=arr=>arr.map((v,i)=>point(i,v*1.04).join(',')).join(' ');
+ const seriesShape=(j,kind)=>`<g class="${kind}"><polygon points="${pts(rows.map(v=>v[j]))}" stroke="${j===1?ink:'#555'}" stroke-width="${j===1?2.6:1.8}" stroke-dasharray="${j===1?'none':'5 4'}" fill="${j===1?'#0001':'none'}"/>
+ ${rows.map((v,i)=>{const [x,y]=point(i,v[j]*1.04);return `<circle cx="${x}" cy="${y}" r="${j===1?4:6.5}" fill="${j===1?ink:'white'}" stroke="${j===1?'white':'#444'}" stroke-width="1.4"/>`}).join('')}</g>`;
+ return `<div class="plot">
+ <svg width="332" height="272" aria-label="● 今回の収穫と ○ ${reference(s)}の比較" role="img">
+ ${series(5,i=>`<polygon points="${pts(rows.map(()=>20*(i+1)))}" stroke="${i===4?'#999':'#ccc'}" fill="none"/>`)}
+ ${series(n,i=>`<path d="M166 136L${point(i,104)}" stroke="#bbb"/>`)}
+ ${seriesShape(2,'base')}${seriesShape(1,'crop')}
+ </svg>
+ ${rows.map(([k],i)=>{
+  let [x,y]=point(i,128);
+  if(n===6 && i===5){x=48;y-=12}
+  return `<button class="axis ${s.item===i?'active':''}" data-action="item${i}" style="left:${x}px;top:${y}px">${k}</button>`;
+ }).join('')}
+ <div class="row legend">${['今回の収穫',reference(s)].map((t,i)=>`<button data-only="${i?'base':'crop'}" title="押している間は${t}だけを表示"><svg width="34" height="16"><path d="M1 8H33" stroke="#333" stroke-dasharray="${i?'4 3':'none'}" stroke-width="1.6"/><circle cx="17" cy="8" r="4.5" fill="${i?'white':ink}" stroke="#222" stroke-width="1.5"/></svg>${t}</button>`).join('')}</div>
+ </div>`;
+}
+function readout(rows,s){
+ const [k,a,b]=rows[s.item];
+ if(s.advanced) return `<table><thead><tr><th>項目</th><th>収穫</th><th>${s.compareParent?'親の標準':'標準'}</th><th>差</th></tr></thead><tbody>
+ ${rows.map(([key,x,y],i)=>`<tr class="${i===s.item?'current':''}"><td>${button(key,'item'+i)}</td><td>${x.toFixed(1)}</td><td>${y.toFixed(1)}</td><td>${delta(x,y)}</td></tr>`).join('')}</tbody></table>`;
+ return `<div class="measure"><p class="sub">選択中の項目</p><h2>${k}</h2><div class="number">${a.toFixed(1)}</div><p>${reference(s)}　${b.toFixed(1)}　<span class="mono">${delta(a,b)}</span></p><p class="sub note">グラフの項目名を選ぶと、<br>その値を読み取れます。</p></div>`;
+}
+function factorTable(parent){
+ const rate=n=>`<td><span class="meter"><i style="width:${n}%"></i></span>${n}%</td>`;
+ return `<div class="factors"><table><thead><tr><th>公開因子</th><th>発現度</th><th>伝達率</th><th>由来</th></tr></thead><tbody>
+ ${factors.map(([k,a,b])=>`<tr><td>${k}</td>${rate(a)}${rate(b)}<td>山霞</td></tr>`).join('')}</tbody></table></div>
+ <p class="row panel-note">${icon('info')}${parent?'導入時にこの一粒が持っていた因子です。':'発現度は今回の作用の強さ、伝達率は種籾に残る確率です。'}</p>`;
+}
+function panel(s){
+ const tabs=['食味','米粒','生産・生育','因子'];
+ const rows=s.tab===0?taste:grain;
+ const body=s.tab===3?factorTable(false):s.tab===2?
+ `<div class="details">${[['収量','35'],['作期','中生'],['生育速度','補正なし'],['成長期間','20週'],['作付週','第13週'],['収穫週','第33週']].map(([a,b])=>`<p>${a}<b>${b}</b></p>`).join('')}</div><p class="row panel-note">${icon('calendar')}この作の収穫可能期間は第33〜38週です。</p>`:
+ `<div class="chart-area">${chart(rows,s)}${readout(rows,s)}</div>
+ <p class="row panel-note">${icon('grain',24)}${s.tab?'形状は標準より低く、大きさと艶は標準どおりです。':summary}</p>`;
+ return `<div class="row section"><div class="row tabs">${tabs.map((t,i)=>button(t,'tab'+i,s.tab===i?'selected':'')).join('')}</div>
+ ${s.tab<2?`<div class="row switch">${button('エンジョイ','simple',s.advanced?'':'selected')}${button('アドバンス','advanced',s.advanced?'selected':'')}</div>`:''}</div>${body}`;
+}
+function parentPanel(){
+ return `<div class="row section"><h2>導入時の因子</h2><span class="push sub">第1世代　／　導入種籾</span></div>${factorTable(true)}`;
+}
+function quantityPanel(s){
+ const q=s.quantity;
+ return `<div class="row section"><h2>種籾をいくつ採りますか？</h2><span class="sub push">採取はこの一作につき一度だけ</span></div>
+ <div class="row stepper">
+ <button class="outline" aria-label="1単位減らす" data-action="minus" ${q===1?'disabled':''}>${icon('minus',24)}</button>
+ <div class="amount" aria-live="polite"><b>${q}</b>　単位</div>
+ <button class="outline" aria-label="1単位増やす" data-action="plus" ${q===4?'disabled':''}>${icon('plus',24)}</button>
+ <button class="outline max" data-action="max" ${q===4?'disabled':''}>最大</button></div>
+ <div class="row slots">${series(4,i=>`<i class="${i<q?'on':''}"></i>`)}</div>
+ <p class="line">今回採らない分<b>${4-q} 単位</b></p>
+ <p class="line">採取後の種籾の使用期限<b>2年目 4月 第4週の終了まで</b></p>
+ <div class="row warning">${icon('info')}<p><strong>確定後に追加で採ることはできません。</strong><br>何単位採っても、受け継ぐ因子はすべて同じです。</p></div>`;
+}
+function stats(parent,saved){
+ const star='<span class="stars" aria-label="星ひとつ">★☆☆☆☆</span>';
+ const fields=parent?
+ [['作期','中生'],['秘めたる力',star],['導入時の数量','<b>1</b> 単位'],['作付の記録','1年目 4月 第1週・自殖']]:
+ [['収量','<b>35</b>'],['秘めたる力',star],saved?['採取済み','<b>'+saved+'</b> 単位']:['採取可能数','最大 <b>4</b> 単位'],[saved?'種籾の使用期限':'採取期限','2年目 4月 第4週の終了まで']];
+ return `<dl class="stats">${fields.map(([k,v])=>`<div class="stat"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+function footer(p,s){
+ if(p===2) return `<div class="row status">${icon('seed')}採取元　山霞・第2世代</div>
+ ${button('もう少し考える','return','outline push')}${button(s.quantity+'単位を採取する','take','primary','check')}`;
+ if(p===1) return `${button('戻る','return','outline','left')}
+ <div class="row status push">${icon('branch')}自殖した子　山霞・第2世代</div>
+ ${button('この米と比べる','compare','primary','compare')}`;
+ return `${button(s.compareParent?'品種標準へ':'親と比べる','compare','','compare')}${button('系譜','parent','','branch')}${button('心控に記す','','','pencil')}${button('余白の叡智','','','light')}
+ ${button('手帳に戻る','','outline push')}
+ ${s.saved?`<span class="row status" role="status">${icon('check')}${s.saved}単位を採取済み</span>`:button('種籾を採る'+icon('right'),'quantity','primary')}`;
+}
+function screen(p,s){
+ const parent=p===1;
+ const tag=parent?'導入時':p===2?'収穫物':'自殖';
+ return `<article class="window" aria-label="${names[p]}">
+ <header class="row"><div class="lights"><i></i><i></i><i></i></div>${icon('book')}農業手帳<span class="rule"></span><strong>${names[p]}</strong>
+ <span class="push">第一圃場</span><span class="rule"></span>${icon('calendar',17)}<span class="date">1年目　9月 第1週　<span class="faded">第33週</span></span></header>
+ <main>
+ <div class="row identity"><h1>山霞</h1><span class="generation">第${parent?1:2}世代</span><span class="tag">${tag}</span>
+ ${p===0?button('親の記録'+icon('right',18),'parent','outline push','branch'):p===1?'<span class="push sub">初めに迎えた一粒</span>':'<span class="push sub">第一圃場で収穫</span>'}</div>
+ ${stats(parent,s.saved)}
+ <section class="panel">${frame}${p===0?panel(s):p===1?parentPanel():quantityPanel(s)}</section>
+ </main>${figure(p,s.saved)}<footer class="row">${footer(p,s)}</footer></article>`;
+}
+function board(){
+ return `<div class="board"><div class="board-head"><h2>山霞の初収穫</h2><span>農業手帳　／　1年目の秋</span><p class="push">MAC　/　1200 × 800　/　01</p></div>
+ <div class="trio">${names.map((n,i)=>`<div class="sample" data-action="page${i}" aria-label="${n}を開く" role="button" tabindex="0"><div inert>${screen(i,{...initial(),advanced:true})}</div>
+ <div class="caption"><span class="mono">0${i+1}</span><b>${n}</b><span>${note[i]}</span></div></div>`).join('')}</div></div>`;
+}
+const stage=document.querySelector('#stage'),sheet=document.querySelector('#sheet');
+const options=new URLSearchParams(location.search);
+const exporting=options.has('export');
+const all=3;
+let page=exporting?Number(options.get('export')):all;
+if(exporting){
+ document.body.classList.add('export');
+ state.advanced=!options.has('simple');
+}
+function layout(){
+ const overview=page===all,w=overview?3840:1200,h=overview?1200:800;
+ const width=Math.max(1,innerWidth-(exporting?0:40));
+ const height=innerHeight-(exporting?0:document.querySelector('nav').offsetHeight+80);
+ const scale=Math.min(1,width/w,Math.max(overview ? .24 : .58,height/h));
+ stage.style.width=w*scale+'px';
+ stage.style.height=h*scale+'px';
+ sheet.style.transform='scale('+scale+')';
+}
+function render(){
+ document.querySelector('nav').innerHTML=[all,0,1,2].map(i=>
+  `<button data-action="page${i}" aria-pressed="${i===page}">${i===all?'三画面を並べる':'0'+(i+1)+'　'+names[i]}</button>`).join('');
+ sheet.innerHTML=page===all?board():screen(page,state);
+ const collect=document.querySelector('nav [data-action="page2"]');
+ collect.disabled=!!state.saved;
+ document.querySelector('#help').textContent=state.saved?'採取済みの見本です。数量を試し直すには「最初に戻す」を選んでください。':page===all?'Mac 1200 × 800　／　一覧は数値付きの見本です。各画面を選んで操作できます。':
+  '白黒試作　／　番号キー 1–3 で切替　・　薄い文字の操作は対象外　・　実際の保存は行いません。';
+ layout();
+}
+function act(key){
+ if(key.startsWith('page')){
+  page=Number(key.slice(4));
+  if(page===2 && state.saved)page=0; // Return to the receipt until explicitly reset.
+  if(page===2)state.quantity=1;
+ }else if(key==='parent') page=1;
+ else if(key==='return')page=0;
+ else if(key==='compare'){
+  state.compareParent=page===1||!state.compareParent;
+  if(state.tab>1){state.tab=0;state.item=0}
+  page=0;
+ }
+ else if(key==='quantity'&&!state.saved){state.quantity=1;page=2}
+ else if(key==='take'&&page===2&&!state.saved){state.saved=state.quantity;page=0}
+ else if(key==='minus')state.quantity=Math.max(1,state.quantity-1);
+ else if(key==='plus')state.quantity=Math.min(4,state.quantity+1);
+ else if(key==='max')state.quantity=4;
+ else if(key.startsWith('tab')){state.tab=Number(key.slice(3));state.item=0}
+ else if(key.startsWith('item'))state.item=Number(key.slice(4));
+ else if(key==='advanced'||key==='simple')state.advanced=key==='advanced';
+ render();
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-action]');
+ if(!target)return;
+ const action=target.dataset.action;
+ const keyboard=e.detail===0;
+ act(action);
+ if(keyboard){
+  const next=document.querySelector('[data-action="'+action+'"]:not(:disabled)')||sheet.querySelector('button:not(:disabled)');
+  next?.focus({preventScroll:true});
+ }
+});
+document.querySelector('#reset').onclick=()=>{state=initial();page=0;render()};
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(['1','2','3'].includes(e.key))act('page'+(Number(e.key)-1));
+ if(e.key==='Escape')act(page===0?'page3':'return');
+ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('sample'))act(e.target.dataset.action);
+});
+document.addEventListener('pointerdown',e=>{
+ const key=e.target.closest('[data-only]');
+ if(key)key.closest('.plot').dataset.only=key.dataset.only;
+});
+function release(){document.querySelectorAll('.plot[data-only]').forEach(plot=>delete plot.dataset.only)}
+window.addEventListener('blur',release);
+document.addEventListener('pointercancel',release);
+document.addEventListener('pointerup',release);
+window.addEventListener('resize',layout);
+render();
+</script>
+</html>
