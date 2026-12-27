@@ -6,6 +6,10 @@
 
 ## ライグロで試していること
 
+- [デザイン実験室](design/README.md)　画面構成、情報の見せ方、操作と復帰を比較する。
+- [グラフィックの実験室](graphics/README.md)　絵づくり・描画・素材管理の8領域に、図案・光・空間合成・録画・演出など7領域を追加。[成果物別の索引](graphics/subjects/README.md)からも引ける。[稲の姿と画材](graphics/patterns/README.md)と[開演40秒の帽子](graphics/patterns/hanabi.md)は比較案。
+- [音の実験室](sound/README.md)　音楽、操作音、効果音、環境音を含む八分野の専門知識を整理した。[秋の田んぼと朱の丸](sound/patterns/README.md)は試聴前の比較案。
+
 米を育てるゲーム『稲星霜』では、最初のワイヤーフレームを気に入ったところで「何がよかったのか、ほかの作り方と比べて判断したい」という話になった。そこで、プロジェクトの `.codex` の外に [デザイン実験室](design/README.md) を置き、回ごとに理論や手法を選んで同じ題材で試している。
 
 [第11回の四案](design/patterns/f-harvest/images/study-panels.png)では、同じ米の「甘み50」を、全体の輪郭、数値の内訳、前年との比較、十世代の推移から見せた。[比較記録](design/runs/11-mac/README.md)には各案の狙いと検証方法を残した。試遊と採否はこれから。

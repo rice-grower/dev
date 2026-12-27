@@ -1,0 +1,343 @@
+'use strict';
+(() => {
+  const $ = s => document.querySelector(s);
+  const board = $('#board');
+  const crop = notebookSamples.rich;
+  const titles = {A:'品種の束をほどく', B:'一粒ずつ、台帳で照らす', C:'使える最後の週から辿る', D:'御贔屓を手前に置く'};
+  const release=new URLSearchParams(location.search).get('release');
+  const summary={A:'品種別',B:'種籾別',C:'期限別',D:'御贔屓とその他'};
+  const glyphs={
+    A:'M3 6h7l2 2h9v12H3zM6 3h7l2 2h4',
+    B:'M3 4h18v16H3zM3 9h18M3 15h18M10 4v16',
+    C:'M3 5h18v16H3zM3 10h18M7 3v4M17 3v4M7 15h4M14 15h3',
+    D:'M6 3h12v18l-6-4-6 4z'
+  };
+  // 以前の #grid・#full・単案へのリンクでは、採用前の比較も再現できる。
+  function availableFormats(){
+    if(release==='all') return Object.keys(summary);
+    if(release==='first' || !location.hash) return ['A','C'];
+    return null;
+  }
+  function picker(k){
+    return '<div class="formats" role="group" aria-label="種籾帳の表示形式">'+formats.map(key=>
+      `<button data-format="${key}" aria-label="${summary[key]}" title="${summary[key]}" aria-pressed="${key===k}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${glyphs[key]}"/></svg>
+      </button>`).join('')+'</div>';
+  }
+  const varieties = ['月白','初恋','山霞','玉響'];
+  const week = 12;
+  const season = {12:'早生',16:'中生',20:'晩生'};
+  const stock = springStock(crop);
+  const quantity = list => list.reduce((n,s)=>n+s.units,0);
+  const total = list => `<span class="total"><b>${list.length}</b> 件　<b>${quantity(list)}</b> 単位</span>`;
+  const origin = s => s.batch?'導入':'育種';
+  const stars = s => '★'.repeat(s.stars)+'☆'.repeat(5-s.stars);
+  const deadline = s => s.end===week?'今週末':`${s.end/4}月 第4週`;
+  const stamp = on => `<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M3 2H15V18L9 14L3 18Z" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  const name = s => s.v+'　'+s.name;
+  const filters = {
+    'すべて':()=>true,'御贔屓':s=>favorites.has(s.id),'今作期':s=>s.end-3<=week && week<=s.end,
+    '期限が近い':s=>s.end===week,'導入':s=>s.batch,'育種':s=>!s.batch
+  };
+  const sorts = {
+    '取得の新しい順':(a,b)=>b.order-a.order,
+    '期限の早い順':(a,b)=>a.end-b.end || b.order-a.order,
+    '星の多い順':(a,b)=>b.stars-a.stars || b.order-a.order
+  };
+  let mode, formats, selected, favorites, filter, variety, sort, opened, singles;
+  function reset(){
+    selected=stock[0];
+    favorites=new Set(['scent','mist']);
+    filter='すべて';
+    variety='全品種';
+    sort=Object.keys(sorts)[0];
+    opened=new Set(['初恋','月白']);
+    singles=new Set();
+  }
+  const results = () => stock.filter(s=>(variety==='全品種'||s.v===variety) && filters[filter](s)).sort(sorts[sort]);
+  const options = (items,val)=>items.map(k=>`<option ${k===val?'selected':''}>${k}</option>`).join('');
+  const fav = s => `<button class="fav" data-fav="${s.id}" aria-pressed="${favorites.has(s.id)}" title="${name(s)}の御贔屓" aria-label="${name(s)}の御贔屓">${stamp(favorites.has(s.id))}</button>`;
+  const choice = s => `data-pick="${s.id}" aria-pressed="${s===selected}"`;
+  function row(s,k){
+    return `<div class="entry ${s===selected?'chosen':''}">${fav(s)}
+      <button ${choice(s)}><strong>${s.name}</strong><span>${k==='A'?origin(s):s.v}</span><span>第${s.g}世代</span>
+        <i aria-label="星${s.stars}">${stars(s)}</i><b>${s.units} <small>単位</small></b>
+        <span class="${s.end===week?'urgent':''}">${deadline(s)}</span></button></div>`;
+  }
+  function lines(list,k){
+    const bundle=list.filter(s=>s.batch && !favorites.has(s.id));
+    const loose=singles.has(k);
+    const sorted = k==='B'?list:list.slice().sort((a,b)=>Number(favorites.has(b.id))-Number(favorites.has(a.id)));
+    return sorted.map(s=>{
+      if(bundle.length<2 || !bundle.includes(s) || k==='B') return row(s,k);
+      if(s!==bundle[0]) return '';
+      return `<button class="batch" data-split="${k}" aria-expanded="${loose}">
+        ${icon('seed',16)} ${k==='A'?'':'月白　'}導入種籾　${total(bundle)} <span class="urgent">${deadline(s)}</span>
+        <u>${loose?'束に戻す':'一粒ずつ見る'}</u></button>`+(loose?bundle.map(s=>row(s,k)).join(''):'');
+    }).join('');
+  }
+  function byVariety(list){
+    return varieties.map(v=>{
+      const items=list.filter(s=>s.v===v);
+      if(!items.length) return '';
+      const open=opened.has(v);
+      const end=Math.min(...items.map(s=>s.end));
+      return `<button class="bundle" data-open="${v}" aria-expanded="${open}">
+        <span>${open?'−':'＋'}</span><strong>${v}</strong><small>${season[end]}</small>
+        ${total(items)}<small class="push">最短　${deadline({end})}</small></button>`+(open?lines(items,'A'):'');
+    }).join('');
+  }
+  function byTime(list){
+    return [12,16,20].map(end=>{
+      const group=list.filter(s=>s.end===end);
+      if(!group.length) return '';
+      return `<div class="time"><div class="when"><strong>${deadline({end})}</strong>
+        <small>第${end}週まで</small></div><div class="period">
+        <div class="span"><span style="width:${100*(1+end-week)/9}%"></span></div>
+        <div class="row"><b>${end===week?'今週が最後':'今週を含め '+(1+end-week)+' 週'}</b><span class="push">${total(group)}</span></div>
+        </div></div>${lines(group,'C')}`;
+    }).join('');
+  }
+  function pinned(list){
+    const first=list.filter(s=>favorites.has(s.id));
+    const rest=list.filter(s=>!favorites.has(s.id));
+    return `<div class="band">${stamp(true)} 御贔屓 <span class="push">${total(first)}</span></div>
+      <div class="pins">${first.map(s=>`<div class="pin ${s===selected?'chosen':''}">${fav(s)}
+        <button ${choice(s)}><span><b>${s.name}</b>　${s.v}</span><span>${deadline(s)}まで</span>
+        <strong>${s.units} <small>単位</small></strong></button></div>`).join('')||'<small>しおりを押すと、ここに一粒を残せます。</small>'}</div>
+      <div class="band">${icon('seed',18)} ほかの種籾 <span class="push">${total(rest)}</span></div>${lines(rest,'D')}`;
+  }
+  function panel(k,list){
+    const body = {A:byVariety,B:l=>'<div class="cols"><span>名前</span><span>品種</span><span>世代</span><span>星</span><span>残り</span><span>期限</span></div>'+lines(l,'B'),C:byTime,D:pinned};
+    const head = k==='A'?'<button data-fold="all">すべて開く</button><button data-fold="none">すべて畳む</button>':
+      k==='B'?'<span>導入種籾も一件ずつ表示　<small class="range"></small></span>':
+      k==='C'?'<span>今週から使える最後の週まで</span>':'<span>しおりで出し入れ</span>';
+    return `<section class="ledger" aria-label="${titles[k]}">
+      <div class="instrument-name">${icon('seed',16)} SEED　/　STOCK　/　23・12</div>
+      <div class="ledgerTitle"><h2>種籾帳</h2><span>${summary[k]}</span><div class="push">全在庫　${total(stock)}</div>${formats?picker(k):''}</div>
+      <div class="pickers">
+        <select data-variety aria-label="品種">${options(['全品種',...varieties],variety)}</select>
+        <select data-filter aria-label="絞り込み">${options(Object.keys(filters),filter)}</select>
+        <select data-sort aria-label="区分内の並び順">${options(Object.keys(sorts),sort)}</select>
+        <button data-clear>解除</button>
+      </div>
+      <div class="guide">${head}<div class="push">該当　${total(list)}</div></div>
+      <div class="entries" tabindex="0" aria-label="該当する種籾">${list.length?body[k](list):'<p>該当する種籾はありません。<button data-clear>絞り込みを解除</button></p>'}</div>
+      <div class="reading">${icon('book',18)}<strong>${name(selected)}</strong> ${selected.units} 単位
+        <small>${list.includes(selected)?'':'絞り込み外'}</small>
+        <button class="push" data-detail>詳細を見る ${icon('right',16)}</button></div>
+    </section>`;
+  }
+  const art = document.createElement('template');
+  art.innerHTML = rankStudy.specimen(3).art;
+  const plate = art.content.querySelector('.plate').outerHTML;
+  const seals = specialCrests.markup(crop.special.length).replaceAll('<button ', '<span ').replaceAll('</button>', '</span>').replaceAll('aria-pressed="false"', '');
+  function illustration(key) {
+    // 四枚を並べてもSVGの塗りとクリップが別の株を指さないようにする。
+    const panel = document.createElement('template');
+    panel.innerHTML = plate + seals;
+    let content = panel.innerHTML;
+    panel.content.querySelectorAll('[id]').forEach(node => {
+      const id = node.id;
+      content = content.replaceAll('id="'+id+'"','id="'+key+'-'+id+'"').replaceAll('url(#'+id+')','url(#'+key+'-'+id+')');
+    });
+    return `<div class="motif"><div class="bookline">${icon('grain')}<div>${crop.variety}　／　第${crop.generation}世代
+      <strong>${crop.name}</strong><p>${crop.note.replace('。','。<br>')}</p></div></div>
+      ${content}<div class="brand">${crop.brand}</div>
+      <svg class="circle" viewBox="0 0 84 84" aria-label="採取済み"><g transform="translate(42 42)">${seed(.23)}</g>
+      <path d="M12 61C-15 16 56 -19 75 25C99 78 10 101 7 47Q6 36 11 29" stroke="#b23a2a" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>`;
+  }
+  const plates=Object.fromEntries(Object.keys(titles).map(k=>[k,illustration(k)]));
+  function specimen(s){
+    return `<div class="motif"><div class="bookline">${icon('seed')}<div>${s.v}　／　第${s.g}世代
+      <strong>${s.name}</strong><p>${origin(s)}種籾　${season[s.end]}</p></div></div>
+      <div class="study">＋ FIG. 03　/　SEED
+      <svg viewBox="-180 -180 360 360"><circle r="148" stroke="#bbb" fill="white" stroke-dasharray="3 5"/>
+        <path d="M-165 0H165M0 -165V165" stroke="#ccc"/>${seed(1.05)}</svg>
+      <b>種籾の秘めたる力　${stars(s)}</b></div></div>`;
+  }
+  function book(k,list){
+    const s=selected;
+    return `<article class="notebook ripe">
+      <div class="macbar"><span>● ● ●</span>${icon('book')} 農業手帳 <em></em> 種籾帳
+      <b class="push">第一圃場</b><em></em>${icon('calendar',16)} 23年目　3月 第4週　第12週</div>
+      ${s.id==='mist'?plates[k]:specimen(s)}${panel(k,list)}
+      <aside><h2>${icon('book')} 品種索引</h2><p>全在庫　／　4品種</p>
+        ${varieties.map(v=>`<button data-index="${v}" aria-pressed="${variety===v}">${icon('grain',18)}
+          <span>${v}<small>${total(stock.filter(item=>item.v===v))}</small></span>
+          <span class="push">${icon('right',16)}</span></button>`).join('')}
+        <div class="index-info">御贔屓<b>${total(stock.filter(i=>favorites.has(i.id)))}</b></div>
+        <div class="index-info">今週末まで<b>${total(stock.filter(i=>i.end===week))}</b></div>
+      </aside>
+      <div class="bottom">
+        <button data-mark aria-pressed="${favorites.has(s.id)}">${stamp(favorites.has(s.id))}${favorites.has(s.id)?'御贔屓を外す':'御贔屓にする'}</button>
+        <span>1件の残りすべてに適用</span>
+        <span class="due">${s.name}　／　23年目 ${s.end/4}月 第4週の終了まで</span>
+        <button class="seed-switch" data-bottom>種籾の詳細 ${icon('right',16)}</button>
+        ${formats?'<button data-menu disabled>パネルを選ぶ　⌃</button>':`<button data-menu aria-expanded="false">パネルを選ぶ　⌃</button>
+        <div class="popup" hidden>${Object.entries(titles).map(([key,title])=>
+          `<button data-mode="${key}" aria-pressed="${key===k}">${key}　${title}</button>`).join('')}</div>`}
+      </div></article>`;
+  }
+  const scroll = new Map();
+  let pinScroll=0;
+  function fit(){
+    const scale=Math.min(1,(innerWidth-24)/board.offsetWidth);
+    board.style.transform='scale('+scale+')';
+    $('#viewport').style.width=board.offsetWidth*scale+'px';
+    $('#viewport').style.height=board.offsetHeight*scale+'px';
+  }
+  function draw(resetScroll=false,followSelection=false){
+    const old=document.activeElement;
+    const key=old.closest('[data-case]')?.dataset.case;
+    const attr=old.getAttributeNames().find(n=>n.startsWith('data-'));
+    board.querySelectorAll('[data-case]').forEach(c=>scroll.set(c.dataset.case,c.querySelector('.entries').scrollTop));
+    pinScroll=board.querySelector('.pins')?.scrollLeft??pinScroll;
+    if(resetScroll){scroll.clear();pinScroll=0;}
+    formats=availableFormats();
+    mode=location.hash.slice(1) || history.state?.ledgerFormat || 'A';
+    if(formats) mode=formats.includes(mode)?mode:'A';
+    else if(![...Object.keys(titles),'full'].includes(mode)) mode='grid';
+    document.body.classList.toggle('release',!!formats);
+    $('#edition').textContent=formats?.length===2?'初回版　／　品種別・期限別':'将来版　／　全四形式';
+    const many=mode.length>1;
+    board.className=(many?mode:'one')+($('#mono').checked?' mono-view':'');
+    document.querySelectorAll('#controls [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+    const list=results();
+    // 一粒ずつの台帳で選んだ導入種籾も、切り替え先の束の中に隠さない。
+    if(followSelection && list.includes(selected)){
+      if(mode==='A') opened.add(selected.v);
+      if(selected.batch && !favorites.has(selected.id)) singles.add(mode);
+    }
+    board.innerHTML=(many?Object.keys(titles):[mode]).map(k=>`<div data-case="${k}">
+      ${formats?'':`<button class="caption" data-mode="${many?k:'grid'}"><b>${k}</b><strong>${titles[k]}</strong><span class="push">${many?'全景で開く　↗':'四案へ　↖'}</span></button>`}
+      ${mode==='grid'?panel(k,list):book(k,list)}</div>`).join('');
+    fit();
+    board.querySelectorAll('[data-case]').forEach(c=>{
+      const area=c.querySelector('.entries');
+      const k=c.dataset.case;
+      area.scrollTop=scroll.get(k)||0;
+      if(k==='B' && list.length){
+        const h=area.querySelector('.entry').offsetHeight;
+        const visible=(area.clientHeight-area.querySelector('.cols').offsetHeight)/h;
+        // 最初に開いたときは選んだ一粒を見える位置に置く。戻ったときは直前の位置を保つ。
+        if(!scroll.has(k)) area.scrollTop=Math.max(0,list.indexOf(selected)-3)*h;
+        const showRange=()=>{
+          const first=Math.floor(area.scrollTop/h)+1;
+          const last=Math.min(list.length,Math.ceil(area.scrollTop/h+visible));
+          c.querySelector('.range').textContent=first+'–'+last+' / '+list.length+' 件';
+        };
+        showRange();
+        area.addEventListener('scroll',showRange);
+      }
+    });
+    const pins=board.querySelector('.pins');
+    if(pins) pins.scrollLeft=pinScroll;
+    if(key){
+      const c=board.querySelector('[data-case="'+key+'"]')||board.firstElementChild;
+      const target=attr && attr!=='data-mode' && c.querySelector('['+attr+'="'+old.getAttribute(attr)+'"]');
+      const next=target||c.querySelector('[data-pick="'+selected.id+'"]')||c.querySelector('[data-filter]');
+      next.focus({preventScroll:true});
+      const visible=followSelection?c.querySelector('[data-pick="'+selected.id+'"]')||next:next;
+      if(visible.closest('.pin')){
+        const card=visible.closest('.pin').getBoundingClientRect(), strip=pins.getBoundingClientRect();
+        pins.scrollLeft+=(Math.min(0,card.left-strip.left)+Math.max(0,card.right-strip.right))*pins.offsetWidth/strip.width;
+      }
+      const area=visible.closest('.entries');
+      if(area){
+        const rect=visible.getBoundingClientRect(), box=area.getBoundingClientRect();
+        const dy=Math.min(0,rect.top-box.top-(area.querySelector('.cols')?.getBoundingClientRect().height||0))+Math.max(0,rect.bottom-box.bottom);
+        area.scrollTop+=dy*area.offsetHeight/box.height;
+      }
+    }
+  }
+  const dialog=$('dialog');
+  function detail(){
+    const s=selected;
+    $('#detailTitle').textContent=name(s)+'　／　残り '+s.units+' 単位';
+    dialog.classList.toggle('wide',s.id==='mist');
+    $('#detailBody').innerHTML=s.id==='mist'?
+      `<iframe title="初霜の詳細と継承結果" src="../f-seed/index.html?release=${release==='all'?'all':'first'}&amp;export"></iframe>`:
+      `<hr><p>${origin(s)}種籾　／　${season[s.end]}　第${s.g}世代</p>
+        <p>種籾の秘めたる力　${stars(s)}</p><p>使用期限　23年目 ${s.end/4}月 第4週の終了まで</p>
+        <p>${favorites.has(s.id)?'御贔屓　全'+s.units+'単位':'御贔屓なし'}</p>`;
+    dialog.showModal();
+  }
+  dialog.addEventListener('close',()=>$('#detailBody').replaceChildren());
+  function closeMenu(restore=false){
+    const menu=board.querySelector('.popup:not([hidden])');
+    if(!menu) return;
+    menu.hidden=true;
+    menu.previousElementSibling.setAttribute('aria-expanded','false');
+    if(restore) menu.previousElementSibling.focus();
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') closeMenu(true);
+    const menu=e.target.closest('.popup');
+    if(!menu || !['ArrowDown','ArrowUp'].includes(e.key))return;
+    e.preventDefault();
+    const buttons=[...menu.children];
+    buttons[(buttons.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus();
+  });
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('button');
+    if(!btn?.hasAttribute('data-menu')) closeMenu();
+    if(!btn) return;
+    const d=btn.dataset;
+    if(d.format){
+      if(d.format===mode) return;
+      btn.focus({preventScroll:true});
+      setFormat(d.format);
+      draw(false,true);
+      return;
+    }
+    if(d.mode){
+      if(btn.closest('.popup')) btn.closest('.popup').previousElementSibling.focus();
+      location.hash=d.mode; return;
+    }
+    if(btn.id==='reset'){reset();if(formats) setFormat('A');draw(true);return;}
+    if('menu' in d){
+      const menu=btn.nextElementSibling;
+      if(!menu.hidden){closeMenu(true);return;}
+      closeMenu();
+      menu.hidden=false;
+      btn.setAttribute('aria-expanded','true');
+      menu.querySelector('[aria-pressed=true]').focus();
+      return;
+    }
+    if('detail' in d || 'bottom' in d){detail();return;}
+    if('clear' in d){filter='すべて';variety='全品種';}
+    else if(d.index){variety=variety===d.index?'全品種':d.index; filter='すべて';opened.add(d.index);}
+    else if(d.pick) selected=stock.find(s=>s.id===d.pick);
+    else if(d.fav || 'mark' in d){
+      const id=d.fav||selected.id;
+      if(favorites.has(id)){
+        favorites.delete(id);
+        if(stock.find(s=>s.id===id).batch) singles=new Set(['A','C','D']);
+      } else favorites.add(id);
+    }
+    else if(d.fold) opened=new Set(d.fold==='all'?varieties:[]);
+    else if(d.open) opened.has(d.open)?opened.delete(d.open):opened.add(d.open);
+    else if(d.split) singles.has(d.split)?singles.delete(d.split):singles.add(d.split);
+    else return;
+    draw('clear' in d || !!d.index);
+  });
+  function setFormat(key){
+    if(release) history.replaceState(null,'','#'+key);
+    else history.replaceState({ledgerFormat:key},'');
+  }
+  board.addEventListener('change',e=>{
+    const {dataset:d,value}=e.target;
+    if('filter' in d) filter=value;
+    if('variety' in d){variety=value;opened.add(value);}
+    if('sort' in d) sort=value;
+    draw(true);
+  });
+  $('#mono').onchange=()=>board.classList.toggle('mono-view',$('#mono').checked);
+  $('#blind').onchange=()=>document.body.classList.toggle('blind',$('#blind').checked);
+  if(new URLSearchParams(location.search).has('export'))document.body.classList.add('export');
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',()=>draw());
+  reset();
+  draw();
+})();

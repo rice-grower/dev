@@ -1,0 +1,84 @@
+#reset{margin-left:auto;font-size:14px}
+.audit{width:612px;height:668px;background:#202020;color:#f7f7f7;padding:0 24px;font-size:15px}
+.audit .instrument-name{margin:0;height:44px}
+.audit h2{font-size:26px;height:44px;line-height:44px;letter-spacing:.04em}
+.desc{height:44px;color:#ddd;line-height:32px;font-size:15px}
+.details{height:396px;border-top:1px solid #777;border-bottom:1px solid #777;display:flex;flex-direction:column}
+.details strong,.entry,.receipt,.other,.group-title,.key,.hint,.actions,.math,.trial,.seeds,.detailRow{display:flex;align-items:center;gap:12px}
+.details strong{font-size:17px;font-weight:600;gap:8px}
+.details button,.actions button{width:100%}
+.audit button:not(:disabled):hover{background:#444;color:white}
+.audit button:focus-visible{outline:2px solid white;outline-offset:-4px}
+.group-title,.key{padding:0 16px;height:56px;background:#373737;border-bottom:1px solid #777}
+.count,.units{white-space:nowrap;font-size:13px}
+.count b,.units b,.amounts .entry b{font:600 19px var(--mono)}
+.entry{padding:0 16px;text-align:left;background:#2a2a2a;border-bottom:1px solid #505050}
+.entry small{display:block;font-size:13px;color:#ccc;margin-top:4px}
+.receipt,.other,.trial{padding:0 16px;height:56px;border-bottom:1px solid #555;font-size:14px}
+.other span:not(.push){color:#ccc}
+.other .count b{font-size:16px}
+.reasons,.marks,.amounts{display:grid;flex:1;grid-auto-rows:1fr}
+.reasons .entry,.marks .entry{display:grid;grid-template-columns:156px 1fr 96px 16px}
+.reasons .entry small:first-of-type,.marks .entry>div:first-child small{padding-left:24px}
+.reasons .entry>div:nth-child(2) small{padding-left:0}
+.reasons .units,.marks .entry>div:nth-child(3){text-align:right}
+.reasons .units b,.marks .units b{font-size:22px}
+.hint{height:52px;gap:8px;font-size:14px;color:#ddd}
+.hint button{padding:4px 8px;border:1px solid #999;border-radius:4px;font-size:13px}
+.actions{height:88px;gap:16px;padding-bottom:12px}
+.actions button{height:64px;flex-direction:column;justify-content:center;gap:4px;background:#2b2b2b;border-radius:6px;border:1px solid #888;font-size:16px;font-weight:600}
+.actions button:last-child:enabled{background:#f3f3f1;color:#222}
+.actions button:last-child:enabled:hover{background:#ddd}
+.actions button:last-child:focus-visible{outline-color:#333}
+.actions small{font-size:13px;font-weight:400}
+.math{height:104px;justify-content:space-evenly;background:#303030;border-bottom:1px solid #777}
+.math div{text-align:center;font-size:14px;color:#ccc}
+.math b{display:block;font:600 34px var(--mono);color:#fff;margin-top:4px}
+.math span{font-size:22px;color:#bbb}
+.amounts .entry,.rule{display:grid;grid-template-columns:1fr 80px 80px 80px 16px;gap:12px;padding:0 16px;text-align:right}
+.rule{height:36px;align-items:center;font-size:13px;color:#ccc}
+.rule span:first-child{text-align:left}
+.amounts .entry b:last-of-type{background:#414141;padding:4px 8px;margin-right:-8px}
+.key{font-size:14px;gap:8px}
+.key b{font-size:17px}
+.seeds{gap:4px}
+.seeds i,.key i{display:block;transform:rotate(28deg);width:13px;height:21px;border:1px solid #eee;border-radius:100% 12% 100% 12%;background:#eee}
+.gone i,.key i{background:repeating-linear-gradient(90deg,transparent 0 3px,#ccc 3px 4px)}
+.tray{margin:12px 0;border:1px solid #777;background:#2b2b2b}
+.tray+.tray{margin-top:0}
+.tray .entry{display:grid;grid-template-columns:140px 84px 1fr 84px 16px;height:52px}
+.tray .entry small{margin:0}
+.tray .entry .units{text-align:right}
+.tray .group-title{height:48px}
+.tray p{padding:16px}
+.tray .other{height:52px}
+.tray .other>span:not(.push){display:none}
+.tray button:last-child{border-bottom:0}
+.trial{margin:auto 0;justify-content:center;border:1px dashed #888;border-radius:4px}
+.audit .trial:disabled{color:#ddd}
+.motif .bookline{top:32px}
+.motif .bookline strong{font:600 26px var(--serif);margin-top:8px}
+.due{margin-left:auto}
+.bottom [data-menu]:disabled{background:#e4e4e4;color:#757575;border:1px solid #ccc}
+aside button[aria-pressed=true]:hover{background:#444}
+aside button:disabled{opacity:.7}
+dialog{width:min(560px,94vw)}
+dialog h2{font-size:20px}
+.detailRow{padding:8px;border-top:1px solid #ddd;justify-content:space-between;font-size:14px}
+.detailRow b{min-width:108px}
+.detailRow small{min-width:64px}
+.detailRow:has(input){cursor:pointer}
+.detailRow:has(input):hover{background:#eee}
+dialog #apply{background:#222;color:white;padding:12px 24px;border-radius:6px;margin-top:16px}
+
+.key i.solid{background:#fff}
+.seeds i:nth-child(6){margin-left:8px}
+.amounts .entry>div{text-align:left}
+.amounts .entry small{padding-left:24px;font-size:12px;margin-top:0}
+.review-actions{flex-direction:row-reverse}
+.work-actions{justify-content:end}
+.work-actions button:last-child{width:272px}
+.tasks{display:flex;gap:16px;margin:auto 0 12px}
+.tasks button{display:flex;justify-content:center;align-items:center;height:44px;border:1px solid #888;border-radius:6px;font-size:14px}
+.tasks .trial{font-size:13px;border-style:dashed}
+.tasks small{display:none}

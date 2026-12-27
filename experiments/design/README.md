@@ -1,5 +1,21 @@
 # ライグロのデザイン実験
 
+**第25回　二つの作期と次の春（初回はA・C・D、初期表示はD）**　[初回版](patterns/f-season/index.html) · [将来版の四形式](patterns/f-season/index.html?release=all) · [月白 × 山霞](patterns/f-season/index.html?release=all#grid-moon-free-plan) · [山霞 × 月白](patterns/f-season/index.html?release=all#grid-hill-free-plan) · [二枠の例](patterns/f-season/index.html#D-hill-free-both) · [理論と手法・確認記録](runs/25-mac/README.md)
+
+**第24回　次の一作の親を選ぶ（D採用）**　[おまかせ](patterns/f-parents/index.html#D-auto) · [一粒ずつ](patterns/f-parents/index.html#D-manual) · [四案の比較](patterns/f-parents/index.html#grid-auto) · [理論と手法・確認記録](runs/24-mac/README.md)
+
+**［子の予想］は初回から二形式**　[初期表示のレーダー（基幹親中心）](patterns/f-parents/index.html#D-manual-radar) · [横棒](patterns/f-parents/index.html#D-manual-ranges) · [試算の条件](runs/24-mac/README.md#子の食味の予想と基幹親との差) · [見方と確認記録](runs/24-mac/README.md#レーダーで親子を重ねる)
+
+[第24回の追加試作　公開因子の継承予想](patterns/f-parents/index.html#D-manual-forecast) · [由来別の見方と確認記録](runs/24-mac/README.md#公開因子の継承予想)
+
+**第23回　今週を終える前に（D採用）**　[週末の期限](patterns/f-week/index.html#D-week) · [一括廃棄](patterns/f-week/index.html#D-batch) · [理論と手法・確認記録](runs/23-mac/README.md)
+
+**第22回　種籾帳に残した一粒**　[初回のA・C切り替え（初期A）](patterns/f-ledger/index.html?release=first) · [将来の全四形式](patterns/f-ledger/index.html?release=all) · [四案の比較](patterns/f-ledger/index.html#grid) · [理論と手法・採用理由](runs/22-mac/README.md)
+
+**第21回　初霜の種籾に残ったもの**　[初回のC・B切り替え](patterns/f-seed/index.html?release=first#C-compare) · [将来の全四形式](patterns/f-seed/index.html?release=all#C-compare) · [継承結果の四案](patterns/f-seed/index.html#grid-compare) · [理論と手法・確認結果](runs/21-mac/README.md)
+
+**Mac 版 F 案の8画面統合準備①**　[山霞の初作、初霜と前年、甘み50の三組](patterns/f-notebook/README.md) · [共通データ](patterns/f-notebook/samples.js) · [照合テスト](patterns/f-notebook/samples.test.js)
+
 [作成済みワイヤーの比較リスト（8画面）](SCREENS.md) · [画面を横断する操作性のチェックリスト](INTERACTIONS.md) · [九つの分野](#九つの分野から探す) · [理論・経験則・観点](theories/README.md) · [手法・技法・パターン](methods/README.md) · [実験記録のひな型](TEMPLATE.md)
 
 **今の三画面の、どこが気に入ったんだろう。そこを変えたら、もっと遊びたくなるだろうか。** 同じ山霞の収穫をいくつかの作り方で見比べて、マスターとこまちで判断する材料を作る。

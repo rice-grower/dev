@@ -4,7 +4,7 @@
 
 2026-12-27　まずは Mac 版。画面で確かめられるようになった場面にチェックを付け、作例をリンクする。番号はマスターが挙げた順。初回リリースの範囲や制作順は別途決める。
 
-**次の候補は、採取した一粒を種籾帳で開くところ。** 収穫時に持っていた因子のうち、どれが種籾に残ったか。見比べたあと、その一粒に名前を付けて来年の親に選べるかを試したい。
+**親選びは[D案を採用](../../experiments/design/runs/24-mac/README.md#d案の採用理由)。** [月白と山霞の作期は初回A・C・D、初期表示D、将来はBを加えた四形式](../../experiments/design/runs/25-mac/README.md#四形式を切り替える)。親の向きで、今年植えられるかが変わる。
 
 ### 01　タイトル・農場選択・新規開始
 
@@ -27,17 +27,20 @@
 - [x] [甘み50の二作](../../experiments/design/patterns/f-factors/switch.html#list)から因子の有無と正負の内訳を読む。
 - [ ] [比較相手を探す](HARVEST.md#候補を探す)。複数の収穫から次に残す一作を選び、採取へ進む。
 - [x] [採取数を選び、保留する](../../experiments/design/patterns/f-harvest/images/pending.png)。確定したときだけ[赤丸が付く](../../experiments/design/patterns/f-harvest/images/collected.png)。
-- [ ] [採取後の種籾](HARVEST.md#一度だけ種籾を採る)を開き、収穫時の因子と実際に残った因子を見比べる。
+- [x] [採取後の種籾](../../experiments/design/patterns/f-seed/index.html#C-seed)を開き、収穫時の因子と実際に残った因子を[四案で見比べる](../../experiments/design/runs/21-mac/README.md)。
 
 ### 05　種籾帳・在庫・保存期限
 
-- [ ] [種籾帳](HARVEST.md#種籾帳から親を選ぶ)で品種ごとの件数、残りの単位数、使用期限、御贔屓を確認する。
-- [ ] [期限切れ・一括廃棄](RECORDS.md#今週を終える前に)の前に、手放す米と残る米を見分ける。
+- [x] [種籾帳の初回A・C切り替え](../../experiments/design/patterns/f-ledger/index.html?release=first)と[将来の全四形式](../../experiments/design/patterns/f-ledger/index.html?release=all)で[品種ごとの件数、残りの単位数、使用期限、御贔屓](HARVEST.md#種籾帳から親を選ぶ)を確認する。初期表示はA。
+- [x] [週末の期限](../../experiments/design/patterns/f-week/index.html#D-week)と[一括廃棄](../../experiments/design/patterns/f-week/index.html#D-batch)の前に、[手放す米と残る米](RECORDS.md#今週を終える前に)を見分ける。両方とも上下に分けるD案を採用。
 
 ### 06　親の選択・配合
 
-- [ ] 親を一粒ずつ選ぶ場合と、おまかせで選ぶ場合を比べる。最後の1単位を使う前に確認する。
-- [ ] [自殖・交配](HARVEST.md#次の配合と作期)を選び、基幹親と提供親、片親の待機、配合成立後の作付待ちを見分ける。
+- [x] [一粒ずつ選ぶ場合](../../experiments/design/patterns/f-parents/index.html#D-manual)と[おまかせで選ぶ場合](../../experiments/design/patterns/f-parents/index.html#D-auto)の候補をD案で並べる。最後の1単位を使う前に確認する。
+- [x] ［子の予想］は初回から[基幹親を中心にしたレーダー](../../experiments/design/patterns/f-parents/index.html#D-manual-radar)を初期表示とし、[横棒](../../experiments/design/patterns/f-parents/index.html#D-manual-ranges)にも切り替える。同じ二親と尺度で食味六項目の最小・平均・最大と基幹親との差を比べる。
+- [x] [公開因子の継承予想](../../experiments/design/patterns/f-parents/index.html#D-manual-forecast)で提供親の由来別に候補を比べ、親を入れ替えて読み直す。
+- [x] [月白どうしの自殖・交配](../../experiments/design/patterns/f-parents/index.html#D-blank)を選び、基幹親と提供親、片親の待機、配合成立後の作付待ちを見分ける。
+- [x] [作期の異なる二親](../../experiments/design/patterns/f-season/index.html)で表示を切り替え、[待機からの成立と作付期限](HARVEST.md#次の配合と作期)、[二つの枠が同時に埋まった状態](../../experiments/design/patterns/f-season/index.html#D-hill-free-both)を確かめる。
 
 ### 07　命名
 

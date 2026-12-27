@@ -1,0 +1,101 @@
+.title{flex-wrap:wrap}
+.editions{display:flex;gap:8px;margin-left:auto;font-size:14px}
+.editions a{padding:8px 12px;border:1px solid #aaa;border-radius:4px;color:#222;text-decoration:none}
+.editions a[aria-current]{background:#222;color:white}
+.editions a:hover{text-decoration:underline}
+#reset{margin-left:auto}
+.season{background:#202020;color:#fafafa;width:612px;height:668px;padding:0 24px;font-size:15px}
+.season .instrument-name{margin:0}
+.season .instrument-name span{font:13px -apple-system,"Hiragino Sans",sans-serif;letter-spacing:0}
+.season small{color:#ccc;font-size:13px}
+.head25,.slots25,.couple,.parent25 span,.chart-meta,.outcome,.actions25,.milestone,.lane,.months,.wheel,.ring-text p,.decide{display:flex;align-items:center}
+.season button:enabled:hover{color:white;background:#414141}
+.season button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.head25{height:52px;gap:12px}
+.head25 h2{font-size:25px}
+.head25>button{margin-left:auto;border:1px solid #909090;border-radius:4px;font-size:14px;padding:0 12px;height:36px}
+.head25 .formats button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.head25 .formats button[aria-pressed=true]:hover{background:#eee;color:#222}
+.head25 button:disabled{color:#ccc}
+.slots25{gap:16px;height:48px}
+.slots25 button{flex:1;border-block:1px solid #666;height:40px;padding:0 12px;font-size:14px}
+.slots25 small{margin-left:auto;font:13px var(--mono)}
+.couple{height:108px}
+.parent25{display:block;flex:1;border:1px solid #888;background:#2c2c2c;border-radius:6px;height:84px;padding:8px 16px}
+.parent25 span{justify-content:space-between}
+.parent25 span+span{margin-top:4px}
+.parent25 b{font:600 23px var(--serif)}
+.reverse{height:56px;width:52px;justify-content:center;font:22px var(--mono)}
+.graph{height:248px;background:#272727;box-shadow:inset 0 1px #777,inset 0 -1px #777}
+.chart-meta{height:40px;justify-content:space-between;font-size:14px;color:#ddd}
+.bands{padding:0 12px}
+.months{margin-left:108px;height:28px}
+.months span{text-align:center;width:36px;color:#bbb;font:13px var(--mono)}
+.months span:nth-child(3),.months span:nth-child(4){color:white;font-weight:600}
+.lane{height:32px;font-size:14px}
+.lane>span{width:108px}
+.track48{width:432px;height:24px;position:relative;border-right:1px solid #888;background:repeating-linear-gradient(90deg,#999 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,#555 0 1px,#333 1px 9px)}
+.track48 i{display:block;position:absolute;top:4px;height:16px}
+.track48 .use{background:repeating-linear-gradient(90deg,#eee 0 8px,#989898 8px 9px)}
+.track48 .diamond{background:white;height:10px;top:7px;transform:rotate(45deg)}
+.track48 u{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed white;mix-blend-mode:difference}
+.sow{background:repeating-linear-gradient(135deg,white 0 2px,#353535 2px 5px)!important;border:1px solid #ddd}
+.nextyear{margin-top:8px;border-top:1px solid #666}
+.nextyear .push,.no-sow{color:#bbb;font-size:13px}
+.no-sow{padding-left:108px}
+.bands:has(.no-sow) .lane{height:28px}
+.bands:has(.no-sow) .nextyear{height:32px}
+.steps25{height:100%;display:grid;grid-template-rows:repeat(3,1fr);padding:0 20px}
+.milestone{gap:24px;position:relative}
+.milestone+.milestone:before{content:"";position:absolute;left:18px;border-left:1px dashed #aaa;height:44px;top:-22px}
+.milestone:nth-child(3):before{border-left-style:solid}
+.node{width:36px;height:36px;display:grid;place-items:center;font:14px var(--mono);border-radius:50%;border:1px solid #999}
+.milestone:last-child .node{background:white;color:#222}
+.milestone small{display:block;margin-top:4px}
+.milestone div:nth-child(2){width:148px;border-right:1px solid #666}
+.milestone b{font-size:21px}
+.milestone strong{font-size:18px}
+.wheel{gap:20px}
+.ring-text{flex:1;margin-right:16px}
+.ring-text>div{font-size:14px;color:#ccc;margin-bottom:12px}
+.ring-text p{border-top:1px solid #626262;height:44px;gap:12px}
+.ring-text b{margin-left:auto}
+.ring-text i{display:block;width:16px;height:16px;background:white}
+.ring-text .m{background:#bababa}
+.parallel{padding:0 12px}
+.parallel .chart-meta,.route{display:grid;grid-template-columns:176px 1fr 144px;gap:16px;text-align:left;padding:0 16px;width:100%}
+.parallel .chart-meta span:first-of-type{text-align:center}
+.parallel .chart-meta span:last-child,.route>span:last-child{text-align:right}
+.route{height:92px;border:1px solid #777;border-radius:6px;color:#eee}
+.route+.route{margin-top:12px}
+.route[aria-pressed=true]{border-color:white;box-shadow:inset 0 0 0 1px white;background:#383838}
+.route:disabled{color:#ddd}
+.route small{display:block;font-size:14px}
+.route b{display:block;font-size:19px;margin-top:4px}
+.route strong{font-size:24px}
+.travel{text-align:center}
+.travel i{display:block;height:1px;border-top:1px solid #ccc;margin:12px 0;position:relative}
+.travel i.later{border-top-style:dashed}
+.travel i:after{content:"";position:absolute;width:8px;height:8px;border-top:1px solid #fff;border-right:1px solid #fff;transform:rotate(45deg);right:0;top:-5px}
+.outcome{height:72px;justify-content:space-between}
+.outcome>div:last-child{text-align:right}
+.outcome small{display:block;margin-bottom:4px}
+.outcome strong{font-size:21px}
+.outcome b{font-size:16px}
+.reason{height:28px;color:#ddd;font-size:14px}
+.actions25{height:76px;padding-bottom:12px;gap:12px}
+.actions25 button{justify-content:center;flex:1;height:56px;border:1px solid #aaa;border-radius:6px;font-weight:600;font-size:16px}
+.actions25 button:last-child{background:#eee;color:#222;flex:1.4}
+.motif .bookline strong{font:600 26px var(--serif);margin-top:8px}
+.bottom span.push{border:none}
+.bottom [data-menu]:disabled{background:#e4e4e4;color:#757575;border:1px solid #ccc}
+aside button[aria-pressed=true]:hover{background:#444}
+dialog{width:min(560px,94vw)}
+dialog h3{border-top:1px solid #bbb;padding-top:12px;margin:16px 0 8px}
+dialog p{line-height:1.8}
+.weeklist>div{display:grid;grid-template-columns:140px 1fr 112px;border-top:1px solid #bbb;padding:12px 0}
+.notice{background:#eee;padding:12px 16px;line-height:1.8}
+.decide{gap:12px;margin-top:24px}
+.decide button{border:1px solid #888;flex:1;justify-content:center;border-radius:6px;height:52px}
+.decide button:last-child{background:#222;color:white}
+.decide button:last-child:hover{background:#444}

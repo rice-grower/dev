@@ -67,10 +67,10 @@ const specialCrests=(()=>{
      ${key==='balance'?'':'<circle r="3.6" fill="#ffdd80"/>'}
    </svg>`;
  }
- function markup(){
-   const visible=records.slice(0,Math.min(4,sample));
+ function markup(count=sample){
+   const visible=records.slice(0,Math.min(4,count));
    if(!visible.length) return '';
-   return `<div class="special-crests ${sample===5?'grid':'single-row'}" data-count="${visible.length}" role="group" aria-label="今回の収穫で成立した特殊配合">${visible.map(item=>
+   return `<div class="special-crests ${count===5?'grid':'single-row'}" data-count="${visible.length}" role="group" aria-label="今回の収穫で成立した特殊配合">${visible.map(item=>
      `<button class="crest" data-badge="${item.key}" data-tone="${item.key}" aria-pressed="false">
        ${crest(item)}<span>${item.name}</span></button>`).join('')}</div>`;
  }

@@ -1,0 +1,168 @@
+#reset{margin-left:auto}
+.parents{background:#202020;color:#f8f8f8;width:612px;height:668px;padding:0 24px;font-size:15px}
+.parents .instrument-name{margin:0}
+.parents small{font-size:13px;color:#ccc}
+.parents button:enabled:hover{background:#454545;color:white}
+.parents button:focus-visible{outline:2px solid white;outline-offset:-4px}
+.parents button:disabled{color:#aaa}
+.heading,.slot>span,.status>div,.actions,.controls,.table-head,.steps,.explain>div,.numbers,.stepdown>div,.path>span,.summary>div:first-child,.calendar,.duplicate{display:flex;align-items:center;gap:12px}
+.heading{height:52px;font-size:13px;color:#ccc}
+.heading h2{font-size:24px;color:#fff;letter-spacing:.04em}
+.pair{display:grid;grid-template-columns:1fr 44px 1fr;height:96px}
+.slot,.path{border:1px solid #797979;border-radius:6px;padding:12px 16px;background:#282828;display:block;text-align:left}
+.slot>span{gap:8px}
+.slot>span:first-child{justify-content:space-between;margin-bottom:8px}
+.slot b{font-size:21px}
+.swap{justify-content:center;font-size:24px}
+.parents [aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 1px #fff;background:#373737}
+.controls{height:68px;gap:8px}
+.controls>*{border-radius:4px;border:1px solid #888;height:40px;flex:1;justify-content:center}
+.controls select{color:#fff;background:#292929;font:inherit;padding:0 12px}
+.study{height:244px;border-block:1px solid #777;display:grid}
+.table-head,.table button{width:100%;padding:0 12px;height:40px;font-size:14px}
+.table-head{background:#383838}
+.table .grain{display:grid;grid-template-columns:20px 112px 88px 100px 96px auto;text-align:left;height:48px;border-bottom:1px solid #555}
+.grain span{text-align:right}
+.grain i{font-style:normal;letter-spacing:1px}
+.table button:not(.grain){height:28px;color:#ddd}
+.table button:not(.grain):only-of-type{height:40px}
+.steps{height:100px;justify-content:space-evenly;background:#2b2b2b}
+.steps div{text-align:center;color:#ddd;font-size:14px}
+.steps strong{font:600 32px var(--mono);display:block;margin-top:4px;color:#fff}
+.explain>div{height:46px;margin:0 16px}
+.explain>div+div{border-top:1px solid #525252}
+.explain strong{font-size:18px}
+.empty{margin:auto;color:#ddd}
+.numbers{height:92px;justify-content:center;font-size:20px;background:#2b2b2b}
+.numbers span{font-size:16px;margin-right:24px}
+.numbers b{font:600 36px var(--mono)}
+.stepdown{padding:16px 20px}
+.ticks{gap:4px!important;margin:12px 0}
+.ticks i{height:24px;background:#e5e5e5;flex:1}
+.ticks .spent{border:1px solid #ccc;background:repeating-linear-gradient(135deg,#aaa 0 1px,transparent 1px 5px)}
+.stepdown small{display:block;margin-top:4px}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 0}
+.path{padding:12px 20px}
+.path strong{display:block;font:600 27px var(--serif);margin:12px 0 4px}
+.path .delta{border-top:1px solid #777;margin:12px 0 4px;padding-top:8px}
+.delta b,.status>div b:not(:first-child),.use-row>div:last-child b{font:600 20px var(--mono)}
+.status{height:88px;padding-top:16px}
+.status small{display:block;margin-top:8px;font-size:14px}
+.status>div{height:28px}
+.status .push{font-size:14px}
+.actions{height:84px;padding-bottom:16px}
+.actions button,.duplicate button{justify-content:center;border:1px solid #999;border-radius:6px;height:56px;flex:1;font-size:16px}
+.actions button:last-child:enabled,.duplicate button:last-child{background:#f7f7f7;color:#202020;flex:1.48;font-weight:600}
+.actions.review{flex-direction:row-reverse}
+.actions.review button:last-child:enabled{background:#303030;color:#fff;flex:1}
+.actions.review button:first-child{color:#222;background:#eee;flex:2.4}
+.summary{height:244px;border-top:1px solid #888}
+.summary>div:first-child{background:#373737;height:44px;padding:0 16px}
+.use-row{display:grid;grid-template-columns:140px 1fr 164px;align-items:center;padding:0 16px;height:96px;border-bottom:1px solid #666;font-size:18px}
+.use-row svg{display:inline-block;margin-right:8px}
+.use-row small{display:block;margin-top:4px}
+.use-row>div:last-child{text-align:right}
+.summary p{margin:24px 16px;color:#ccc}
+.calendar{height:164px;border-bottom:1px solid #777;gap:20px;padding:0 20px;background:#292929}
+.calendar strong{display:block;font-size:21px;margin:12px 0}
+.motif .bookline{top:32px}
+.motif .bookline strong{font:600 26px var(--serif);margin-top:8px}
+.index-info{padding:16px 12px;border-top:1px solid #ccc;font-size:14px}
+.index-info b{display:block;font-size:18px;margin-top:4px}
+.bottom [data-menu]:disabled{background:#e4e4e4;color:#757575;border:1px solid #ccc}
+aside button[aria-pressed=true]:hover{background:#444}
+dialog{width:min(600px,96vw)}
+dialog p select{float:right;font:inherit}
+.options{max-height:52vh;overflow:auto}
+.options button{display:grid;grid-template-columns:1fr 1fr 1.4fr;width:100%;min-height:64px;text-align:left;border-top:1px solid #ccc}
+.options button:focus-visible{outline-offset:-4px}
+.options small{display:block}
+.duplicate{margin-top:24px}
+/* 自殖の入口は左。押し直した位置には［選び直す］を置く。 */
+.actions.review.self{flex-direction:row}
+.actions.review button:focus-visible{outline:3px double currentColor}
+.parents .heading h2{white-space:nowrap}
+.bottom span.push{border:0}
+
+
+/* 二親の公開記録を、提供親の由来ごとに列で読む。 */
+.parents .heading button{height:36px;padding:0 12px;border:1px solid #999;border-radius:4px;color:#fff;font-size:14px}
+.forecast .odds,.keyline,.forecast-actions{display:flex;align-items:center;gap:16px}
+.forecast .odds{height:48px;border-block:1px solid #777}
+.odds .push{color:#ccc;font-size:14px}
+.odds strong{font:600 20px var(--mono)}
+.forecast table{border-collapse:collapse;table-layout:fixed;width:100%;margin:0}
+.forecast th,.forecast td{padding:0 8px;border:0;box-shadow:inset 0 -1px #515151;height:32px;font-size:15px}
+.forecast th{text-align:left;color:#f8f8f8}
+.forecast td{font:15px var(--mono)}
+.forecast td:nth-child(2){font:14px -apple-system,"Hiragino Sans",sans-serif;color:#ddd;text-align:left}
+.forecast thead th{height:44px;font-size:13px;color:#ddd}
+.forecast thead th:nth-child(3),.forecast thead th:nth-child(4){text-align:right}
+.forecast thead th:nth-child(n+5),.forecast .mark{text-align:center;background:#2e2e2e;border-left:1px solid #606060}
+.forecast thead button{width:100%;height:32px;justify-content:center;font-size:14px;border:1px solid #888;border-radius:4px}
+.forecast .mark{font-size:14px}
+.forecast .band th{height:36px;background:#414141;font-weight:600;letter-spacing:.04em}
+.forecast .band span{display:inline-block;font-size:13px;color:#ddd;margin-right:16px}
+.forecast .band small{float:right;font-weight:400}
+.forecast .dim{color:#aaa;background:#242424}
+.forecast .mark.lit{color:#202020;background:#eee}
+.keyline{height:40px;font-size:14px}
+.reading{height:56px;border-top:1px solid #777;padding-top:8px;font-size:14px}
+.reading small{display:block;margin-top:4px}
+.forecast-actions{height:64px;padding-bottom:8px}
+.forecast-actions button{flex:1;justify-content:center;border:1px solid #aaa;border-radius:6px;height:44px}
+.forecast-actions button:last-child{background:white;color:#222}
+
+
+/* 食味六軸。表示範囲を切り替えても、右側は同じ絶対値と差を示す。 */
+.estimates .odds{gap:12px}
+.estimates .odds b{font:600 20px var(--serif)}
+.estimates button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.estimates .odds button,.scale-row button{padding:0 12px;height:32px;border:1px solid #888;font-size:14px;border-radius:4px}
+.scale-row,.scale-row div,.ticks-range,.legend{display:flex;align-items:center;justify-content:space-between}
+.scale-row{height:52px;gap:8px;font-size:14px}
+.scale-row div{gap:4px}
+.estimates .scale-row [aria-pressed=true]{color:#222;background:#eee}
+.range-line{display:grid;align-items:center;grid-template-columns:104px 1fr 56px 56px 56px 76px;gap:0;height:48px;width:100%;text-align:right;font:15px var(--mono);border-bottom:1px solid #505050}
+.range-line>:first-child{text-align:left;font:500 15px -apple-system,"Hiragino Sans",sans-serif;padding-left:4px}
+.range-line strong small{display:block;margin-top:2px;font:13px var(--mono)}
+.range-line>b{font-size:17px;background:#393939;line-height:47px;padding-right:4px}
+.range-line>span:not(.track){padding-right:4px}
+.range-line>span:nth-child(3){padding-right:8px}
+.range-head{background:#383838;height:36px}
+.range-head,.range-head>b,.range-head>:first-child{font:14px -apple-system,"Hiragino Sans",sans-serif}
+.range-head>b{font-weight:600}
+.range-head .ticks-range{font-size:12px;color:#dedede}
+.range-line .track{height:100%;position:relative;background:repeating-linear-gradient(to right,#454545 0 1px,transparent 1px 25%);border-right:1px solid #454545}
+.track i,.track::before{position:absolute;top:40%;transform:translateY(-50%)}
+.track::before{content:"";left:0;width:100%;border-top:1px solid #777}
+.track .zero{top:50%;height:100%;border-left:1px dashed #aaa}
+.track .extent{height:16px;border-inline:2px solid #eee;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat}
+.track .possible{height:8px;background:#bbb}
+.track .change{top:75%;height:1px;background:#ddd}
+.track .basepoint,.track .mean{transform:translate(-50%,-50%);background:#202020;outline:1px solid #202020}
+.track .basepoint{top:75%;width:12px;height:12px;border-radius:50%;border:2px solid white}
+.track .mean{width:8px;height:8px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+.legend{height:36px;font-size:13px;color:#eee}
+.breakout>div{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #ccc;text-align:right;padding:12px}
+.breakout>div>:first-child{text-align:left}
+.breakout>div:first-child,.breakout>div:last-child{background:#eee}
+
+
+/* 同じ数値を横棒と六軸で読む。 */
+.estimates .formats{margin:0}
+.estimates .formats button{padding:0;height:22px;border:0;border-radius:0}
+.estimates .formats button+button{border-left:1px solid #999}
+.estimates .formats button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.taste-radar{height:364px;position:relative;border-top:1px solid #555}
+.taste-radar svg{width:100%;height:364px}
+.taste-radar .rim{position:absolute;left:4px;bottom:8px;font:13px var(--mono)}
+.taste-radar .taste-label{position:absolute;transform:translate(-50%,-50%);display:block;width:164px;height:52px;border-radius:4px;padding:0 8px;background:#2a2a2a}
+.taste-label>span{display:flex;justify-content:space-between;align-items:center}
+.taste-label>span:first-child{font-size:15px}
+.taste-label>span:first-child>span{font:14px var(--mono)}
+.taste-label>span:last-child{font:14px var(--mono);color:#ccc;margin-top:4px}
+.taste-label b{font-size:17px;color:white}
+.radar-key,.radar-note{display:flex;align-items:center;font-size:13px}
+.radar-key{height:28px;justify-content:space-between;border-top:1px solid #777}
+.radar-note{height:24px;color:#ccc}

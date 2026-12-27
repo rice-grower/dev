@@ -6,6 +6,8 @@
 
 ## 収穫から採取まで
 
+**8画面をつなぐときの共通資料**　[山霞・初霜のサンプルデータと往復の確認項目](patterns/f-notebook/README.md)。01〜08で一作の名前と所感を保ち、06と08では同じ因子IDで戻る。既存の比較見本は各回の記録として残す。
+
 **[第16回　01→03→01](runs/16-mac/README.md)**　採取の状態と見送る数の表示を[四案で比較](patterns/f-harvest/collect.html)。[D 案](patterns/f-harvest/collect.html#strip-saved-2-D)を採用。採取状態は同じ欄で追い、確定前に「採る」「見送る」を1単位ずつ示す。
 
 **[第14回　01→02→01](runs/14-mac/README.md)**　比較相手の表示位置と、差に基準を添えるかを[四案で比較](patterns/f-harvest/reference.html)。[B 案](patterns/f-harvest/reference.html#strip-start-B)を採用。比較相手を計測面の上端に固定し、差は符号と数値だけで示す。
@@ -49,6 +51,16 @@
 将来例では[三段階の因子一覧](patterns/f-factors/switch.html?gold&ranks=3#list)や[黄金入りの保有因子](patterns/f-factors/switch.html?gold#held)から、山霞由来の[黄金①](patterns/f-lineage/index.html?badges&gold&copy=1#D)と[通常②](patterns/f-lineage/index.html?badges&gold&copy=2#D)を見比べられる。08で追うのは一個の因子。系譜全体の検索は未作成。
 
 ## 画面をまたいで比べるもの
+
+**配合から作付まで**　[第25回](runs/25-mac/README.md)は[月白と山霞の作期](patterns/f-season/index.html)を初回からA・C・Dで切り替える。初期表示はD。[将来版](patterns/f-season/index.html?release=all)でBを加える。親の向きと今年の畑の使用状況を変え、成立から何週後に植えられるかを読む。
+
+**種籾帳から次の一作へ**　[第24回](runs/24-mac/README.md)は自分で選んだ一粒とおまかせの候補を並べる[D案](patterns/f-parents/index.html#D-manual)を採用。交配、自殖、片親の待機で、使う一粒と残数を見比べる。［子の予想］は初回から[基幹親中心のレーダー](patterns/f-parents/index.html#D-manual-radar)で開き、[横棒](patterns/f-parents/index.html#D-manual-ranges)にも切り替えられる。
+
+**種籾帳から週末へ**　[第23回](runs/23-mac/README.md)は[週末の期限](patterns/f-week/index.html#D-week)と[月白の一括廃棄](patterns/f-week/index.html#D-batch)に、手放す米と残る米を上下に分けるD案を採用。第22回と同じ在庫を使う独立した見本。
+
+**翌春の種籾帳**　[第22回](runs/22-mac/README.md)は[初回A（品種別）・C（期限別）、初期表示A](patterns/f-ledger/index.html?release=first)に決定。[将来はB・Dも含む全四形式](patterns/f-ledger/index.html?release=all)。初霜から第21回の詳細・継承結果を開き、選択を保って種籾帳へ戻れる。
+
+**採取した先の新しい場面**　上の8画面に続く[採取後の種籾詳細](patterns/f-seed/index.html?release=first)と[継承結果の表示切り替え](runs/21-mac/README.md)。03で採取した後に読む想定。現在は独立した固定例。
 
 **[第20回　一度だけ、種籾を採る](runs/20-mac/README.md)**　01 → 03 → 01 で[確定位置とボタンの説明を四案で比較](patterns/f-harvest/boundary.html)。[D 案](patterns/f-harvest/boundary.html#D-start-1)を採用。開いた位置に採取元を残し、左の確定ボタンに採る数と見送る数を併記。
 
