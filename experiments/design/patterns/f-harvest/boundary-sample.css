@@ -1,0 +1,13 @@
+/* 確定操作を左へ移す案では、元の位置を操作できない採取元の表示に使う。 */
+.indexed footer .source-at-entry{width:228px;justify-content:center;font-size:14px;color:#505750}
+.indexed footer [data-action=return].outline{width:164px}
+.indexed footer button.with-outcome{flex-direction:column;gap:0;height:60px;line-height:1.4;padding:4px 12px}
+.with-outcome b{font-size:16px;font-weight:600}
+.with-outcome small{font-size:13px;font-weight:400}
+.with-outcome.primary small{color:#e3e9e6}
+.with-outcome.outline small{color:#565e5c}
+.indexed .allocation .section .save-message{font-size:16px;letter-spacing:0;color:#ffe3b3}
+.indexed .take-state.unsaved{border-style:double;border-width:3px}
+.indexed .take-state.writing{border-style:dotted}
+.indexed footer button.primary:disabled{color:white;background:#545b59}
+.indexed .allocation button:focus-visible,.save-message:focus-visible{outline:2px solid white;outline-offset:3px}

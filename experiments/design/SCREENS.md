@@ -1,0 +1,66 @@
+# 作成済みワイヤーの比較リスト
+
+[デザイン実験](README.md) · [画面を横断する操作性のチェックリスト](INTERACTIONS.md) · [比較の進め方](../README.md#次に試したい比較) · [実験記録のひな型](TEMPLATE.md) · [未作成を含む12領域](../../docs/visuals/CHECKLIST.md)
+
+2026-12-27　Mac 版 F 案、基準は `7745024`。**遊ぶ人が何を確かめるかで8画面に整理した。** 同じ画面のタブ、表示形式、米の違い、操作前後の状態は各行にまとめた。番号は比較記録から参照するためのもの。[第12回の04→06→04](runs/12-mac/README.md)は [D 案](patterns/f-factors/roundtrip.html#D-start)を次の試作の基準に採用。試遊はこれから。
+
+## 収穫から採取まで
+
+**[第16回　01→03→01](runs/16-mac/README.md)**　採取の状態と見送る数の表示を[四案で比較](patterns/f-harvest/collect.html)。[D 案](patterns/f-harvest/collect.html#strip-saved-2-D)を採用。採取状態は同じ欄で追い、確定前に「採る」「見送る」を1単位ずつ示す。
+
+**[第14回　01→02→01](runs/14-mac/README.md)**　比較相手の表示位置と、差に基準を添えるかを[四案で比較](patterns/f-harvest/reference.html)。[B 案](patterns/f-harvest/reference.html#strip-start-B)を採用。比較相手を計測面の上端に固定し、差は符号と数値だけで示す。
+
+[山霞の三画面](patterns/e-panels/switch.html#F3)で位置関係を見渡し、[統合版の山霞と稲華](patterns/f-harvest/index.html)で同じ操作を試す。山霞は初収穫、稲華は将来の特別認定を含む情報量の多い例。
+
+| 番号・画面 | 開き方と見比べる状態 | この画面で確かめたいこと |
+| --- | --- | --- |
+| 01　収穫結果 | [山霞](patterns/f-harvest/index.html#first)／[稲華](patterns/f-harvest/index.html#rich)。［食味］［米粒］［生産・生育］［因子］の各パネル。未採取と[採取済み](patterns/f-harvest/images/collected.png) | 稲と所感を読んだあと、気になる数値と採取期限を見つけられるか |
+| 02　親の記録 | 01 右の［親の記録］。山霞は[導入時の因子](patterns/e-panels/images/f-menu-parent.png)、稲華は両親と基幹親の収穫時の食味を小窓で見る | 親と比べて戻ったとき、品種標準との差と親との差を言い分けられるか |
+| 03　採取確認 | 01 の［種籾を採る］から[数量選択](patterns/f-harvest/images/boundary-D-pick-2.png)。1〜4単位、最大、［もう少し考える］、確定して01へ | 鉛筆の一粒と赤丸から、まだ考え直せる時点と採取済みの違いが分かるか |
+
+**01 の中で個別に比べるところ**
+
+- **食味・米粒**　エンジョイ／アドバンス、レーダー／横軸、品種標準／親。[計測の四形式](patterns/e-panels/switch.html#EF-all)と、第11回の[甘み50を読む四案](patterns/f-harvest/study.html#panels)は別の比較。後者は輪郭・内訳・前年との比較・十世代の推移を扱う。
+- **生産・生育**　収量、作期、成長期間と作付週・収穫週。実際に収穫した週と収穫可能期間を区別できるか。
+- **因子**　山霞では公開因子の発現度と伝達率、稲華では正負の保有数を表示。稲華のリンクから04の別見本を開ける。
+- **稲華の記録**　［偏愛の一項］から香りへ。［発現・特記事項］と［品種の歩み］の小窓では、配合の作用と、品種確立権の獲得・行使・認定の時期をそれぞれ確認する。
+
+## 因子の一覧から内訳へ
+
+**[第13回　05→06→07→05](runs/13-mac/README.md)**　[四案を比較](patterns/f-factors/cycle.html)し、[B 案](patterns/f-factors/cycle.html#strip-result-zero-B)を採用。三画面で保有数の位置を固定し、05 では同じ値の印を重ねる。
+
+[一覧の三面](patterns/f-factors/images/list-overview.png)と[内訳の三面](patterns/f-factors/switch.html#views)。04 の行を選ぶと06へ進む。05〜07は因子を替えながら行き来できる。
+
+| 番号・画面 | 開き方と見比べる状態 | この画面で確かめたいこと |
+| --- | --- | --- |
+| 04　因子一覧 | 初期は[二作比較](patterns/f-factors/switch.html#list)。[今年](patterns/f-factors/switch.html#year)／[去年](patterns/f-factors/switch.html#last)の一作表示、[72個の例](patterns/f-factors/switch.html#max)で絞り込み・折り畳み | 同じ甘み50で、正負の因子を持つ米と持たない米を見分けられるか。詳細から元の行へ戻れるか |
+| 05　発現結果 | [二作の収穫値](patterns/f-factors/switch.html#result)。甘みから別の項目へ切り替える | 今年と去年の印が重なったら、二作とも同じ値だと読めるか |
+| 06　保有因子 | [由来品種ごとの内訳](patterns/f-factors/switch.html#held)。去年に発現度0％・伝達率100％の一個を追加して比べる | 作用しなかった因子と、そもそも持たない因子を区別できるか。次代に残る可能性を読み取れるか |
+| 07　発現効果 | [初期の A 上下の棒](patterns/f-factors/switch.html#A)／[C 合流図](patterns/f-factors/switch.html#C)。[四形式](patterns/f-factors/switch.html#all)では B 比較表・D 共通の目盛りも試せる | 正負の作用が釣り合った経緯を、保有数と取り違えずに説明できるか |
+
+## 一個の因子を親へ辿る
+
+**[第15回　06→08→06](runs/15-mac/README.md)**　山霞①・②のしおりと、親から子への伝達の示し方を[四案で比較](patterns/f-lineage/trail.html)。[D 案](patterns/f-lineage/trail.html#strip-start-1-D)を採用。しおりで一粒を追い、矢印で渡した先を示す。
+
+| 番号・画面 | 開き方と見比べる状態 | この画面で確かめたいこと |
+| --- | --- | --- |
+| 08　継承元「一縷の血脈」 | 初期は[D 継承線と両親](patterns/f-lineage/index.html?badges#D)／[C 継承記録表](patterns/f-lineage/index.html?badges#C)。[四形式](patterns/f-lineage/index.html?badges)には A 縦型タイムライン・B 系譜ツリーもある | 配合理論のバッジで祖先を強調しても、実際に因子を渡した親を追えるか。発現度0％の代を越えて辿れるか |
+
+将来例では[三段階の因子一覧](patterns/f-factors/switch.html?gold&ranks=3#list)や[黄金入りの保有因子](patterns/f-factors/switch.html?gold#held)から、山霞由来の[黄金①](patterns/f-lineage/index.html?badges&gold&copy=1#D)と[通常②](patterns/f-lineage/index.html?badges&gold&copy=2#D)を見比べられる。08で追うのは一個の因子。系譜全体の検索は未作成。
+
+## 画面をまたいで比べるもの
+
+**[第20回　一度だけ、種籾を採る](runs/20-mac/README.md)**　01 → 03 → 01 で[確定位置とボタンの説明を四案で比較](patterns/f-harvest/boundary.html)。[D 案](patterns/f-harvest/boundary.html#D-start-1)を採用。開いた位置に採取元を残し、左の確定ボタンに採る数と見送る数を併記。
+
+**[第19回　メニューと入力方法の切り替え](runs/19-mac/README.md)**　06 と08で[選択・キー・マウスの印と方向キーの移動を四案で比較](patterns/f-input/index.html)し、[D 案](patterns/f-input/index.html#D-cross)を採用。因子12項目は端で止め、短いメニューは循環させる。
+
+**[第18回　配置と操作効率](runs/18-mac/README.md)**　[05〜07の右下を四案で比較](patterns/f-reach/index.html)し、[D 案](patterns/f-reach/index.html#D-start)を採用。三つの視点と直前の因子へ一押しで移れる。08の継承元では[［一粒を選ぶ］](patterns/f-lineage/index.html?badges&gold&trail=D&copy=2#D)を採用。
+
+**[第17回　フォーカスと復帰](runs/17-mac/README.md)**　[01→02 と 06→08 の四案](patterns/f-focus/index.html)を比較し、両画面とも D 案を採用。Enter なら次の操作、クリックなら読み始める場所に枠を置く。初霜の小窓と72個の一覧も確認した。
+
+- **操作**　[右下のパネル選択](patterns/e-panels/images/f-menu-actions.png)、[因子選択](patterns/f-factors/images/trait-picker.png)、上部タブ、キーボードの操作先、戻ったときの選択と読み位置。02・03ではパネル選択が非活性になる山霞の例も見る。
+- **一作の見え方**　稲と所感、[実りの違う四株](patterns/f-ranks/density.html?bow&arch&wrap#four)、[ブランドの縦印](patterns/f-lineage/images/brand-17-lengths.png)、[特殊配合の紋](patterns/f-lineage/images/crests-counts.png)。[第1稿](../../docs/visuals/mac-01/index.html)や[配置の別案](patterns/README.md)は経緯を調べるときに使う。
+
+**[04→06→04 の四案を並べる](patterns/f-factors/roundtrip.html)。** 同じ二作のまま、共通の工夫「キーボードの操作先を囲む枠」と、一覧だけの工夫「個数に保有数と添える」を、現行・共通のみ・一覧のみ・両方で比べる。戻った行を探し直したか、個数を強さと読み違えたかを別々に記録する。
+
+各見本は固定データで動く。採取後の赤丸は保存成功の見本で、再読み込みすると元に戻る。採取した種籾に**実際に残った因子**を確かめる画面は、[チェックリストの「04　収穫・選抜・種籾採取」](../../docs/visuals/CHECKLIST.md)にある未作成の項目。

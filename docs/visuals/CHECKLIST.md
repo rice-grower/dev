@@ -1,6 +1,6 @@
 # ワイヤーフレームのチェックリスト
 
-[端末別の進捗](README.md#画面ごとの進捗) · [デザインの基本理念](PRINCIPLES.md) · [ゲーム本体の試作](../development/TODO.md)
+[端末別の進捗](README.md#画面ごとの進捗) · [画面を横断する操作性のチェックリスト](../../experiments/design/INTERACTIONS.md) · [デザインの基本理念](PRINCIPLES.md) · [ゲーム本体の試作](../development/TODO.md)
 
 2026-12-27　まずは Mac 版。画面で確かめられるようになった場面にチェックを付け、作例をリンクする。番号はマスターが挙げた順。初回リリースの範囲や制作順は別途決める。
 

@@ -1,0 +1,17 @@
+.metered .instrument .grain-pin{
+  display:inline-flex;align-items:center;gap:8px;flex:none;
+  width:152px;height:28px;padding:0 12px;border:1px solid #8ac3b9;border-radius:4px;
+  color:#e2fff7;background:#1e3a35;font:600 14px/20px -apple-system,"Hiragino Sans",sans-serif;letter-spacing:.02em
+}
+.grain-pin::before{
+  content:"";background:#a8e6d9;width:12px;height:16px;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)
+}
+.gold .factor-line.origin-row{background:#23443f;box-shadow:inset 4px 0 #a8e6d9}
+.gold .factor-line.origin-row a{color:#e2fff7;font-weight:600}
+.gold .factor-line.origin-row a:focus-visible{outline:2px solid #a8e6d9;outline-offset:1px}
+.transfer .trace .flow{fill:none;stroke:white;stroke-width:3;stroke-linejoin:round;pointer-events:none}
+.transfer .trace .silent{fill:white;font-size:13px;font-weight:600}
+.transfer .trace .echo.related{stroke-dasharray:3 5;stroke-width:2}
+.transfer .trace .related .relative{stroke-dasharray:5 4}
+.lineage-detail strong{color:white;font-size:15px}

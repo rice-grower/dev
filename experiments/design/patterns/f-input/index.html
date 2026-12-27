@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ いま、Enter でどれを選ぶ？</title>
+<link rel="stylesheet" href="../f-factors/roundtrip.css">
+<link rel="stylesheet" href="board.css">
+<header>
+  <div><span class="index">稲星霜　 /　 MAC　 19</span><h1>いま、Enter でどれを選ぶ？</h1></div>
+  <nav aria-label="比較する場面">
+    <button data-scene="cross">06　持ち替え</button><button data-scene="edge">06　先頭で ↑</button>
+    <button data-scene="panel">06　パネル</button><button data-scene="grain">08　一粒</button>
+  </nav>
+</header>
+<div class="bar">
+  <nav aria-label="表示と操作"><button data-mode="grid">四案</button><button data-mode="full">全景</button>
+    <button data-mode="A">A</button><button data-mode="B">B</button><button data-mode="C">C</button><button data-mode="D">D</button>
+  </nav>
+  <label><input type="checkbox" id="mono"> 白黒</label>
+  <label><input type="checkbox" id="blind"> 説明を隠す</label>
+  <button id="reset" hidden>もう一度</button>
+</div>
+<div class="task"><strong id="screen"></strong><span id="action"></span><span id="note"></span></div>
+<main id="viewport"><div id="board"></div></main>
+<script src="board.js"></script>
+</html>

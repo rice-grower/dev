@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+:root{--ink:#203932;--accent:#196759;--line:#c8d0c9;--paper:#f3f4ef;--mono:"SF Mono",Menlo,monospace}
+body{margin:0 auto;padding:0 24px 24px;background:var(--paper);font:15px/1.5 -apple-system,"Hiragino Sans",sans-serif;color:var(--ink)}
+header,.bar,nav,h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.bar{max-width:1248px;margin:auto}
+header{padding:20px 0 16px;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1,p,h2{margin:0}
+h1{font:600 24px/1.5 "Hiragino Mincho ProN",serif;letter-spacing:.06em}
+.index{font:600 12px var(--mono);color:var(--accent);letter-spacing:.1em}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px}
+button:hover{background:#dce7df}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid #178c78;outline-offset:2px}
+button b,h2 b{font:600 16px var(--mono)}
+i{font-style:normal;color:#687d74}
+.bar{padding:12px 0 4px;gap:16px;font-size:14px}
+.bar nav{gap:4px}
+.bar button{padding:4px 12px}
+p{margin-left:auto;color:#496359;font-size:13px}
+#viewport{margin:auto;overflow:hidden}
+#board{display:grid;width:max-content;grid-template-columns:repeat(2,auto);gap:12px 24px;transform-origin:top left}
+h2{height:56px;gap:12px;font-size:19px;font-weight:600}
+h2 b{display:grid;place-items:center;width:32px;height:32px;background:var(--ink);border-radius:4px;color:#fff}
+h2 span{margin-left:auto;font-size:14px;color:#516760;font-weight:500}
+section{position:relative}
+a{position:absolute;inset:0;cursor:zoom-in}
+a:focus-visible{outline-offset:-3px}
+.clip{overflow:hidden;background:#202020;border-radius:8px;width:612px;height:668px}
+iframe{display:block;border:0;width:1200px;height:800px;transform:translate(-364px,-48px)}
+.detail .clip{height:392px}
+.held .clip{height:752px}
+.full .clip,.live .clip{width:1200px;height:800px}
+.full iframe,.live iframe{transform:none}
+.live #board{grid-template-columns:auto}
+.export header,.export .bar{display:none}
+@media(max-width:780px){body{padding:0 8px 12px}header nav{gap:4px}header button{font-size:12px;padding:8px}header i{display:none}.bar{gap:8px}p{margin-left:0}}

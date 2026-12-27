@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 一度だけ、種籾を採る</title>
+<link rel="stylesheet" href="../f-factors/roundtrip.css">
+<link rel="stylesheet" href="boundary.css">
+<header>
+  <div><span class="index">稲星霜　 /　 MAC　 20</span><h1>一度だけ、種籾を採る</h1></div>
+  <nav aria-label="場面">
+    <button data-scene="start">収穫結果</button><button data-scene="pick">仮選択</button><button data-scene="hold">保留</button>
+    <button data-scene="saving">保存中</button><button data-scene="failed">保存失敗</button><button data-scene="saved">採取済み</button>
+  </nav>
+</header>
+<div class="bar">
+  <nav aria-label="比較と操作"><button data-mode="grid">四案</button><button data-mode="full">全景</button>
+    <button data-mode="A">A</button><button data-mode="B">B</button><button data-mode="C">C</button><button data-mode="D">D</button>
+    <button data-mode="marks">丸と記録</button>
+  </nav>
+  <nav aria-label="仮選択数">数量 <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></nav>
+  <label><input type="checkbox" id="fail"> 初回のみ失敗</label>
+  <label><input type="checkbox" id="mono"> 白黒</label>
+  <label><input type="checkbox" id="blind"> 説明を隠す</label>
+  <button id="reset">やり直す</button>
+</div>
+<div class="guide"><strong>山霞　／　第2世代</strong><span id="prompt"></span><span id="note"></span></div>
+<main id="viewport"><div id="board"></div></main>
+<script src="boundary.js"></script>
+</html>

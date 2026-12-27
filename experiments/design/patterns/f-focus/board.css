@@ -1,0 +1,24 @@
+.bar label{margin-left:auto;cursor:pointer}
+#blind{accent-color:var(--accent)}
+body:has(#blind:checked) :is(h2 strong,h2 span,#hint){visibility:hidden}
+h2 strong{font:inherit}
+#hint{margin:4px auto 0;max-width:1248px}
+.export :is(#hint,header,.bar){display:none}
+.both #board{row-gap:8px}
+.both .rowname{grid-column:1 / -1;height:44px}
+.both .column{display:flex;align-items:center;gap:12px;padding:16px 0 12px;
+  border-bottom:1px solid var(--line);font-size:21px;font-weight:600}
+.column b{font:600 16px var(--mono);color:var(--accent)}
+.column span{font-size:14px;font-weight:500;color:#496359;margin-left:auto}
+.both .clip{height:104px;border-radius:4px 4px 0 0}
+.both .lower{height:84px;border-radius:0 0 4px 4px}
+.both .parent .upper iframe{transform:translate(-364px,-240px)}
+.both .parent .lower iframe{transform:translate(-364px,-716px)}
+.both .line .upper iframe{transform:translate(-364px,-200px)}
+.both .line .lower iframe{transform:translate(-364px,-578px)}
+.cut{height:12px;display:grid;place-items:center;background:#e0e3dd}
+.cut::before{content:"";width:32px;height:2px;background:#9ba9a3}
+.panels .clip{height:752px}
+.live .clip{border:0}
+.live h2 span{color:#11604e}
+.bar [hidden]{display:none}

@@ -112,7 +112,8 @@ function dressRich(win){
 function render(){
   if(rich) readings.forEach(([name,x,y],i)=>{
     const rows=i<6?taste:grain;
-    rows[i<6?i:i-6]=[name,x,state.compareParent?parentValues[i]:y];
+    const base=referenceStudy?.lastYear()?seriesData[i].crops[1].score:y;
+    rows[i<6?i:i-6]=[name,x,state.compareParent?parentValues[i]:base];
   });
   stage.innerHTML=variantScreen('F',page,state,s=>chartWithPicker(s,choices));
   const win=select('.window');
@@ -123,6 +124,9 @@ function render(){
   addRice(win);
   placePanelPicker(win);
   if(rich && page===0 && state.tab===0) showStudy();
+  referenceStudy?.decorate();
+  collectStudy?.decorate();
+  boundaryStudy?.decorate();
 }
 function setPanel(i){
   if(state.tab!==i) page=applyAction('tab'+i,state,page);
@@ -135,11 +139,28 @@ document.addEventListener('click',event=>{
   const {action,chart,record,badge}=btn.dataset;
   if(record||badge||(rich&&action==='parent')) return showRichRecord(record||badge||action);
   if(!action&&!chart) return;
+  // 同じ位置の［種籾を採る］のダブルクリックで確定しない。
+  if(collectStudy&&action==='take'&&event.detail>1) return;
+  const before=page;
+  // 親の小窓では「秋の雫と比べる」を再度押しても同じ親を選ぶ。
+  const keepParent=referenceStudy && detail.open && action==='compare' && state.compareParent;
   if(detail.open) detail.close();
-  if(chart) choices[state.tab]=Number(chart);
+  if(keepParent) page=0;
+  else if(chart) choices[state.tab]=Number(chart);
   else if(action==='favorite'){page=0;state.tab=0;state.item=2}
   else page=applyAction(action,state,page);
+  collectStudy?.after(action,before);
+  boundaryStudy?.after(action);
   render();
+  if(event.detail) boundaryStudy?.focus(action);
+  else collectStudy?.focus(action,before);
   if(!event.detail) select(chart?'[data-chart="'+chart+'"]':'[data-action="'+action+'"]:enabled')?.focus();
 });
+referenceStudy?.start();
+if(collectStudy){
+  stage.dataset.collect='';
+  collectStudy.start();
+  boundaryStudy?.start();
+}
 render();
+if(referenceStudy?.phase==='parent') showRichRecord('parent');

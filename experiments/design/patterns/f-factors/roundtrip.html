@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 因子一覧から甘みを辿る</title>
+<link rel="stylesheet" href="roundtrip.css">
+<header>
+  <div><span class="index">稲星霜　 /　 MAC　 12</span><h1>甘み 50 を見に行く</h1></div>
+  <nav aria-label="往復の場面">
+    <button data-step="start"><b>04</b> 因子一覧</button><i>→</i>
+    <button data-step="held"><b>06</b> 保有因子</button><i>→</i>
+    <button data-step="back"><b>04</b> 戻った直後</button><i>→</i>
+    <button data-step="next"><b>↓</b> 次の行</button>
+  </nav>
+</header>
+<div class="bar">
+  <nav aria-label="比較する範囲">
+    <button data-mode="detail">拡大</button><button data-mode="panel">計測面</button><button data-mode="full">全景</button>
+  </nav>
+  <nav aria-label="一案を操作する">
+    <button data-mode="A">A</button><button data-mode="B">B</button><button data-mode="C">C</button><button data-mode="D">D</button>
+  </nav>
+  <button id="restart" hidden>最初から</button>
+  <p id="hint"></p>
+</div>
+<main id="viewport"><div id="board"></div></main>
+<script src="roundtrip.js"></script>
+</html>

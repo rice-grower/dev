@@ -1,0 +1,13 @@
+/* 01→02→01。印の色は増減の方向や優劣を表さない。 */
+.ripe .instrument:has(.ref-anchor){margin-block:-4px}
+.ripe .ref-anchor,[data-collect] .ref-anchor{
+  display:flex;gap:12px;align-items:center;width:224px;height:26px;
+  border:1px solid #74928e;border-radius:4px;background:#213332;
+  color:#cae4df;padding:0 12px;font:13px -apple-system,"Hiragino Sans",sans-serif;
+  letter-spacing:0;white-space:nowrap
+}
+.ref-anchor b{margin-left:auto;color:#f2fffc;font-weight:600}
+.ref-delta{display:grid;justify-items:end;align-content:center;line-height:18px}
+.ref-delta small{
+  color:#a8ded5;font:500 12px/16px -apple-system,"Hiragino Sans",sans-serif;white-space:nowrap
+}

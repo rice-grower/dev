@@ -48,6 +48,8 @@ const factorExamples = (() => {
       data[i][year][k][0][3]=window.rankStudy?grade:true;
     }
   }
+  // 第13回の三組目だけ、今年の甘みを因子なしにして去年の未発現と比べる。
+  if(window.cycleStudy?.emptyCurrent) data[0][4]=[[],[]];
   const choices=data.map(([category,name])=>({category,name}));
   const signed=(n,digits=0)=>(n===0?'±':n<0?'−':'+')+Math.abs(n).toFixed(digits);
 

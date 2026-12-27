@@ -1,5 +1,7 @@
 # F 案の因子パネル　甘みはどちらも50
 
+[第13回　三つの甘み50を四案で比較](cycle.html) · [05→06→07→05 の試作記録](../../runs/13-mac/README.md) · [第12回　因子一覧への復帰](roundtrip.html)
+
 [白銀・白輝・稲華の混在例](switch.html?gold&ranks=3#list) · [三株を並べる](../f-ranks/index.html) · [第9回の記録](../../runs/09-mac/README.md)
 
 ## 将来例　通常品種因子と黄金品種因子

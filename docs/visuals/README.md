@@ -1,10 +1,28 @@
 # ライグロ｜画面ラフとワイヤーフレームの進捗
 
-[ワイヤーのチェックリスト（12領域）](CHECKLIST.md) · [端末別の進捗](#画面ごとの進捗) · [デザインの基本理念](PRINCIPLES.md) · [作品紹介](../../README.md) · [こまちのアイデア帳](../../idea/README.md)
+[作成済みワイヤーの比較リスト（8画面）](../../experiments/design/SCREENS.md) · [画面を横断する操作性のチェックリスト](../../experiments/design/INTERACTIONS.md) · [ワイヤーのチェックリスト（12領域）](CHECKLIST.md) · [端末別の進捗](#画面ごとの進捗) · [デザインの基本理念](PRINCIPLES.md) · [作品紹介](../../README.md) · [こまちのアイデア帳](../../idea/README.md)
 
 **2026-12-27 更新**　[初回版の構想書](../development/README.md#構想と開発の進め方)を `5dd0689` まで照合。[初回版の収穫演出](HARVEST.md#盟約の契り)と、配合理論書の導入後に[命名の前後を読み返す例](RECORDS.md#収穫に帰ってくる名前)を分けて記録した。Mac は三画面の配置を比較し、収穫結果の計測パネルを四案試作。実機での試遊はこれから。
 
 ## 次の試作で大切にすること
+
+**2026-12-27　Mac 版の採取確認は[第20回の D 案](../../experiments/design/patterns/f-harvest/boundary.html#D-start-1)を採用。**　[四案の比較](../../experiments/design/patterns/f-harvest/boundary.html)を経て、確定ボタンを［種籾を採る］の位置から左へ240px移し、採る数と見送る数を併記する。[仮選択から保存成功までの丸と記録](../../experiments/design/patterns/f-harvest/images/boundary-marks-pick-2-D.png) · [二度押し・保存失敗と再試行の確認結果](../../experiments/design/runs/20-mac/README.md)。保存は画面内の模擬動作。
+
+**2026-12-27　Mac 版のメニュー操作は[第19回の D 案](../../experiments/design/patterns/f-input/index.html#D-cross)を採用。**　[四案の比較](../../experiments/design/patterns/f-input/index.html)を経て、[選択中・キー・マウス](../../experiments/design/patterns/f-input/images/grid-cross.png)を黒地と✓・外枠・点線の下線で区別する。因子12項目は端で止め、パネル選択と［一粒を選ぶ］は循環させる。[理論と手法・確認結果](../../experiments/design/runs/19-mac/README.md)
+
+**2026-12-27　Mac 版の因子三画面の右下は[第18回の D 案](../../experiments/design/patterns/f-reach/index.html#D-start)を採用。**　[右下の四案](../../experiments/design/patterns/f-reach/index.html)で甘みとほぐれやすさを往復。[第18回の計測結果](../../experiments/design/runs/18-mac/README.md)と[06・08のボタン名の比較](../../experiments/design/patterns/f-reach/images/names-long.png)を記録。08の継承元では[［一粒を選ぶ］](../../experiments/design/patterns/f-lineage/index.html?badges&gold&trail=D&copy=2#D)を採用。
+
+**2026-12-27　Mac 版の8画面を横断して操作を確認中。**　[操作性のチェックリスト](../../experiments/design/INTERACTIONS.md)に確認手順と結果を記録。右下のパネルボタンは8画面で位置と寸法が一致した。[第17回の四案](../../experiments/design/patterns/f-focus/index.html)で山霞の親の記録と継承元を開き、[Enter とクリックの違い、小窓と一覧の復帰](../../experiments/design/runs/17-mac/README.md)を確認。両画面とも D 案を採用。Enter で開けば次の操作に、クリックで開けば読み始める場所に枠を置く。
+
+**2026-12-27　Mac 版 F 案の収穫結果と採取確認の往復は第16回の D 案を採用。**　[山霞の種籾を採る](../../experiments/design/patterns/f-harvest/collect.html#D-start-1) · [四案の画像](../../experiments/design/patterns/f-harvest/images/collect-detail-pick-2.png) · [第16回の理論と手法](../../experiments/design/runs/16-mac/README.md)
+
+**2026-12-27　Mac 版 F 案の保有因子と継承元の往復は第15回の D 案を採用。**　[山霞の二粒を辿る](../../experiments/design/patterns/f-lineage/trail.html) · [四案の画像](../../experiments/design/patterns/f-lineage/images/trail-panel-clue-1.png) · [第15回の理論と手法](../../experiments/design/runs/15-mac/README.md)
+
+**2026-12-27　Mac 版 F 案の収穫結果と親の記録の往復は第14回の B 案を採用。**　[B 案で初霜の香りを親と比較](../../experiments/design/patterns/f-harvest/reference.html#B-start) · [三場面](../../experiments/design/patterns/f-harvest/images/ref-strip-b.png) · [四案の画像](../../experiments/design/patterns/f-harvest/images/ref-rail-back.png) · [比較相手の位置と差の表記](../../experiments/design/runs/14-mac/README.md)
+
+**2026-12-27　Mac 版 F 案の発現結果・保有因子・発現効果は第13回の B 案を採用。**　[三つの甘み50を操作](../../experiments/design/patterns/f-factors/cycle.html) · [因子なしと未発現の三画面](../../experiments/design/patterns/f-factors/images/cycle-strip-b.png) · [保有数の固定と同値の印を重ねる理由](../../experiments/design/runs/13-mac/README.md)
+
+**2026-12-27　Mac 版 F 案の因子一覧と保有因子の往復は D 案を採用。**　[D 案を操作](../../experiments/design/patterns/f-factors/roundtrip.html#D-start) · [四案の比較](../../experiments/design/patterns/f-factors/roundtrip.html) · [戻って一行進んだとき](../../experiments/design/patterns/f-factors/images/trip-detail-next.png) · [フォーカス枠と保有数の表記](../../experiments/design/runs/12-mac/README.md)
 
 **2026-12-27　Mac 版 F 案の計測面を四案で比較。**　[計測面を並べる](../../experiments/design/patterns/f-harvest/study.html#panels) · [全景](../../experiments/design/patterns/f-harvest/images/study-full.png) · [理論と手法・検証方法](../../experiments/design/runs/11-mac/README.md)
 

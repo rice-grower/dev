@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 三つの甘み50</title>
+<link rel="stylesheet" href="roundtrip.css">
+<link rel="stylesheet" href="cycle.css">
+<header>
+  <div><span class="index">稲星霜　 /　 MAC　 13</span><h1>三つの甘み 50</h1></div>
+  <nav aria-label="甘みの読み方">
+    <button data-view="result"><b>05</b> 発現結果</button><i>→</i>
+    <button data-view="held"><b>06</b> 保有因子</button><i>→</i>
+    <button data-view="effect"><b>07</b> 発現効果</button>
+    <button id="next">次へ →</button>
+  </nav>
+</header>
+<div class="bar">
+  <nav aria-label="今年と去年の組み合わせ">
+    <strong>二作を選ぶ</strong>
+    <button data-pair="basic">① <span>相殺 ／ なし</span></button>
+    <button data-pair="latent">② <span>相殺 ／ 未発現</span></button>
+    <button data-pair="zero">③ <span>なし ／ 未発現</span></button>
+  </nav>
+  <label><input type="checkbox" id="blind"> 説明を隠す</label>
+</div>
+<div class="bar">
+  <nav aria-label="四案を並べる">
+    <button data-mode="zoom">拡大</button><button data-mode="panel">計測面</button><button data-mode="full">全景</button>
+  </nav>
+  <nav aria-label="一案を操作する">
+    <button data-mode="A">A</button><button data-mode="B">B</button><button data-mode="C">C</button><button data-mode="D">D</button>
+  </nav>
+  <button id="strip">三画面を並べる</button>
+  <p id="hint"></p>
+</div>
+<main id="viewport"><div id="board"></div></main>
+<script src="cycle.js"></script>
+</html>

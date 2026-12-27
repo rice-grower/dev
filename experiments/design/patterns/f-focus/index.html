@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 開いた直後、次のキーはどこへ？</title>
+<link rel="stylesheet" href="../f-factors/roundtrip.css">
+<link rel="stylesheet" href="board.css">
+<header>
+  <div><span class="index">稲星霜　 /　 MAC　 17</span><h1>開いた直後、次のキーはどこへ？</h1></div>
+  <nav aria-label="比較する画面">
+    <button data-view="both">二画面の要点</button>
+    <button data-view="parent"><b>02</b> 親の記録</button>
+    <button data-view="line"><b>08</b> 継承元</button>
+  </nav>
+</header>
+<div class="bar">
+  <nav aria-label="開き方の見本"><button data-input="key">Enter で開く</button><button data-input="mouse">クリックで開く</button></nav>
+  <nav aria-label="一案を試す"><button data-variant="A">A</button><button data-variant="B">B</button><button data-variant="C">C</button><button data-variant="D">D</button></nav>
+  <button id="restart" hidden>入口に戻す</button>
+  <label><input type="checkbox" id="blind"> 説明を隠す</label>
+</div>
+<p id="hint"></p>
+<main id="viewport"><div id="board"></div></main>
+<script src="board.js"></script>
+</html>

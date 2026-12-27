@@ -98,6 +98,21 @@
     const ticks=lo===-3?6:4;
     const points=crops.map(c=>49+464*(c.score-lo)/(hi-lo));
     const title=`${name}　今年 ${crops[0].display}${unit}、去年 ${crops[1].display}${unit}`;
+    // 同値の印だけを目盛りの上下に分ける。横位置は二作とも実測値のまま。
+    if (window.cycleStudy?.split && same) {
+      const x=points[0], dx=x>410?-20:20, anchor=dx<0?'end':'start';
+      return svg(title,
+        label(281,52,'収穫時の'+name,'direction')+
+        line('M49 134H513','baseline')+
+        series(21,i=>line(`M${49+i*23.2} 128v12`,'divider'))+
+        line(`M${x} 102V166`,'baseline')+
+        `<circle cx="${x}" cy="102" r="8" fill="white"/>
+         <circle cx="${x}" cy="166" r="8" fill="#292929" stroke="white" stroke-width="2"/>`+
+        label(x+dx,108,'今年  '+crops[0].display+unit,'digit',anchor)+
+        label(x+dx,172,'去年  '+crops[1].display+unit,'digit',anchor)+
+        series(ticks+1,i=>label(49+i*464/ticks,198,lo+i*(hi-lo)/ticks,'tick'))+
+        label(281,236,'今年と去年の差　'+diff+unit,'direction'));
+    }
     return svg(title,
       label(281,52,'収穫時の'+name,'direction')+
       line('M49 134H513','baseline')+
@@ -145,7 +160,8 @@
     });
     return `<div class="reading">
       <div class="pair">${both(i=>`<div>
-        <div class="crop">${i?'○':'●'}　${year[i]}<i></i><small>収穫時</small></div>
+        <div class="crop">${i?'○':'●'}　${year[i]}<i></i><small>収穫時</small>${window.cycleStudy?.counts?
+          `<span class="fixed-count">保有数 <b>${crops[i].count}</b> 個</span>`:''}</div>
         <div class="score"><span class="${name.length>=5?'long-label':''}">${name}</span>
           <strong class="${crops[i].display.length>3?'compact-value':''}">${crops[i].display}</strong>${unit?`<small>${unit}</small>`:''}</div>
       </div>`)}</div>

@@ -1,0 +1,13 @@
+.bar strong{font-size:13px;margin-right:8px}
+.bar label{margin-left:auto;font-size:14px;cursor:pointer}
+#blind{accent-color:var(--accent)}
+#next{color:white;background:#196759;border-color:#196759}
+#next:hover{background:#11483f}
+body:has(#blind:checked) :is([data-pair] span,h2 span,h2 .title,#hint){visibility:hidden}
+body:has(#blind:checked) [data-pair] span{display:none}
+.zoom .clip{width:564px;height:456px;border-radius:0}
+.zoom iframe{transform:translate(-388px,-192px)}
+.strip #board{grid-template-columns:repeat(3,auto)}
+.strip h2 b{width:44px}
+h2 .title{font:inherit}
+@media(max-width:780px){.bar label{margin-left:0}}

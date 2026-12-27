@@ -1,5 +1,9 @@
 /* 凡例と図の選択は計測パネルと同じ 24px の chart-picker を共用。 */
 .metered .identity{height:60px}
+/* 第13回の B・D。収穫値の行と計測面の寸法は四案で共通。 */
+.crop:has(.fixed-count){gap:8px;padding-inline:16px;white-space:nowrap;font-size:15px}
+.fixed-count{display:inline-flex;align-items:center;gap:4px;border-left:1px solid #777;padding-left:8px;font-size:13px;color:#ddd}
+.fixed-count b{font:600 16px/20px var(--mono);min-width:1ch;color:white}
 .metered .legend{height:40px;justify-content:start;gap:16px;border-top:1px solid #606060;color:#ddd}
 .metered .legend .mono{font-size:13px}
 .metered .chart-picker button::after{white-space:nowrap}

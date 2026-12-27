@@ -1,0 +1,14 @@
+/* 選択中の白枠を残し、その外に操作先を示す。大きさや配置は変えない。 */
+.window.metered main [data-landing]:not(.selectable){
+  outline:3px solid #92f2da;outline-offset:4px;border-radius:4px
+}
+.window.metered main .selectable[data-landing]{outline:none}
+.window.metered main .selectable[data-landing] .backdrop{
+  outline:3px solid #92f2da;outline-offset:3px
+}
+.window.metered :is(footer,.rail) [data-landing]{
+  outline:3px solid #006354;outline-offset:4px
+}
+.window.metered .origin-row [data-landing],.window.metered .holdings [data-landing]{
+  outline:2px solid #92f2da;outline-offset:1px
+}

@@ -1,10 +1,28 @@
 # ライグロのデザイン実験
 
-[九つの分野](#九つの分野から探す) · [理論・経験則・観点](theories/README.md) · [手法・技法・パターン](methods/README.md) · [実験記録のひな型](TEMPLATE.md)
+[作成済みワイヤーの比較リスト（8画面）](SCREENS.md) · [画面を横断する操作性のチェックリスト](INTERACTIONS.md) · [九つの分野](#九つの分野から探す) · [理論・経験則・観点](theories/README.md) · [手法・技法・パターン](methods/README.md) · [実験記録のひな型](TEMPLATE.md)
 
 **今の三画面の、どこが気に入ったんだろう。そこを変えたら、もっと遊びたくなるだろうか。** 同じ山霞の収穫をいくつかの作り方で見比べて、マスターとこまちで判断する材料を作る。
 
 2026-12-26　ブランチ `2026-12-26` で準備を開始。改名後の `agenters-v.1` で、Mac 白黒ワイヤーフレーム第1稿から[理論と手法の組み合わせ](patterns/README.md)を試作。所感を稲のそばに移して配置を再比較し、Mac 版は左から稲と所感、計測面、右ナビの [F 案](patterns/e-panels/switch.html#F) を採用した。
+
+**第20回　一度だけ、種籾を採る**　[採用した D 案](patterns/f-harvest/boundary.html#D-start-1) · [採取確認の四案](patterns/f-harvest/boundary.html) · [丸と記録](patterns/f-harvest/images/boundary-marks-pick-2-D.png) · [理論と手法・操作結果](runs/20-mac/README.md)
+
+**第19回　いま、Enter でどれを選ぶ？**　[採用した D 案](patterns/f-input/index.html#D-cross) · [メニューの四案を操作](patterns/f-input/index.html) · [持ち替えの比較](patterns/f-input/images/grid-cross.png) · [理論と手法・確認結果](runs/19-mac/README.md)
+
+**第18回　甘みから、ほぐれやすさへ**　[採用した D 案](patterns/f-reach/index.html#D-start) · [右下の四案](patterns/f-reach/index.html) · [移動経路](patterns/f-reach/images/paths-long.png) · [理論と手法・計測結果](runs/18-mac/README.md)
+
+**第17回　開いた直後、次のキーはどこへ？**　採用した D 案で[親の記録](patterns/f-focus/index.html#parent-key-D-start)・[継承元](patterns/f-focus/index.html#line-key-D-start)を開く ·　[親の記録と継承元で四案を操作](patterns/f-focus/index.html) · [Enter](patterns/f-focus/images/both-key.png) · [クリック](patterns/f-focus/images/both-mouse.png) · [理論と手法・確認結果](runs/17-mac/README.md)
+
+**第16回　山霞の種籾を採る**　[四案を操作](patterns/f-harvest/collect.html) · [2単位を選択した四案](patterns/f-harvest/images/collect-detail-pick-2.png) · [採用した D 案の三場面](patterns/f-harvest/images/collect-strip-saved-2-D.png) · [理論と手法・検証方法](runs/16-mac/README.md)
+
+**第15回　山霞の二粒を辿る**　[四案を操作](patterns/f-lineage/trail.html) · [名族の矜持と継承線](patterns/f-lineage/images/trail-panel-clue-1.png) · [採用した D 案の往復](patterns/f-lineage/images/trail-strip-start-1-D.png) · [理論と手法・検証方法](runs/15-mac/README.md)
+
+**第14回　初霜の香りを親と比較**　[四案を操作](patterns/f-harvest/reference.html) · [親と比べた直後](patterns/f-harvest/images/ref-rail-back.png) · [採用した B 案の三場面](patterns/f-harvest/images/ref-strip-b.png) · [理論と手法・検証方法](runs/14-mac/README.md)
+
+**第13回　三つの甘み50**　[四案を操作](patterns/f-factors/cycle.html) · [発現結果の四案](patterns/f-factors/images/cycle-zoom-result.png) · [採用した B 案の三画面](patterns/f-factors/images/cycle-strip-b.png) · [理論と手法・検証方法](runs/13-mac/README.md)
+
+**第12回　因子一覧 → 保有因子 → 因子一覧**　[四案を操作](patterns/f-factors/roundtrip.html) · [戻った直後](patterns/f-factors/images/trip-detail-back.png) · [次の行へ](patterns/f-factors/images/trip-detail-next.png) · [理論と手法・検証方法](runs/12-mac/README.md)
 
 **第11回　稲華の甘み50を四案で比較**　[計測面を並べる](patterns/f-harvest/study.html#panels) · [全景](patterns/f-harvest/images/study-full.png) · [理論と手法・検証方法](runs/11-mac/README.md)
 

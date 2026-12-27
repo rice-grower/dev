@@ -1,0 +1,21 @@
+/* 第16回。状態の印とプレビューはそれぞれ独立して比較する。 */
+[data-collect] .instrument:has(.ref-anchor){height:18px}
+.indexed .stat.take-state{
+  margin:0 8px;padding:4px 8px;border:1px solid #858585;border-radius:4px;
+  gap:0;background:#292929
+}
+.take-state dt{display:flex;align-items:center;gap:4px;height:20px}
+.indexed .stat.take-state.draft{border:1px dashed #f1e0bc;background:#39342a}
+.take-state.draft dt{color:#ffe4ab}
+.indexed .stat.take-state.done{border-color:#ffad9d;background:#402a27}
+.take-state.done dt{color:#ffb8ac}
+.metered .allocation .stepper{height:128px}
+.metered .allocation .slots i{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  height:36px;font:600 14px/20px -apple-system,"Hiragino Sans",sans-serif;
+  color:#e3e3e3;border:1px dashed #969696;
+  background:repeating-linear-gradient(-45deg,#303030 0 4px,#393939 4px 6px)
+}
+.metered .allocation .slots i.on{color:#183830;background:#cee9df;border:1px solid #cee9df}
+.metered .allocation .warning{box-shadow:inset 4px 0 #edd2a2}
+.metered .allocation .warning strong{color:#ffe4b6}

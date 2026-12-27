@@ -19,6 +19,8 @@
  const printing=new URLSearchParams(location.search).has('export');
  document.body.classList.toggle('printing',printing);
  const query=new URLSearchParams(location.search);
+ // 第18回の名称比較の上段だけ旧表記を残す。
+ const grainLabel=query.has('legacyFactorLabel')?'因子を選ぶ':'一粒を選ぶ';
  const gold=badges&&query.has('gold');
  if(gold){
    paths[1][0][2]=10;
@@ -33,7 +35,7 @@
    document.querySelector('#sample-note').textContent='種籾採取で昇格した因子の仮例。稲の格は今年の一作を示します。';
    document.querySelector('.tools a').href=study.list();
  }
- let copy=gold&&paths[query.get('copy')-1]?query.get('copy')-1:0,step=0;
+ let copy=gold&&paths[query.get('copy')-1]?query.get('copy')-1:0,step=window.trailStudy?.initialStep??0;
  const selectedTrack=()=>study.tracks[copy];
  const branchIndex=()=>study?selectedTrack().branch:copy;
  const origin=()=>study?selectedTrack().origin:'山霞';
@@ -270,7 +272,7 @@
  }
  function menus(p){
    const symbols=[icons.grain,icons.branch,icons.book,icons.compare];
-   return `<div class="lineage-menu push"><button class="primary" data-factors aria-expanded="false" aria-controls="copies">因子を選ぶ
+   return `<div class="lineage-menu push"><button class="primary" data-factors aria-expanded="false" aria-controls="copies">${grainLabel}
      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 13l6-6 6 6" stroke="currentColor" stroke-width="2"/></svg></button>
      <section id="copies" hidden><p>${study?'今年の甘み　／　継承元の例　4個':'山霞由来　／　今年の甘み＋　2個'}</p>
      ${paths.map((r,i)=>`<button data-copy="${i}" aria-pressed="${i===copy}">${study?
@@ -314,6 +316,7 @@
    sheet.innerHTML=p===-1?board():full(p);
    if(study) document.body.style.setProperty('--selected',study.inks[selectedTrack().grade]);
    if(badges) theoryBadges.reset(branchIndex());
+   if(p>=0) window.trailStudy?.decorate(copy,chain(),step,patterns[p][0]);
    fit();
    if(focus) document.querySelector(focus)?.focus({preventScroll:true});
  }
@@ -368,7 +371,10 @@
      return;
    }
    if(e.target.matches('[data-factors]')&&e.key==='ArrowUp'){e.preventDefault();menu(true,true);return;}
-   if(e.key==='Escape'&&mode()>=0) open('');
+   if(e.key==='Escape'&&mode()>=0){
+     if(window.trailStudy) sheet.querySelector('.to-holdings').click();
+     else open('');
+   }
    if(/^[1-4]$/.test(e.key)) open(patterns[Number(e.key)-1][0]);
    if(mode()<0) return;
    if(dir){e.preventDefault();move(step+dir,`[data-row="${Math.max(0,Math.min(3,step+dir))}"]`);}

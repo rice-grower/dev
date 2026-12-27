@@ -8,6 +8,20 @@
 
 ［E 三画面］で収穫結果、親の記録、採取確認を横に並べる。画面を選ぶか数字キー 1〜3 で操作を始め、Esc で三画面に戻る。原寸画像は `index.html?print=E3` を第1稿と同じ 3840 × 1200 で出力した。
 
+**第20回　一度だけ、種籾を採る**　[採用した D 案](f-harvest/boundary.html#D-start-1) · [採取確認の四案](f-harvest/boundary.html) · [丸と記録](f-harvest/images/boundary-marks-pick-2-D.png) · [理論と手法・操作結果](../runs/20-mac/README.md)
+
+**第19回　いま、Enter でどれを選ぶ？**　[採用した D 案](f-input/index.html#D-cross) · [メニューの四案を操作](f-input/index.html) · [持ち替えの比較](f-input/images/grid-cross.png) · [理論と手法・確認結果](../runs/19-mac/README.md)
+
+**第18回　配置と操作効率**　[採用した D 案](f-reach/index.html#D-start) · [右下の四案を操作](f-reach/index.html) · [理論と手法・計測結果](../runs/18-mac/README.md)
+
+**第17回　フォーカスと復帰（D 案を採用）**　[開いた直後の四案](f-focus/index.html) · [理論と手法・確認結果](../runs/17-mac/README.md)
+
+**第16回　収穫結果と採取確認**　[採用した D 案](f-harvest/collect.html#D-start-1) · [山霞の種籾を四案で比較](f-harvest/collect.html) · [理論と手法・検証方法](../runs/16-mac/README.md)
+
+**第15回　保有因子と継承元**　[山霞①・②を四案で比較](f-lineage/trail.html) · [理論と手法・検証方法](../runs/15-mac/README.md)
+
+**第14回　親の記録と収穫結果**　[初霜の香りを四案で比較](f-harvest/reference.html) · [理論と手法・検証方法](../runs/14-mac/README.md)
+
 **第11回　稲華の甘み50を四案で比較**　[計測面を並べる](f-harvest/study.html#panels) · [全景](f-harvest/images/study-full.png) · [理論と手法・検証方法](../runs/11-mac/README.md)
 
 ## 第9回　白銀・白輝・稲華と因子の印
