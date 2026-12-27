@@ -1,8 +1,14 @@
 # ライグロのデザイン実験
 
+[九つの分野](#九つの分野から探す) · [理論・経験則・観点](theories/README.md) · [手法・技法・パターン](methods/README.md) · [実験記録のひな型](TEMPLATE.md)
+
 **今の三画面の、どこが気に入ったんだろう。そこを変えたら、もっと遊びたくなるだろうか。** 同じ山霞の収穫をいくつかの作り方で見比べて、マスターとこまちで判断する材料を作る。
 
 2026-12-26　ブランチ `2026-12-26` で準備を開始。改名後の `agenters-v.1` で、Mac 白黒ワイヤーフレーム第1稿から[理論と手法の組み合わせ](patterns/README.md)を試作。所感を稲のそばに移して配置を再比較し、Mac 版は左から稲と所感、計測面、右ナビの [F 案](patterns/e-panels/switch.html#F) を採用した。
+
+**第11回　稲華の甘み50を四案で比較**　[計測面を並べる](patterns/f-harvest/study.html#panels) · [全景](patterns/f-harvest/images/study-full.png) · [理論と手法・検証方法](runs/11-mac/README.md)
+
+**第10回**　[山霞と稲華の収穫結果を並べる](patterns/f-harvest/index.html) · [比較画像](patterns/f-harvest/images/pair.png) · [統合した要素と試遊の問い](runs/10-mac/README.md)
 
 **第9回**　[白銀・白輝・稲華を並べる](patterns/f-ranks/index.html) · [因子一覧](patterns/f-factors/switch.html?gold&ranks=3#list) · [継承元](patterns/f-lineage/index.html?badges&gold&ranks=3#D) · [理論と手法・試遊の問い](runs/09-mac/README.md)
 
@@ -50,15 +56,25 @@
 
 分類はこの実験での主な使い方で決める。一つの資料は一か所に置き、関連する項目をリンクでつなぐ。例えば「確定を見分けられるか」は設計上の観点、「どの入力で確定に移るか」は設計パターンで扱う。
 
-## 五つの分野から探す
+## 九つの分野から探す
 
-| 分野 | 山霞での問い | まず読むもの | 試すときに使うもの |
+2026-12-27　操作・ナビゲーション、情報開示、意思決定、データ可視化を追加。六つの分類は資料の種類、九つの分野は調べたい問いから選ぶ入口。各項目の **適用条件・適用しない条件・検証方法** を読み、今回の場面で使えるか判断する。以下は試作候補で、数値や実装方式の採用は実験ごとに判断する。
+
+| 分野 | 手帳での問い | まず読むもの | 試すときに使うもの |
 | --- | --- | --- | --- |
 | 配色 | 稲穂と計測面の両方が目に入るか | [色の配分](theories/heuristics/palette.md)・[色の意味](theories/considerations/semantic-colors.md) | [背景と計測面の分離](methods/design/layers.md) |
 | 書体 | 米の名を味わえて、実績と標準の差も追えるか | [視覚的階層](theories/principles/hierarchy.md)・[日本語組版](theories/considerations/localization.md) | [書体の役割](methods/design/type-roles.md)・[表組み数字](methods/design/numerals.md) |
 | 余白 | 採る数と採らない数を一緒に読めるか | [近接](theories/principles/grouping.md)・[刻み](theories/heuristics/grid.md) | [余白配分](methods/design/spacing.md) |
 | 部品 | 親の頁でも同じ手帳を使っていると感じるか | [一貫性](theories/considerations/consistency.md) | [トークン](methods/design/tokens.md)・[部品の組み立て](methods/design/atomic-design.md) |
 | 状態表現 | 保留と採取済みを見分けられるか | [操作の手掛かり](theories/considerations/interaction-states.md)・[確定の伝え方](theories/considerations/feedback.md) | [状態遷移](methods/patterns/state-machine.md)・[頁の連続性](methods/design/continuity.md) |
+| 操作・ナビゲーション | 寄り道のあと、同じ一粒から続けられるか | [フォーカスと選択](theories/considerations/focus.md)・[画面占有率](theories/heuristics/occupancy.md) | [復元](methods/design/focus-return.md)・[方向キー](methods/design/spatial-navigation.md)・[画面スタック](methods/patterns/ui-layers.md)・[遷移の記録](methods/implementation/transition-log.md) |
+| 情報開示 | 甘み50の理由をどこまで読めるか | [公開範囲](theories/considerations/visibility.md)・[認知負荷](theories/principles/cognitive-load.md) | [段階的開示](methods/design/disclosure.md)・[内訳ツリー](methods/design/breakdown.md)・[用語解説](methods/design/tooltips.md) |
+| 意思決定 | 最後の一粒を使うと分かって選んだか | [選ぶ人の基準](theories/considerations/agency.md) | [比較の固定](methods/design/pin.md)・[プレビュー](methods/design/preview.md)・[確定と保留](methods/design/confirmation.md)・[通知の優先順位](methods/design/alerts.md) |
+| データ可視化 | 変化が始まった世代を見つけられるか | [比較の基準と欠測](theories/considerations/comparability.md) | [スパークライン](methods/design/sparkline.md)・[ヒートマップ](methods/design/heatmap.md)・[表組み数字](methods/design/numerals.md) |
+
+### 種籾帳で試す順番の例
+
+同じ年に迎えた山霞を二件、片方だけ残り1単位にする。まず詳細からの復帰で行番号と種籾の識別子を比べる。次に復帰方法を揃えて残量のプレビューだけを替える。最後に、期限の案内から戻ったときも同じ米を選べるかを確かめる。操作の誤りと、考え直して別の米に替えた場合を分けて記録する。
 
 ## 比較の進め方
 

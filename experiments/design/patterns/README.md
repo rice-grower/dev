@@ -8,6 +8,8 @@
 
 ［E 三画面］で収穫結果、親の記録、採取確認を横に並べる。画面を選ぶか数字キー 1〜3 で操作を始め、Esc で三画面に戻る。原寸画像は `index.html?print=E3` を第1稿と同じ 3840 × 1200 で出力した。
 
+**第11回　稲華の甘み50を四案で比較**　[計測面を並べる](f-harvest/study.html#panels) · [全景](f-harvest/images/study-full.png) · [理論と手法・検証方法](../runs/11-mac/README.md)
+
 ## 第9回　白銀・白輝・稲華と因子の印
 
 [三株の比較](f-ranks/index.html) · [因子一覧](f-factors/switch.html?gold&ranks=3#list) · [継承元](f-lineage/index.html?badges&gold&ranks=3#D) · [試作の記録](../runs/09-mac/README.md)

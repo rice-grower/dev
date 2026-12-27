@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稲星霜 ｜ 収穫の手帳　山霞と稲華</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#e8e9e6}
+nav{gap:8px;padding:16px}
+nav strong{font:600 20px var(--serif);margin-right:24px}
+nav button{font-size:14px}
+#desk{display:flex;gap:24px;width:max-content;margin:auto}
+section{width:1200px}
+section[hidden]{display:none}
+iframe{display:block;width:1200px;height:800px;border:0;border-radius:16px;background:white;box-shadow:0 0 0 1px #0002}
+h2{height:72px;display:flex;align-items:center;gap:20px;font:600 24px var(--serif);padding:0 8px}
+h2 span{font:16px var(--mono);color:#425e50}
+h2 small{margin-left:auto;font:16px -apple-system,sans-serif;color:#49554d}
+#viewport{margin:auto;overflow:hidden;padding:0 0 8px}
+#desk{transform-origin:top left}
+p{text-align:center;color:#535953;font-size:14px;margin:12px}
+.export nav,.export p{display:none}
+.export #viewport{margin:0;padding:0 32px 32px;width:2488px;height:904px}
+</style>
+<nav aria-label="画面の比較"><strong>収穫の手帳</strong>
+<button data-view="both">並べる</button><button data-view="first">山霞</button><button data-view="rich">稲華</button>
+<button id="reset">両方を初期状態に戻す</button></nav>
+<div id="viewport"><div id="desk">
+<section id="first"><h2><span>01</span>山霞の初収穫<small>第2世代　／　自殖</small></h2>
+<iframe title="山霞の初収穫" src="sample.html"></iframe></section>
+<section id="rich"><h2><span>02</span>稲華の収穫<small>第12世代　／　交配</small></h2>
+<iframe title="稲華の収穫" src="sample.html?gold&amp;special=4"></iframe></section>
+</div></div>
+<p>左右の手帳はそれぞれ操作できます。稲華は将来の特別認定を含む見本です。採取の結果は保存しません。</p>
+<script>
+const exporting=new URLSearchParams(location.search).has('export');
+const desk=document.querySelector('#desk');
+if(exporting) document.body.classList.add('export');
+function fit(){
+  const view=['first','rich'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'both';
+  for(const el of desk.children) el.hidden=view!=='both'&&el.id!==view;
+  for(const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',b.dataset.view===view);
+  if(exporting) return;
+  const scale=Math.min(1,(document.documentElement.clientWidth-24)/desk.offsetWidth);
+  desk.style.transform='scale('+scale+')';
+  desk.parentElement.style.width=desk.offsetWidth*scale+'px';
+  desk.parentElement.style.height=desk.offsetHeight*scale+8+'px';
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>location.hash=b.dataset.view);
+document.querySelector('#reset').onclick=()=>document.querySelectorAll('iframe').forEach(frame=>frame.src=frame.src);
+window.addEventListener('resize',fit);
+window.addEventListener('hashchange',fit);
+fit();
+</script>
+</html>

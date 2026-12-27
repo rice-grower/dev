@@ -1,10 +1,14 @@
 # ライグロ｜画面ラフとワイヤーフレームの進捗
 
-[デザインの基本理念](PRINCIPLES.md) · [作品紹介](../../README.md) · [こまちのアイデア帳](../../idea/README.md)
+[ワイヤーのチェックリスト（12領域）](CHECKLIST.md) · [端末別の進捗](#画面ごとの進捗) · [デザインの基本理念](PRINCIPLES.md) · [作品紹介](../../README.md) · [こまちのアイデア帳](../../idea/README.md)
 
 **2026-12-27 更新**　[初回版の構想書](../development/README.md#構想と開発の進め方)を `5dd0689` まで照合。[初回版の収穫演出](HARVEST.md#盟約の契り)と、配合理論書の導入後に[命名の前後を読み返す例](RECORDS.md#収穫に帰ってくる名前)を分けて記録した。Mac は三画面の配置を比較し、収穫結果の計測パネルを四案試作。実機での試遊はこれから。
 
 ## 次の試作で大切にすること
+
+**2026-12-27　Mac 版 F 案の計測面を四案で比較。**　[計測面を並べる](../../experiments/design/patterns/f-harvest/study.html#panels) · [全景](../../experiments/design/patterns/f-harvest/images/study-full.png) · [理論と手法・検証方法](../../experiments/design/runs/11-mac/README.md)
+
+**2026-12-27　Mac 版 F 案の収穫結果を統合。**　[山霞と稲華を並べて操作](../../experiments/design/patterns/f-harvest/index.html) · [二作の比較画像](../../experiments/design/patterns/f-harvest/images/pair.png) · [名前・偏愛の一項・発現と確立の記録](../../experiments/design/runs/10-mac/README.md)
 
 **初回から自分の品種を立てられる。**　[系譜で獲得・行使・失効を追う](RECORDS.md#品種確立権を得た枝) · [甘み48の比較](HARVEST.md#自分の米が基準になる日) · [将来の特別認定と特典表](../development/VARIETIES.md#特別認定の特典表)
 
@@ -196,22 +200,24 @@
 
 | 画面 | Mac | iPhone | iPad | 確かめたいこと |
 | --- | --- | --- | --- | --- |
-| [収穫結果](../../experiments/design/patterns/e-panels/images/f-menu-harvest.png) | F 案で[形式の切り替え](../../experiments/design/patterns/e-panels/switch.html)を試作 | 未着手 | 未着手 | 図と表示モードを選び分けられるか。[パネルの基本情報](HARVEST.md#収穫直後に見えるもの)を名前・偏愛の一項の有無で見比べ、採取を後日に回せるか |
+| [収穫結果](../../experiments/design/patterns/e-panels/images/f-menu-harvest.png) | [山霞と稲華の統合版](../../experiments/design/patterns/f-harvest/index.html)・[形式の切り替え](../../experiments/design/patterns/e-panels/switch.html)を試作 | 未着手 | 未着手 | 図と表示モードを選び分けられるか。[パネルの基本情報](HARVEST.md#収穫直後に見えるもの)を名前・偏愛の一項の有無で見比べ、採取を後日に回せるか |
 | 比較対象 | 未着手 | 未着手 | 未着手 | [相手を替える・解除する・入れ替える](HARVEST.md#どの米と比べるか)操作で起点と差の向き、親の時点が分かるか。[原初の面影](RECORDS.md#どの始まりに戻るか)で選んだ枝の始まりを開けるか |
 | 旧知の一粒 | 未着手 | 未着手 | 未着手 | [季節の一作](HARVEST.md#候補を探す)を無視しても相手が変わらず、紹介・比較・登録を区別できるか |
 | 比較方法 | [甘みを開いた後](../../experiments/design/patterns/f-factors/switch.html)を試作。絞り込み・透かし合わせは未着手 | 未着手 | 未着手 | [透かし合わせと共通点](HARVEST.md#二つの輪郭を読む)で、同じ甘み50から内訳を開けるか |
 | 因子・継承元 | [公開因子の一覧](../../experiments/design/patterns/f-factors/switch.html#list)と[三つの視点](../../experiments/design/patterns/f-factors/switch.html#views)の往復を試作。[継承元の四案](HARVEST.md#一縷の血脈)は別の一作で比較。[黄金入りの将来例](../../experiments/design/runs/08-mac/README.md)は山霞①②を一覧から継承元まで接続。[三段階の例](../../experiments/design/runs/09-mac/README.md)は大地＋と月白−も辿れる | 未着手 | 未着手 | 同じ由来の二個を区別し、発現度0％の親も辿れるか |
 | [採取確認](../../experiments/design/patterns/e-panels/images/f-menu-collect.png) | 完了（F 案を採用） | 未着手 | 未着手 | 1〜4単位を選び、保留と確定を見分けられるか |
 | 採取後の種籾 | 未着手 | 未着手 | 未着手 | [採取後の記録](HARVEST.md#一度だけ種籾を採る)で在庫、星、残らなかった因子も辿れるか |
-| 収穫と採取の印 | 未着手 | 未着手 | 未着手 | 「百尺竿頭」の項目、「一芸相伝」の一行、[「盟約の契り」の二行](HARVEST.md#盟約の契り)を読み返せるか。[欠けて満つ](RECORDS.md#採ったときと後で分かったこと)を伏せたまま、採取前後の星を比べられるか |
+| 収穫と採取の印 | [採取後の赤丸](../../experiments/design/patterns/f-harvest/images/collected.png)と発現記録を試作 | 未着手 | 未着手 | 「百尺竿頭」の項目、「一芸相伝」の一行、[「盟約の契り」の二行](HARVEST.md#盟約の契り)を読み返せるか。[欠けて満つ](RECORDS.md#採ったときと後で分かったこと)を伏せたまま、採取前後の星を比べられるか |
 | [親の記録](../../experiments/design/patterns/e-panels/images/f-menu-parent.png) | 完了（F 案を採用） | 未着手 | 未着手 | 初代と第2世代を区別し、折り目から同じ比較に戻れるか |
 | 履歴との往来 | 未着手 | 未着手 | 未着手 | [望郷の頁](HARVEST.md#寄り道から戻る)で元の判断に戻り、相手を替えた場合だけ比較が変わるか |
 | 最初の手帳・導入品種 | 未着手 | 未着手 | 未着手 | 「草創の一項」の「さて、どんな米をつくろうか。」から［種籾を迎える］へ。6品種の紹介から詳細へ進み、初めて数値や星を見られるか |
+| 品種の再導入 | 未着手 | 未着手 | 未着手 | [迎え直した初代](RECORDS.md#どの始まりに戻るか)を以前の枝と区別できるか |
+| 種籾の命名・改名 | 未着手 | 未着手 | 未着手 | [在庫が尽きた一粒](RECORDS.md#手元からなくなった米を探す)にも名前を付け、当時の呼び名と照合できるか |
 | 第一圃場 | 未着手 | 未着手 | 未着手 | 未作付から作付・配合・片親の待機・種籾の確認へ。使えない操作の理由が分かり、作付や収穫の時期まで進めるか |
 | 種籾帳・御贔屓 | 未着手 | 未着手 | 未着手 | [一粒ずつ選ぶ場合とおまかせ](HARVEST.md#種籾帳から親を選ぶ)で件数と数量、実際に使う親と最後の1単位を確認できるか |
 | ブランド設立・品種確立 | [紙上例](RECORDS.md#品種確立権を得た枝)・ワイヤー未着手 | 未着手 | 未着手 | 権利を得た日と行使できる最終週を読み、確立した日の枝と見比べられるか |
 | 系譜・種籾 | 未着手 | 未着手 | 未着手 | [同名や在庫ゼロの米](RECORDS.md#手元からなくなった米を探す)を探し、両親のどちらから遡っても同じ「礎」に辿り着けるか |
-| 能力変遷・因子の行方 | 未着手 | 未着手 | 未着手 | [経過世代と経過年月](RECORDS.md#同じ一粒を辿る)を切り替え、選んだ経路の親との差、子に渡った因子、[四つの時間](RECORDS.md#系譜の四つの時間)を読めるか |
+| 能力変遷・因子の行方 | [基幹親の十世代](../../experiments/design/patterns/f-harvest/study.html#D)を仮値で試作。経路の切り替えは未着手 | 未着手 | 未着手 | [経過世代と経過年月](RECORDS.md#同じ一粒を辿る)を切り替え、選んだ経路の親との差、子に渡った因子、[四つの時間](RECORDS.md#系譜の四つの時間)を読めるか |
 | 秘めたる力 | 未着手 | 未着手 | 未着手 | [星霜の一頁](RECORDS.md#星は何をいつ測ったか)で収穫時と採取時を見分け、星が同数でも「青天の霹靂」の前後を読めるか |
 | 配合と作期 | 未着手 | 未着手 | 未着手 | [親の向きと作付予定](HARVEST.md#次の配合と作期)を照合し、配合待機と作付待ちの枠、二つの目標の下書きを区別し、取り消し・放棄や別の作付で失うものを確定前に読めるか |
 | 未だ見ぬ一膳 | 未着手 | 未着手 | 未着手 | [参考値と実績](HARVEST.md#参考値と実績を読み分ける)を区別し、[今回と両親の◆](HARVEST.md#未だ見ぬ一膳)を一つずつ重ねられるか |

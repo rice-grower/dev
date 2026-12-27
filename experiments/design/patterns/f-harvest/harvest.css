@@ -1,0 +1,33 @@
+body{background:#fff}
+.window{border-radius:0;box-shadow:none}
+.brand{writing-mode:vertical-rl;position:absolute;top:200px;left:24px;font:600 17px/36px var(--serif);letter-spacing:1px;color:#235245;border:1px solid;outline:1px solid;outline-offset:3px;padding:4px 0;background:#f8faf7}
+.kernel{position:absolute;left:84px;bottom:56px;width:72px}
+.ripe .kernel{left:auto;bottom:auto;right:16px;top:20px;width:68px}
+.ripe .rank{font:600 18px var(--serif);color:#ffccd8;letter-spacing:.08em}
+.ripe .identity{height:52px}
+.ripe h1{font-size:32px}
+.ripe .favorite{height:32px;margin-bottom:8px;width:100%;font-size:13px;gap:12px;color:#dededb}
+.ripe .favorite strong{font-size:19px;color:#ffe19d}
+.ripe .favorite b{font-size:15px;color:white}
+.ripe .favorite svg,.records svg{margin-left:auto}
+.ripe .stats{height:64px;margin-bottom:16px}
+.ripe .rail-links{margin-bottom:20px}
+.records{flex-wrap:wrap;width:100%;border-top:1px solid #bbb;gap:8px;padding:12px 4px;font-size:13px;color:#555}
+.records span{font-size:13px;font-weight:600;line-height:22px;width:84px;color:var(--light);background:var(--tint);border-radius:4px;border:1px solid var(--edge)}
+.records b{color:#222;font-size:14px}
+.ripe .memory{padding:12px 4px;gap:4px;align-items:center}
+.ripe .memory p{display:flex;align-items:center;justify-content:space-between;flex:1}
+.ripe .memory strong{margin:0;font-size:13px}
+.trait-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:8px 0}
+.trait-list div{display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid #606060;font-size:15px}
+.trait-list span{font:14px var(--mono)}
+.panel-note a{color:white}
+dialog{width:456px;color:#252525;padding:24px 32px 36px;border:1px solid #888;border-radius:12px;box-shadow:0 12px 48px #0002}
+dialog::backdrop{background:#19191770}
+dialog h2{font:600 24px var(--serif);padding-bottom:16px;border-bottom:1px solid #ccc}
+dialog p,dialog .primary{margin-top:16px}
+dialog .row{padding:8px 0;border-bottom:1px solid #ddd}
+dialog .primary{padding:12px 24px}
+.mon-list{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px auto 24px}
+.mon-list .chosen{background:#f4efe0}
+dialog a{color:#235245}

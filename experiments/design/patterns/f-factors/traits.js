@@ -34,7 +34,7 @@ const factorExamples = (() => {
       [[['笹舟',82,72]],[]],[[],[['大地',80,46]]]]
   ];
   // 黄金の将来例。山霞①②は「一縷の血脈」の同じ二本。逓減前の効果が大きい順に並べてある。
-  const golden=!!document.querySelector('#dense')&&new URLSearchParams(location.search).has('gold');
+  const golden=!!document.querySelector('#dense, [data-harvest]')&&new URLSearchParams(location.search).has('gold');
   if(golden){
     data[0][4]=[
       [['山霞',16,84,true],['山霞',10,62],['風待',86,64],['笹舟',66,92],['大地',44,36,true]],
@@ -91,7 +91,7 @@ const factorExamples = (() => {
       const count=groups.flat().length;
       const state=!count?'因子なし':!amounts.some(Boolean)?'保有・未発現':
         !net?'正負が相殺':net>0?'＋方向に発現':'−方向に発現';
-      return {groups,amounts,goldAmounts,goldCount,score,display:show(score),state,count,
+      return {groups,effects,amounts,goldAmounts,goldCount,score,display:show(score),state,count,
         total:signed(net,2),diff:signed(delta,Number.isInteger(delta)?0:1),
         countText:'＋ '+groups[0].length+'個　− '+groups[1].length+'個'+(golden?(window.rankStudy?'　昇格 ':'　◆ 黄金 ')+goldCount+'個':'')};
     });

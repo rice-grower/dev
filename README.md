@@ -78,7 +78,7 @@
 
 農家の手帳に描いた一粒を、近未来の計測器で読み解く。稲穂をゆっくり眺める時間と、同じ「甘み50」の奥にある違いを探る時間を大切にします。
 
-[デザインの考え方と作例](docs/visuals/PRINCIPLES.md) · [画面ラフとワイヤーフレームの進捗](docs/visuals/README.md)
+[デザインの考え方と作例](docs/visuals/PRINCIPLES.md) · [ワイヤーのチェックリスト（12領域）](docs/visuals/CHECKLIST.md) · [画面ラフとワイヤーフレームの進捗](docs/visuals/README.md)
 
 ## 開発方針
 

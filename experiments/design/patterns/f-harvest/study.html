@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稲星霜 ｜ 初霜の甘み、四つの読み方</title>
+<link href="../base.css" rel="stylesheet">
+<style>
+body{background:#e7e8e5;color:#252824}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;padding:16px;gap:8px}
+nav strong{font:600 20px var(--serif);margin-right:16px}
+nav a{color:inherit;font-size:14px;padding:8px 12px;text-decoration:none;border-radius:4px}
+nav a:hover{background:white}
+nav a[aria-current]{background:#222;color:#fff}
+#viewport{margin:auto;overflow:hidden}
+#board{display:grid;width:max-content;grid-template-columns:repeat(2,auto);padding:0 24px 24px;gap:8px 24px;transform-origin:top left}
+.single #board{grid-template-columns:auto}
+section{position:relative}
+h2{display:flex;align-items:center;height:60px;gap:12px;font-size:18px}
+h2 b{font:600 18px var(--mono);background:#27493e;color:#fff;border-radius:4px;padding:4px 8px}
+h2 small{margin-left:auto;font:14px -apple-system,"Hiragino Sans",sans-serif;color:#4b534e}
+.sample-box{width:1200px;height:800px;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px #10181226}
+iframe{display:block;border:none;width:1200px;height:800px;background:#fff}
+.panels .sample-box{width:564px;height:432px;border-radius:4px}
+.panels iframe{transform:translate(-388px,-262px)}
+section a{position:absolute;inset:0;cursor:zoom-in}
+section a:focus-visible,section a:hover{outline:2px solid #366c56;outline-offset:3px}
+.single section a, .export nav,.export p{display:none}
+p{text-align:center;margin:8px auto 20px;color:#4a524c;font-size:14px}
+</style>
+<nav aria-label="見比べる範囲"><strong>初霜　／　甘み 50.0</strong>
+<a href="#panels">計測面</a><a href="#all">全景</a>
+<a href="#A">A　輪郭</a><a href="#B">B　内訳</a><a href="#C">C　二作</a><a href="#D">D　推移</a>
+<button id="reset">最初から</button></nav>
+<div id="viewport"><div id="board"></div></div>
+<p></p>
+<script>
+const options={
+ A:['一作の輪郭','品種標準とどこが違う？'],
+ B:['甘みの内訳','どうして同じ50になった？'],
+ C:['去年の一作を固定','去年と変わったのはどこ？'],
+ D:['十世代の推移','いつから変わった？']
+};
+const board=document.querySelector('#board');
+const exporting=new URLSearchParams(location.search).has('export');
+function fit(){
+ const scale=exporting ? 1 : Math.min(1,document.documentElement.clientWidth/board.offsetWidth);
+ board.style.transform='scale('+scale+')';
+ board.parentElement.style.width=board.offsetWidth*scale+'px';
+ board.parentElement.style.height=board.offsetHeight*scale+'px';
+}
+function show(){
+ const id=location.hash.slice(1);
+ const view=Object.hasOwn(options,id)||id==='all'?id:'panels';
+ const single=Object.hasOwn(options,view);
+ document.body.className=(single?'single':view)+(exporting?' export':'');
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+view));
+ const keys=single?[view]:Object.keys(options);
+ board.innerHTML=keys.map(key=>{
+   const [name,question]=options[key];
+   return '<section><h2><b>'+key+'</b>'+name+'<small>'+question+'</small></h2>'+
+    '<div class="sample-box"><iframe title="'+name+'" '+(single?'':'inert tabindex="-1"')+' src="sample.html?gold&special=4&study='+key+'"></iframe></div>'+
+    '<a href="#'+key+'" aria-label="'+name+'を操作する"></a></section>';
+ }).join('');
+ document.querySelector('p').textContent=single?
+ '案を替えると初期状態に戻ります。採取は画面上の見本です。':
+ '気になる一枚を押すと操作できます。四案とも同じ稲華の収穫です。';
+ fit();
+}
+document.querySelector('#reset').onclick=show;
+addEventListener('hashchange',show);
+addEventListener('resize',fit);
+show();
+</script>
+</html>

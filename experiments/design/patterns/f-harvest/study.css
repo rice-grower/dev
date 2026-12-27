@@ -1,0 +1,33 @@
+.study-title{font-size:14px;letter-spacing:.04em;color:#ebebeb}
+.study{padding:0 16px;font-size:14px;color:#e4e4e4}
+.study button{font-size:14px}
+.study .overview{height:64px;gap:12px}
+.study select{font:inherit;color:white;background:#242424;padding:6px 8px;border:1px solid #888;border-radius:4px}
+.study .overview strong{font-size:26px;color:#ffe19d}
+.fork{height:256px;display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;padding-top:16px}
+.fork::before{content:'';position:absolute;top:4px;left:25%;right:25%;height:12px;border:1px solid #999;border-bottom:0}
+.fork::after{content:'';position:absolute;top:-4px;left:50%;height:8px;border-left:1px solid #999}
+.branch{--tone:#a1dfd0}
+.branch+.branch{--tone:#f6cd8b}
+.branch>.row{height:40px;padding:0 12px;background:#404040;color:var(--tone);font-size:13px;gap:4px;border-top:2px solid}
+.branch strong{font-size:17px}
+.branch button{display:grid;grid-template-columns:64px 1fr 56px;width:100%;height:40px;padding:0 12px;text-align:left;border-bottom:1px solid #515151}
+.branch .mono{text-align:right;color:var(--tone)}
+.branch p{padding:12px;color:#ccc}
+.study .track{height:6px;background:#555;flex:1}
+.study .track i{height:100%;display:block;background:var(--tone,#e3ece8)}
+.branch+.branch i{background:repeating-linear-gradient(-45deg,var(--tone) 0 3px,transparent 3px 5px)}
+.study-top{height:48px}
+.study-top button{border:1px solid #a9b2ae;border-radius:4px;padding:4px 8px}
+.study-top [aria-pressed=true]{color:#a1dfd0}
+.twin,.trend{display:grid;align-items:center;gap:12px;width:100%;height:44px;padding:0 8px;border-top:1px solid #535353;text-align:right}
+.twin{grid-template-columns:100px 1fr 1fr 68px}
+.twin>.row,.twin b,.trend b{font:15px var(--mono);color:#fff}
+.twin>.row:nth-child(3) i{background:repeating-linear-gradient(90deg,#ccc 0 3px,transparent 3px 5px)}
+.trend{grid-template-columns:108px 304px 1fr}
+.study .labels{height:24px;border:none;color:#ccc;font-size:13px}
+.study .labels div{padding:0 4px}
+.twin>span:first-child,.trend>span:first-child{text-align:left}
+.study :is(.trend,.twin)[aria-pressed=true]{background:#464646;box-shadow:inset 4px 0 #f9f9f9}
+.study .summary{height:28px;margin-top:4px;font-size:13px;color:#d5d5d5}
+.study .summary b{color:white;font-size:16px}

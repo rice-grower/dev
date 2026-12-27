@@ -2,7 +2,8 @@
 window.rankStudy=(()=>{
  const query=new URLSearchParams(location.search);
  const gallery=document.querySelector('#specimens');
- if(!gallery&&(!query.has('gold')||!query.has('ranks'))) return null;
+ const harvest=document.querySelector('[data-harvest]');
+ if(!gallery&&!harvest&&(!query.has('gold')||!query.has('ranks'))) return null;
  let level=[1,2,3].includes(Number(query.get('ranks')))?Number(query.get('ranks')):3;
  const names=['通常','白銀','白輝','稲華'];
  const inks=['#fff','#d5deea','#89e0ff','#ffbdcd'];
@@ -129,7 +130,7 @@ window.rankStudy=(()=>{
  function currentPlant(){
    return ripe?specimen(level).art:plant(level);
  }
- if(gallery?.hasAttribute("data-density")) return {specimen,grades,names};
+ if(harvest||gallery?.hasAttribute("data-density")) return {specimen,grades,names};
  if(gallery){
    gallery.innerHTML=[1,2,3].map(l=>`<section><header><small>0${l}</small><b>${names[l]}</b>${['','黄金色の籾　約65％','黄金色の籾　約85％','白輝に、緑の葉を二枚'][l]}</header>${plant(l)}
     <footer><a href="${list(l)}">因子一覧</a><a href="${trace(0,l)}">継承元</a></footer></section>`).join('');
