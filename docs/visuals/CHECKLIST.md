@@ -2,7 +2,9 @@
 
 [端末別の進捗](README.md#画面ごとの進捗) · [画面を横断する操作性のチェックリスト](../../experiments/design/INTERACTIONS.md) · [デザインの基本理念](PRINCIPLES.md) · [ゲーム本体の試作](../development/TODO.md)
 
-2026-12-27　まずは Mac 版。画面で確かめられるようになった場面にチェックを付け、作例をリンクする。番号はマスターが挙げた順。初回リリースの範囲や制作順は別途決める。
+2026-12-28　まずは Mac 版。画面で確かめられるようになった場面にチェックを付け、作例をリンクする。番号はマスターが挙げた順。初回リリースの範囲や制作順は別途決める。
+
+作成済みの画面に[遊べる表紙を用意する作業](COVERS.md)は別に追う。この一覧のチェックは引き続き、元の操作を試せるかどうかを示す。
 
 **親選びは[D案を採用](../../experiments/design/runs/24-mac/README.md#d案の採用理由)。** [月白と山霞の作期は初回A・C・D、初期表示D、将来はBを加えた四形式](../../experiments/design/runs/25-mac/README.md#四形式を切り替える)。親の向きで、今年植えられるかが変わる。
 
@@ -18,14 +20,17 @@
 
 ### 03　畑・作付・時間経過
 
-- [ ] 第一圃場で種籾と作付時期を選び、育っている稲と次の作業を確認する。
-- [ ] [週を進める](RECORDS.md#時を進める)。山霞を第33週に穫る場合と第38週まで待つ場合を比べ、期限のある作業へ戻る。
+- [x] [第一圃場で採用したC案](../../experiments/design/patterns/f-field/index.html)で作付待ちと空色から一作を選び、第13週・第16週の作付予定、失う機会、[植えた直後の苗と収穫時期](../../experiments/design/patterns/f-field/images/planted.png)を確認する。
+- [x] [畑の情報画面の四場面](../../experiments/design/patterns/f-field/info.html)で稲の変化と次の作業を確認する。作付はC案へ進み、確定した週の畑に戻る。
+- [x] [山霞を第33週に穫る場合と第38週まで待つ場合](../../experiments/design/runs/27-mac/README.md)を比べる。第16週末の期限で止まり、手元の種籾を確かめる。
+- [x] [「時を進める」で採用したD案](../../experiments/design/runs/28-mac/README.md)で六つの行き先と[中断した予定の再開](../../experiments/design/patterns/f-time/index.html#D-resume)を比べる。[期限のある作業](../../experiments/design/patterns/f-time/index.html#D-due)に戻り、片親に使った後の残りを確認して再開する。
+- [x] [種籾帳の詳細](../../experiments/design/patterns/f-ledger/index.html?release=first)から任意の一粒を選んで作期まで進む。[第30回](../../experiments/design/runs/30-mac/README.md)で採用した[初回のC・D](../../experiments/design/patterns/f-plant/index.html?release=first)はCで開く。同じ週の全候補から一作を選んでDで見比べる。作期まで進む[途中の期限](../../experiments/design/patterns/f-plant/images/due.png)で止まれる。
 
 ### 04　収穫・選抜・種籾採取
 
 - [x] [山霞と稲華の収穫結果](../../experiments/design/patterns/f-harvest/index.html)で計測パネルを切り替え、品種標準や親と比べる。
 - [x] [甘み50の二作](../../experiments/design/patterns/f-factors/switch.html#list)から因子の有無と正負の内訳を読む。
-- [ ] [比較相手を探す](HARVEST.md#候補を探す)。複数の収穫から次に残す一作を選び、採取へ進む。
+- [x] [比較相手を探す](HARVEST.md#候補を探す)。[初回のC・D](../../experiments/design/patterns/f-select/index.html?release=first)で同じ二作を保って表示を切り替え、期限内で未採取の一作から採取へ進む。
 - [x] [採取数を選び、保留する](../../experiments/design/patterns/f-harvest/images/pending.png)。確定したときだけ[赤丸が付く](../../experiments/design/patterns/f-harvest/images/collected.png)。
 - [x] [採取後の種籾](../../experiments/design/patterns/f-seed/index.html#C-seed)を開き、収穫時の因子と実際に残った因子を[四案で見比べる](../../experiments/design/runs/21-mac/README.md)。
 
@@ -44,9 +49,9 @@
 
 ### 07　命名
 
-- [ ] [種籾の詳細](RECORDS.md#手元からなくなった米を探す)で命名・改名する。在庫が尽きた米にも名前を付ける。
-- [ ] ブランド設立時に最大8文字の名前を入力し、[稲の横の縦印](HARVEST.md#ブランド名の縦印)で仕上がりを見る。
-- [ ] [品種確立権の獲得・期限](RECORDS.md#品種確立権を得た枝)を確認し、今名付けるか、次の秋まで待つかを選ぶ。
+- [x] [種籾の詳細](RECORDS.md#手元からなくなった米を探す)で命名・改名する。[第31回で採用したD案](../../experiments/design/runs/31-mac/README.md)で[在庫が尽きた一粒](../../experiments/design/patterns/f-naming/index.html)にも名前を付け、以前の呼び名と照合する。
+- [x] [ブランド設立で採用したD案](../../experiments/design/patterns/f-brand/index.html)で最大8文字の名前を入力し、[稲と米袋の縦印](HARVEST.md#ブランド名の縦印)で仕上がりを見る。設立を見送っても資格が残る。
+- [x] [品種確立権の獲得・期限](RECORDS.md#品種確立権を得た枝)を[表紙Dと四形式](../../experiments/design/patterns/f-rights/index.html)で確認し、今名付けるか、次の秋まで待つかを選ぶ。最終週の行使と失効、一筆も確認する。
 
 ### 08　系譜全体・過去の一作の検索
 

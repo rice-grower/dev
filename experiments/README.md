@@ -7,8 +7,25 @@
 ## ライグロで試していること
 
 - [デザイン実験室](design/README.md)　画面構成、情報の見せ方、操作と復帰を比較する。
-- [グラフィックの実験室](graphics/README.md)　絵づくり・描画・素材管理の8領域に、図案・光・空間合成・録画・演出など7領域を追加。[成果物別の索引](graphics/subjects/README.md)からも引ける。[稲の姿と画材](graphics/patterns/README.md)と[開演40秒の帽子](graphics/patterns/hanabi.md)は比較案。
+- [グラフィックの実験室](graphics/README.md)　絵づくり・描画・素材管理の8領域、花火の7領域、[風景の8領域](graphics/subjects/environment/README.md)。[成果物別の索引](graphics/subjects/README.md)からも引ける。[稲の姿と画材](graphics/patterns/README.md)と[開演40秒の帽子](graphics/patterns/hanabi.md)は比較案。
 - [音の実験室](sound/README.md)　音楽、操作音、効果音、環境音を含む八分野の専門知識を整理した。[秋の田んぼと朱の丸](sound/patterns/README.md)は試聴前の比較案。
+
+### 専門知識を場面から探す
+
+2026-12-28　マスターが集めた八領域と追加の五領域を六つの実験室にまとめた。各項目に適用条件・適用しない条件・検証方法を記載。既存の手順がある項目では、元の資料へリンクした。すぐに使うなら[品種確立を来年まで待つ比較案](TRIAL.md)から。
+
+| 何を確かめたいか | 実験室 | 資料 |
+| --- | --- | --- |
+| 二親から辿った祖先は同じ一粒か。予想の平均は実際に出る値か | [情報可視化](visualization/README.md) | [探索](visualization/exploration.md)・[グラフ描画](visualization/network.md)・[統計](visualization/statistics.md)・[不確実性](visualization/uncertainty.md) |
+| 翌朝に開いた人が続きを思い出し、自分の基準で選べるか | [認知と意思決定](psychology/README.md) | [注意と記憶](psychology/attention.md)・[行動経済学](psychology/decisions.md)・[中断と再開](psychology/resumption.md) |
+| 一粒を採った手応えが、翌年の親を選ぶ楽しみにつながるか | [ゲームデザイン](game-design/README.md) | [操作とループ](game-design/feedback.md)・[MDA、自己決定理論、フロー](game-design/motivation.md) |
+| 名前を付けた日のことを、百年後の手帳でどう辿れるか | [ナラティブデザイン](narrative/README.md) | [景色と痕跡](narrative/scenery.md)・[創発と手続き的な生成](narrative/chronicle.md) |
+| ボタンを押すと、何が変わり何が残るか | [画面の言葉](writing/README.md) | [UXライティング](writing/copy.md) |
+| 作り手が見慣れた画面を、初めて開いた人はどう読むか | [使いやすさ](usability/README.md) | [点検・試遊・観察](usability/evaluation.md) |
+
+手法を選ぶときは、同じ場面で何を一つ変え、どの結果なら見送るかを先に書く。ここに挙げた数値や文案は比較の例。初回版で決めたことは[開発側の記録](../docs/visuals/README.md)と照合し、実際の観察は[実験記録](design/TEMPLATE.md)で分けて残す。
+
+### 比較を始めたきっかけ
 
 米を育てるゲーム『稲星霜』では、最初のワイヤーフレームを気に入ったところで「何がよかったのか、ほかの作り方と比べて判断したい」という話になった。そこで、プロジェクトの `.codex` の外に [デザイン実験室](design/README.md) を置き、回ごとに理論や手法を選んで同じ題材で試している。
 

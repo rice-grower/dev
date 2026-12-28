@@ -1,0 +1,95 @@
+/* 第35回　既存の種籾帳と同じ 564 × 410 の範囲に置く。 */
+.study35 .bottom [data-menu]:disabled{background:#e4e4e4;color:#757575;border:1px solid #ccc}
+.study35 .to-field{color:#fef5d9;text-decoration:none;border:1px solid #96886d;border-radius:4px;padding:8px 12px}
+.study35 .to-field:hover{background:#4b4437}
+.study35 .formats button{height:28px}
+.study35 .reading{white-space:nowrap;gap:8px}
+.study35 .caption b{background:#254238}
+.spring-book .entries{color:#352f24;background:#eee7d5;--forest:#184f43;--vermilion:#a9432b;--paper:#fff6dd;--wood:repeating-linear-gradient(2deg,#b9824f88 0 1px,transparent 2px 6px),linear-gradient(94deg,#8b5c38,#deb47f 43%,#ae794b)}
+.spring-book .entries>p button{color:#333}
+.spring-book .bag{position:relative;font-size:14px;gap:0;line-height:1.4;color:#392e23}
+.spring-book .bag strong{font:600 19px/1.5 var(--serif)}
+.spring-book .bag small,.spring-book .kind{font-size:12px;white-space:nowrap}
+.spring-book .bag b{font:600 16px var(--mono)}
+.spring-book .bag b small{font:12px -apple-system,sans-serif}
+.spring-book .urgent{color:#923416}
+.spring-book .bag.current{box-shadow:inset 0 0 0 3px var(--forest)}
+.spring-book .bag.current:after{content:"✓";position:absolute;right:0;top:0;color:white;background:var(--forest);font:600 13px/20px sans-serif;width:20px;text-align:center}
+.spring-book .bag:focus-visible{outline:3px double #383023;outline-offset:-6px}
+.spring-book .bag:hover:not(:disabled){background-color:#fff7d6;color:#171b17;filter:brightness(1.07);text-decoration:underline}
+.ribbon{position:absolute;top:0;left:8px;color:var(--vermilion)}
+/* A　桐箱の仕切り。袋に折り返しと紙の筋を入れる。 */
+.woodbox{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;min-height:410px;background:var(--wood);box-shadow:inset 0 0 0 4px #714626,inset 0 0 0 8px #e6bf8a;grid-auto-rows:189px;align-content:start}
+.packet,.box-etch{background:linear-gradient(#ecc99866,#fff4d901),repeating-linear-gradient(93deg,#bd9e5f09 0 1px,transparent 2px 4px),#f4e4bf;flex-direction:column;justify-content:center;align-items:center;border:4px solid #694327;outline:1px solid #442b1b;box-shadow:inset 0 8px 16px #5e351c36}
+.packet:before,.hero-bag:before{content:"";position:absolute;inset:0 0 auto;height:16px;background:linear-gradient(#fff6d567,#cead7566);border-bottom:1px solid #966a40;box-shadow:0 2px 3px #58381729}
+.packet .kind{margin-top:12px;letter-spacing:3px}
+.spring-book .packet strong{display:flex;justify-content:center;align-items:center;writing-mode:vertical-rl;white-space:nowrap;border-inline:1px solid #ad8d62;height:76px;margin:4px 0 8px;letter-spacing:3px}
+.spring-book .numbered strong{font-size:15px;letter-spacing:0}
+.spring-book .packet.numbered strong{writing-mode:horizontal-tb;border:0;border-block:1px solid #ad8d62}
+.packet small:last-child{margin-top:4px}
+.box-etch{display:flex;color:#f2d699;gap:12px;background:repeating-linear-gradient(-4deg,#45250925 0 1px,transparent 1px 4px),#86552f;font:17px var(--serif);letter-spacing:4px}
+.woodbox .current{border-color:#342f22}
+/* B　標本紙と記入欄を一つの見開きに。 */
+.folio{display:grid;grid-template-columns:256px 1fr;min-height:410px;border:8px solid #304c42;background:linear-gradient(to right,#fff9e6,#f6efd9 42%,#cfbea1 46%,#fffae9 50%,#eee4c7)}
+.drawing{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;padding:28px 0 16px;border-right:1px solid #92795a}
+.drawing:before{content:"";position:absolute;inset:12px;border:1px solid #94846a88}
+.drawing strong{font:600 26px/36px var(--serif);letter-spacing:4px}
+.drawing .ribbon{left:20px;transform:scale(1.4);transform-origin:top}
+.drawing small{font-size:13px;letter-spacing:1px}
+.ruled{padding:12px}
+.spring-book .ink-row{width:100%;height:52px;display:grid;grid-template-columns:28px 1fr 100px;grid-template-rows:1fr 1fr;background:transparent;border-bottom:1px solid #aea086}
+.ink-row .ribbon{top:16px;left:4px}
+.ink-row .kind,.ink-row strong{grid-column:2;text-align:left}
+.ink-row b,.ink-row small:last-child{grid-column:3;text-align:right;padding-right:24px}
+.ink-row b{grid-row:1;align-self:end}
+.ink-row .kind{align-self:end}
+.ink-row strong{align-self:start}
+.ink-row small:last-child{grid-row:2;align-self:start}
+.spring-book .ink-row.current{background:#d8e1cb;border-bottom-color:transparent}
+/* C　花は期限の目印。単位を色に割り当てない。 */
+.almanac{padding:8px;background:#ede6d7;display:grid;gap:8px}
+.month{display:grid;grid-template-columns:172px 1fr;gap:8px;min-height:126px}
+.date35{position:relative;overflow:hidden;display:grid;grid-template-columns:68px 1fr;grid-template-rows:68px 1fr 1fr;align-items:center;background:#fffaf0;box-shadow:0 1px 3px #49302644}
+.date35 svg{position:absolute;top:0;width:100%;height:68px;object-fit:cover;background:#f6edd1}
+.date35 strong{grid-area:2/1/4/2;font:600 25px var(--serif);padding-left:12px}
+.date35 span{grid-area:2/2;font-size:13px;align-self:end;font-weight:600}
+.date35 small{grid-area:3/2;font-size:13px;align-self:start}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center}
+.ticket{height:124px;flex-flow:column;justify-content:center;background:#fffaeb;border:1px solid #c7b69a;border-top:6px solid #627e6c;box-shadow:0 2px 3px #49302629}
+.month:first-child .ticket{border-top-color:#b56858}
+.month:nth-child(2) .ticket{border-top-color:#ae833d}
+.ticket b{margin-block:8px}
+/* D　机に選択中の一袋、窓の下に手元の種籾。 */
+.sill{position:relative;height:270px;overflow:hidden;font-family:var(--serif)}
+.sill>svg{width:100%;height:270px}
+.hero-bag{position:absolute;left:60px;top:56px;width:148px;height:184px;transform:rotate(-6deg);display:flex;align-items:center;flex-direction:column;padding-top:28px;border:1px solid #826740;background:repeating-linear-gradient(94deg,#e1ceac22 0 1px,transparent 2px 4px),linear-gradient(55deg,#e6c793,#fff0c7 75%);box-shadow:4px 6px 4px #402c2060}
+.hero-bag:after{content:"";position:absolute;inset:20px 8px 8px;border:1px solid #8d71464a}
+.hero-bag strong{font-size:24px;letter-spacing:4px;writing-mode:vertical-rl;white-space:nowrap;flex:1;text-align:center;line-height:44px;border-inline:1px solid #907955}
+.hero-bag.numbered strong{font-size:18px;letter-spacing:0}
+.hero-bag small{font-size:12px;margin:4px 0 12px;white-space:nowrap}
+.window-note{position:absolute;right:24px;bottom:16px;font-size:16px;color:#fff6df;text-shadow:0 1px 2px #362719}
+.drawers{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:#513b2b;min-height:140px;align-content:start}
+.spring-book .drawer{background:#f7e8c7;height:64px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:36px 20px;text-align:center}
+.drawer .kind{display:none}
+.drawer strong{grid-column:1/3}
+.spring-book .drawer.numbered strong{font-size:14px}
+.spring-book .drawer.current{background:#d2dfc8}
+.drawer .ribbon{left:4px}
+.drawer .ribbon svg{width:16px}
+.spring-book .drawer b{font-size:14px}
+.drawer>small{padding-right:4px}
+
+/* 第36回。実景の空を借りるのは稲のある標本だけ。 */
+#skies,#skies div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#skies{margin:12px auto;font-size:13px}
+#skies a{margin-left:auto;color:#354e43}
+#skies button{background:white;border:1px solid #a3aaa4;border-radius:4px;padding:4px 12px}
+#skies button[aria-pressed=true]{background:#254238;color:white}
+#skies button:hover{outline:1px solid #254238}
+.painted .motif:has(.plate){background:var(--field-art) center/cover}
+.painted .motif .plate>rect:first-child,.painted .motif .plate>path:nth-child(2){display:none}
+.painted .plate>text{paint-order:stroke;stroke:#fcf9ef;stroke-width:3px;fill:#37382c}
+.painted .motif .plate{filter:drop-shadow(0 1px 1px #fff9ce7a)}
+.painted .motif .brand{background:#fffbedf5}
+.painted .special-crests .crest span{background:#fff9e8d9}
+.dark-sky .plate>text{stroke:#1a2941;fill:#faf4df}

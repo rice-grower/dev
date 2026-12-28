@@ -20,6 +20,8 @@
 
 ### 品種確立権を得た枝
 
+**2026-12-28　[第33回](../../experiments/design/runs/33-mac/README.md)でD「まだ、山霞。」を表紙に採用。**　[十代目の秋](../../experiments/design/patterns/f-rights/index.html)から右上のアイコンでAの甘み、Bの十代、Cの時計を開く。[翌秋の行使](../../experiments/design/patterns/f-rights/index.html#D-next)と[失効後](../../experiments/design/patterns/f-rights/index.html#D-expired)を試せる。初回の収録範囲は未決。
+
 第9.2・9.5・9.10節、⑦の4・6。初回版の[育種による品種確立](../development/VARIETIES.md#育てた枝から品種を確立する)を系譜で扱う。起点を替えるとその枝の条件と達成状況が見える。眺めるだけでは所属も期限も変わらない。公開済みの特徴だけを使う。
 
 **こまちの紙上例。** 山霞の甘みを抑えてきた枝。10年目の第33週に条件が揃ったと仮定する。1年48週なので、300週後は16年目の第45週。世代の連続は収穫や採取の記録から読む。
@@ -64,6 +66,8 @@
 - 収穫物と種籾を区別し、名前の一部、品種、年、未命名、在庫なし、公開値の範囲や星を組み合わせて探す。未記録を0と扱わず、伏せた情報は件数や並び順にも使わない。同名なら品種と収穫年か導入年を添え、詳細で管理番号を読めるようにする。
 - 命名・改名は種籾の詳細から。未採取の収穫物には命名欄を置かない。普段は現在の名を示し、過去の台帳では当時の呼び名と照合できる。**後世の一筆**は手元にない種籾への初めての命名に限り、収穫年（導入種籾なら導入年）と命名年を二行で残す。改名や再開で演出を繰り返さない。
 - 在庫が尽きても、起点か子孫に使える種籾、採取できる収穫物、待機中の親、期限内に作付機会が残る配合、栽培中の米があれば先へつながる。［農場の始まりへ］は、植えなかった場合も同じ品種を迎え直した場合も最初の「嚆矢の一粒」を開く。
+
+**2026-12-28　[七十五年後の命名](../../experiments/design/runs/31-mac/README.md)はD案「あの秋の頁に書き込む」を採用。**　[87年目の手帳](../../experiments/design/patterns/f-naming/index.html)で月白に「礎」と書く。二つの親から辿る先は同じ一粒。初めて名付けたときの[後世の一筆](../../experiments/design/patterns/f-naming/images/written.png)を残し、改名後も[同じ週の順序](../../experiments/design/patterns/f-naming/images/history.png)と当時の自動表示名を読める。[導入種籾](../../experiments/design/patterns/f-naming/index.html#D-intro)と[未採取の収穫物](../../experiments/design/patterns/f-naming/index.html#D-raw)の扱いも分けた。[A・B・C](../../experiments/design/patterns/f-naming/index.html#grid-late)はデザイン案として留保。
 
 ### 収穫に帰ってくる名前
 
@@ -145,6 +149,10 @@
 | 去歳の刻下 | 前年同週の出来事があれば一行だけ添える。触れて当時の記録に寄り道できる。進行を止めず、通過した週の分をまとめて出さない。 |
 
 任意の廃棄は種籾の詳細から数量を選び、確定前に残数を示す。全数なら系譜に記録が残ることも伝える。待機中や成立済みの配合は変えず、任意廃棄では「青天の霹靂」は起きない。
+
+**2026-12-28　[時を進める画面はD案を採用](../../experiments/design/runs/28-mac/README.md)**　[山霞を植えた第13週](../../experiments/design/patterns/f-time/index.html)に1年後を選ぶ。[収穫した第33週からの再開](../../experiments/design/patterns/f-time/index.html#D-resume)なら翌年第13週まであと28週、新たに1年後を選べば翌年第33週。[期限ありの見本](../../experiments/design/patterns/f-time/index.html#D-due)では第16週に小雨を片親として待機させ、残る1単位だけを週末に再確認する。
+
+**2026-12-28　[第一圃場の一年](../../experiments/design/runs/27-mac/README.md)**　[第33週](../../experiments/design/patterns/f-field/info.html#ready)に今週を含む6週を示す。第38週まではあと5週。[第39週に戻った畑](../../experiments/design/patterns/f-field/info.html#done)では収穫記録の印を第38週に残す。第16週の種籾の期限確認も試した。
 
 ### 今週を終える前に
 

@@ -3,7 +3,7 @@
 const collectStudy=(()=>{
   const params=new URLSearchParams(location.search);
   const key=params.get('collect');
-  if(!['A','B','C','D'].includes(key)||factorExamples.golden) return;
+  if(!['A','B','C','D'].includes(key)||(factorExamples.golden&&!harvestCover)) return;
   const track='BD'.includes(key), preview='CD'.includes(key);
   const limit=4;
   const phase=params.get('phase');

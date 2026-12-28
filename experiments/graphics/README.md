@@ -2,7 +2,7 @@
 
 [実験の入口](../README.md) · [理論と判断の目安](theories/README.md) · [手法](methods/README.md) · [成果物](subjects/README.md) · [比較案](patterns/README.md) · [実験記録](runs/README.md) · [記録のひな型](TEMPLATE.md)
 
-2026-12-27　マスターが集めた制作の8領域に花火を題材とする7領域を加えた。作りたいものからも探せる。全70項目に、適用条件・適用しない条件・検証方法を置く。一つの絵に全部使う必要はない。
+2026-12-28　制作の8領域、花火の7領域に、[自然景観の8領域](subjects/environment/README.md)を加えた。全97項目に、適用条件・適用しない条件・検証方法を置く。一つの絵に全部使う必要はない。
 
 **同じ109粒の稲華なのに、片方がずしりと重そうに見えるのはなぜだろう。** [茎の反りだけを変えた二株](../design/patterns/f-ranks/images/arch-pair.png)を見ながら、まずは[姿勢を貫く一本の線](methods/design/gesture.md)から試せる。
 
@@ -21,7 +21,7 @@
 
 共通する準備は[判断の軸を言葉にする](theories/considerations/pillars.md) → [採用例と避けたい例を並べる](methods/patterns/guide.md) → [構図の候補を比べる](theories/heuristics/composition.md)。すでに焦点が定まっていれば、途中からでよい。
 
-## 制作の15領域から探す
+## 制作の23領域から探す
 
 ### 1　アートディレクション
 
@@ -137,6 +137,57 @@
 - [溜めと解放](theories/principles/suspense.md)　花を待つ時間のどこから期待が生まれるか
 - [ネガティブタイムと静寂](theories/principles/silence.md)　最後の星が消えてから何を残すか
 - [フレーミングとペーシング](theories/heuristics/rhythm.md)　開演40秒の帽子のためにどれだけ空を空けるか
+
+### 16　遠近法
+
+- [空気遠近法と霞](theories/principles/aerial.md)　山が遠ざかっても、鞍部を見つけられるか
+- [線遠近法と消失点](theories/principles/linear.md)　窓から伸びた畦はどこに着くか
+- [色彩遠近法と焦点](theories/heuristics/chromatic.md)　夕焼けの赤が手前の袋より近く見えないか
+
+### 17　山岳と植生
+
+- [稜線・尾根・谷筋](methods/design/ridges.md)　山の切れ目から麓まで谷が続くか
+- [幹の骨格と葉群](methods/design/canopy.md)　葉が落ちてもあの桜と分かるか
+- [草原の群れと風場](methods/implementation/meadow.md)　風は畦を越えてどちらへ抜けるか
+- [林縁の密度と林床の光](methods/design/woodland.md)　林の中へ続く隙間が見えるか
+
+### 18　空・雲・薄明
+
+- [大気散乱と低い太陽](theories/principles/scattering.md)　空の青から地平の霞まで光がつながるか
+- [雲の高さと地上の影](methods/design/cloud.md)　空を横切った雲はどの田を陰らせるか
+- [明け方と夕暮れの色の移り変わり](methods/design/twilight.md)　灯りがつくのは空のどの明るさか
+
+### 19　水面・反射・波紋
+
+- [フレネル反射と水底](theories/principles/fresnel.md)　畦の足元に泥、遠くに空が見えるか
+- [うねりと細波の重ね方](methods/implementation/waves.md)　風の筋と岸辺の静けさを両立できるか
+- [水面に映す範囲と反射方式](methods/patterns/reflection.md)　向こうの家は水田のどこに映るか
+- [雨粒の波紋と減衰](methods/implementation/ripple.md)　最後の一滴が消えた後に田面が静まるか
+
+### 20　四季・天候・時間帯
+
+- [季節・天候・時刻の分離](methods/patterns/environment.md)　雨が上がっても秋のままか
+- [雪・濡れ・枯れを重ねるマスク](methods/implementation/cover-mask.md)　雨のあと、どの窪みに水が残るか
+- [生物季節と植生の段階](theories/principles/phenology.md)　田植えを待つ窓辺と、収穫の畦をつなげられるか
+
+### 21　日本画・水彩・風景画
+
+- [日本画の線描・たらし込み・留白](methods/design/nihonga.md)　描き残した空に霞を感じるか
+- [水彩の濡れた境界と紙の白](methods/design/watercolor.md)　雲の輪郭をどこまで紙に預けるか
+- [風景画の明度と視線の着地点](theories/heuristics/landscape-focus.md)　窓の外を眺めたあと、どの袋に目が戻るか
+
+### 22　自然景観の手続き的生成
+
+- [ハイトマップとドメインワーピング](methods/implementation/terrain.md)　畦を動かさずに山裾の規則性を崩せるか
+- [気候と地形による植生分布](methods/patterns/biome.md)　林はなぜそこで切れているか
+- [流向・流量蓄積と侵食](methods/implementation/drainage.md)　谷から来た水はどこへ抜けるか
+- [固定する地形と生成する細部](methods/patterns/seeded-landscape.md)　手帳を開き直しても同じ故郷に戻れるか
+
+### 23　異なる視点で同じ場所を描く
+
+- [共有する基準点と視点](theories/considerations/spatial-anchors.md)　窓辺から見えた家を畦からも探せるか
+- [道の接続と視線の連続性](theories/considerations/topology.md)　家を出て最初に渡る橋はどれか
+- [視点別の描き込み配分](theories/heuristics/view-detail.md)　上から見る農場と窓から見る農場で何を描き残すか
 
 ## こまちが加えた三つ
 

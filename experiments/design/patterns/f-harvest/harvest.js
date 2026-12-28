@@ -127,6 +127,7 @@ function render(){
   referenceStudy?.decorate();
   collectStudy?.decorate();
   boundaryStudy?.decorate();
+  harvestCover?.decorate();
 }
 function setPanel(i){
   if(state.tab!==i) page=applyAction('tab'+i,state,page);
@@ -143,7 +144,7 @@ document.addEventListener('click',event=>{
   if(collectStudy&&action==='take'&&event.detail>1) return;
   const before=page;
   // 親の小窓では「秋の雫と比べる」を再度押しても同じ親を選ぶ。
-  const keepParent=referenceStudy && detail.open && action==='compare' && state.compareParent;
+  const keepParent=(referenceStudy || harvestCover) && detail.open && action==='compare' && state.compareParent;
   if(detail.open) detail.close();
   if(keepParent) page=0;
   else if(chart) choices[state.tab]=Number(chart);

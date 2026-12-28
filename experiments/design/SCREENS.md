@@ -1,5 +1,13 @@
 # 作成済みワイヤーの比較リスト
 
+**第36回　一株の向こうの空（背景試作）**　[初霜と夕映え](patterns/f-ledger/index.html?covers&sky=dusk#A) · [背景なしと五つの空](patterns/f-ledger/images/sky-comparison.png) · [日替わりの町と気象連動の記録](runs/36-mac/README.md)
+
+**第35回　春を待つ種籾帳（表紙四案を比較中）**　[四案を操作](patterns/f-ledger/index.html?covers#grid) · [手帳全体を並べる](patterns/f-ledger/index.html?covers#full) · [表紙の画像](patterns/f-ledger/images/cover-grid.png) · [理論・手法と検証](runs/35-mac/README.md)
+
+**第34回　収穫結果（表紙D・四形式）**　[山霞を開く](patterns/f-harvest/covers.html) · [初霜を開く](patterns/f-harvest/covers.html#D-rich) · [二作を並べる](patterns/f-harvest/covers.html#pair) · [山霞の全景](patterns/f-harvest/images/cover-first-full.png) · [稲華の全景](patterns/f-harvest/images/cover-rich-full.png) · [理論・手法と検証](runs/34-mac/README.md)
+
+2026-12-28　[表紙から入るSLGの候補一覧](../../docs/visuals/COVERS.md)で、下の01〜08と第21〜33回の画面を横断して見直す。
+
 [デザイン実験](README.md) · [画面を横断する操作性のチェックリスト](INTERACTIONS.md) · [比較の進め方](../README.md#次に試したい比較) · [実験記録のひな型](TEMPLATE.md) · [未作成を含む12領域](../../docs/visuals/CHECKLIST.md)
 
 2026-12-27　Mac 版 F 案、基準は `7745024`。**遊ぶ人が何を確かめるかで8画面に整理した。** 同じ画面のタブ、表示形式、米の違い、操作前後の状態は各行にまとめた。番号は比較記録から参照するためのもの。[第12回の04→06→04](runs/12-mac/README.md)は [D 案](patterns/f-factors/roundtrip.html#D-start)を次の試作の基準に採用。試遊はこれから。
@@ -51,6 +59,22 @@
 将来例では[三段階の因子一覧](patterns/f-factors/switch.html?gold&ranks=3#list)や[黄金入りの保有因子](patterns/f-factors/switch.html?gold#held)から、山霞由来の[黄金①](patterns/f-lineage/index.html?badges&gold&copy=1#D)と[通常②](patterns/f-lineage/index.html?badges&gold&copy=2#D)を見比べられる。08で追うのは一個の因子。系譜全体の検索は未作成。
 
 ## 画面をまたいで比べるもの
+
+**品種確立権の獲得と行使**　[第33回](runs/33-mac/README.md)は[Dの表紙](patterns/f-rights/index.html)から甘み・十代・時計を切り替える。獲得週と行使週、確立前後の標準、[後世の一筆](patterns/f-rights/images/future.png)を照合する。
+
+**ブランド設立**　[第32回](runs/32-mac/README.md)は[D案「初めての米袋」](patterns/f-brand/index.html)を採用。見送った場合と設立後で、品種「山霞」、種籾「初霜」とブランドを読み分ける。
+
+**種籾の命名・改名**　[第31回](runs/31-mac/README.md)は[D案「あの秋の頁に書き込む」](patterns/f-naming/index.html)を採用。[Aの名札、Bの年表、Cの二つの道](patterns/f-naming/index.html#grid-late)はデザイン案として留保。採取直後や導入種籾、[同じ週の改名履歴](patterns/f-naming/images/history.png)も確かめる。
+
+**作付候補の一覧・選択**　[第30回](runs/30-mac/README.md)は[初回のC・D](patterns/f-plant/index.html?release=first)を採用。畑から分かれる道をCで開き、Dで種籾帳の一粒と見比べる。[将来は四形式](patterns/f-plant/index.html?release=all)にして、Aの残数とBの収穫週も選べる。[夜の露の作期へ](patterns/f-plant/index.html?release=first#C-late)進む途中、第16週の作付に戻れる。
+
+**収穫物の比較・選抜**　[第29回](runs/29-mac/README.md)は[初回のC・D](patterns/f-select/index.html?release=first)を採用。Cで食味六項目を重ね、同じ二作のままDで甘みの公開因子を読める。[将来の四形式](patterns/f-select/index.html?release=all)ではAの数表とBのレーダーも選べる。起点を入れ替え、[採取済み](patterns/f-select/index.html#D-past)・[期限切れ](patterns/f-select/index.html#D-expired)・[昨年の収穫直後](patterns/f-select/index.html#grid-last)を確かめる。
+
+**時を進める**　[第28回](runs/28-mac/README.md)は[D案「途中の作業と到着を分ける」](patterns/f-time/index.html)を採用。[A・B・Cはデザイン案として留保](patterns/f-time/index.html#grid-plant)。第33週で収穫し、[元の予定までの28週](patterns/f-time/index.html#D-resume)と新たに進める48週を比べる。
+
+**第一圃場の一年**　[第27回](runs/27-mac/README.md)は[未作付・栽培中・収穫可能・収穫済み](patterns/f-field/info.html)を並べる。B案の週の帯からC案の作付へ進み、同じ週の畑に戻る。
+
+**第一圃場で今年の一作を選ぶ**　[第26回](runs/26-mac/README.md)は[C案の分かれ道](patterns/f-field/index.html)を採用。[四案の比較](patterns/f-field/index.html#grid-hill-13-pair)と[ほかの案の使いどころ](runs/26-mac/README.md#ほかの案の使いどころ)も残す。前回の作付待ちと空色を比べ、別の米を植えても配合を残せるか、確定前に読み取れるかを確かめる。
 
 **配合から作付まで**　[第25回](runs/25-mac/README.md)は[月白と山霞の作期](patterns/f-season/index.html)を初回からA・C・Dで切り替える。初期表示はD。[将来版](patterns/f-season/index.html?release=all)でBを加える。親の向きと今年の畑の使用状況を変え、成立から何週後に植えられるかを読む。
 

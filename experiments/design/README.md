@@ -1,5 +1,27 @@
 # ライグロのデザイン実験
 
+**第36回　一株の向こうの空（背景試作）**　[初霜と夕映え](patterns/f-ledger/index.html?covers&sky=dusk#A) · [背景なしと五つの空](patterns/f-ledger/images/sky-comparison.png) · [日替わりの町と気象連動の記録](runs/36-mac/README.md)
+
+**第35回　春を待つ種籾帳（表紙四案を比較中）**　[四案を操作](patterns/f-ledger/index.html?covers#grid) · [手帳全体を並べる](patterns/f-ledger/index.html?covers#full) · [表紙の画像](patterns/f-ledger/images/cover-grid.png) · [理論・手法と検証](runs/35-mac/README.md)
+
+**第34回　収穫結果（表紙D・四形式）**　[山霞を開く](patterns/f-harvest/covers.html) · [初霜を開く](patterns/f-harvest/covers.html#D-rich) · [二作を並べる](patterns/f-harvest/covers.html#pair) · [山霞の全景](patterns/f-harvest/images/cover-first-full.png) · [稲華の全景](patterns/f-harvest/images/cover-rich-full.png) · [理論・手法と検証](runs/34-mac/README.md)
+
+**第33回　十代目の秋、まだ山霞。（表紙D・四形式）**　[操作見本](patterns/f-rights/index.html) · [四案](patterns/f-rights/index.html#grid-now) · [翌秋](patterns/f-rights/index.html#D-next) · [一行と時間軸](patterns/f-rights/index.html#grid-test) · [理論・手法と検証](runs/33-mac/README.md)
+
+**第32回　三代目の看板（D案を採用）**　[初めての米袋](patterns/f-brand/index.html) · [四案を操作](patterns/f-brand/index.html#grid) · [全景](patterns/f-brand/images/full.png) · [八文字の印](patterns/f-brand/images/eight.png) · [理論・手法と検証](runs/32-mac/README.md)
+
+**第31回　七十五年後の命名（D案を採用）**　[採用したD案](patterns/f-naming/index.html) · [後世の一筆](patterns/f-naming/images/written.png) · [同名への改名](patterns/f-naming/index.html#D-rename) · [留保案と比較](patterns/f-naming/index.html#grid-late) · [理論・手法と試遊の問い](runs/31-mac/README.md)
+
+**第30回　今週、植えられる一作（初期表示はC）**　[初回のC・D](patterns/f-plant/index.html?release=first) · [将来の四形式](patterns/f-plant/index.html?release=all) · [種籾帳から](patterns/f-plant/index.html?release=first#C-book) · [四案比較](patterns/f-plant/index.html#grid-spring) · [四案の全景](patterns/f-plant/images/full.png) · [適用した理論と手法](runs/30-mac/README.md)
+
+**第29回　次に残す一作（初期表示はC）**　[初回のC・D](patterns/f-select/index.html?release=first) · [将来の四形式](patterns/f-select/index.html?release=all) · [四案比較](patterns/f-select/index.html) · [全景](patterns/f-select/images/full.png) · [理論・手法と検証](runs/29-mac/README.md)
+
+**第28回　時を進める（D案を採用）**　[採用したD案](patterns/f-time/index.html) · [期限あり](patterns/f-time/index.html#D-due) · [収穫後の再開](patterns/f-time/index.html#D-resume) · [留保案と比較](patterns/f-time/index.html#grid-plant) · [理論・手法と検証](runs/28-mac/README.md)
+
+**第27回　第一圃場の一年（B案を畑の情報画面に転用）**　[四場面を操作](patterns/f-field/info.html) · [四場面の画像](patterns/f-field/images/year.png) · [計測面](patterns/f-field/info.html#grid) · [理論・手法と検証](runs/27-mac/README.md)
+
+**第26回　第一圃場に植える一作（C案を採用）**　[C案を操作](patterns/f-field/index.html) · [四案を比較](patterns/f-field/index.html#grid-hill-13-pair) · [ほかの案の使いどころ](runs/26-mac/README.md#ほかの案の使いどころ) · [全景](patterns/f-field/images/full.png) · [作付後](patterns/f-field/images/planted.png) · [理論・手法と検証](runs/26-mac/README.md)
+
 **第25回　二つの作期と次の春（初回はA・C・D、初期表示はD）**　[初回版](patterns/f-season/index.html) · [将来版の四形式](patterns/f-season/index.html?release=all) · [月白 × 山霞](patterns/f-season/index.html?release=all#grid-moon-free-plan) · [山霞 × 月白](patterns/f-season/index.html?release=all#grid-hill-free-plan) · [二枠の例](patterns/f-season/index.html#D-hill-free-both) · [理論と手法・確認記録](runs/25-mac/README.md)
 
 **第24回　次の一作の親を選ぶ（D採用）**　[おまかせ](patterns/f-parents/index.html#D-auto) · [一粒ずつ](patterns/f-parents/index.html#D-manual) · [四案の比較](patterns/f-parents/index.html#grid-auto) · [理論と手法・確認記録](runs/24-mac/README.md)

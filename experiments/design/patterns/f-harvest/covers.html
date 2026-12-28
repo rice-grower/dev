@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 収穫結果の表紙</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#e9ebe7;color:#24372f}
+nav{padding:12px 8px}
+nav strong{font:600 20px var(--serif);margin-right:16px}
+nav button{border:1px solid #38534338}
+nav button[aria-pressed=true]{background:#28463c}
+#note{text-align:center;font-size:14px;margin:4px auto 16px}
+#viewport{margin:auto;overflow:hidden}
+#board{display:grid;grid-template-columns:repeat(2,max-content);gap:12px 24px;width:max-content;padding:12px 20px 24px;transform-origin:top left}
+#board.single{grid-template-columns:max-content}
+h2{font:600 19px/44px var(--serif);display:flex;align-items:center;gap:12px}
+h2 b{font:600 16px/28px var(--mono);background:#29483e;color:white;text-align:center;width:28px}
+h2 span{margin-left:auto;color:#49564e;font:14px -apple-system,sans-serif}
+.clip{width:1200px;height:800px;overflow:hidden;position:relative;border-radius:8px;box-shadow:0 0 0 1px #0002}
+iframe{width:1200px;height:800px;display:block;border:none}
+.cropped .clip{width:564px;height:432px;border-radius:4px}
+.cropped iframe{transform:translate(-388px,-262px)}
+.zoom{position:absolute;inset:0;width:100%;height:100%}
+.zoom:hover:not(:disabled),.zoom:focus-visible{background:transparent;box-shadow:inset 0 0 0 4px #cda955;outline:none}
+.zoom:active:not(:disabled){transform:none}
+.single .zoom,.export nav,.export #note{display:none}
+.export #viewport{margin:0}
+</style>
+<nav aria-label="見比べる">
+<strong>収穫結果の表紙</strong>
+<button data-mode="D-first">山霞を開く</button>
+<button data-mode="D-rich">初霜を開く</button>
+<button data-mode="pair">二作を並べる</button>
+<button data-mode="first">山霞の四形式</button>
+<button data-mode="rich">稲華の四形式</button>
+<button id="full" aria-pressed="false">全景</button>
+<button id="reset">最初に戻す</button>
+</nav>
+<p id="note"></p>
+<div id="viewport"><div id="board"></div></div>
+<script>
+const board=document.querySelector('#board'), viewport=board.parentElement;
+const cases={first:'山霞の初収穫',rich:'稲華の初霜'};
+const titles={A:'竹ざるの収穫札',B:'一粒の標本',C:'収穫票',D:'刈り跡の秋'};
+const params=new URLSearchParams(location.search);
+if(params.has('export')) document.body.classList.add('export');
+let full=params.has('full');
+function fit(){
+  const scale=params.has('export')?1:Math.min(1,document.documentElement.clientWidth/board.offsetWidth);
+  board.style.transform='scale('+scale+')';
+  viewport.style.width=Math.ceil(board.offsetWidth*scale)+'px';
+  viewport.style.height=Math.ceil(board.offsetHeight*scale)+'px';
+}
+function show(){
+  const [mode,which]=(location.hash.slice(1)||'D-first').split('-');
+  const single=Object.hasOwn(titles,mode);
+  const crop=Object.hasOwn(cases,single?which:mode)?(single?which:mode):single?'first':'pair';
+  const view=single?'D-'+crop:crop;
+  board.className=single?'single':full?'':'cropped';
+  document.querySelector('#full').disabled=single;
+  document.querySelector('#full').setAttribute('aria-pressed',full);
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===view));
+  // 一作を開いたときだけ操作できる。比較表に戻ると同じ初期状態で並べ直す。
+  const items=[];
+  for(const [id,title] of Object.entries(titles)){
+    if(single&&id!==mode) continue;
+    for(const [key,name] of Object.entries(cases)){
+      if(crop!=='pair'&&crop!==key) continue;
+      const src='sample.html?cover='+id+'&collect=D&boundary=D'+(key==='rich'?'&gold&special=4':'');
+      const caption=single?name:id+' '+title+' ｜ '+name;
+      const heading=single?name:'<b>'+id+'</b>'+title+'<span>'+name+'</span>';
+      items.push(`<section><h2>${heading}</h2>
+        <div class="clip"><iframe title="${caption}" src="${src}" ${single?'':'inert tabindex="-1"'}></iframe>
+        <button class="zoom" aria-label="${caption}を操作する" data-book="${id}-${key}"></button></div></section>`);
+    }
+  }
+  board.innerHTML=items.join('');
+  document.querySelector('#note').textContent=single?
+    '表紙の右上で、刈り跡・竹ざる・標本・収穫票を切り替えます。採取は模擬保存で、別の見本を開くとリセットします。':
+    '絵を選ぶと一作ずつ操作できます。［全景］で手帳全体を比較。稲華は将来の特別認定を含む仮例です。';
+  fit();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b) return;
+  if(b.dataset.mode||b.dataset.book) location.hash=b.dataset.mode||b.dataset.book;
+  else if(b.id==='full'){full=!full;show()}
+  else if(b.id==='reset'){
+    const start=board.classList.contains('single')&&location.hash.endsWith('-rich')?'D-rich':'D-first';
+    if(board.classList.contains('single')&&location.hash!=='#'+start) location.hash=start;
+    else show();
+  }
+});
+window.addEventListener('hashchange',show);
+window.addEventListener('resize',fit);
+show();
+</script>
+</html>

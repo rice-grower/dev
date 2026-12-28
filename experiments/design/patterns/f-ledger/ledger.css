@@ -75,6 +75,8 @@ aside button[aria-pressed=true]:hover{background:#444}
 .bottom .popup button:hover{background:#ddd;color:#202020}
 dialog form{justify-content:space-between}
 dialog form button{margin:0}
+#planting{display:block;text-align:right;padding:8px 0;font-size:14px;color:#222}
+dialog.wide #planting{padding:4px 16px;background:white}
 dialog.wide{width:1224px;max-width:96vw;max-height:96vh;background:#efefed;padding:0;border:0}
 dialog.wide form{padding:8px 16px;background:white}
 iframe{display:block;border:0;width:100%;height:min(816px,65vw)}

@@ -1,0 +1,91 @@
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.time28{width:612px;height:668px;padding:0 24px;color:#fff;background:#202020;font-size:15px}
+.time28 .instrument-name{margin:0}
+.time28 .head{height:52px;border-bottom:1px solid #888;padding-bottom:8px}
+.time28 b{font-weight:600}
+.time28 small{display:block;font-size:14px;color:#ccc}
+.time28 button{background:#292929;border:1px solid #707070;padding:0 12px;justify-content:center}
+.time28 button:hover:not(:disabled){background:#444}
+.time28 button:focus-visible{outline-color:white}
+.time28 button[aria-pressed=true],.preview28 [data-do=go]{background:#fafafa;color:#171717}
+.time28 button[aria-pressed=true]:hover,.preview28 [data-do=go]:hover{background:#ddd}
+.time28 button[aria-disabled=true]{border-style:dashed;color:#bbb;background:transparent}
+.layout28{height:424px;display:flex;flex-direction:column;padding:16px 0;gap:12px}
+.planned .layout28{height:356px}
+.resume28{height:68px;padding-top:12px;display:flex;gap:8px}
+.resume28 button:first-child{flex:1;justify-content:space-between;font-size:14px}
+.resume28 button:last-child{font-size:13px}
+.resume28 b{font-family:var(--serif);font-size:17px}
+.resume28 strong{font-size:16px}
+.time28 strong{font-weight:600}
+.time28 .mark{flex-shrink:0}
+.preview28{border-top:1px solid #888;padding-top:12px;height:156px}
+.preview28 b{font-size:18px}
+.preview28 strong{font:600 21px var(--mono)}
+.preview28 small{height:44px;padding-top:4px}
+.preview28 button{height:52px;border-radius:4px}
+.speeds{display:flex;width:156px;gap:4px}
+.speeds button{flex:1;height:40px;font-size:14px}
+.preview28 [data-do=go]{margin-left:12px;flex:1;font-weight:600;font-size:17px}
+.list28,.taskrows,.routes{display:flex;flex-direction:column;gap:8px;flex:1}
+.list28 button,.legend28{display:grid;grid-template-columns:24px 172px 1fr 76px 60px;gap:8px;align-items:center;text-align:left;padding:0 12px}
+.legend28{height:20px;font-size:13px;color:#ccc}
+.legend28 span:first-child{grid-column:2}
+.legend28 span:last-child{text-align:right}
+.list28 .why{grid-column:3/5}
+.list28 .why+span{display:none}
+.list28 button,.taskrows button,.routes button{flex:1}
+.list28 button:nth-child(6),.routes button:nth-child(5){margin-top:8px}
+.list28 strong,.taskrows strong,.routes strong{font:600 16px var(--mono);width:60px;text-align:right}
+.planned .list28,.planned .routes{gap:4px}
+.bands28{padding:4px 12px 8px;background:#303030;border:1px solid #666}
+.ticks,.track{display:grid;grid-template-columns:56px repeat(48,10px);align-items:center;font-size:13px;height:32px}
+.ticks span+span{grid-column:span 4;text-align:center;font:14px var(--mono);border-left:1px solid #777}
+.track i{background:#494949;border-right:1px solid #252525;height:24px;font:10px/24px sans-serif;text-align:center}
+.track i:nth-child(4n+2){border-left:1px solid #aaa}
+.track .between{background:repeating-linear-gradient(-45deg,#555 0 2px,#bbb 2px 4px)}
+.track .today,.track .target{background:white;color:#222}
+.guide{font-size:13px;color:#ddd;margin-top:8px}
+.planned .ticks,.planned .track{height:26px}
+.planned .guide{margin-top:4px}
+.durations{display:flex;gap:8px;height:112px}
+.planned .durations{height:88px}
+.durations button{flex:1;position:relative;flex-direction:column;padding:0;gap:4px}
+.durations b{font-size:16px;padding-left:20px}
+.durations .mark{position:absolute;top:16px;left:8px}
+.durations strong{font:600 23px/32px var(--mono)}
+.durations span:last-child{font-size:14px}
+.planned .durations .mark{top:8px}
+.taskrows button,.routes button{justify-content:start;text-align:left}
+.taskrows .push,.routes .push{font-size:14px}
+.sub28{height:32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #666;font-size:15px;font-weight:600}
+.sub28 span{font-size:13px;font-weight:400;color:#ccc}
+.durations.dials{height:168px}
+.dials .mark{top:16px}
+.dials svg{width:84px;height:84px}
+.planned .dials{height:132px}
+.planned .dials svg{height:68px}
+.planned .sub28{height:24px}
+.route28{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;height:96px}
+.route28>div{position:relative;border-top:1px solid #aaa;background:#303030;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center}
+.route28>div+div:before{content:"→";position:absolute;left:-32px;width:32px;font-size:18px;color:#ccc}
+.route28>div:last-child{background:#ededed;color:#222}
+.route28>div:last-child small{color:#444}
+.route28 b{font-size:18px}
+.route28 span{font-size:13px}
+.planned .route28{height:80px}
+.planned .route28>div{gap:0}
+.moving{text-align:center;padding:100px 32px}
+.moving b{display:block;font:600 32px var(--serif);margin:20px}
+.moving progress{margin:36px auto 12px;accent-color:#fff;width:100%;height:16px}
+.moving button{margin:44px auto;height:48px;padding:0 28px}
+#buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#buttons button{margin-left:0}
+#buttons button:not(:first-child){background:#222;color:white}
+#buttons button:not(:first-child):hover{background:#444}
+dialog{width:536px}
+.bottom .push{font-size:13px}
+.land p{font-size:15px}
+.notebook aside button{height:84px}
+.time28 button:disabled{cursor:default}
+.track .halt{background:#222;color:white;outline:1px solid white}

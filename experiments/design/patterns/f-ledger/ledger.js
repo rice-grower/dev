@@ -3,10 +3,12 @@
   const $ = s => document.querySelector(s);
   const board = $('#board');
   const crop = notebookSamples.rich;
-  const titles = {A:'品種の束をほどく', B:'一粒ずつ、台帳で照らす', C:'使える最後の週から辿る', D:'御贔屓を手前に置く'};
+  const covers=new URLSearchParams(location.search).has('covers');
+  const titles = covers?seedCovers.titles:{A:'品種の束をほどく', B:'一粒ずつ、台帳で照らす', C:'使える最後の週から辿る', D:'御贔屓を手前に置く'};
   const release=new URLSearchParams(location.search).get('release');
   const summary={A:'品種別',B:'種籾別',C:'期限別',D:'御贔屓とその他'};
   const glyphs={
+    cover:'M3 4h18v16H3zM3 16l6-7 5 6 3-3 4 4M15 8h1',
     A:'M3 6h7l2 2h9v12H3zM6 3h7l2 2h4',
     B:'M3 4h18v16H3zM3 9h18M3 15h18M10 4v16',
     C:'M3 5h18v16H3zM3 10h18M7 3v4M17 3v4M7 15h4M14 15h3',
@@ -14,6 +16,7 @@
   };
   // 以前の #grid・#full・単案へのリンクでは、採用前の比較も再現できる。
   function availableFormats(){
+    if(covers) return ['cover','A','C'];
     if(release==='all') return Object.keys(summary);
     if(release==='first' || !location.hash) return ['A','C'];
     return null;
@@ -44,8 +47,17 @@
     '期限の早い順':(a,b)=>a.end-b.end || b.order-a.order,
     '星の多い順':(a,b)=>b.stars-a.stars || b.order-a.order
   };
-  let mode, formats, selected, favorites, filter, variety, sort, opened, singles;
+  let mode, formats, selected, favorites, filter, variety, sort, opened, singles, face;
+  if(covers){
+    document.body.classList.add('study35');
+    summary.cover='表紙';
+    document.title='稲星霜 ｜ 種籾帳の表紙';
+    $('.title span').textContent='稲星霜　 /　 MAC　35';
+    $('.title h1').textContent='春を待つ種籾帳';
+    $('#question').textContent='御贔屓の忘れ香は何単位？　今週末までに使える月白は？　右上のアイコンで表紙・品種別・期限別を往復できます。';
+  }
   function reset(){
+    face='cover';
     selected=stock[0];
     favorites=new Set(['scent','mist']);
     filter='すべて';
@@ -107,12 +119,22 @@
         <strong>${s.units} <small>単位</small></strong></button></div>`).join('')||'<small>しおりを押すと、ここに一粒を残せます。</small>'}</div>
       <div class="band">${icon('seed',18)} ほかの種籾 <span class="push">${total(rest)}</span></div>${lines(rest,'D')}`;
   }
-  function panel(k,list){
-    const body = {A:byVariety,B:l=>'<div class="cols"><span>名前</span><span>品種</span><span>世代</span><span>星</span><span>残り</span><span>期限</span></div>'+lines(l,'B'),C:byTime,D:pinned};
-    const head = k==='A'?'<button data-fold="all">すべて開く</button><button data-fold="none">すべて畳む</button>':
+  function plantLink(s){
+    return '../f-plant/index.html?release='+(release==='all'?'all':'first')+'#C-stock-'+s.id;
+  }
+  function panel(view,list){
+    const k=covers?face:view;
+    const body = {
+      cover:()=>seedCovers.body(view,{list,selected,favorites,choice,quantity,stamp,week,deadline,varieties}),
+      A:byVariety,
+      B:l=>'<div class="cols"><span>名前</span><span>品種</span><span>世代</span><span>星</span><span>残り</span><span>期限</span></div>'+lines(l,'B'),
+      C:byTime,D:pinned
+    };
+    const head = k==='cover'?'<span>しおりは御贔屓　／　導入の束は押して開く</span>':
+      k==='A'?'<button data-fold="all">すべて開く</button><button data-fold="none">すべて畳む</button>':
       k==='B'?'<span>導入種籾も一件ずつ表示　<small class="range"></small></span>':
       k==='C'?'<span>今週から使える最後の週まで</span>':'<span>しおりで出し入れ</span>';
-    return `<section class="ledger" aria-label="${titles[k]}">
+    return `<section class="ledger${k==='cover'?' spring-book':''}" aria-label="${covers?titles[view]:titles[k]}">
       <div class="instrument-name">${icon('seed',16)} SEED　/　STOCK　/　23・12</div>
       <div class="ledgerTitle"><h2>種籾帳</h2><span>${summary[k]}</span><div class="push">全在庫　${total(stock)}</div>${formats?picker(k):''}</div>
       <div class="pickers">
@@ -125,7 +147,8 @@
       <div class="entries" tabindex="0" aria-label="該当する種籾">${list.length?body[k](list):'<p>該当する種籾はありません。<button data-clear>絞り込みを解除</button></p>'}</div>
       <div class="reading">${icon('book',18)}<strong>${name(selected)}</strong> ${selected.units} 単位
         <small>${list.includes(selected)?'':'絞り込み外'}</small>
-        <button class="push" data-detail>詳細を見る ${icon('right',16)}</button></div>
+        ${covers?`<a class="push to-field" href="${plantLink(selected)}">${selected.end===week?'作付候補へ':'作期を確認'} ↗</a>`:''}
+        <button class="${covers?'':'push'}" data-detail>詳細を見る ${icon('right',16)}</button></div>
     </section>`;
   }
   const art = document.createElement('template');
@@ -195,28 +218,29 @@
     pinScroll=board.querySelector('.pins')?.scrollLeft??pinScroll;
     if(resetScroll){scroll.clear();pinScroll=0;}
     formats=availableFormats();
-    mode=location.hash.slice(1) || history.state?.ledgerFormat || 'A';
-    if(formats) mode=formats.includes(mode)?mode:'A';
+    mode=location.hash.slice(1) || (covers?'grid':history.state?.ledgerFormat || 'A');
+    if(formats&&!covers) mode=formats.includes(mode)?mode:'A';
     else if(![...Object.keys(titles),'full'].includes(mode)) mode='grid';
-    document.body.classList.toggle('release',!!formats);
+    document.body.classList.toggle('release',!!formats&&!covers);
     $('#edition').textContent=formats?.length===2?'初回版　／　品種別・期限別':'将来版　／　全四形式';
     const many=mode.length>1;
     board.className=(many?mode:'one')+($('#mono').checked?' mono-view':'');
     document.querySelectorAll('#controls [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
     const list=results();
     // 一粒ずつの台帳で選んだ導入種籾も、切り替え先の束の中に隠さない。
+    const current=covers?face:mode;
     if(followSelection && list.includes(selected)){
-      if(mode==='A') opened.add(selected.v);
-      if(selected.batch && !favorites.has(selected.id)) singles.add(mode);
+      if(current==='A') opened.add(selected.v);
+      if(selected.batch && !favorites.has(selected.id)) singles.add(current);
     }
     board.innerHTML=(many?Object.keys(titles):[mode]).map(k=>`<div data-case="${k}">
-      ${formats?'':`<button class="caption" data-mode="${many?k:'grid'}"><b>${k}</b><strong>${titles[k]}</strong><span class="push">${many?'全景で開く　↗':'四案へ　↖'}</span></button>`}
+      ${formats&&!covers?'':`<button class="caption" data-mode="${many?k:'grid'}"><b>${k}</b><strong>${titles[k]}</strong><span class="push">${many?'全景で開く　↗':'四案へ　↖'}</span></button>`}
       ${mode==='grid'?panel(k,list):book(k,list)}</div>`).join('');
     fit();
     board.querySelectorAll('[data-case]').forEach(c=>{
       const area=c.querySelector('.entries');
-      const k=c.dataset.case;
-      area.scrollTop=scroll.get(k)||0;
+      const k=covers?face:c.dataset.case;
+      area.scrollTop=scroll.get(c.dataset.case)||0;
       if(k==='B' && list.length){
         const h=area.querySelector('.entry').offsetHeight;
         const visible=(area.clientHeight-area.querySelector('.cols').offsetHeight)/h;
@@ -255,6 +279,8 @@
   function detail(){
     const s=selected;
     $('#detailTitle').textContent=name(s)+'　／　残り '+s.units+' 単位';
+    $('#planting').href=plantLink(s);
+    $('#planting').textContent=s.end===week?'今週の作付候補を見る →':s.name+' の作期を確認する →';
     dialog.classList.toggle('wide',s.id==='mist');
     $('#detailBody').innerHTML=s.id==='mist'?
       `<iframe title="初霜の詳細と継承結果" src="../f-seed/index.html?release=${release==='all'?'all':'first'}&amp;export"></iframe>`:
@@ -284,9 +310,20 @@
     if(!btn?.hasAttribute('data-menu')) closeMenu();
     if(!btn) return;
     const d=btn.dataset;
-    if(d.format){
-      if(d.format===mode) return;
+    if(covers&&'unwrap' in d){
+      face='A';
+      opened.add('月白');
+      singles.add('A');
       btn.focus({preventScroll:true});
+      const key=btn.closest('[data-case]').dataset.case;
+      draw(true);
+      board.querySelector('[data-case="'+key+'"] [data-split]')?.focus();
+      return;
+    }
+    if(d.format){
+      if(d.format===(covers?face:mode)) return;
+      btn.focus({preventScroll:true});
+      if(covers){face=d.format;draw(true,true);return;}
       setFormat(d.format);
       draw(false,true);
       return;
@@ -295,7 +332,7 @@
       if(btn.closest('.popup')) btn.closest('.popup').previousElementSibling.focus();
       location.hash=d.mode; return;
     }
-    if(btn.id==='reset'){reset();if(formats) setFormat('A');draw(true);return;}
+    if(btn.id==='reset'){reset();if(formats&&!covers) setFormat('A');draw(true);return;}
     if('menu' in d){
       const menu=btn.nextElementSibling;
       if(!menu.hidden){closeMenu(true);return;}
@@ -337,7 +374,7 @@
   $('#blind').onchange=()=>document.body.classList.toggle('blind',$('#blind').checked);
   if(new URLSearchParams(location.search).has('export'))document.body.classList.add('export');
   window.addEventListener('resize',fit);
-  window.addEventListener('hashchange',()=>draw());
+  window.addEventListener('hashchange',()=>draw(false,covers));
   reset();
   draw();
 })();

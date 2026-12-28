@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 三代目の看板</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="brand.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　32</span><h1>三代目の看板　｜　ブランド設立</h1></div>
+  <div class="toolbar">
+    <nav aria-label="デザイン案の比較">
+      <button data-view="D">採用 D</button><button data-view="grid">四案</button><button data-view="full">全景</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button>
+    </nav>
+    <nav aria-label="下書きから試す">
+      <button data-example="淡雪">二文字</button><button data-example="稲光こまち">五文字</button><button data-example="稲光こまちの初恋">八文字</button><button data-example="">空欄</button>
+    </nav>
+    <label><input type="checkbox" id="blind"> 説明を隠す</label>
+    <button data-example="稲光こまち" id="reset">最初に戻す</button>
+  </div>
+  <p id="question">D案は稲と米袋に同じ印を押します。比較用のA〜Cにも入力と設立状態が反映されます。見本を選ぶか再読み込みで初期化します。</p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div id="viewport"><main id="board"></main></div>
+<dialog aria-labelledby="detail"><form method="dialog" class="row"><h2 id="detail"></h2><button autofocus>閉じる　×</button></form><div id="content"></div></dialog>
+<script src="../base.js"></script>
+<script src="../f-naming/drawings.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
