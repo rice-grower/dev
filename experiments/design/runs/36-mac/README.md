@@ -1,6 +1,6 @@
 # 第36回　一株の向こうの空
 
-2026-12-28　Mac 版 F 案の背景試作。マスターの「毎日、ランダムでリアルの場所を選んでお天気連動型とか…」を、[第35回の種籾帳](../35-mac/README.md)の左頁で試した。A の桐箱は比較のための仮置き。表紙の採否、気象連動の製品への採用は未定。
+2026-12-28　Mac 版 F 案の背景試作。マスターの「毎日、ランダムでリアルの場所を選んでお天気連動型とか…」を、[第35回の種籾帳](../35-mac/README.md)の左頁で試した。A の桐箱は背景比較用。種籾帳の表紙は[窓辺から始める四形式](../../patterns/f-ledger/index.html?covers)に決定。気象連動の製品への採用は未定。
 
 [通信しない見本で開く](../../patterns/f-ledger/index.html?covers&sky=dusk#A) · [今日の空で開く（外部通信あり）](../../patterns/f-ledger/index.html?covers&sky=live#A) · [夕映えの手帳全体](../../patterns/f-ledger/images/sky-dusk.png)
 

@@ -3,6 +3,19 @@
 const seedCovers=(()=>{
   if(!new URLSearchParams(location.search).has('covers')) return;
   const titles={A:'桐箱の小袋',B:'一粒の標本帖',C:'種籾の花暦',D:'春を待つ窓辺'};
+  const labels={D:'窓辺',A:'桐箱',B:'標本帖',C:'花暦'};
+  const symbols={
+    D:'M3 4h18v16H3zM8 4v16M16 4v16M3 15l3-4 4 4 4-6 7 6',
+    A:'M3 5h18v14H3zM3 10h18M10 10v4h4v-4',
+    B:'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0zM12 6v14M6 15q-2-5 3-6 1 5-3 6zM15 10h3m-3 4h3',
+    C:'M12 7C8 0 2 7 7 11 0 15 8 22 12 16 16 22 24 15 17 11 22 7 16 0 12 7ZM10 11a2 2 0 1 0 4 0 2 2 0 1 0-4 0'
+  };
+  function picker(active){
+    return '<div class="formats" role="group" aria-label="種籾帳の表紙">'+Object.keys(labels).map(key=>
+      `<button data-cover="${key}" aria-label="${titles[key]}" title="${titles[key]}" aria-pressed="${key===active}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${symbols[key]}"/></svg>
+      </button>`).join('')+'</div>';
+  }
   const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
   const svg=(w,h,body)=>`<svg aria-hidden="true" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`;
   function randomSource(){
@@ -138,5 +151,5 @@ const seedCovers=(()=>{
       <div class="window-note">第${selected.g}世代　${out||'選択中'}</div></div>
       <div class="drawers">${bags.map(s=>button(s,'drawer')).join('')}</div>`;
   }
-  return {titles,body};
+  return {titles,labels,picker,body};
 })();

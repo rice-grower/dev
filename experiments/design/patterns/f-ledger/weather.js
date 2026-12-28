@@ -3,7 +3,6 @@
 (()=>{
   const query=new URLSearchParams(location.search);
   if(!query.has('sky')||!query.has('covers')) return;
-  if(!location.hash)location.hash='A';
   const towns=[
     ['北海道 岩見沢市',43.20,141.76],['秋田県 大仙市',39.45,140.48],
     ['宮城県 大崎市',38.58,140.96],['山形県 鶴岡市',38.73,139.83],

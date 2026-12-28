@@ -1,5 +1,7 @@
 # 一縷の血脈　山霞由来の甘み＋①を辿る
 
+**第39回　[一縷の血脈の表紙はD「一粒の星座」から](index.html?covers)。折り本・標本箱・水引を含む四形式を採用。**　[月の宴で四案を開く](index.html?covers&step=2#grid) · [山霞②を辿る](index.html?covers&copy=2#D) · [適用した理論と手法](../../runs/39-mac/README.md)
+
 [第15回　保有因子から継承元を往復する四案](trail.html) · [しおりと伝達の表示を比較](../../runs/15-mac/README.md)
 
 **初回は [D　継承線と両親](index.html?badges#D) で開き、[C　継承記録表](index.html?badges#C) に切り替えられる。** 両方に[配合理論のバッジと強調表示](../../../../docs/visuals/HARVEST.md#配合理論のバッジと手掛かり)を搭載する。A・B は後から追加する。[四形式の採用方針](../../../../docs/visuals/HARVEST.md#一縷の血脈)に沿い、ここでは比較のため四形式を試せる。

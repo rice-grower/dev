@@ -3,6 +3,8 @@
 .study35 .to-field{color:#fef5d9;text-decoration:none;border:1px solid #96886d;border-radius:4px;padding:8px 12px}
 .study35 .to-field:hover{background:#4b4437}
 .study35 .formats button{height:28px}
+.study35.release .ledgerTitle{gap:8px;white-space:nowrap}
+.study35.release .ledgerTitle .formats{margin-left:0}
 .study35 .reading{white-space:nowrap;gap:8px}
 .study35 .caption b{background:#254238}
 .spring-book .entries{color:#352f24;background:#eee7d5;--forest:#184f43;--vermilion:#a9432b;--paper:#fff6dd;--wood:repeating-linear-gradient(2deg,#b9824f88 0 1px,transparent 2px 6px),linear-gradient(94deg,#8b5c38,#deb47f 43%,#ae794b)}

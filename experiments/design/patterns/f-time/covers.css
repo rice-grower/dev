@@ -1,0 +1,17 @@
+.tabs40{display:flex;order:1}
+.time28 .tabs40 button{height:28px;font:14px -apple-system,"Hiragino Sans",sans-serif}
+.tabs40 button+button{border-left:0}
+.cover40{padding:8px 0 12px;height:424px}
+.planned .cover40{height:356px}
+.cover40 svg{overflow:hidden}
+.cover40 text{font-variant-numeric:tabular-nums}
+.cover40 .serif40{font-family:var(--serif);font-weight:600}
+.cover40 .bold40{font-weight:600}
+.picks40{margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;grid-auto-rows:44px}
+.picks40 button{gap:8px;border-radius:4px}
+.picks40 button:nth-last-child(-n+2){grid-column:span 2}
+.picks40 b{font-size:15px}
+
+.time28 .tabs40 button[data-cover]{width:36px;padding:0;justify-content:center}
+.tabs40 [data-cover]+[data-sheet]{margin-left:8px;border-left:1px solid #777}
+.tabs40 button:focus-visible{z-index:1;outline-offset:2px}

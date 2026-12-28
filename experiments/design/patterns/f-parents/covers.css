@@ -1,0 +1,35 @@
+/* 第37回。絵と二枚の札で親欄96pxと比較欄244pxを使う。 */
+.trial37 .caption b{background:#294e44}
+.trial37 .heading:has(.formats){white-space:nowrap;gap:8px}
+.trial37 .heading:has(.formats) button[data-do]{padding:0 8px}
+.trial37 .heading .sheet37{display:flex}
+.trial37 .sheet37>button{border-radius:4px 0 0 4px}
+.trial37 .sheet37>button+button{border-radius:0 4px 4px 0;border-left:0}
+.trial37 .sheet37 .formats{align-self:center;margin-right:8px}
+.trial37 .sheet37 .formats+button{border-radius:4px}
+.trial37 .sheet37 .formats button{height:28px;width:36px;padding:0;border:0;border-radius:0}
+.trial37 .sheet37 .formats button+button{border-left:1px solid #888}
+.trial37 .sheet37 button[aria-pressed=true]{background:#fff;color:#222}
+.trial37 .sheet37 button:focus-visible{outline-offset:2px}
+.art37{height:340px;position:relative;display:flex;background:#f1e7ce;isolation:isolate;--ink37:#342615;--page37:#f7edda;--accent37:#934223}
+.art-B{--ink37:#332f22;--page37:#faf1da;--accent37:#245446}
+.art-C{--ink37:#ffeeca;--page37:#183a35;--accent37:#ffd187}
+.art-D{--ink37:#fff2da;--page37:#182539;--accent37:#ffdc93}
+.art37>svg{position:absolute;inset:0;width:100%;font-family:var(--serif);pointer-events:none;z-index:-1}
+.parents .parent-card,.parents .parent-card[aria-pressed=true],.parents .parent-card:enabled:hover{display:flex;align-items:end;width:50%;height:100%;background:transparent;border:none;box-shadow:none;color:var(--ink37)}
+.ticket37{width:100%;height:112px;display:grid;grid-template-rows:24px 36px 28px;align-content:center;padding:0 32px 0 16px;background:var(--page37);position:relative}
+.parent-card+.parent-card .ticket37{padding:0 16px 0 32px}
+.ticket37>span{display:flex;align-items:center;font-size:13px;white-space:nowrap}
+.ticket37>span:first-child{color:var(--accent37);letter-spacing:.04em}
+.ticket37>span:first-child b{font-size:15px;letter-spacing:.12em}
+.ticket37 strong{font:600 21px var(--serif)}
+.ticket37 svg{margin-right:8px;color:var(--accent37)}
+.ticket37 .push b{font:600 17px var(--mono)}
+.parent-card[aria-pressed=true] .ticket37{box-shadow:inset 0 0 0 3px var(--accent37)}
+.parent-card[aria-pressed=true] .ticket37:after{content:'✓';position:absolute;right:8px;top:8px;font-weight:700;color:var(--accent37)}
+.parent-card:hover .ticket37{filter:brightness(1.09);text-decoration:underline}
+.trial37 .parent-card:focus-visible{outline:3px dashed var(--accent37);outline-offset:-6px}
+.art37 button.swap{position:absolute;left:260px;bottom:34px;width:44px;height:44px;border-radius:50%;background:#fffbec;border:1px solid #473429;box-shadow:0 2px 6px #251f1777;color:#2d302f}
+.art37 button.swap:disabled{color:#aaa}
+.art37 button.swap:focus-visible{outline-color:#b94120}
+.trial37 .status{padding-top:12px;border-top:1px solid #686868}

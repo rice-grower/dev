@@ -150,6 +150,8 @@
 
 任意の廃棄は種籾の詳細から数量を選び、確定前に残数を示す。全数なら系譜に記録が残ることも伝える。待機中や成立済みの配合は変えず、任意廃棄では「青天の霹靂」は起きない。
 
+**2026-12-28　[第40回](../../experiments/design/runs/40-mac/README.md)は[表紙C「田園線の切符」と四形式切り替え](../../experiments/design/patterns/f-time/index.html?covers)を採用。**　[作付直後](../../experiments/design/patterns/f-time/index.html?covers#grid-plant)と[収穫後の再開](../../experiments/design/patterns/f-time/index.html?covers#grid-resume)で、出発・途中の作業・到着を季節札、星時計、切符、畦道で読み比べる。どの表紙でも進行先を選べる。［進行予定］には第28回の採用案を共用する。
+
 **2026-12-28　[時を進める画面はD案を採用](../../experiments/design/runs/28-mac/README.md)**　[山霞を植えた第13週](../../experiments/design/patterns/f-time/index.html)に1年後を選ぶ。[収穫した第33週からの再開](../../experiments/design/patterns/f-time/index.html#D-resume)なら翌年第13週まであと28週、新たに1年後を選べば翌年第33週。[期限ありの見本](../../experiments/design/patterns/f-time/index.html#D-due)では第16週に小雨を片親として待機させ、残る1単位だけを週末に再確認する。
 
 **2026-12-28　[第一圃場の一年](../../experiments/design/runs/27-mac/README.md)**　[第33週](../../experiments/design/patterns/f-field/info.html#ready)に今週を含む6週を示す。第38週まではあと5週。[第39週に戻った畑](../../experiments/design/patterns/f-field/info.html#done)では収穫記録の印を第38週に残す。第16週の種籾の期限確認も試した。

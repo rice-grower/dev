@@ -13,11 +13,11 @@
 | 試作 | 作成済みの画面 | 表紙に描きたいもの | 表紙のままできること | さらに読みたいとき |
 | --- | --- | --- | --- | --- |
 | [表紙D・四形式](../../experiments/design/patterns/f-harvest/covers.html) | ① [収穫結果／01](../../experiments/design/patterns/f-harvest/index.html#first) | 左に一株、中央は刈り跡の秋。竹ざる・標本・収穫票にも切り替えられる。採取を終えたら朱の丸 | 一作の所感、収量、採取期限を読み、比較や採取確認へ進む | 食味はE-3レーダー、米粒はE-1横軸から。生産・生育、因子も同じ一作で読む |
-| [四案を比較中](../../experiments/design/patterns/f-ledger/index.html?covers#grid) | ② [種籾帳／第22回](../../experiments/design/patterns/f-ledger/index.html?release=first) | [第35回](../../experiments/design/runs/35-mac/README.md)は桐箱・標本帖・花暦・窓辺。御贔屓にはしおり | 袋の名、残数、直近の期限を読んで一粒を選び、詳細や作付へ進む | Aの品種別とCの期限別。袋が多いときも絞り込みを使えるようにする |
-| 未着手 | ③ [親選び／第24回](../../experiments/design/patterns/f-parents/index.html#D-manual) | 二本の稲穂に「基幹親」「提供親」の札。片親のときは片側を空ける | 親を選ぶ、入れ替える、自殖を選ぶ。使った後の残数を見て確認へ進む | Dで手動とおまかせを比較。[子の予想](../../experiments/design/patterns/f-parents/index.html#D-manual-radar)は同じ二親のレーダーから |
-| 未着手 | ④ [収穫物の比較・選抜／第29回](../../experiments/design/patterns/f-select/index.html?release=first) | 同じ膳に二つの茶碗。収穫年と一作の札を添える | 比較相手を替え、未採取か期限内かを確認し、残したい一作から採取へ進む | Cで食味六項目を重ね、Dで甘みの公開因子を読む。器の大小で優劣を付けない |
-| 未着手 | ⑤ [因子の継承元／08](../../experiments/design/patterns/f-lineage/index.html?badges#D) | 折り畳んだ系図をひと折り開き、選んだ一粒にしおり | ［一粒を選ぶ］で対象を替え、実際に渡した親を辿る。発現度0％の代も残す | Dの継承線と両親、Cの記録表。配合理論の強調と伝達経路を区別する |
-| 未着手 | ⑥ [時を進める／第28回](../../experiments/design/patterns/f-time/index.html) | 畦道の途中に収穫の札、その先に次の春。中断した場所に栞 | 行き先、途中で止まる作業、到着週を読み、進行または元の予定を再開する | Dの「途中の作業と到着」を保つ。[週末の期限](../../experiments/design/patterns/f-week/index.html#D-week)はその場で確認できるようにする |
+| [表紙D・四形式](../../experiments/design/patterns/f-ledger/index.html?covers) | ② [種籾帳／第22回](../../experiments/design/patterns/f-ledger/index.html?release=first) | [第35回](../../experiments/design/runs/35-mac/README.md)は春を待つ窓辺から。桐箱・標本帖・花暦にも切り替えられる。御贔屓にはしおり | 袋の名、残数、直近の期限を読んで一粒を選び、詳細や作付へ進む | Aの品種別とCの期限別。袋が多いときも絞り込みを使えるようにする |
+| [表紙D・四形式](../../experiments/design/patterns/f-parents/index.html?covers) | ③ [親選び／第24回](../../experiments/design/patterns/f-parents/index.html#D-manual) | [第37回](../../experiments/design/runs/37-mac/README.md)は月夜で開き、名札・標本帖・升にも切り替えられる。基幹親は左、提供親は右 | 親を選ぶ、入れ替える、自殖を選ぶ。使った後の残数を見て確認へ進む | Dで手動とおまかせを比較。[子の予想](../../experiments/design/patterns/f-parents/index.html#D-manual-radar)は同じ二親のレーダーから |
+| [表紙D・四形式](../../experiments/design/patterns/f-select/index.html?covers) | ④ [収穫物の比較・選抜／第29回](../../experiments/design/patterns/f-select/index.html?release=first) | [第38回](../../experiments/design/runs/38-mac/README.md)は朝の田んぼで開き、朱塗りの膳・試食帖・標本室にも切り替えられる。甘み50の山霞を二つの茶碗に盛る | 比較相手を替え、未採取か期限内かを確認し、残したい一作から採取へ進む | Cで食味六項目を重ね、Dで甘みの公開因子を読む。器の大小で優劣を付けない |
+| [表紙D・四形式](../../experiments/design/patterns/f-lineage/index.html?covers) | ⑤ [因子の継承元／08](../../experiments/design/patterns/f-lineage/index.html?badges#D) | [第39回](../../experiments/design/runs/39-mac/README.md)は星座で開き、折り本・標本箱・水引にも切り替えられる。選んだ一粒にしおり | ［一粒を選ぶ］で対象を替え、実際に渡した親を辿る。発現度0％の代も残す | Dの継承線と両親、Cの記録表。配合理論の強調と伝達経路を区別する |
+| [表紙C・四形式](../../experiments/design/patterns/f-time/index.html?covers) | ⑥ [時を進める／第28回](../../experiments/design/patterns/f-time/index.html) | [第40回](../../experiments/design/runs/40-mac/README.md)は田園線のホームと切符で開き、季節札・星時計・畦道にも切り替えられる。第33週の収穫の先に翌年第13週。中断した場所に栞 | 行き先、途中で止まる作業、到着週を読み、進行または元の予定を再開する | Dの「途中の作業と到着」を保つ。[週末の期限](../../experiments/design/patterns/f-week/index.html#D-week)はその場で確認できるようにする |
 
 ## 今ある画面を表紙に活かしたい四場面
 

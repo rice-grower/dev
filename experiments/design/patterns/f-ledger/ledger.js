@@ -4,6 +4,9 @@
   const board = $('#board');
   const crop = notebookSamples.rich;
   const covers=new URLSearchParams(location.search).has('covers');
+  // 第35回の採用版。ハッシュ付きの比較見本は従来の四案と単案を残す。
+  const adopted=covers&&!location.hash;
+  let cover='D';
   const titles = covers?seedCovers.titles:{A:'品種の束をほどく', B:'一粒ずつ、台帳で照らす', C:'使える最後の週から辿る', D:'御贔屓を手前に置く'};
   const release=new URLSearchParams(location.search).get('release');
   const summary={A:'品種別',B:'種籾別',C:'期限別',D:'御贔屓とその他'};
@@ -16,13 +19,15 @@
   };
   // 以前の #grid・#full・単案へのリンクでは、採用前の比較も再現できる。
   function availableFormats(){
+    if(adopted) return ['A','C'];
     if(covers) return ['cover','A','C'];
     if(release==='all') return Object.keys(summary);
     if(release==='first' || !location.hash) return ['A','C'];
     return null;
   }
   function picker(k){
-    return '<div class="formats" role="group" aria-label="種籾帳の表示形式">'+formats.map(key=>
+    const art=adopted?seedCovers.picker(k==='cover'?cover:null):'';
+    return art+'<div class="formats" role="group" aria-label="種籾帳の表示形式">'+formats.map(key=>
       `<button data-format="${key}" aria-label="${summary[key]}" title="${summary[key]}" aria-pressed="${key===k}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${glyphs[key]}"/></svg>
       </button>`).join('')+'</div>';
@@ -55,8 +60,10 @@
     $('.title span').textContent='稲星霜　 /　 MAC　35';
     $('.title h1').textContent='春を待つ種籾帳';
     $('#question').textContent='御贔屓の忘れ香は何単位？　今週末までに使える月白は？　右上のアイコンで表紙・品種別・期限別を往復できます。';
+    if(adopted) $('#question').textContent='窓辺で選んだ一粒を、右上のアイコンで桐箱・標本帖・花暦へ。隣の二つで品種別・期限別の帳面も開けます。';
   }
   function reset(){
+    cover='D';
     face='cover';
     selected=stock[0];
     favorites=new Set(['scent','mist']);
@@ -134,9 +141,10 @@
       k==='A'?'<button data-fold="all">すべて開く</button><button data-fold="none">すべて畳む</button>':
       k==='B'?'<span>導入種籾も一件ずつ表示　<small class="range"></small></span>':
       k==='C'?'<span>今週から使える最後の週まで</span>':'<span>しおりで出し入れ</span>';
-    return `<section class="ledger${k==='cover'?' spring-book':''}" aria-label="${covers?titles[view]:titles[k]}">
+    const label=adopted&&k==='cover'?seedCovers.labels[view]:summary[k];
+    return `<section class="ledger${k==='cover'?' spring-book':''}" aria-label="${adopted&&k!=='cover'?label:covers?titles[view]:titles[k]}">
       <div class="instrument-name">${icon('seed',16)} SEED　/　STOCK　/　23・12</div>
-      <div class="ledgerTitle"><h2>種籾帳</h2><span>${summary[k]}</span><div class="push">全在庫　${total(stock)}</div>${formats?picker(k):''}</div>
+      <div class="ledgerTitle"><h2>種籾帳</h2><span>${label}</span><div class="push">全在庫　${total(stock)}</div>${formats?picker(k):''}</div>
       <div class="pickers">
         <select data-variety aria-label="品種">${options(['全品種',...varieties],variety)}</select>
         <select data-filter aria-label="絞り込み">${options(Object.keys(filters),filter)}</select>
@@ -218,11 +226,12 @@
     pinScroll=board.querySelector('.pins')?.scrollLeft??pinScroll;
     if(resetScroll){scroll.clear();pinScroll=0;}
     formats=availableFormats();
-    mode=location.hash.slice(1) || (covers?'grid':history.state?.ledgerFormat || 'A');
+    mode=adopted?cover:location.hash.slice(1) || (covers?'grid':history.state?.ledgerFormat || 'A');
     if(formats&&!covers) mode=formats.includes(mode)?mode:'A';
     else if(![...Object.keys(titles),'full'].includes(mode)) mode='grid';
-    document.body.classList.toggle('release',!!formats&&!covers);
-    $('#edition').textContent=formats?.length===2?'初回版　／　品種別・期限別':'将来版　／　全四形式';
+    const standalone=adopted||!!formats&&!covers;
+    document.body.classList.toggle('release',standalone);
+    $('#edition').textContent=adopted?'表紙四形式　／　品種別・期限別':formats?.length===2?'初回版　／　品種別・期限別':'将来版　／　全四形式';
     const many=mode.length>1;
     board.className=(many?mode:'one')+($('#mono').checked?' mono-view':'');
     document.querySelectorAll('#controls [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
@@ -234,7 +243,7 @@
       if(selected.batch && !favorites.has(selected.id)) singles.add(current);
     }
     board.innerHTML=(many?Object.keys(titles):[mode]).map(k=>`<div data-case="${k}">
-      ${formats&&!covers?'':`<button class="caption" data-mode="${many?k:'grid'}"><b>${k}</b><strong>${titles[k]}</strong><span class="push">${many?'全景で開く　↗':'四案へ　↖'}</span></button>`}
+      ${standalone?'':`<button class="caption" data-mode="${many?k:'grid'}"><b>${k}</b><strong>${titles[k]}</strong><span class="push">${many?'全景で開く　↗':'四案へ　↖'}</span></button>`}
       ${mode==='grid'?panel(k,list):book(k,list)}</div>`).join('');
     fit();
     board.querySelectorAll('[data-case]').forEach(c=>{
@@ -318,6 +327,14 @@
       const key=btn.closest('[data-case]').dataset.case;
       draw(true);
       board.querySelector('[data-case="'+key+'"] [data-split]')?.focus();
+      return;
+    }
+    if(adopted&&d.cover){
+      if(face==='cover'&&cover===d.cover) return;
+      btn.focus({preventScroll:true});
+      cover=d.cover;
+      face='cover';
+      draw(true,true);
       return;
     }
     if(d.format){

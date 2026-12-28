@@ -2,12 +2,14 @@
 (()=>{
   const $=q=>document.querySelector(q);
   const board=$('#board'),dialog=$('dialog');
-  const names={A:'収穫履歴と数表',B:'年表と六つの輪郭',C:'一作ずつ重ねて読む',D:'甘みの内訳から選ぶ'};
+  const covers=new URLSearchParams(location.search).has('covers');
+  let sheet='cover';
+  const names=covers?harvestCovers.titles:{A:'収穫履歴と数表',B:'年表と六つの輪郭',C:'一作ずつ重ねて読む',D:'甘みの内訳から選ぶ'};
   const keys=Object.keys(names);
   // クエリなしでは比較当時の四案を残す。初回の二つの位置は将来も固定する。
-  const release=new URLSearchParams(location.search).get('release');
+  const release=!covers&&new URLSearchParams(location.search).get('release');
   const formats=release==='first'?['C','D']:release==='all'?keys:null;
-  const defaultView=formats?'C':'grid';
+  const defaultView=covers?'D':formats?'C':'grid';
   const glyphs={
     C:'M2 6h5m4 0h11M2 12h12m4 0h4M2 18h8m4 0h8M7 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M10 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
     D:'M3 5h7M6.5 1.5v7M14 5h7M3 13h7m4 0h7M3 18h5m6 0h7',
@@ -22,7 +24,12 @@
       </button>`).join('')+'</div>';
   }
   document.body.classList.toggle('adopted',!!formats);
-  $(formats?`a[href="?release=${release}"]`:'a[href="index.html"]').setAttribute('aria-current','page');
+  $(covers?'a[href="?covers"]':formats?`a[href="?release=${release}"]`:'a[href="index.html"]').setAttribute('aria-current','page');
+  if(covers){
+    $('.title span').textContent='稲星霜　 /　 MAC　38';
+    $('h1').textContent='同じ膳に、ふたつの秋';
+    $('#question').textContent='●が採取元。○の茶碗で比較相手を替えられます。右上のアイコンで朝・膳・試食帖・標本室へ。二作はそのまま。場面を替えると採取前に戻ります。';
+  }
   if(formats){
     $('#comparison').remove();
     $('#question').textContent='計測面の右上で表示を切り替えます。●起点と○相手はそのまま。場面を替えると採取前に戻ります。';
@@ -37,7 +44,7 @@
   const read=(r,i)=>r?study.num(r.values[i]):'―';
   function changeStart(id){
     start=['pair','past','expired','last'].includes(id)?id:'pair';
-    study=selectionStudy(start);s=study.s;
+    sheet='cover';study=selectionStudy(start);s=study.s;
   }
   function load(){
     const [v,id]=location.hash.slice(1).split('-');
@@ -49,10 +56,10 @@
     const ref=(r,role,mark)=>r?
       `<div><small>${mark} ${role}　／　${gen(r)}　収穫時</small><b>${title(r)}</b></div>`:
       '<div><small>○ 比較相手</small><b>選択なし</b></div>';
-    return `<div class="instrument-name">HARVEST　 /　 食味　＋　選抜${picker()}</div>
+    return `<div class="instrument-name">HARVEST　 /　 食味　＋　選抜${covers?harvestCovers.tabs(sheet,view):picker()}</div>
       <div class="fixed29">${ref(s.origin,'起点','●')}${button('swap',icon('compare',18)+' 入れ替える',!s.other)}${ref(s.other,'相手','○')}</div>
       <div class="tools29">${button('search',icon('book',18)+' 比較相手を探す')}
-        ${button('clear','比較を解除',!s.other)}<small>差は ● − ○</small></div>`;
+        ${button('clear','比較を解除',!s.other)}<small>${covers&&sheet==='cover'?'● 採取元　／　○ 比較相手':'差は ● − ○'}</small></div>`;
   }
   function table(compact=false){
     return `<div class="numbers29 ${compact?'compact':''}">
@@ -145,7 +152,11 @@
   }
   function panel(k){
     const draw={A:ledger,B:timeline,C:turn,D:story};
-    return `<section class="select29">${s.quantity?picking():head()+'<div class="body29">'+draw[k]()+'</div>'+footer()}</section>`;
+    if(s.quantity)return `<section class="select29">${picking()}</section>`;
+    const face=covers&&sheet==='cover';
+    const format=covers?(sheet==='taste'?'C':'D'):k;
+    const body=face?harvestCovers.render(k,study):'<div class="body29">'+draw[format]()+'</div>';
+    return `<section class="select29">${head()}${body}${footer()}</section>`;
   }
   function book(k){
     const r=s.origin;
@@ -239,6 +250,14 @@
     const inside=dialog.contains(b);
     if(!inside)source=b.closest('[data-case]')?.dataset.case;
     if(b.id==='close'){dialog.close();return}
+    if(d.cover){
+      sheet='cover';
+      source=view=d.cover;
+      draw(`[data-cover="${view}"]`);return;
+    }
+    if(d.sheet){
+      sheet=d.sheet;draw(`[data-sheet="${sheet}"]`);return;
+    }
     if(d.format){
       view=d.format;
       source=view;

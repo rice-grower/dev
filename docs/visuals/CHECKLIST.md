@@ -36,11 +36,13 @@
 
 ### 05　種籾帳・在庫・保存期限
 
-- [x] [種籾帳の初回A・C切り替え](../../experiments/design/patterns/f-ledger/index.html?release=first)と[将来の全四形式](../../experiments/design/patterns/f-ledger/index.html?release=all)で[品種ごとの件数、残りの単位数、使用期限、御贔屓](HARVEST.md#種籾帳から親を選ぶ)を確認する。初期表示はA。
+- [x] [春を待つ窓辺](../../experiments/design/patterns/f-ledger/index.html?covers)で一粒を選び、桐箱・標本帖・花暦と帳面を往復する。絞り込みと御贔屓を保ち、導入の束から選んだ一粒も追える。
+- [x] [帳面の初回A・C切り替え](../../experiments/design/patterns/f-ledger/index.html?release=first)と[将来の全四形式](../../experiments/design/patterns/f-ledger/index.html?release=all)で[品種ごとの件数、残りの単位数、使用期限、御贔屓](HARVEST.md#種籾帳から親を選ぶ)を確認する。帳面単独の初期表示はA。
 - [x] [週末の期限](../../experiments/design/patterns/f-week/index.html#D-week)と[一括廃棄](../../experiments/design/patterns/f-week/index.html#D-batch)の前に、[手放す米と残る米](RECORDS.md#今週を終える前に)を見分ける。両方とも上下に分けるD案を採用。
 
 ### 06　親の選択・配合
 
+- [x] [同じ月の下で](../../experiments/design/patterns/f-parents/index.html?covers)から名札・標本帖・升へ。二親を入れ替えても、選んだ一粒と役割を保って［選び方］や［子の予想］と往復できる。
 - [x] [一粒ずつ選ぶ場合](../../experiments/design/patterns/f-parents/index.html#D-manual)と[おまかせで選ぶ場合](../../experiments/design/patterns/f-parents/index.html#D-auto)の候補をD案で並べる。最後の1単位を使う前に確認する。
 - [x] ［子の予想］は初回から[基幹親を中心にしたレーダー](../../experiments/design/patterns/f-parents/index.html#D-manual-radar)を初期表示とし、[横棒](../../experiments/design/patterns/f-parents/index.html#D-manual-ranges)にも切り替える。同じ二親と尺度で食味六項目の最小・平均・最大と基幹親との差を比べる。
 - [x] [公開因子の継承予想](../../experiments/design/patterns/f-parents/index.html#D-manual-forecast)で提供親の由来別に候補を比べ、親を入れ替えて読み直す。

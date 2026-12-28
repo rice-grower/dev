@@ -2,7 +2,17 @@
 (() => {
   const $=s=>document.querySelector(s);
   const board=$('#board'),dialog=$('dialog');
-  const titles={A:'種籾帳から選ぶ',B:'おまかせの理由を辿る',C:'使った後の残りを比べる',D:'二通りの選び方を並べる'};
+  const covers=new URLSearchParams(location.search).has('covers');
+  let onCover=covers;
+  if(covers){
+    document.body.classList.add('trial37');
+    document.title='稲星霜 ｜ 二穂の親選び';
+    $('.title span').textContent='稲星霜　 /　 MAC　37';
+    $('.title h1').textContent='次の一作へ、二穂を選ぶ';
+    $('[data-view=D]').textContent='D';
+    $('#question').textContent='左右の絵や札で変更する親を選び、中央の矢印で入れ替えます。右上で月夜・名札・標本帖・升を切り替え、［選び方］で一粒ずつとおまかせを比較できます。';
+  }
+  const titles=covers?parentCovers.titles:{A:'種籾帳から選ぶ',B:'おまかせの理由を辿る',C:'使った後の残りを比べる',D:'二通りの選び方を並べる'};
   const role=['基幹親','提供親'];
   const pickName=['自分で選択','おまかせ'];
   const scopes=['月白すべて','導入のみ','命名済み','御贔屓','全品種'];
@@ -23,8 +33,9 @@
   let highlight,preview,scale,mode;
   function start(){
     const [v,m,screen,axis]=location.hash.slice(1).split('-');
+    onCover=covers;
     view=[...Object.keys(titles),'grid','full'].includes(v)?v:'D';
-    scene=['manual','blank'].includes(m)?m:'auto';
+    scene=['manual','blank'].includes(m)?m:covers&&m!=='auto'?'manual':'auto';
     phase='pick';scope=scopes[0];side=1;manual=['scent','dusk'];order='取得の新しい順';
     slots=[choose('scent'),null];
     if(scene==='blank'){slots[0]=null;side=0;}
@@ -68,6 +79,9 @@
   function identity(s){
     return s?`${s.fav?stamp:''}<b>${s.name}</b><small>${s.v} ・ 第${s.g}世代</small>`:'<b>選んでください</b>';
   }
+  function swapButton(){
+    return `<button class="swap" data-do="swap" title="親を入れ替える" aria-label="親を入れ替える" ${!slots.every(Boolean)?'disabled':''}>${icon('compare')}</button>`;
+  }
   function pair(){
     const box=i=>{
       const s=parent(i);
@@ -75,7 +89,7 @@
         <span>${role[i]}<small>${s?pickName[slots[i].by]:'未選択'}</small></span>
         <span>${identity(s)}</span></button>`;
     };
-    return `<div class="pair">${box(0)}<button class="swap" data-do="swap" title="親を入れ替える" aria-label="親を入れ替える" ${!slots.every(Boolean)?'disabled':''}>${icon('compare')}</button>${box(1)}</div>`;
+    return `<div class="pair">${box(0)}${swapButton()}${box(1)}</div>`;
   }
   function row(s,n){
     const here=s===parent(side);
@@ -122,6 +136,10 @@
   }
   const layouts={A:table,B:logic,C:balance,D:routes};
   function head(label){
+    if(covers&&phase==='pick')return `<div class="instrument-name">${icon('branch',16)} BREEDING　/　23・12</div>
+      <div class="heading"><h2>${label}</h2><small>月白・今週末まで</small>
+        <div class="push sheet37">${view.length===1?parentCovers.picker(onCover?view:null):`<button data-do="jacket" aria-pressed="${onCover}">表紙</button>`}<button data-do="routes" aria-pressed="${!onCover}">選び方</button></div>
+        ${cmd('forecast',icon('branch',16)+' 子の予想',!slots.every(Boolean))}</div>`;
     return `<div class="instrument-name">${icon('branch',16)} BREEDING　/　23・12</div>
       <div class="heading"><h2>${label}</h2><small>月白　／　3月 第4週</small><span class="push">配合待機　${phase==='done'&&plan==='wait'?'1件':'―'}　　作付待ち　${phase==='done'&&plan==='cross'?'1件':'―'}</span>
       ${phase==='pick'?cmd('forecast',icon('branch',16)+' 子の予想',!slots.every(Boolean)):''}</div>`;
@@ -129,12 +147,16 @@
   function pick(k){
     const c=candidates(),s=c.selected;
     const assist=slots[side]?.by===1;
-    return `${head('親を選ぶ')}${pair()}
+    const parents=onCover?parentCovers.render(k,[parent(0),parent(1)],side,role,slots.map(t=>t&&pickName[t.by]),stamp,swapButton(),cost):pair();
+    const joint=onCover&&slots.every(Boolean);
+    const use=joint?`<div><b>交配後の月白</b>　<b>${count(moon)}</b> → <b>${count(moon)-2}</b> 単位<span class="push">二親から各1単位</span></div>`:
+      s?`<div><b>${role[side]}　${s.name}</b>　${cost(s)}<span class="push">${s.units===1?'この種籾の最後の1単位':'使用予定　1単位'}</span></div>`:'<div>まだ種籾を選んでいません。</div>';
+    return `${head('親を選ぶ')}${parents}
       <div class="controls"><select aria-label="選択範囲">${options(scopes,scope)}</select>
         ${cmd('list',icon('book',16)+'一粒ずつ見る') }
         ${cmd('auto',icon('compare',16)+'おまかせで選ぶ',!c.auto)}</div>
-      <div class="study">${layouts[k](c)}</div>
-      <div class="status">${s?`<div><b>${role[side]}　${s.name}</b>　${cost(s)}<span class="push">${s.units===1?'この種籾の最後の1単位':'使用予定　1単位'}</span></div>`:'<div>まだ種籾を選んでいません。</div>'}
+      ${onCover?'':`<div class="study">${layouts[covers?'D':k](c)}</div>`}
+      <div class="status">${use}
       <small>${assist&&c.auto!==s?'相手が変わりました。おまかせを押すと、今の条件で選び直します。':assist||!c.auto?why(c):'命名済み・御贔屓も、本人が一粒ずつ選べます。'}</small></div>
       <div class="actions">${cmd('self','自殖する',!s)}${cmd('wait','配合を待つ',!s)}
       ${cmd('cross','交配を確認する '+icon('right',18),!slots.every(Boolean))}</div>`;
@@ -244,7 +266,7 @@
   function back(){
     if(phase==='forecast'){
       phase='pick';
-      history.replaceState(null,'','#'+view+'-'+scene);
+      if(!covers||location.hash.split('-').length>2)history.replaceState(null,'','#'+view+'-'+scene);
       return draw('[data-do="forecast"]');
     }
     phase='pick';side=previous;
@@ -260,10 +282,16 @@
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b||b.disabled||e.detail>1)return;
-    const {view:v,scene:m,do:key}=b.dataset;
+    const {view:v,scene:m,do:key,cover}=b.dataset;
+    if(cover){
+      // 表紙をめくっても二親、変更する側、選択範囲を初期化しない。
+      view=focusKey=cover;
+      onCover=true;
+      return draw('[data-cover="'+cover+'"]');
+    }
     if(v||m){
       history.replaceState(null,'','#'+(v||view)+'-'+(m||scene));
-      if(m)start();else{view=v;if(phase==='forecast')phase='pick';draw();}
+      if(m)start();else{view=v;if(phase==='forecast')phase='pick';if(covers&&v.length===1)onCover=true;draw();}
       return;
     }
     if(key==='again'||b.id==='reset')return start();
@@ -305,6 +333,10 @@
       return;
     }
     if(phase!=='pick')return;
+    if(covers&&(key==='jacket'||key==='routes')){
+      onCover=key==='jacket';
+      return draw('[data-do="'+key+'"]');
+    }
     if(key==='forecast'&&slots.every(Boolean)){
       preview='ranges';
       phase='forecast';highlight=-1;

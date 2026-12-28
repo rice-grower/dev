@@ -2,7 +2,8 @@
 // node は選んだ因子を渡した一作、partner はその隣に表示するもう一方の親。
 // 白い継承線は変更せず、その横に今回読んでいる手掛かりを重ねる。
 const theoryBadges=(()=>{
- const enabled=new URLSearchParams(location.search).has('badges');
+ const params=new URLSearchParams(location.search);
+ const enabled=params.has('badges')||params.has('covers');
  const names={pride:'名族の矜持',pulse:'血脈の躍動',meeting:'邂逅の導き',pact:'盟約の契り'};
  const slots=[['pride','pact'],['pulse'],['meeting'],[]];
  // 数字は図の行位置。両親が同じ祖先に繋がることは、表示例の公開記録から指定する。

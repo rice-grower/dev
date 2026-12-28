@@ -1,8 +1,16 @@
 # ライグロのデザイン実験
 
+**第40回　時を進める（表紙C・四形式）**　[田園線から切り替える](patterns/f-time/index.html?covers) · [採用版の画像](patterns/f-time/images/cover-switch.png) · [四案を操作](patterns/f-time/index.html?covers#grid-plant) · [四案の画像](patterns/f-time/images/cover-grid.png) · [収穫後の再開](patterns/f-time/index.html?covers#grid-resume) · [手帳の全景](patterns/f-time/images/cover-full.png) · [理論・手法と検証](runs/40-mac/README.md)
+
+**第39回　一縷の血脈（表紙D・四形式）**　[星座から切り替える](patterns/f-lineage/index.html?covers) · [採用版の画像](patterns/f-lineage/images/cover-switch.png) · [四案を操作](patterns/f-lineage/index.html?covers#grid) · [四案の画像](patterns/f-lineage/images/cover-grid.png) · [月の宴を選ぶ](patterns/f-lineage/index.html?covers&step=2) · [手帳の全景](patterns/f-lineage/images/cover-full.png) · [理論・手法と検証](runs/39-mac/README.md)
+
+**第38回　同じ膳に、ふたつの秋（表紙D・四形式）**　[朝の膳から切り替える](patterns/f-select/index.html?covers) · [採用版の画像](patterns/f-select/images/cover-switch.png) · [四案を操作](patterns/f-select/index.html?covers#grid-pair) · [四案の画像](patterns/f-select/images/cover-grid.png) · [手帳全体](patterns/f-select/index.html?covers#full-pair) · [理論・手法と検証](runs/38-mac/README.md)
+
+**第37回　次の一作へ、二穂を選ぶ（表紙D・四形式）**　[月夜から切り替える](patterns/f-parents/index.html?covers) · [採用版の画像](patterns/f-parents/images/cover-switch.png) · [四案を操作](patterns/f-parents/index.html?covers#grid-manual) · [表紙の画像](patterns/f-parents/images/cover-grid.png) · [手帳全体](patterns/f-parents/index.html?covers#full-manual) · [理論・手法と検証](runs/37-mac/README.md)
+
 **第36回　一株の向こうの空（背景試作）**　[初霜と夕映え](patterns/f-ledger/index.html?covers&sky=dusk#A) · [背景なしと五つの空](patterns/f-ledger/images/sky-comparison.png) · [日替わりの町と気象連動の記録](runs/36-mac/README.md)
 
-**第35回　春を待つ種籾帳（表紙四案を比較中）**　[四案を操作](patterns/f-ledger/index.html?covers#grid) · [手帳全体を並べる](patterns/f-ledger/index.html?covers#full) · [表紙の画像](patterns/f-ledger/images/cover-grid.png) · [理論・手法と検証](runs/35-mac/README.md)
+**第35回　春を待つ種籾帳（表紙D・四形式）**　[窓辺から四形式を切り替える](patterns/f-ledger/index.html?covers) · [採用版の画像](patterns/f-ledger/images/cover-switch.png) · [四案を操作](patterns/f-ledger/index.html?covers#grid) · [手帳全体を並べる](patterns/f-ledger/index.html?covers#full) · [表紙の画像](patterns/f-ledger/images/cover-grid.png) · [理論・手法と検証](runs/35-mac/README.md)
 
 **第34回　収穫結果（表紙D・四形式）**　[山霞を開く](patterns/f-harvest/covers.html) · [初霜を開く](patterns/f-harvest/covers.html#D-rich) · [二作を並べる](patterns/f-harvest/covers.html#pair) · [山霞の全景](patterns/f-harvest/images/cover-first-full.png) · [稲華の全景](patterns/f-harvest/images/cover-rich-full.png) · [理論・手法と検証](runs/34-mac/README.md)
 

@@ -2,10 +2,17 @@
 (()=>{
   const $=q=>document.querySelector(q);
   const board=$('#board'),dialog=$('dialog');
-  const titles={A:'行き先と日付を一覧で読む',B:'二年の暦に重ねる',C:'進める長さで選ぶ',D:'途中の作業と到着を分ける'};
+  const covers=new URLSearchParams(location.search).has('covers');
+  let onCover=covers;
+  if(covers){
+    $('.title span').textContent='稲星霜　 /　 MAC　40';
+    $('h1').textContent='時を進める　／　次の一年へ';
+    $('#question').textContent='山霞を植えて1年後へ。最初に止まる週と到着する週は？　右上のアイコンで表紙を切り替え、［進行予定］で詳しく読めます。';
+  }
+  const titles=covers?timeCovers.titles:{A:'行き先と日付を一覧で読む',B:'二年の暦に重ねる',C:'進める長さで選ぶ',D:'途中の作業と到着を分ける'};
   const samples=['plant','due','resume','arrived'];
   const keys=Object.keys(titles);
-  const initialView='D';
+  const initialView=covers?'C':'D';
   const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
   // 第13週に植えた初作。年をまたいでも、到着予定は通算週のまま保持する。
   const year=w=>Math.ceil(w/48);
@@ -19,6 +26,7 @@
   let view,start,s,source,timer;
   function reset(id){
     stop();
+    onCover=covers;
     start=samples.includes(id)?id:'plant';
     const resumed=start==='resume',arrived=start==='arrived';
     s={now:resumed?33:arrived?61:13,plan:resumed?{from:13,to:61}:null,
@@ -124,7 +132,7 @@
     const stop=firstStop(o.to);
     const note=o.to===s.now?'週は進みません。作業の内容を開きます。':
       stop?short(stop.at)+'　'+stop.label+(stop.at===o.to?'（到着週）':stop.at===38?'':'で一度止まります。'):
-      s.wait&&s.now<=38?'第38週の終わりに自動で収穫します。':'途中で止まる作業はありません。';
+      '途中で止まる作業はありません。';
     const label=o.to===s.now?'今週の作業を開く':o.id==='resume'?o.label:'時を進める';
     return `<div class="preview28"><div class="row"><b>${date(o.to)}　／　第${week(o.to)}週</b><strong class="push">${distance(o)}</strong></div>
       <small>${s.plan&&s.pick!=='resume'&&o.to!==s.now?'別の予定に変更　／　':''}${note}</small>
@@ -140,9 +148,14 @@
   }
   function panel(k){
     const o=selection();
-    return `<section class="time28 ${s.plan?'planned':''}"><div class="instrument-name">TIME　 /　 48 WEEKS</div>
+    const layout=()=>{
+      const rows=options();
+      if(!onCover)return `<div class="layout28">${({A:list,B:calendar,C:clocks,D:route})[covers?'D':k](rows,o)}</div>`;
+      return timeCovers.layout(k,{s,o,stop:firstStop(o.to),rows,choice,short,week,season});
+    };
+    return `<section class="time28 ${s.plan?'planned':''}"><div class="instrument-name">TIME　 /　 48 WEEKS${covers&&!s.busy?timeCovers.tabs(onCover,view):''}</div>
       <div class="row head"><strong>時を進める</strong><b class="push">${date(s.now)}　／　第${week(s.now)}週</b></div>
-      ${s.busy?moving():`${resume()}<div class="layout28">${({A:list,B:calendar,C:clocks,D:route})[k](options(),o)}</div>${preview(o)}`}</section>`;
+      ${s.busy?moving():`${resume()}${layout()}${preview(o)}`}</section>`;
   }
   function book(k){
     const phase=s.now>48?'empty':s.harvest?'done':s.now>=33?'ready':'growing';
@@ -298,6 +311,15 @@
       view=d.view;draw(source?'.caption':null);
       if(source)document.activeElement.scrollIntoView({block:'nearest'});
       return;
+    }
+    if(d.cover){
+      onCover=true;
+      source=view=d.cover;
+      draw(`[data-cover="${view}"]`);return;
+    }
+    if(d.sheet){
+      onCover=d.sheet==='cover';
+      draw(`[data-sheet="${d.sheet}"]`);return;
     }
     if(d.speed!==undefined){
       s.instant=d.speed==='1';
