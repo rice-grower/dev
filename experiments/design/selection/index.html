@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜　手帳をひらいて｜第53回までの採用画面</title>
+<style>
+:root{color-scheme:light;--ink:#1c3834;--gold:#996325;--line:#cdc4ab;--paper:#f6f2e8;--serif:"Hiragino Mincho ProN","Yu Mincho",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "Hiragino Sans",sans-serif}
+main{max-width:2048px;margin:auto;padding:24px 3vw 32px}
+header,nav,footer,.bar,.tools,.links,section h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+header,.bar,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:16px}
+h1,h2,p{margin:0}
+h1{font:600 clamp(23px,2.2vw,38px)/1.35 var(--serif);letter-spacing:.12em}
+h1 small{font-size:.66em;border-left:1px solid var(--line);padding-left:20px;margin-left:16px}
+.kicker,.no{letter-spacing:.14em;color:var(--gold);font:600 12px/1.5 Georgia,serif}
+.kicker{margin-bottom:4px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+nav{gap:4px}
+nav a,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:8px 12px}
+nav a{text-decoration:none}
+nav a[aria-current]{background:var(--ink);color:#fffdf2;border-radius:2px}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:3px solid #b06310;outline-offset:3px}
+section{margin-top:20px}
+section h2{font:600 19px/1.5 var(--serif);letter-spacing:.08em;margin-bottom:10px}
+#all .no{display:none}
+section h2::after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#all .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#pairs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:0;min-width:0;text-align:left}
+.frame{display:grid;place-items:center;aspect-ratio:1.43;background:#ebe6d9;box-shadow:0 1px 4px #342c181e;outline:1px solid #302c1917;outline-offset:-1px}
+.frame img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.card:hover .frame{outline:2px solid var(--gold)}
+.caption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 4px;margin-top:6px}
+.caption b{font:600 clamp(14px,1vw,17px)/1.5 var(--serif)}
+.caption small{font-size:12px;color:#615e50}
+.reference small{color:#984722;font-weight:bold}
+footer{padding-top:16px;margin-top:24px;border-top:1px solid var(--line);font-size:13px}
+dialog{width:min(1280px,96vw);max-width:96vw;max-height:96dvh;background:var(--paper);border:0;padding:16px;color:inherit}
+dialog::backdrop{background:#101f1dea}
+dialog h2{font:600 19px var(--serif)}
+dialog img{display:block;max-width:100%;max-height:72dvh;margin:12px auto;object-fit:contain}
+.tools button{border:1px solid var(--line);padding:6px 12px}
+#count{font-variant-numeric:tabular-nums}
+@media(max-width:1500px){#all .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){#all .grid,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.grid,#all .grid,#pairs .grid{grid-template-columns:1fr}main{padding:16px}nav a{font-size:13px;padding:6px}section h2{font-size:16px;letter-spacing:.02em}.tools{gap:8px}.links{font-size:13px}}
+body.sheet nav,body.sheet footer .links{display:none}
+body.sheet header::after{content:attr(data-label);font:600 19px var(--serif);letter-spacing:.1em}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="kicker" lang="en">LEGACY OF THE GRAIN　 /　 MAC　 01 — 53</p><h1>稲星霜<small>手帳をひらいて</small></h1></div>
+<nav aria-label="並べ方">
+<a href="#overview">要所の16景</a><a href="#all">全38項目</a><a href="#pairs">表紙と計測</a><a href="#echo">似ている景色</a><a href="#anchors">こまちの四枚と見直し候補</a>
+</nav>
+</header>
+<div id="gallery"></div>
+<footer>
+<p id="note"></p><div class="links"><a href="ANCHORS.md">四枚の選定理由</a><a href="README.md">こまちの所感</a><a href="../../../docs/visuals/CHECKLIST.md">チェックリスト</a></div>
+</footer>
+</main>
+<dialog aria-labelledby="name">
+<div class="bar"><h2 id="name"></h2><div class="tools"><button id="prev">← 前</button><span id="count"></span><button id="next">次 →</button><button id="close">閉じる</button></div></div>
+<img id="large" alt="">
+<div class="bar"><span id="detail"></span><div class="links"><a id="source" target="_blank" rel="noopener">原寸画像</a><a id="demo" target="_blank" rel="noopener">試作を開く</a><a id="record" target="_blank" rel="noopener">実験記録</a></div></div>
+</dialog>
+<script src="screens.js"></script>
+<script>
+const views = {
+  anchors: [
+    ['軸にしたい四枚　育てた一株、二膳のご飯、同じ50、残したい名前',11,12,14,34],
+    ['見直し候補　初作の分岐、地図の筆致、月と目標の明るさ、店先への切り替え',5,38,28,21],
+    ['見比べる相手　選んだ品種、田園線の駅、祖先を示す月、手帳の中の種袋',3,8,33,18]
+  ],
+  overview: [
+    ['はじめて一粒を迎える', 0,2,3,4],
+    ['植える。待つ。秋が来る。', 5,8,10,11],
+    ['同じ甘み50から、違う来年へ', 12,14,15,18],
+    ['親を選び、時を重ね、また出会う', 22,24,34,21]
+  ],
+  all: [['手帳を開いてから、次の春まで', ...screens.keys()]],
+  pairs: [
+    ['選抜　ふたつの茶碗と、食味の差', 12,13],
+    ['種籾帳　窓辺の一粒と、品種別の残り',18,19],
+    ['親選び　二親と、子の予想',22,24],
+    ['育種目標　自分の願いと、親の願い',28,29]
+  ],
+  echo: [
+    ['丸い光と山並み　どの頁を開いたか、絵で分かる？',28,30,31,33],
+    ['手元にある物　茶碗、切符、ラジオ、ポスト',12,8,39,40],
+    ['品種選びと圃場　手元の米の見え方は？',2,3,4,5]
+  ]
+};
+const notes = {
+  anchors:'こまちの提案。第2段と第3段は左から同じ順で対応。元の採用案をそのまま掲載。',
+  overview:'別々の試作から選んだ16景。収穫の表紙は稲華の例、計測は山霞の初収穫。',
+  all:'12領域・38項目から42景。第27回の畑の二景は参考。各案の年・品種・配色は試作当時のもの。',
+  pairs:'左から表紙、計測の順。各回の見本を使い、役割と配置を比較。表示している一作や時点は異なる。',
+  echo:'同じ構図の反復、道具による見分けやすさ、最初の圃場への移り変わりを比較。'
+};
+const $ = id => document.getElementById(id);
+const dialog = document.querySelector('dialog');
+const items = screens.map(([item,run,dir,file,title,status,route='']) => {
+  const ext = ['title','first','return','six'].includes(dir) ? 'jpg' : 'png';
+  const base = '../patterns/f-';
+  const path = route.includes('/') ? route : dir+'/'+(/^(?:[?#]|$)/.test(route)?'index.html':'')+route;
+  return {item,run,title,status,src:base+dir+'/images/'+file+'.'+ext,demo:base+path};
+});
+let order,position;
+function show(index) {
+  position=(index+order.length)%order.length;
+  const entry=items[order[position]];
+  $('name').textContent=entry.title;
+  $('large').src=$('source').href=entry.src;
+  $('large').alt=entry.title+'の全景';
+  $('count').textContent=(position+1)+' / '+order.length;
+  $('detail').textContent='第'+entry.run+'回　'+entry.status+'　｜　チェックリスト '+entry.item;
+  $('record').href='../runs/'+String(entry.run).padStart(2,'0')+'-mac/README.md';
+  $('demo').href=entry.demo;
+  if(!dialog.open) dialog.showModal();
+}
+function render() {
+  dialog.close();
+  const key = Object.hasOwn(views,location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  window.scrollTo(0,0);
+  const gallery=$('gallery');
+  gallery.replaceChildren();
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash==='#'+key) {
+      a.setAttribute('aria-current','page');
+      document.querySelector('header').dataset.label=key==='all'?'全38項目　42景':a.textContent;
+    } else a.removeAttribute('aria-current');
+  });
+  const group=document.createElement('div');
+  group.id=key;
+  order=[];
+  views[key].forEach(([heading,...indices],row)=>{
+    const section=document.createElement('section');
+    section.innerHTML='<h2><span class="no">0'+(row+1)+'</span>'+heading+'</h2><div class="grid"></div>';
+    for(const index of indices) {
+      const {src,title,status,run}=items[index];
+      const i=order.push(index)-1;
+      const button=document.createElement('button');
+      button.className='card'+(run===27?' reference':'');
+      button.setAttribute('aria-haspopup','dialog');
+      button.innerHTML='<span class="frame"><img alt="" src="'+src+'"></span><span class="caption"><b>'+title+'</b><small>'+String(run).padStart(2,'0')+'　'+status+'</small></span>';
+      button.onclick=()=>show(i);
+      section.lastElementChild.append(button);
+    }
+    group.append(section);
+  });
+  gallery.append(group);
+  $('note').textContent=notes[key];
+}
+$('close').onclick=()=>dialog.close();
+$('next').onclick=()=>show(position+1);
+$('prev').onclick=()=>show(position-1);
+dialog.onkeydown=e=>{
+  if(e.key==='ArrowRight') show(position+1);
+  if(e.key==='ArrowLeft') show(position-1);
+};
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>

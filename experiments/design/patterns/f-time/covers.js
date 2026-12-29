@@ -119,6 +119,19 @@ const timeCovers=(()=>{
   function cloud(x,y,z,c){
     return place(x,y,z,path('M-64 0Q-58 -10 -38 -9Q-37 -22 -20 -19C-15 -47 22 -52 27 -23Q43 -27 48 -12Q71 -16 89 0Z',c));
   }
+  // 田園線の車両。第45回では手帳の窓からも見える。
+  function localTrain(x,y,scale){
+    return place(x,y,scale,
+      path('M-33 14L3 0V43L-33 30Z','#453f3c')+path('M-32 15L3 2V38L-32 28Z','#e4ce9b')+
+      path('M-32 23L2 24V38L-32 28Z','#ab3e2c')+
+      repeat(5,i=>path(`M${-30+i*6} ${16-i*2}l4 -1v${6+i*2}h-4Z`,'#284756'))+
+      box(10,-3,29,5,'#41575d','none',1)+box(4,35,44,7,'#23353a','none',2)+
+      box(0,0,52,39,'#fff4cb','#383a37',4)+box(0,24,52,14,'#cd4226')+
+      box(1,32,50,2,'#ffa947')+box(12,2,28,5,'#303e3f','none',1)+
+      [3,35].map(x=>box(x,9,14,13,'#21434f','none',1)+line('M'+(x+2)+' 18l7 -7','#69949b',2)+
+        dot(x+6,28,3,'#8c3729')+dot(x+6,28,2,'#fff6b2')).join('')+
+      box(20,8,12,29,'none','#5b4637',1)+box(22,10,8,12,'#2a4b56')+box(22,37,8,7,'#213337'));
+  }
   // 山霞駅。ホームの縁、レール、枕木の間隔は同じ消失点から取る。
   function railway(){
     const rand=rng(40);
@@ -147,16 +160,7 @@ const timeCovers=(()=>{
         return place(302,82,z,path('M44 68H256L233 62H40Z','#413637')+line('M40 62H233','#af9170',1.5));
       })+[70,234].map(x=>place(302,82,1,
         path(`M0 0L${x-8} 70h16Z`,'#392e31')+path(`M0 0L${x-4} 67h9Z`,'#fff5d5'))).join('');
-    const train=place(319,58,1,
-      path('M-33 14L3 0V43L-33 30Z','#453f3c')+path('M-32 15L3 2V38L-32 28Z','#e4ce9b')+
-      path('M-32 23L2 24V38L-32 28Z','#ab3e2c')+
-      repeat(5,i=>path(`M${-30+i*6} ${16-i*2}l4 -1v${6+i*2}h-4Z`,'#284756'))+
-      box(10,-3,29,5,'#41575d','none',1)+box(4,35,44,7,'#23353a','none',2)+
-      box(0,0,52,39,'#fff4cb','#383a37',4)+box(0,24,52,14,'#cd4226')+
-      box(1,32,50,2,'#ffa947')+box(12,2,28,5,'#303e3f','none',1)+
-      [3,35].map(x=>box(x,9,14,13,'#21434f','none',1)+line('M'+(x+2)+' 18l7 -7','#69949b',2)+
-        dot(x+6,28,3,'#8c3729')+dot(x+6,28,2,'#fff6b2')).join('')+
-      box(20,8,12,29,'none','#5b4637',1)+box(22,10,8,12,'#2a4b56')+box(22,37,8,7,'#213337'));
+    const train=localTrain(319,58,1);
     const platform=path('M0 83L302 82 285 155H0Z','#ebd8ac')+
       path('M302 82L286 155H265Z','#66554c')+path('M302 82L265 155H256Z','#fff7d7')+
       path('M302 82L247 155H228Z','#eead2d')+
@@ -260,5 +264,5 @@ const timeCovers=(()=>{
     return `<div class="cover40"><svg viewBox="0 ${(300-h)/2} 564 ${h}" width="564" height="${h}" role="img" aria-label="${description}">${art}</svg>
       <div class="picks40">${rows.map(o=>choice(o,`<b>${o.label}</b>`)).join('')}</div></div>`;
   }
-  return {titles,tabs,layout};
+  return {titles,tabs,layout,railway,localTrain};
 })();

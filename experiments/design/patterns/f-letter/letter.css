@@ -1,0 +1,78 @@
+#notice,.defs48{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.letter48{width:612px;height:668px;padding:0 24px;background:#202326;color:#faf7ef;font-size:15px}
+.letter48 .instrument-name{margin:0;height:48px;padding-top:8px}
+.title48{height:68px;padding-bottom:8px;gap:20px}
+.title48 h2,.subject h3,.paper h3,.landing h2{font:600 26px var(--serif);letter-spacing:3px;margin:0}
+.title48 span{padding-left:16px;border-left:1px solid #82898a;color:#ffe0a3;letter-spacing:2px}
+.title48 small,.foot48 small{color:#c9d0cc;font-size:14px}
+.art48{position:relative;width:564px;height:336px;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.letter48 :focus-visible{outline:2px solid #ffc360;outline-offset:3px}
+.letter48 .art48:focus-visible{outline-offset:-4px}
+.letter48 button.art48:hover{filter:brightness(1.06)}
+.art48.A{background:#203739;padding:20px 24px 24px;display:grid;gap:12px;border:1px solid #496666;justify-items:stretch}
+.art48.A .row{color:#b5d1c6;font-size:14px;letter-spacing:2px}
+.art48.A button{width:100%;height:76px;gap:20px;padding:0 20px;background:#2d4848;border:1px solid #5a7775;font:600 18px var(--serif);letter-spacing:2px}
+.art48.A button:hover{background:#405c57}
+.art48.A button small{font:15px var(--mono);color:#efdcaa}
+.art48.A button svg,aside button[data-act^=read] svg{margin-left:auto}
+.letter48 .art48.B{background:repeating-linear-gradient(3deg,#391d1217 0 1px,transparent 1px 6px),linear-gradient(120deg,#855638,#c6915f 46%,#935535)}
+.envelope{position:relative;width:472px;height:260px;transform:rotate(-3deg);background:repeating-linear-gradient(77deg,#af7d3210 0 1px,transparent 1px 3px),linear-gradient(125deg,#fffae4,#f3dab0);color:#413024;box-shadow:0 3px #dbbd8b,1px 6px #ad7342,0 12px 16px #4c24198c}
+.envelope svg:first-child{position:absolute;left:-28px;top:-16px}
+.envelope svg:nth-child(2){position:absolute;top:8px;right:-4px}
+.envelope b{position:absolute;top:116px;left:142px;font:600 24px var(--serif);letter-spacing:4px;border-bottom:1px solid #82664c;padding:0 12px 12px}
+.envelope em{position:absolute;right:40px;bottom:28px;font:16px var(--serif);letter-spacing:4px}
+.letter48 .art48.C{background:#496757}
+.postcard{padding:10px;background:#fcf2d8;color:#22484c;box-shadow:0 4px 5px #19363577;transform:rotate(-1deg)}
+.postcard>span{display:flex;align-items:center;padding:8px 12px 0;font:600 17px var(--serif);letter-spacing:3px}
+.postcard small{margin-left:auto;font-size:13px;letter-spacing:2px}
+.letter48 .art48.D{background:#452938}
+.art48.D>svg{position:absolute;top:0;left:0;transform:scaleY(1.135);transform-origin:top}
+.subject{height:132px;padding:16px 0}
+.subject small,.paper small{font-size:13px;color:#dfc690;letter-spacing:2px}
+.subject h3{margin:8px 0;font-size:22px}
+.subject p{color:#d5d7d3;line-height:24px}
+.foot48{height:84px;gap:12px;border-top:1px solid #686e71}
+.foot48 button,.history button{height:44px;justify-content:center;padding:0 16px;border-radius:4px;border:1px solid #899290}
+.foot48 .bright{background:#fff0d3;color:#202526;font-weight:600;min-width:152px}
+.foot48 button:hover{background:#4b5a58;color:white}
+.foot48 .bright:hover,.history button:hover{background:#ffe3a9;color:#222}
+.page48{gap:12px}
+.page48 .bright{min-width:96px}
+.paper{height:468px;background:linear-gradient(110deg,#fffae9,#f4e5c6);color:#44372b;padding:32px 40px;position:relative;border-left:8px solid #c0ab79}
+.paper small{color:#7d4c31}
+.paper h3{font-size:23px;letter-spacing:2px;border-bottom:1px solid #b8a381;margin:16px 0 24px;padding-bottom:16px}
+.paper p{font:17px/32px var(--serif);margin-bottom:16px}
+.paper>span{position:absolute;right:36px;bottom:24px;font:16px var(--serif);letter-spacing:3px;color:#814633}
+.history button{height:60px;border-color:#a08b62;width:100%;justify-content:space-between}
+.history dl{display:grid;grid-template-columns:144px 1fr;line-height:44px;margin:24px 0}
+.history p{font:15px sans-serif}
+.history button:focus-visible{outline-color:#71452a}
+.landing{height:536px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.landing h2{font-size:32px;letter-spacing:6px}
+.landing p{letter-spacing:2px}
+.titleFrame{width:1200px;height:800px;display:grid;place-items:center;background:linear-gradient(#253953,#785463 55%,#293a37)}
+.motif .bookline{display:block}
+.motif h2{font:600 30px var(--serif);letter-spacing:2px;margin:12px 0}
+.motif .plate{bottom:-4px}
+.motif p{width:300px}
+.notebook aside button{height:68px;margin-bottom:16px}
+.bottom span.push{border:0;color:#555}
+.bottom button[data-menu]:disabled{background:#e5e5e5;color:#747474;border:1px solid #ccc}
+.notebook aside button[data-act^=read]{font-size:14px;padding:8px;gap:6px}
+.notebook aside button[aria-current=page]{background:#254844;color:white;border-color:#254844}
+.notebook aside button small{margin:0}
+
+/* 丸ポストで一通を受け取り、紙を開く。手前の二つだけに当たり領域を置く。 */
+.route48 > svg{pointer-events:none}
+.route48 .post48{position:absolute;left:356px;top:56px;width:120px;height:256px;border-radius:48px 48px 8px 8px}
+.route48 .post48:hover{background:#fff4b01a;box-shadow:0 0 16px 4px #ffe49266 inset}
+.route48 .delivery{position:absolute;left:16px;top:36px;width:332px;height:188px;display:grid;place-items:center;color:#302519;filter:drop-shadow(0 6px 6px #37202077)}
+.route48 .delivery:hover{background:none;filter:brightness(1.06) drop-shadow(0 8px 6px #37202088)}
+.route48 .delivery span:is(.envelope,.postcard){position:absolute;transform-origin:top left;top:12px;left:2px;transform:rotate(-3deg) scale(.68);text-align:left}
+.route48 .delivery span.postcard{top:4px;transform:rotate(-2deg) scale(.59)}
+.route48 .postcard>span{font-size:21px}
+.route48 .postcard small{font-size:17px}
+.route48 .delivery:focus-visible,.route48 .post48:focus-visible{outline:3px solid white;outline-offset:1px}
+.cue48{color:#ffe0a3;letter-spacing:1px}
+
+#board .caption .combo48{width:56px;font-size:15px}

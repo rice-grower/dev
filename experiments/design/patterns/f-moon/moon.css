@@ -1,0 +1,44 @@
+:root{--ink:#1c3c38;--paper:#fffbef;--metal:#eac688;--night:#162f33;--rule:#b7b59b;--squares:linear-gradient(90deg,#69847612 1px,transparent 1px) 0 0/20px 20px,linear-gradient(#69847612 1px,transparent 1px) 0 0/20px 20px}
+body{background:#f1eee5}
+#controls{margin-top:16px}
+.title span,.toolbar button,#question,.caption span,.links a{color:#32514b}
+.toolbar button{border-radius:0!important;border-color:var(--rule);background:#faf9f2}
+.toolbar button[aria-pressed=true],.caption b{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.caption{font:600 19px var(--serif);letter-spacing:.06em}
+.caption b{font:18px Georgia}
+.links{text-align:center;margin:20px auto;font-size:14px}
+#board>div{box-shadow:0 3px 8px #3e341216}
+#board .caption{background:#f1eee5}
+/* 比較中は四冊とも同じ紙、同じ計測面。 */
+.notebook,.notebook aside,.macbar,.bottom{background:var(--squares),var(--paper);border-color:var(--rule)}
+.macbar,.bottom{background:#fcf8ed}
+.macbar span:first-child{color:#b9af95}
+.motif .bookline,.motif .bookline p,.notebook aside p,.bottom span.push{color:var(--ink)}
+.motif .plate{mix-blend-mode:multiply}
+.notebook aside button{color:var(--ink);background:#fffdf7;border-color:#c4bea8;border-radius:3px}
+.notebook aside button:hover,.bottom button[data-act=save]:hover{background:#efe4c8}
+.bottom .seed-switch,.bottom [data-menu]{background:#184d42;color:#fffbef;border-radius:3px}
+aside .count{color:var(--ink)}
+.goal{background:#162f33;color:var(--paper)}
+.goal .instrument-name,.goal .key,.goal .actions42{color:#d3ded5}
+.goal .instrument-name{color:var(--metal)}
+.goal .instrument-name:after{background:repeating-linear-gradient(90deg,#a98c60 0 1px,transparent 1px 8px)}
+.goal .editor{border-color:#46635f}
+.goal .main,.goal [aria-pressed=true]{background:#f6e4b9;color:#15382f;border-color:#f6e4b9}
+.goal button:not(.main):not([aria-pressed=true]){border-color:#778e8a}
+.goal button:enabled:hover{background:#31594e}
+.goal .editor input{background:#263c3b}
+#board:not([data-panel=D]) .plate42{background:none}
+[data-case=B] .moon42,[data-case=C] .moon42{opacity:.32}
+[data-case=D] .plate42{
+  background:linear-gradient(180deg,#061b31 0%,#103953 28%,#225e727d 53%,#154d606b 70%,#0c2d3ade 91%),
+    linear-gradient(#547995,#44808d),url(../f-title/art/D.jpg) center 50px/100% auto no-repeat;
+  background-blend-mode:normal,multiply,normal;
+}
+#board[data-panel=D] :is([data-case=C],[data-case=D]) .plate42 text{paint-order:stroke;stroke:#0b1c2c;stroke-width:3;stroke-linejoin:round}
+#board[data-panel=D] :is([data-case=C],[data-case=D]) .plate42 text:first-of-type{font-weight:600}
+.quiet .caption strong{visibility:hidden}
+.test{display:flex;align-items:center;gap:16px;font-size:14px;margin-top:8px}
+.toolbar nav button{padding:8px 12px}
+.test span{color:#52675f}
+.test label{cursor:pointer}

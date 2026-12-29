@@ -1,0 +1,82 @@
+#notice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.ledger{width:612px;height:668px;background:#202122;color:#fafafa;padding:0 24px;font-size:15px}
+.ledger button{border:1px solid #777b7a;border-radius:4px;padding:0 12px;height:40px;justify-content:center}
+.ledger button:enabled:hover{background:#474b49;color:white}
+.ledger :focus-visible{outline:2px solid white;outline-offset:2px;z-index:3}
+.ledger .instrument-name{height:44px;margin:0;padding-top:8px}
+.ledger .instrument-name:after{order:1}
+.ledger .instrument-name button{order:2;width:36px;height:32px;padding:0}
+.ledger .instrument-name button[aria-pressed=true]{background:#fff;color:#242829}
+.ledger h2{font:600 24px var(--serif);letter-spacing:2px}
+.heading43{height:56px}
+.heading43 span,.muted{font-size:14px;color:#d4d5d1}
+.heading43 button{height:32px;font-size:14px}
+.records{width:564px;height:312px;position:relative;overflow:hidden;isolation:isolate}
+.records>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.records button{border:none;position:relative;border-radius:0}
+.records button:focus-visible{outline-offset:-4px;outline:3px double currentColor}
+.records button[aria-pressed=true]{box-shadow:inset 4px 0 #ffcc78}
+.records button:enabled:hover{background:#fff2;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.records i{font-style:normal;color:#ffcf77}
+.A{padding:8px 16px;background:#293134}
+.A .line{display:grid;grid-template-columns:88px 150px 168px 90px;align-items:center;height:60px;gap:4px;padding:0 12px;border-bottom:1px solid #516266;width:100%;text-align:left;font-size:15px}
+.A .line:first-child{height:40px;font-size:13px;color:#aac5cc}
+.A .line span:last-child{text-align:right}
+.A .line[aria-pressed=true]{background:#465052}
+.A small,.C small{color:#d2dadb;font-size:13px}
+.records.B{background:#d4c5aa;padding:12px;display:flex;align-items:stretch;gap:8px}
+.B button{display:flex;flex:1;height:288px;flex-direction:column;color:#29353a;background:#faf4e1;padding:16px 0 8px;box-shadow:2px 3px 2px #3329142b;border-radius:2px;gap:8px}
+.B button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #8d442a}
+.B button:enabled:hover{background:#fff9ed;color:#202122}
+.B button b{font:600 16px var(--serif);letter-spacing:1px}
+.B .binding{height:8px;position:absolute;top:0;left:0;right:0;background:repeating-linear-gradient(90deg,#493725 0 2px,transparent 2px 12px)}
+.B svg{width:100%;height:100px}
+.B .name{font:600 17px/1.4 var(--serif);writing-mode:vertical-rl;height:96px;letter-spacing:1px;white-space:nowrap}
+.B small{font-size:13px}
+.B i{color:#93551e}
+.C{background:#142a33;padding:44px 8px 4px}
+.C button{display:flex;justify-content:flex-start;align-items:center;font-size:14px;width:100%;height:62px;text-align:left;gap:0;padding:0 8px;border-top:1px solid #81b7c433}
+.C button[aria-pressed=true]{background:#c3eafa1c}
+.C button span{width:153px}
+.C button svg{width:300px;height:52px}
+.C button i{margin-left:auto;font:14px var(--mono)}
+.D .tab{position:absolute;bottom:20px;width:124px;height:72px;background:#142735ee;border:1px solid #f6dab07a;border-radius:4px;flex-direction:column;gap:4px;padding:0;font-size:14px;color:#fff5d6}
+.D .tab b{font:600 17px var(--serif)}
+.D .tab[aria-pressed=true]{color:#382d25;background:#fff0c8;box-shadow:0 0 20px #ffd58a88,inset 0 -4px #cf813f}
+.D .tab[aria-pressed=true] i{color:#924817}
+.D .tab:enabled:hover{background:#324250;color:white}
+.D .tab:enabled:hover i{color:#ffc35d}
+.entry43{height:112px;border-bottom:1px solid #595b5a;justify-content:space-between}
+.entry43 b{font:600 20px var(--serif);display:block;margin:4px 0}
+.entry43 small{font-size:13px;color:#c8d1d3}
+.entry43 span{color:#f5ce82}
+.entry43 button{height:44px}
+.work43{height:76px;gap:12px}
+.work43 button{height:60px;display:block;text-align:left;flex:1;color:#efeee7;padding:6px 12px;font-size:14px;min-width:0}
+.work43 button span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;color:#ffdb8a}
+.work43 button small{color:#bbb;float:right;font-size:13px}
+.next43{height:68px;padding-bottom:8px}
+.next43 small{font-size:13px;color:#d4d8d9}
+.next43 .primary43{margin-left:auto;background:#f3f1ea;color:#1d2023;font-weight:600;height:44px}
+.ledger button:disabled{color:#aaa;border-color:#555}
+.motif .bookline{display:block}
+.motif h2{font:600 29px var(--serif);letter-spacing:2px;margin:12px 0}
+.motif .plate{bottom:-4px}
+.bottom span.push{border:0;font-size:14px;color:#666}
+aside .detail43{font-size:14px;color:#555;margin:16px 8px;line-height:2}
+dialog{border:0;padding:24px;width:460px;border-radius:12px;color:#222}
+dialog h2{font:600 22px var(--serif)}
+dialog::backdrop{background:#10121996}
+#message{margin:16px 0;line-height:1.8}
+dialog button{border:1px solid #b5b6b3;border-radius:5px;height:44px;width:100%;justify-content:center;margin:8px 0 0}
+dialog button[data-do=close]{background:#222;color:white}
+dialog button[data-do=close]:hover{background:#444}
+dialog button[aria-pressed=true]{background:#e8e3d4}
+dialog label{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+dialog input{font:16px var(--mono);width:140px;padding:8px;border:1px solid #999;border-radius:4px}
+dialog .line43{padding:8px 0;border-bottom:1px solid #ddd}
+dialog p{margin:8px 0;font-size:15px}
+dialog [role=alert]{color:#9f3628}
+dialog table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;margin:12px 0}
+dialog :is(th,td){border-bottom:1px solid #ddd;padding:4px}
+dialog tr :first-child{text-align:left}

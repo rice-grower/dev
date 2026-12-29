@@ -1,0 +1,72 @@
+#notice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.toolbar label{font-size:13px}
+.rest45{width:612px;height:668px;padding:0 24px;background:#202225;color:#fafafa;font-size:15px}
+.rest45 button{height:44px;padding:0 16px;border:1px solid #888e90;border-radius:4px;justify-content:center}
+.rest45 button:hover:enabled{color:white;background:#464a50}
+.rest45 button:focus-visible{outline:2px solid white;outline-offset:2px}
+.rest45 .instrument-name{margin:0;height:52px;padding-top:8px}
+.rest45 .instrument-name:after{order:1}
+.rest45 .instrument-name button{order:2;width:36px;height:32px;padding:0}
+.rest45 button[aria-pressed=true],.rest45 button.bright{background:#f8f2e4;color:#232528;font-weight:600}
+.top45{height:60px;padding-bottom:8px}
+.top45 h2{font:600 24px var(--serif);letter-spacing:2px}
+.top45 span{font-size:15px;letter-spacing:.5px}
+.art45{height:364px;width:564px;position:relative;overflow:hidden}
+.art45 section{height:100%;position:relative}
+.when45{height:100px;border-bottom:1px solid #666}
+.when45 small{display:block;color:#d8d8d8;font-size:14px;margin-bottom:4px}
+.when45 strong{font:600 18px var(--serif)}
+.foot45{height:92px;gap:16px}
+.foot45 .bright{min-width:172px}
+.ledger45{background:#253334;padding:0 24px}
+.ledger45 .row{border-bottom:1px solid #536969;height:100px;gap:20px;padding:0 8px}
+.ledger45 .row:first-child{height:64px;letter-spacing:2px;padding:0 8px;font:600 18px var(--serif)}
+.ledger45 .row:last-child{border:0}
+.ledger45 small,.ledger45 svg{color:#acd3cb;font:14px sans-serif;letter-spacing:1.5px}
+.ledger45 p{font-size:18px;margin-top:4px}
+.silk45{display:grid;place-items:center;background:repeating-linear-gradient(95deg,#634c3109 0 1px,transparent 1px 5px),linear-gradient(135deg,#b6a88c,#e7d8b9 64%,#caba99)}
+.strip45{position:relative;display:flex;background:#fdf5dfff;color:#43382a;box-shadow:0 4px 0 #b19e7c,0 12px 18px #593c203d;width:492px;height:240px}
+.woven45{width:124px;background:repeating-linear-gradient(45deg,#ffffff0b 0 2px,transparent 2px 5px),#1f5558;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#fff3ce;font:14px var(--serif);border:4px double #efd49c}
+.woven45:before{content:"";position:absolute;top:12px;width:8px;height:8px;border:3px solid #d0a762;border-radius:50%;background:#52302c}
+.woven45:after{content:"";position:absolute;top:-60px;height:80px;width:16px;border-radius:0 0 70% 70%;background:repeating-linear-gradient(90deg,#953725 0 4px,#c45637 4px 8px)}
+.paper45{padding:24px 0 0 20px;font:600 16px/44px var(--serif)}
+.paper45 strong{font:600 20px/40px var(--serif);display:block;letter-spacing:3px;margin-bottom:12px}
+.paper45 strong:after{content:"栞";margin-left:12px;font:16px var(--serif);color:#ad4527;border:1px solid;padding:2px}
+.paper45 p,.memo45 p{border-bottom:1px solid #89674740}
+.ticket45{height:216px;position:relative;background:radial-gradient(circle at left center,#202225 10px,transparent 11px),radial-gradient(circle at right center,#202225 10px,transparent 11px),repeating-linear-gradient(120deg,#8b74470a 0 1px,transparent 1px 12px),#f8edce;color:#20453f;padding:12px 24px}
+.ticket45 .row{border-block:1px solid #aa925f;height:40px;margin-bottom:12px;font-size:14px}
+.ticket45 p{font:600 17px/44px var(--serif);display:flex;gap:20px;align-items:center}
+.ticket45 i{width:14px;height:14px;border:3px solid;border-radius:50%;position:relative;margin-left:12px}
+.ticket45 p+p i:before{content:"";height:33px;width:2px;background:currentColor;position:absolute;top:-36px;left:3px}
+.ticket45 b{position:absolute;right:44px;bottom:44px;border:4px double;border-radius:50%;color:#b24e38;font:600 16px/20px var(--serif);padding:12px 16px;transform:rotate(-12deg)}
+.memo45{position:absolute;left:24px;top:180px;background:repeating-linear-gradient(100deg,#c2944708 0 1px,transparent 1px 4px),#fff2d3;color:#463023;width:372px;height:168px;box-shadow:0 4px #dec299,0 8px 12px #311a1488;transform:rotate(-2deg);padding:12px 20px;font:600 16px/36px var(--serif)}
+.memo45 strong{display:block;font:600 18px/32px var(--serif);color:#853d28;letter-spacing:2px}
+.memo45:after{content:"";position:absolute;right:24px;top:0;width:20px;height:32px;background:#b14833;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.compare45{background:#273334;padding:0 20px}
+.compRow{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;align-items:center;text-align:center;height:56px;border-bottom:1px solid #597171}
+.compRow:first-child{height:124px;color:#c1d9d6}
+.compRow strong{display:block;font:600 24px/40px var(--serif);color:white}
+.compRow b{font:600 20px var(--mono)}
+.compRow:first-child b{font:600 16px var(--serif)}
+.compare45 .row{height:84px;justify-content:center;gap:12px}
+.compare45 button{width:108px}
+.compare45 p{text-align:center;font-size:14px;color:#c9e8df}
+.closed45{height:100%;display:grid;place-items:center}
+.closed45>div{background:repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 4px),#285253;padding:48px 40px 40px;display:grid;justify-items:center;gap:24px;box-shadow:inset 12px 0 #163a3c,0 4px #ecd9ae;border:4px double #d1b983;color:#fff3ce}
+.closed45 h2{font:600 28px var(--serif);letter-spacing:4px}
+.motif .bookline{display:block}
+.motif h2{font:600 28px var(--serif);margin:16px 0}
+.motif .plate{bottom:0}
+.bottom span.push{border:none;color:#555}
+.bottom button[data-act=menu]{width:192px;background:#222;color:white;border-radius:8px}
+.bottom button[data-act=menu]:hover{background:#444}
+dialog{width:480px;border:none;border-radius:12px;padding:28px;line-height:1.8}
+dialog h2{font:600 22px var(--serif);margin-bottom:16px}
+dialog button{width:100%;justify-content:center;height:44px;border:1px solid #aaa;margin-top:12px;border-radius:4px}
+dialog button:last-child{background:#222;color:white}
+dialog button:last-child:hover{background:#444}
+dialog button[aria-pressed=true]{background:#e5ebea}
+dialog::backdrop{background:#10151db0}
+.scenery45{display:flex;align-items:center;gap:8px}
+.scene45{width:112px;text-align:center;font:600 14px var(--serif);letter-spacing:1px;color:#fff0d4}
+.rest45 .scenery45 button{border-color:#676b6d;color:#f9efdd}

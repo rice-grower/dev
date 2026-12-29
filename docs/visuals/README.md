@@ -6,6 +6,46 @@
 
 ## 次の試作で大切にすること
 
+**2026-12-29　Mac版ワイヤーの全体調整は第57回で一区切り。** 第54〜57回で見直し候補の四つを一巡した。次は実際に何作も育てながら、[試遊で拾う違和感](PRINCIPLES.md#試遊で拾う違和感)を手がかりに二人で見直す。通しの試遊はこれから。
+
+**今回の見直し方針**　[軸にしたい四枚と見直し候補](../../experiments/design/selection/ANCHORS.md) · [比較画像](../../experiments/design/selection/anchors.jpg) · [拡大して比較](../../experiments/design/selection/index.html#anchors)。全体に馴染むことを優先し、ほかの案は留保して、合う場面で活かす。[第54回のB・C・Dの転用候補](../../experiments/design/runs/54-mac/README.md#全体に馴染ませるための選定と留保)。
+
+**第57回　品種の再導入「夕凪の頁を開いたまま。」（E「栞と半券」採用）**　[採用版を開く](../../experiments/design/patterns/f-visit/index.html) · [D・E比較](../../experiments/design/patterns/f-visit/index.html#pair) · [留保した四案を操作](../../experiments/design/patterns/f-visit/index.html#grid) · [比較画像](../../experiments/design/patterns/f-visit/images/grid.jpg) · [種籾帳から](../../experiments/design/patterns/f-visit/index.html#ledger) · [二度迎えたあと](../../experiments/design/patterns/f-visit/images/twice.jpg) · [理論と手法・確認記録](../../experiments/design/runs/57-mac/README.md)
+
+**第56回　星を蒔く田「月と、ひとつの望み。」（D「水鏡の一番星」採用）**　[採用版を開く](../../experiments/design/patterns/f-moon/index.html) · [四案を操作](../../experiments/design/patterns/f-moon/index.html#grid-scent) · [香り95.0](../../experiments/design/patterns/f-moon/images/grid.jpg) · [月の縁で65.0](../../experiments/design/patterns/f-moon/images/near.jpg) · [四冊の全景](../../experiments/design/patterns/f-moon/images/full.jpg) · [理論と手法・確認記録](../../experiments/design/runs/56-mac/README.md)
+
+**第55回　望郷の頁「あの畦を、家まで。」（A「畦を辿る」採用）**　[採用案を開く](../../experiments/design/patterns/f-wayhome/index.html) · [四案を操作](../../experiments/design/patterns/f-wayhome/index.html#grid-parent) · [地図の比較](../../experiments/design/patterns/f-wayhome/images/grid.jpg) · [四冊の全景](../../experiments/design/patterns/f-wayhome/images/full.jpg) · [理論と手法・確認記録](../../experiments/design/runs/55-mac/README.md)
+
+**第54回　一粒を、田んぼへ。（第一候補はA「一筋の道」）**　[Aの初作](../../experiments/design/patterns/f-paddy/index.html#A) · [Aの五候補](../../experiments/design/patterns/f-paddy/index.html?start=five#A) · [四案を操作](../../experiments/design/patterns/f-paddy/index.html) · [笹舟の初作](../../experiments/design/patterns/f-paddy/images/one.jpg) · [二択](../../experiments/design/patterns/f-paddy/images/two.jpg) · [五候補](../../experiments/design/patterns/f-paddy/images/five.jpg) · [作付後](../../experiments/design/patterns/f-paddy/images/planted.jpg) · [理論と手法・確認記録](../../experiments/design/runs/54-mac/README.md)
+
+**第53回までの採用画面を見渡す**　[手帳をひらいて](../../experiments/design/selection/index.html) · [要所の16景](../../experiments/design/selection/overview.jpg) · [全38項目の42景](../../experiments/design/selection/all.jpg) · [並べてみた所感](../../experiments/design/selection/README.md)
+
+**第53回　品種の再導入「月白を、もう一度。」（表紙D・四形式）**　[店先から開く](../../experiments/design/patterns/f-return/index.html) · [採用版](../../experiments/design/patterns/f-return/images/cover.jpg) · [四案を操作](../../experiments/design/patterns/f-return/index.html#grid) · [四案の画像](../../experiments/design/patterns/f-return/images/grid.jpg) · [同週に二粒迎えた履歴](../../experiments/design/patterns/f-return/images/receipt.jpg) · [理論と手法・確認記録](../../experiments/design/runs/53-mac/README.md)
+
+**第52回　はじまりの品種（E案・隣の札を覗かせる横送りを採用）**　[六品種](../../experiments/design/patterns/f-first/index.html#six-E) · [端に覗く札](../../experiments/design/patterns/f-six/images/E10.jpg) · 横送り試作 [8品種](../../experiments/design/patterns/f-first/index.html#six-E8) / [10品種](../../experiments/design/patterns/f-first/index.html#six-E10) · [E 一枚、一膳](../../experiments/design/patterns/f-six/images/E.jpg) · [CとEを比較](../../experiments/design/patterns/f-first/index.html#six-CE) · [A〜Dを操作](../../experiments/design/patterns/f-first/index.html#six-grid) · [一覧画像](../../experiments/design/patterns/f-six/images/grid.jpg) · [風待の詳細](../../experiments/design/patterns/f-six/images/wind.jpg) · [笹舟を迎えた手帳](../../experiments/design/patterns/f-six/images/first.jpg) · [理論と手法・確認記録](../../experiments/design/runs/52-mac/README.md)
+
+**第51回　まだ、何も書いていない。（最初の手帳・E案採用）**　[E 畦の見開き](../../experiments/design/patterns/f-first/index.html#E) · [DとEを比較](../../experiments/design/patterns/f-first/index.html#DE) · [比較画像](../../experiments/design/patterns/f-first/images/DE.jpg) · [A〜Dを操作](../../experiments/design/patterns/f-first/index.html#grid) · [四案の画像](../../experiments/design/patterns/f-first/images/grid.jpg) · [初稿の紹介文](../../experiments/design/patterns/f-first/images/six.jpg) · [理論と手法・確認記録](../../experiments/design/runs/51-mac/README.md)
+
+**第50回 特別編　八つの朝（A〜H全採用・起動ごとに抽選）**　[ランダム起動](../../experiments/design/patterns/f-title/index.html) · [八案を比較](../../experiments/design/patterns/f-title/index.html#grid) · [一覧画像](../../experiments/design/patterns/f-title/images/grid.jpg) · [Eの起動9秒＋朝露・無音](../../experiments/design/patterns/f-title/images/dawn-E-9s.mp4) · [ルカの二行、理論と手法、検証記録](../../experiments/design/runs/50-mac/README.md)
+
+**第49回　星霜の文箱（初回はB・C・Dからランダム表示、更新で追加）**　[採用案を操作](../../experiments/design/patterns/f-case/index.html) · [四案を比較](../../experiments/design/patterns/f-case/index.html#grid-cover) · [四案の画像](../../experiments/design/patterns/f-case/images/grid.png) · [復元直前](../../experiments/design/patterns/f-case/index.html#random-compare) · [退避失敗](../../experiments/design/patterns/f-case/index.html#random-fail) · [理論・手法と検証](../../experiments/design/runs/49-mac/README.md)
+
+**第48回　稲便り（丸ポストD・通常更新は封書B・季節の便りと特別更新は絵葉書C）**　[丸ポストから取り出す](../../experiments/design/patterns/f-letter/index.html) · [二通を取り出す](../../experiments/design/patterns/f-letter/index.html#pair-cover) · [二通の画像](../../experiments/design/patterns/f-letter/images/pair.png) · [受け取りと開封](../../experiments/design/patterns/f-letter/images/delivery.gif) · [理論・手法と確認記録](../../experiments/design/runs/48-mac/README.md)
+
+**第47回　手帳の設定（初回A・D・F、初期表示D）**　[［スキンを選ぶ］を試す](../../experiments/design/patterns/f-settings/index.html) · [一覧を開いたところ](../../experiments/design/patterns/f-settings/images/skin-list.png) · [切り替えの様子](../../experiments/design/patterns/f-settings/images/skins.gif) · [初期表示](../../experiments/design/patterns/f-settings/images/first-D.png) · [採用前の四案](../../experiments/design/patterns/f-settings/index.html#grid) · [環境音EQの三台](../../experiments/design/patterns/f-settings/index.html#eq) · [採用理由・手法と確認記録](../../experiments/design/runs/47-mac/README.md)
+
+**第46回　[望郷の頁はC「田んぼの見取図」を採用](../../experiments/design/runs/46-mac/README.md)。**　[山霞の親の記録](../../experiments/design/patterns/f-home/index.html)から折り目で初収穫へ。1単位採ったら第40回の田園線へ移り、残り28週を進められる。[四案の画像](../../experiments/design/patterns/f-home/images/grid.png) · [中断後の見取図](../../experiments/design/patterns/f-home/index.html#C-resume)
+
+**第45回　[思案の栞はD「朝の書きかけ」を採用](../../experiments/design/runs/45-mac/README.md)。**　机と紙はそのまま、[窓の外だけが四景を巡る](../../experiments/design/patterns/f-resume/index.html?window=train)。　[親の比較](../../experiments/design/patterns/f-resume/index.html#D-spring-compare)で印を変え、［筆を擱く］から閉じて再開する。栞は読みたいときだけ開く。[四案の画像](../../experiments/design/patterns/f-resume/images/grid.png) · [二度目の夕立](../../experiments/design/patterns/f-resume/index.html#B-twins)
+
+**第44回　[星霜の一頁はD「風鈴の夜」で開く](../../experiments/design/patterns/f-stars/index.html)。四形式を採用。**　[二枚の栞](../../experiments/design/patterns/f-stars/index.html#B-summer)に替えても選んだ日が残る。夏音の星は三つのまま。翌年に何が分かったかを[あの日の風](../../experiments/design/patterns/f-stars/images/wind.png)で読み返す。
+
+**第43回　[配合台帳はD「春を綴じる」で開く](../../experiments/design/patterns/f-chronicle/index.html)。四形式を採用。**　[春の和綴じ](../../experiments/design/patterns/f-chronicle/images/books.png)に替えても同じ年が開く。　[23年目に決めた香り95.0を翌春の台帳から読む](../../experiments/design/patterns/f-chronicle/index.html#D-start)。[四案の画像](../../experiments/design/patterns/f-chronicle/images/grid.png) · [理論と手法](../../experiments/design/runs/43-mac/README.md)
+
+**第42回　[未だ見ぬ一膳はD「星を蒔く田」で開く](../../experiments/design/patterns/f-goal/index.html)。四形式を採用。**　[香り95.0を描く四案](../../experiments/design/patterns/f-goal/index.html#grid-scent)で、親の品種標準と希望を見分ける。[今回と両親の目標を一つずつ重ねる](../../experiments/design/patterns/f-goal/index.html#B-pair-read0)。[画像・理論と手法](../../experiments/design/runs/42-mac/README.md)
+
+**第41回　[系譜はD「月の出る里」で開く](../../experiments/design/patterns/f-archive/index.html)。[四形式の切り替え](../../experiments/design/patterns/f-archive/images/cover-switch.png)を採用。**　87年目の山霞の二親を遡り、同じ月白を見つける。[四案の画像](../../experiments/design/patterns/f-archive/images/grid.png) · [理論と手法](../../experiments/design/runs/41-mac/README.md)
+
 **第40回　[「時を進める」はC「田園線の切符」で開く](../../experiments/design/patterns/f-time/index.html?covers)。**　[田舎のホーム](../../experiments/design/patterns/f-time/images/cover-switch.png)から季節札・星時計・畦道へ切り替えられる。山霞の収穫で止まった後、元の到着予定まであと28週。[駅を選んだ理由](../../experiments/design/runs/40-mac/README.md#cの採用理由) · [再開の四案](../../experiments/design/patterns/f-time/images/cover-resume.png) · [四案の画像](../../experiments/design/patterns/f-time/images/cover-grid.png) · [理論と手法](../../experiments/design/runs/40-mac/README.md)
 
 **第39回　[因子の継承元はD「一粒の星座」から](../../experiments/design/patterns/f-lineage/index.html?covers)。四形式を採用。**　折り本・標本箱・水引・星座で、未発現の月の宴から秋の雫へ渡った甘み＋①を辿る。[適用した理論と手法](../../experiments/design/runs/39-mac/README.md) · [四案の画像](../../experiments/design/patterns/f-lineage/images/cover-grid.png)
@@ -273,28 +313,29 @@
 | 採取後の種籾 | [詳細と継承結果の切り替え](../../experiments/design/runs/21-mac/README.md) | 未着手 | 未着手 | [採取後の記録](HARVEST.md#一度だけ種籾を採る)で在庫、星、残らなかった因子も辿れるか |
 | 収穫と採取の印 | [採取後の赤丸](../../experiments/design/patterns/f-harvest/images/collected.png)と発現記録を試作 | 未着手 | 未着手 | 「百尺竿頭」の項目、「一芸相伝」の一行、[「盟約の契り」の二行](HARVEST.md#盟約の契り)を読み返せるか。[欠けて満つ](RECORDS.md#採ったときと後で分かったこと)を伏せたまま、採取前後の星を比べられるか |
 | [親の記録](../../experiments/design/patterns/e-panels/images/f-menu-parent.png) | 完了（F 案を採用） | 未着手 | 未着手 | 初代と第2世代を区別し、折り目から同じ比較に戻れるか |
-| 履歴との往来 | 未着手 | 未着手 | 未着手 | [望郷の頁](HARVEST.md#寄り道から戻る)で元の判断に戻り、相手を替えた場合だけ比較が変わるか |
-| 最初の手帳・導入品種 | 未着手 | 未着手 | 未着手 | 「草創の一項」の「さて、どんな米をつくろうか。」から［種籾を迎える］へ。6品種の紹介から詳細へ進み、初めて数値や星を見られるか |
-| 品種の再導入 | 未着手 | 未着手 | 未着手 | [迎え直した初代](RECORDS.md#どの始まりに戻るか)を以前の枝と区別できるか |
+| 履歴との往来 | [望郷の頁・第55回A採用](../../experiments/design/runs/55-mac/README.md) | 未着手 | 未着手 | [望郷の頁](HARVEST.md#寄り道から戻る)で元の判断に戻り、相手を替えた場合だけ比較が変わるか |
+| 最初の手帳・導入品種 | [採用したE案](../../experiments/design/runs/51-mac/README.md)から[はじまりの品種・E案採用](../../experiments/design/runs/52-mac/README.md)へ。詳細と最初の一粒を試作 | 未着手 | 未着手 | 「草創の一項」の「さて、どんな米をつくろうか。」から［種籾を迎える］へ。6品種の紹介から詳細へ進み、初めて数値や星を見られるか |
+| 品種の再導入 | [店先E「栞と半券」](../../experiments/design/runs/57-mac/README.md)・[四形式と導入履歴](../../experiments/design/runs/53-mac/README.md)を試作 | 未着手 | 未着手 | [迎え直した初代](RECORDS.md#どの始まりに戻るか)を以前の枝と区別できるか |
 | 種籾の命名・改名 | [D案を採用](../../experiments/design/patterns/f-naming/index.html) · [改名前後の照合](../../experiments/design/patterns/f-naming/index.html#D-rename) | 未着手 | 未着手 | [在庫が尽きた一粒](RECORDS.md#手元からなくなった米を探す)にも名前を付け、当時の呼び名と照合できるか |
 | 第一圃場 | [畑の四場面を試作](../../experiments/design/patterns/f-field/info.html) · [二択の作付はC案を採用](../../experiments/design/patterns/f-field/index.html) · [全候補はCで開き、Dで二作比較](../../experiments/design/patterns/f-plant/index.html?release=first) | 未着手 | 未着手 | 未作付から作付・配合・片親の待機・種籾の確認へ。使えない操作の理由が分かり、作付や収穫の時期まで進めるか |
 | 種籾帳・御贔屓 | [窓辺と四形式](../../experiments/design/patterns/f-ledger/index.html?covers) · [初回の品種別・期限別](../../experiments/design/patterns/f-ledger/index.html?release=first) · [将来の全四形式](../../experiments/design/patterns/f-ledger/index.html?release=all) | 未着手 | 未着手 | [一粒ずつ選ぶ場合とおまかせ](HARVEST.md#種籾帳から親を選ぶ)で件数と数量、実際に使う親と最後の1単位を確認できるか |
 | ブランド設立 | [D案「初めての米袋」を採用](../../experiments/design/patterns/f-brand/index.html) | 未着手 | 未着手 | 資格のまま育てられるか。設立で品種や一粒の名が変わると誤解しないか |
 | 品種確立 | [表紙D・四形式](../../experiments/design/patterns/f-rights/index.html) · [最終週](../../experiments/design/patterns/f-rights/index.html#C-last) | 未着手 | 未着手 | 権利を得た日と行使できる最終週を読み、確立した日の枝と見比べられるか |
-| 系譜・種籾 | 未着手 | 未着手 | 未着手 | [同名や在庫ゼロの米](RECORDS.md#手元からなくなった米を探す)を探し、両親のどちらから遡っても同じ「礎」に辿り着けるか |
+| 系譜・種籾 | [第41回は表紙Dと四形式を採用。八件の抜粋で試作](../../experiments/design/runs/41-mac/README.md) | 未着手 | 未着手 | [同名や在庫ゼロの米](RECORDS.md#手元からなくなった米を探す)を探し、両親のどちらから遡っても同じ「礎」に辿り着けるか |
 | 能力変遷・因子の行方 | [基幹親の十世代](../../experiments/design/patterns/f-harvest/study.html#D)を仮値で試作。経路の切り替えは未着手 | 未着手 | 未着手 | [経過世代と経過年月](RECORDS.md#同じ一粒を辿る)を切り替え、選んだ経路の親との差、子に渡った因子、[四つの時間](RECORDS.md#系譜の四つの時間)を読めるか |
-| 秘めたる力 | 未着手 | 未着手 | 未着手 | [星霜の一頁](RECORDS.md#星は何をいつ測ったか)で収穫時と採取時を見分け、星が同数でも「青天の霹靂」の前後を読めるか |
+| 秘めたる力 | [星霜の一頁・表紙Dと四形式](../../experiments/design/runs/44-mac/README.md) | 未着手 | 未着手 | [星霜の一頁](RECORDS.md#星は何をいつ測ったか)で収穫時と採取時を見分け、星が同数でも「青天の霹靂」の前後を読めるか |
 | 配合と作期 | [親選びの表紙Dと四形式](../../experiments/design/patterns/f-parents/index.html?covers)・[D　月白の親選び](../../experiments/design/patterns/f-parents/index.html#D-manual)・[作期はDから開始、A・Cに切り替え](../../experiments/design/patterns/f-season/index.html) | 未着手 | 未着手 | [親の向きと作付予定](HARVEST.md#次の配合と作期)を照合し、配合待機と作付待ちの枠、二つの目標の下書きを区別し、取り消し・放棄や別の作付で失うものを確定前に読めるか |
-| 未だ見ぬ一膳 | 未着手 | 未着手 | 未着手 | [参考値と実績](HARVEST.md#参考値と実績を読み分ける)を区別し、[今回と両親の◆](HARVEST.md#未だ見ぬ一膳)を一つずつ重ねられるか |
+| 我稲の軌跡・配合台帳 | [表紙Dと四形式](../../experiments/design/runs/43-mac/README.md) | 未着手 | 未着手 | 成立時の固定と作付時の記載。配合心控は未着手 |
+| 未だ見ぬ一膳 | [水鏡の一番星](../../experiments/design/runs/56-mac/README.md)・[四形式](../../experiments/design/runs/42-mac/README.md) | 未着手 | 未着手 | [参考値と実績](HARVEST.md#参考値と実績を読み分ける)を区別し、[今回と両親の◆](HARVEST.md#未だ見ぬ一膳)を一つずつ重ねられるか |
 | 我稲の軌跡 | 未着手 | 未着手 | 未着手 | [自殖と同品種交配](HARVEST.md#我稲の軌跡)を見分け、親の向きと直近3件の印から当時の目標や実績を辿れるか |
 | 時間の進行・期限 | [D　途中の作業と到着](../../experiments/design/patterns/f-time/index.html) · [D　種籾の使用期限](../../experiments/design/patterns/f-week/index.html#D-week) | 未着手 | 未着手 | [第33週に穫る場合と待つ場合](RECORDS.md#紙上でつなぐ一作)で次に採れる週を読めるか。[期限確認](RECORDS.md#時を進める)で作業に戻れるか。「去歳の刻下」が進行を遮らないか |
 | 廃棄 | [D　月白の一括廃棄](../../experiments/design/patterns/f-week/index.html#D-batch) | 未着手 | 未着手 | [一括廃棄](RECORDS.md#今週を終える前に)で対象外の米、手放す数と残数が分かり、全数でも系譜に残ると読めるか |
 | 当時の記録と現在の知見 | 未着手 | 未着手 | 未着手 | [往時の眼差し](RECORDS.md#往時の眼差し)で、後から分かった項目を当時の頁に漏らさず、同じ米を見続けられるか |
-| 手帳の選択と手動保存 | 未着手 | 未着手 | 未着手 | [三冊の手帳](RECORDS.md#三冊の手帳)で、表紙と農場の起点を見分けて［筆を擱く］から保存できるか |
-| 稲便り・星霜の文箱 | 未着手 | 未着手 | 未着手 | 初回の案内をオフラインで読めるか。復元前に三冊すべてが戻る時点を説明できるか |
-| 手帳の再開 | 未着手 | 未着手 | 未着手 | [思案の栞・望郷の頁・巡りの契り](RECORDS.md#手帳の続きを開く)から、考えていたこと、帰り先、残りの予定をそれぞれ思い出せるか |
-| タイトルと記憶 | 未着手 | 未着手 | 未着手 | [三つの帽子](PRINCIPLES.md#起動時の三つの帽子)を順に見せ、朝の光の後に稲穂と『稲星霜 - Legacy of the Grain -』が現れ、朝露の一音が「嚆矢の一粒」につながるか。植えなかった米も消音で辿れるか |
-| 音の設定 | 未着手 | 未着手 | 未着手 | [環境音とSE](PRINCIPLES.md#手帳の向こうの田んぼ)を別々に調整でき、消音でも季節の変化と操作の結果を読めるか |
+| 手帳の選択と手動保存 | [タイトルから三冊の選択](../../experiments/design/patterns/f-title/images/books.jpg)から[空き枠の一頁目](../../experiments/design/patterns/f-first/index.html#A)へ。保存は未実装 | 未着手 | 未着手 | [三冊の手帳](RECORDS.md#三冊の手帳)で、表紙と農場の起点を見分けて［筆を擱く］から保存できるか |
+| 稲便り・星霜の文箱 | [丸ポストから取り出し、オフラインで読む動線](../../experiments/design/runs/48-mac/README.md)と[文箱の表紙B・C・Dと三冊の書き出し・復元](../../experiments/design/runs/49-mac/README.md)を試作 | 未着手 | 未着手 | 復元前に三冊すべてが戻る時点を説明できるか |
+| 手帳の再開 | [親の比較と栞・D採用](../../experiments/design/runs/45-mac/README.md) | 未着手 | 未着手 | [思案の栞・望郷の頁・巡りの契り](RECORDS.md#手帳の続きを開く)から、考えていたこと、帰り先、残りの予定をそれぞれ思い出せるか |
+| タイトルと記憶 | [カラー八案](../../experiments/design/runs/50-mac/README.md)をすべて採用。起動時に一案を選び、三つの帽子から約9秒でメニューへ。音と系譜への接続は未検証 | 未着手 | 未着手 | [三つの帽子](PRINCIPLES.md#起動時の三つの帽子)を順に見せ、朝の光の後に稲穂と『稲星霜 - Legacy of the Grain -』が現れ、朝露の一音が「嚆矢の一粒」につながるか。植えなかった米も消音で辿れるか |
+| 表示モードと音の設定 | [［スキンを選ぶ］で上に開く一覧を採用。初回A・D・F、初期表示D](../../experiments/design/runs/47-mac/README.md) | 未着手 | 未着手 | [環境音とSE](PRINCIPLES.md#手帳の向こうの田んぼ)を別々に調整でき、消音でも季節の変化と操作の結果を読めるか |
 
 ## 更新するとき
 

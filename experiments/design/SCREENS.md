@@ -1,5 +1,41 @@
 # 作成済みワイヤーの比較リスト
 
+**第57回　品種の再導入「夕凪の頁を開いたまま。」（E「栞と半券」採用）**　[採用版を開く](patterns/f-visit/index.html) · [D・E比較](patterns/f-visit/index.html#pair) · [留保した四案を操作](patterns/f-visit/index.html#grid) · [比較画像](patterns/f-visit/images/grid.jpg) · [種籾帳から](patterns/f-visit/index.html#ledger) · [二度迎えたあと](patterns/f-visit/images/twice.jpg) · [理論と手法・確認記録](runs/57-mac/README.md)
+
+**第56回　星を蒔く田「月と、ひとつの望み。」（D「水鏡の一番星」採用）**　[採用版を開く](patterns/f-moon/index.html) · [四案を操作](patterns/f-moon/index.html#grid-scent) · [香り95.0](patterns/f-moon/images/grid.jpg) · [月の縁で65.0](patterns/f-moon/images/near.jpg) · [四冊の全景](patterns/f-moon/images/full.jpg) · [理論と手法・確認記録](runs/56-mac/README.md)
+
+**第55回　望郷の頁「あの畦を、家まで。」（A「畦を辿る」採用）**　[採用案を開く](patterns/f-wayhome/index.html) · [四案を操作](patterns/f-wayhome/index.html#grid-parent) · [地図の比較](patterns/f-wayhome/images/grid.jpg) · [四冊の全景](patterns/f-wayhome/images/full.jpg) · [理論と手法・確認記録](runs/55-mac/README.md)
+
+**第54回　一粒を、田んぼへ。（第一候補はA「一筋の道」）**　[Aの初作](patterns/f-paddy/index.html#A) · [Aの五候補](patterns/f-paddy/index.html?start=five#A) · [四案を操作](patterns/f-paddy/index.html) · [笹舟の初作](patterns/f-paddy/images/one.jpg) · [二択](patterns/f-paddy/images/two.jpg) · [五候補](patterns/f-paddy/images/five.jpg) · [作付後](patterns/f-paddy/images/planted.jpg) · [理論と手法・確認記録](runs/54-mac/README.md)
+
+**第53回までの採用画面を見渡す**　[手帳をひらいて](selection/index.html) · [要所の16景](selection/overview.jpg) · [全38項目の42景](selection/all.jpg) · [並べてみた所感](selection/README.md)
+
+**第53回　品種の再導入「月白を、もう一度。」（表紙D・四形式）**　[店先から開く](patterns/f-return/index.html) · [採用版](patterns/f-return/images/cover.jpg) · [四案を操作](patterns/f-return/index.html#grid) · [四案の画像](patterns/f-return/images/grid.jpg) · [同週に二粒迎えた履歴](patterns/f-return/images/receipt.jpg) · [理論と手法・確認記録](runs/53-mac/README.md)
+
+**第52回　はじまりの品種（E案・隣の札を覗かせる横送りを採用）**　[六品種](patterns/f-first/index.html#six-E) · [端に覗く札](patterns/f-six/images/E10.jpg) · 横送り試作 [8品種](patterns/f-first/index.html#six-E8) / [10品種](patterns/f-first/index.html#six-E10) · [E 一枚、一膳](patterns/f-six/images/E.jpg) · [CとEを比較](patterns/f-first/index.html#six-CE) · [A〜Dを操作](patterns/f-first/index.html#six-grid) · [一覧画像](patterns/f-six/images/grid.jpg) · [風待の詳細](patterns/f-six/images/wind.jpg) · [笹舟を迎えた手帳](patterns/f-six/images/first.jpg) · [理論と手法・確認記録](runs/52-mac/README.md)
+
+**第51回　まだ、何も書いていない。（最初の手帳・E案採用）**　[E 畦の見開き](patterns/f-first/index.html#E) · [DとEを比較](patterns/f-first/index.html#DE) · [比較画像](patterns/f-first/images/DE.jpg) · [A〜Dを操作](patterns/f-first/index.html#grid) · [四案の画像](patterns/f-first/images/grid.jpg) · [初稿の紹介文](patterns/f-first/images/six.jpg) · [理論と手法・確認記録](runs/51-mac/README.md)
+
+**第50回 特別編　八つの朝（A〜H全採用・起動ごとに抽選）**　[ランダム起動](patterns/f-title/index.html) · [八案を比較](patterns/f-title/index.html#grid) · [一覧画像](patterns/f-title/images/grid.jpg) · [Eの起動9秒＋朝露・無音](patterns/f-title/images/dawn-E-9s.mp4) · [ルカの二行、理論と手法、検証記録](runs/50-mac/README.md)
+
+**第49回　星霜の文箱（初回はB・C・Dからランダム表示、更新で追加）**　[採用案を操作](patterns/f-case/index.html) · [四案を比較](patterns/f-case/index.html#grid-cover) · [四案の画像](patterns/f-case/images/grid.png) · [復元直前](patterns/f-case/index.html#random-compare) · [退避失敗](patterns/f-case/index.html#random-fail) · [理論・手法と検証](runs/49-mac/README.md)
+
+**第48回　稲便り（丸ポストD・通常更新は封書B・季節の便りと特別更新は絵葉書C）**　[丸ポストから取り出す](patterns/f-letter/index.html) · [二通を取り出す](patterns/f-letter/index.html#pair-cover) · [二通の画像](patterns/f-letter/images/pair.png) · [受け取りと開封](patterns/f-letter/images/delivery.gif) · [理論・手法と確認記録](runs/48-mac/README.md)
+
+**第47回　手帳の設定（初回A・D・F、初期表示D）**　[［スキンを選ぶ］を試す](patterns/f-settings/index.html) · [一覧を開いたところ](patterns/f-settings/images/skin-list.png) · [切り替えの様子](patterns/f-settings/images/skins.gif) · [初期表示](patterns/f-settings/images/first-D.png) · [採用前の四案](patterns/f-settings/index.html#grid) · [環境音EQの三台](patterns/f-settings/index.html#eq) · [採用理由・手法と確認記録](runs/47-mac/README.md)
+
+**第46回　望郷の頁（C採用）**　[田んぼの見取図](patterns/f-home/index.html) · [Cの全景](patterns/f-home/images/map.png) · [初収穫から](patterns/f-home/index.html#C-home) · [四案を操作](patterns/f-home/index.html#grid-parent) · [比較画像](patterns/f-home/images/grid.png) · [理論・手法と確認記録](runs/46-mac/README.md)
+
+**第45回　手帳の続き・思案の栞（D採用）**　[朝の書きかけ](patterns/f-resume/index.html) · [田園線から再生](patterns/f-resume/index.html?window=train) · [窓の四景](patterns/f-resume/images/scenery.gif) · [四案を操作](patterns/f-resume/index.html#grid-spring) · [比較画像](patterns/f-resume/images/grid.png) · [親の比較から試す](patterns/f-resume/index.html#D-spring-compare) · [同名の夕立](patterns/f-resume/index.html#B-twins) · [理論・手法と確認記録](runs/45-mac/README.md)
+
+**第44回　星霜の一頁（表紙D・四形式）**　[風鈴の夜](patterns/f-stars/index.html) · [二枚の栞](patterns/f-stars/index.html#B-summer) · [四案を操作](patterns/f-stars/index.html#grid-summer) · [比較画像](patterns/f-stars/images/grid.png) · [あの日の風](patterns/f-stars/images/wind.png) · [理論・手法と確認記録](runs/44-mac/README.md)
+
+**第43回　我稲の軌跡・配合台帳（表紙D・四形式）**　[春を綴じる](patterns/f-chronicle/index.html) · [春の和綴じ](patterns/f-chronicle/index.html#B-planted) · [四案を操作](patterns/f-chronicle/index.html#grid-planted) · [比較画像](patterns/f-chronicle/images/grid.png) · [二枚の下書き](patterns/f-chronicle/index.html#A-drafts) · [23年目の春から](patterns/f-chronicle/index.html#D-start) · [理論・手法と確認記録](runs/43-mac/README.md)
+
+**第42回　未だ見ぬ一膳（表紙D・四形式）**　[星を蒔く田から切り替える](patterns/f-goal/index.html) · [採用版の画像](patterns/f-goal/images/cover.png) · [四案を操作](patterns/f-goal/index.html#grid-scent) · [比較画像](patterns/f-goal/images/grid.png) · [親の願い](patterns/f-goal/index.html#B-pair-read0) · [理論・手法と確認記録](runs/42-mac/README.md)
+
+**第41回　系譜全体と過去の一作の検索（表紙D・四形式）**　[月の出る里から切り替える](patterns/f-archive/index.html) · [採用版の画像](patterns/f-archive/images/cover-switch.png) · [四案を操作](patterns/f-archive/index.html#grid-late) · [四案の画像](patterns/f-archive/images/grid.png) · [今年から辿る](patterns/f-archive/index.html#grid-start) · [同名の二粒](patterns/f-archive/index.html#grid-twins) · [手帳の全景](patterns/f-archive/images/full.png) · [適用した理論と手法](runs/41-mac/README.md)
+
 **第40回　時を進める（表紙C・四形式）**　[田園線から切り替える](patterns/f-time/index.html?covers) · [採用版の画像](patterns/f-time/images/cover-switch.png) · [四案を操作](patterns/f-time/index.html?covers#grid-plant) · [四案の画像](patterns/f-time/images/cover-grid.png) · [収穫後の再開](patterns/f-time/index.html?covers#grid-resume) · [手帳の全景](patterns/f-time/images/cover-full.png) · [理論・手法と検証](runs/40-mac/README.md)
 
 **第39回　一縷の血脈（表紙D・四形式）**　[星座から切り替える](patterns/f-lineage/index.html?covers) · [採用版の画像](patterns/f-lineage/images/cover-switch.png) · [四案を操作](patterns/f-lineage/index.html?covers#grid) · [四案の画像](patterns/f-lineage/images/cover-grid.png) · [月の宴を選ぶ](patterns/f-lineage/index.html?covers&step=2) · [手帳の全景](patterns/f-lineage/images/cover-full.png) · [理論・手法と検証](runs/39-mac/README.md)

@@ -1,0 +1,47 @@
+#notice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.toolbar>button,dialog button{padding:8px 12px;border-radius:4px}
+.goal{width:612px;height:668px;background:#202122;color:#fafafa;padding:0 24px;font-size:15px}
+.goal button{border:1px solid #797978;border-radius:4px;padding:0 12px;height:36px;justify-content:center}
+.goal button:enabled:hover{background:#464748;color:white}
+.goal :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.goal button[aria-pressed=true]{background:#f5f1e6;color:#202122}
+.goal .instrument-name{margin:0;height:44px;padding-top:8px;font-size:12px}
+.goal .instrument-name:after{order:1}
+.goal .instrument-name button{order:2}
+.goal .instrument-name button{width:36px;height:32px;padding:0}
+.goal h2{font:600 24px var(--serif);letter-spacing:2px}
+.heading{height:56px}
+.key{height:40px;color:#ddd;font-size:14px;gap:20px}
+.gold{color:#f3c362}
+.plate42{position:relative;height:352px;isolation:isolate}
+.plate42 svg{width:100%;height:100%;font:14px -apple-system,'Hiragino Sans',sans-serif}
+.plate42 text{fill:var(--tone,#faf6e9)}
+.plate42 [data-axis]{cursor:pointer}
+.plate42 [data-track]{touch-action:none;cursor:crosshair}
+.plate42 svg [data-axis]:hover text{text-decoration:underline}
+.editor{height:84px;gap:8px;border-bottom:1px solid #505151}
+.editor>b{font-size:16px;min-width:116px}
+.editor input{font:600 23px var(--mono);color:#ffda8c;border:1px solid #b7a27e;border-radius:4px;background:#303030;width:92px;height:44px;text-align:center}
+.editor button{height:40px}
+.editor [data-step]{font:15px var(--mono)}
+.actions42{height:92px;color:#ccc;font-size:14px}
+.actions42 button{height:44px}
+.actions42 .main{color:#202020;background:#f5f3ec;font-size:16px;font-weight:600}
+.goal button:disabled{color:#aaa;border-color:#505151}
+.legend42{height:40px}
+.legend42 button{flex:1;height:32px;font-size:14px}
+.motif h2{font:600 30px var(--serif);letter-spacing:2px;margin:12px 0}
+.motif .bookline{display:block}
+.motif .plate{bottom:-4px}
+.bottom span.push{border:0;color:#555}
+aside .count{margin:32px 12px;line-height:2.2;font-size:14px;color:#555}
+aside .count b{color:#725119;font:600 20px var(--mono)}
+dialog{width:420px;border:0;padding:28px;border-radius:12px}
+dialog h2{font:600 21px var(--serif)}
+#message{line-height:1.85;margin:20px 0}
+dialog::backdrop{background:#1119}
+dialog button{margin-top:8px;border:1px solid #ccc;width:100%;justify-content:center}
+dialog [data-close]{background:#222;color:white}
+dialog [data-close]:hover{background:#444}
+#board.one .caption{height:36px}
+#question{min-height:22px}

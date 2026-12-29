@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>稲星霜 ｜ 星霜の文箱</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="case.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　49</span><h1>星霜の文箱　三冊の行方</h1></div>
+  <div class="toolbar">
+    <nav aria-label="表紙の比較">
+      <button data-view="random">文箱を開く（B・C・D）</button><button data-view="grid">四案を比較</button><button data-view="full">全景</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button><button data-view="D">D</button>
+    </nav>
+    <nav aria-label="見本を初期化して開始"><button data-start="cover">表紙から</button><button data-start="compare">復元直前から</button>
+      <button data-start="fail">退避失敗を試す</button></nav>
+  </div>
+  <div id="question">［文箱を開く］を押すたびに表紙を抽選します。開始地点を選び直すと見本を初期化します。実際のファイルや手帳は変更しません。</div>
+</div>
+<div id="viewport"><div id="board"></div></div>
+<div id="notice" role="status"></div>
+<script src="../base.js"></script>
+<script src="craft.js"></script>
+<script src="case.js"></script>
+</body></html>

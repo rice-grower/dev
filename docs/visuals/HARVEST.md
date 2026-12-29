@@ -324,6 +324,10 @@ Mac 版のワイヤーは[第16回の D 案](../../experiments/design/runs/16-ma
 
 ## 寄り道から戻る
 
+[第46回で採用したC「田んぼの見取図」](../../experiments/design/runs/46-mac/README.md#cの採用理由)で、[山霞の親](../../experiments/design/patterns/f-home/index.html)から一頁戻る、折り目で初収穫へ帰る、親を相手にして帰る操作を比べる。
+
+[第55回](../../experiments/design/runs/55-mac/README.md)では、同じ三頁を[水彩の四案](../../experiments/design/patterns/f-wayhome/index.html#grid-parent)で再比較し、[A「畦を辿る」](../../experiments/design/patterns/f-wayhome/index.html)を採用。家・林・田を結ぶ道と、出発地点の折り目を残した。
+
 ⑦の2-g「望郷の頁」。最初の出発地点の右上に自動で折り目を一つ付ける。途中で別の因子に移っても付け替えず、出発地点に帰ると消す。
 
 | 操作 | 今年の甘みから去年の記録を訪ねたら |
@@ -405,6 +409,10 @@ Mac 版のワイヤーは[第16回の D 案](../../experiments/design/runs/16-ma
 
 ### 未だ見ぬ一膳
 
+表紙の風景は[第56回D「水鏡の一番星」](../../experiments/design/patterns/f-moon/index.html)を採用。目標を置いた軸だけ水面に金色の光が映る。
+
+[第42回のMac版](../../experiments/design/runs/42-mac/README.md)では、[D「星を蒔く田」](../../experiments/design/patterns/f-goal/index.html)を表紙に採用。右上のアイコンと右下の［パネルを選ぶ］で、同じ下書きや収穫の見本をD・A・B・Cの四形式で見られる。
+
 食味の六軸から任意の項目に0.0〜100.0を0.1刻みで描く。通常の検討と待機中の下書きは別々。配合成立時にその目標を固定し、次の配合には自動で写さない。粘り95.0とほぐれやすさ90.0のように、合計上限160を超える二つの◆も描いたまま残す。公表済みの制約は本人がヒントを求めたときに伝える。
 
 - 配合成立後・採取後の参考値には出所を添える。目標との差、品種標準比、比較相手との差を区別する。
@@ -415,6 +423,8 @@ Mac 版のワイヤーは[第16回の D 案](../../experiments/design/runs/16-ma
 **こまちの確認案**　今回の目標が甘み85・香り90、提供親の目標が70・95で、実績が70・95だった年を用意する。今回の◆だけを見るとどちらも届いていない。提供親の目標を重ねると両方が重なる。台帳からその年を発見できるか。どの年に◎を付けるかは試す人に任せる。
 
 ### 我稲の軌跡
+
+[第43回](../../experiments/design/runs/43-mac/README.md)は[D「春を綴じる」](../../experiments/design/patterns/f-chronicle/index.html)を表紙に採用。[通常と片親待機の二枚の下書き](../../experiments/design/patterns/f-chronicle/index.html#A-drafts)から翌春の作付まで、同じ一作を選んだまま四形式を切り替えられる。
 
 作付時に「山霞〈自殖〉」も「山霞 × 風待」も一作一行、同じ重みで載せる。目標があれば◆を添える。連続自殖は前作から採った種籾が次の唯一の親である区間だけ任意に折り畳み、各年の印や実績を開き直せる。
 

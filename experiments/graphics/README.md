@@ -2,7 +2,9 @@
 
 [実験の入口](../README.md) · [理論と判断の目安](theories/README.md) · [手法](methods/README.md) · [成果物](subjects/README.md) · [比較案](patterns/README.md) · [実験記録](runs/README.md) · [記録のひな型](TEMPLATE.md)
 
-2026-12-28　制作の8領域、花火の7領域に、[自然景観の8領域](subjects/environment/README.md)を加えた。全97項目に、適用条件・適用しない条件・検証方法を置く。一つの絵に全部使う必要はない。
+2026-12-28　制作の8領域、花火の7領域に、[自然景観の8領域](subjects/environment/README.md)を加えた。
+
+2026-12-29　[稲の一株と田んぼの五項目](subjects/rice/README.md)を加え、全102項目に適用条件・適用しない条件・検証方法を置く。一つの絵に全部使う必要はない。
 
 **同じ109粒の稲華なのに、片方がずしりと重そうに見えるのはなぜだろう。** [茎の反りだけを変えた二株](../design/patterns/f-ranks/images/arch-pair.png)を見ながら、まずは[姿勢を貫く一本の線](methods/design/gesture.md)から試せる。
 
@@ -11,6 +13,7 @@
 ## 作るものから探す
 
 - [背景・環境](subjects/environment/README.md)　田の向こうに同じ山が見えるか
+- [稲の一株と田んぼ](subjects/rice/README.md)　同じ109粒のどこに重さを預けるか
 - [キャラクター](subjects/character/README.md)　稲華を重く、凛と立たせられるか
 - [アイテム・プロップ](subjects/props/README.md)　一粒、印、しおりを取り違えないか
 - [VFX・エフェクト](subjects/vfx/README.md)　朱の丸が付いた時点で保存できているか
@@ -52,9 +55,12 @@
 ### 4　自然物の描画
 
 - [植物形態学と稲の観察](theories/principles/botany.md)　茎はどこから伸び、籾は何につながるか
+- [植物の形態形成と反復単位](theories/principles/phytomer.md)　葉が一枚伸びても、昨日の葉を指せるか
+- [穀粒の荷重と穂の弾性変形](theories/principles/panicle-load.md)　同じ粒数でも重さの配分でどれだけ垂れるか
 - [フラクタルとノイズの階層](methods/implementation/noise.md)　田面に細波を足しても大きな流れが残るか
 - [反復回避とデカール](methods/design/breaks.md)　同じ株の列が複製に見えるのはどこか
 - [葉の透過・内部散乱と水の屈折](theories/principles/transmission.md)　逆光の葉は透けて見えるか、発光して見えるか
+- [葉の透過光と異方性反射](theories/principles/leaf-optics.md)　葉を通る光と表面の照りを見分けられるか
 - [成長・風化・生態に沿った配置](methods/patterns/growth.md)　何年過ぎても同じ畦に見えるか
 - [プロシージャルモデリングと一株の再現](methods/patterns/procedural.md)　見返した米は去年と同じ姿をしているか
 - [ランドマークと画面内の方角](methods/design/landmark.md)　画面が切り替わっても同じ場所だと分かるか
@@ -149,6 +155,7 @@
 - [稜線・尾根・谷筋](methods/design/ridges.md)　山の切れ目から麓まで谷が続くか
 - [幹の骨格と葉群](methods/design/canopy.md)　葉が落ちてもあの桜と分かるか
 - [草原の群れと風場](methods/implementation/meadow.md)　風は畦を越えてどちらへ抜けるか
+- [穂波と植物群落の風応答](methods/implementation/honami.md)　風が過ぎたあと、一本ずつ元の姿に戻るか
 - [林縁の密度と林床の光](methods/design/woodland.md)　林の中へ続く隙間が見えるか
 
 ### 18　空・雲・薄明
@@ -173,6 +180,7 @@
 ### 21　日本画・水彩・風景画
 
 - [日本画の線描・たらし込み・留白](methods/design/nihonga.md)　描き残した空に霞を感じるか
+- [日本画に見る稲穂の描き分け](methods/design/rice-painting.md)　どの穂に一粒ずつの輪郭を残すか
 - [水彩の濡れた境界と紙の白](methods/design/watercolor.md)　雲の輪郭をどこまで紙に預けるか
 - [風景画の明度と視線の着地点](theories/heuristics/landscape-focus.md)　窓の外を眺めたあと、どの袋に目が戻るか
 

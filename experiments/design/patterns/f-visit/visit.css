@@ -1,0 +1,124 @@
+:root{--indigo:#1e3457;--paper57:#fffaea;--forest57:#183b3a;--line57:#b9a781;--grid57:linear-gradient(90deg,#66816e12 1px,transparent 1px) 0 0/20px 20px,linear-gradient(#66816e12 1px,transparent 1px) 0 0/20px 20px}
+.frame{box-shadow:0 4px 12px #362a131c}
+footer a{text-decoration:underline}
+.scene button{font-variant-numeric:tabular-nums}
+.scene .back57{display:flex;align-items:center;justify-content:center;gap:12px;font:17px var(--ui)}
+.scene .back57:hover{filter:brightness(1.1)}
+.scene .order h2{letter-spacing:.04em}
+.scene .dateLine{height:56px}
+.scene .formats{right:40px;top:24px}
+.scene .panel-picker{right:40px;bottom:40px;width:184px}
+.scene .panel-picker .primary{height:60px}
+.scene .price{font-size:16px}
+.scene .ancestor{font-size:16px}
+.crest57{width:48px;height:48px;display:inline-block;border-radius:50%;background:radial-gradient(circle at 64% 36%,var(--indigo) 34%,transparent 35%),radial-gradient(circle,#f9d98d 49%,var(--indigo) 51%);outline:1px solid #dec080;outline-offset:-4px}
+[data-key=A] .order{padding-top:100px}
+[data-key=A] .order h2{margin:32px 0 20px}
+[data-key=A] .stub{margin-top:28px}
+[data-key=A] .price{margin-top:20px}
+.crumb57{position:absolute;top:36px;left:52px;color:var(--indigo);height:52px;border-bottom:1px dotted var(--indigo);font-weight:bold!important}
+/* B　栞と縦書きの便り */
+[data-key=B] .order{padding-top:32px}
+.brush57{position:absolute;top:112px;left:176px;width:228px;height:388px;writing-mode:vertical-rl;letter-spacing:.12em}
+.brush57 h2{font-size:32px;line-height:44px;margin:0 20px 0 16px;letter-spacing:.12em!important}
+.brush57 p{height:100%;margin:8px 0 0 16px;font-size:19px;line-height:1.75;letter-spacing:.03em}
+[data-key=B] .order .stub{margin-top:396px;padding:12px 0}
+[data-key=B] .price{margin:20px 0 12px}
+.ribbon57{position:absolute;left:52px;top:112px;width:112px;height:356px;flex-direction:column;color:#fff8e4;background:linear-gradient(90deg,#0002,transparent 8% 92%,#0002),#19304e;box-shadow:3px 6px 12px #48240066;outline:1px solid #e2ba77;outline-offset:-6px}
+.ribbon57 .land{width:80px;height:80px;margin:8px auto 0}
+.ribbon57 b{writing-mode:vertical-rl;letter-spacing:.2em;font:600 28px var(--serif);height:140px;display:grid;place-items:center}
+.ribbon57 small{font-size:15px}
+.ribbon57 .knot57{position:absolute;top:12px;width:16px;height:16px;background:#75472a;border:3px solid #d9b978;border-radius:50%}
+.ribbon57 .knot57:before{content:"";position:absolute;left:1px;bottom:4px;width:4px;height:44px;background:#8b2d19;border-inline:2px solid #d39b63;box-shadow:1px 2px 3px #48210470}
+.ribbon57 b.long57{font:600 18px/1.4 var(--serif);letter-spacing:.04em;display:block;text-align:center;white-space:nowrap}
+.ribbon57 .long57 span{text-combine-upright:all;letter-spacing:0}
+/* C　和紙に重ねた手帳の計測面 */
+.instrument57{position:absolute;inset:0 auto 116px 0;width:440px;padding:32px 40px;background:linear-gradient(90deg,#08252522,transparent 5%),#162f33;color:#fffaeb;box-shadow:inset -6px 0 #214745,inset -8px 0 #ccae75,4px 0 12px #311c1554}
+.rule57{font:13px Menlo,monospace;letter-spacing:.14em;display:flex;align-items:center;gap:16px;color:#eac688}
+.rule57:after{content:"";flex:1;height:8px;background:repeating-linear-gradient(90deg,#d6ac6cbb 0 1px,transparent 1px 8px)}
+.instrument57 .dateLine{margin-top:12px;border-color:#bda37377}
+.instrument57 h2{font-size:32px;letter-spacing:.05em;margin:28px 0 16px}
+.instrument57 p{font-size:18px;line-height:1.9}
+.quote57,.volume57{border:1px solid #82948b88;padding:20px 24px;background:var(--grid57),#23423f;font:17px var(--ui)}
+.quote57{display:flex;align-items:center;gap:24px;margin-top:28px}
+.quote57 .bowl{width:108px;height:108px;margin:0;mix-blend-mode:normal;border-radius:50%;outline:1px solid #d0b372;outline-offset:4px}
+.quote57 b{display:block;font:600 32px/1.8 var(--serif);letter-spacing:.15em;color:#ffe6b5}
+.volume57{border-top:0;font-size:16px}
+.volume57 strong{display:block;font:44px/1.45 var(--latin);color:#ffe7b5}
+.volume57 em{font:24px var(--ui);margin:0 16px;color:#bfcfbc}
+.volume57 small{font:18px var(--ui)}
+.instrument57 .ancestor{color:#ffedcf;margin-top:8px}
+.bar57{position:absolute;bottom:0;left:0;height:116px;width:100%;display:flex;align-items:center;background:var(--grid57),var(--paper57);color:var(--forest57);padding:0 240px 0 40px;border-top:1px solid #b0a37b;gap:16px;font:18px var(--ui)}
+.bar57>span{margin-left:auto;font-size:16px}
+.bar57 .back57{border:1px solid #bdb594;background:#fffdf5;padding:0 16px;height:60px}
+.bar57 .welcome,.bar57 [data-trip=visit],.receipt57 .welcome{height:60px;width:284px;font-size:20px;padding:0 20px;background:var(--forest57)}
+[data-key=C] .viewD .panel-picker{bottom:28px}
+.bar57 .welcome:hover,.bar57 [data-trip=visit]:hover,.receipt57 .welcome:hover{background:#335b52}
+/* D　半券は手元側だけが「戻る」。もう一方は次の一粒の控え。 */
+:is([data-key=D],[data-key=E]) .order{padding-top:32px}
+.moon57{width:152px;text-align:center;margin:24px auto 0;color:var(--indigo)}
+.moon57 .land{width:128px;height:128px}
+.moon57 small{display:block;letter-spacing:.44em;text-indent:.44em;font-size:16px}
+:is([data-key=D],[data-key=E]) .order h2{margin:24px 0 20px}
+:is([data-key=D],[data-key=E]) .order p{font-size:19px;margin-bottom:16px}
+:is([data-key=D],[data-key=E]) .order .ancestor{margin:0;border-bottom:1px solid #876f54}
+.slice57{display:flex;justify-content:space-between;margin-top:20px;color:var(--indigo);font:600 17px var(--serif)}
+.receipt57{position:absolute;bottom:28px;left:36px;width:908px;height:104px;background:linear-gradient(95deg,#fcf4da,#fff9e9 66%,#ead2aa);box-shadow:0 6px 16px #31170855;display:flex;align-items:center;color:var(--indigo);padding-right:20px;border-block:4px double #986e43}
+.receipt57:after{content:"";position:absolute;inset:0;background:url(../f-first/grain.svg);opacity:.12;mix-blend-mode:multiply;pointer-events:none}
+.receipt57 .back57{height:100%;width:304px;border-right:2px dashed #927c55;background:#ecdfbc;position:relative;text-align:left;justify-content:start;padding:0 24px}
+.receipt57 .back57:before,.receipt57 .back57:after{position:absolute;right:0;content:"";width:8px;height:8px;background:#90704a;border-radius:0 0 10px 10px}
+.receipt57 .back57:before{top:0}.receipt57 .back57:after{bottom:0;transform:rotate(180deg)}
+.receipt57 .back57 svg{order:-1}
+.receipt57 .back57 b{display:block;font:600 22px/1.5 var(--serif);letter-spacing:.06em;white-space:nowrap}
+.pledge57{flex:1;padding:0 24px;font:18px var(--ui)}
+.pledge57 b,.pledge57 small{display:block}
+.pledge57 b{font:600 26px/1.4 var(--serif)}
+.receipt57 .welcome{background:var(--indigo)}
+:is([data-key=D],[data-key=E]) .viewD .panel-picker{bottom:48px}
+/* 元の種籾帳。残りの在庫を月白に絞った往復見本。 */
+.ledger57{background:var(--grid57),var(--paper57);height:100%;color:#183b3a}
+.ledgerHead57{display:flex;align-items:center;gap:16px;padding:0 32px;border-bottom:1px solid #beac87;height:64px;font:18px var(--ui)}
+.ledgerHead57 span{margin-left:auto}
+.ledger57 aside,.index57,.stock57{position:absolute;top:64px;bottom:116px;padding:44px 28px;text-align:center;width:300px}
+.ledger57 aside .land{width:172px;height:172px}
+.ledger57 aside h2{margin:16px 0 4px;letter-spacing:.16em;font-size:36px}
+.ledger57 aside small{letter-spacing:.28em}
+.ledger57 aside p{font-size:18px;line-height:1.8;margin:24px 0 0}
+.ledger57 aside .bowl{width:156px;height:156px}
+.stock57{left:300px;width:612px;color:#fffbec;background:#162f33;padding:28px 24px;text-align:left}
+.stock57 h2{display:flex;align-items:center;justify-content:space-between;margin:16px 0 20px;font-size:26px}
+.stock57 h2 span{font:18px var(--ui)}
+.window57{position:relative;height:264px;background:url(../f-first/art/spring.png) center 55%/cover;box-shadow:inset 0 0 0 6px #594433, inset 0 -12px #71573d}
+.bag57{position:absolute;left:52px;top:28px;width:184px;height:200px;background:linear-gradient(96deg,#e6c99a,#f9eac8 40%,#ebce9c);color:#423326;box-shadow:2px 6px 12px #49241f77;transform:rotate(-7deg);text-align:center;border-top:16px double #c49d63;padding-top:8px}
+.bag57 b{display:grid;place-items:center;font:600 23px var(--serif);height:76px;letter-spacing:.08em}
+.bag57 span{font:14px var(--ui)}
+.shelf57{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;overflow:auto;max-height:184px;position:relative}
+.shelf57 button{padding:12px;text-align:left;color:#433827;background:#efddb7;display:grid;gap:4px;font:15px var(--ui)}
+.shelf57 button b{font:600 20px var(--serif)}
+.shelf57 [aria-pressed=true]{background:#fff5d9;box-shadow:inset 0 0 0 4px #cc9338}
+.shelf57 [aria-pressed=true]:after{content:"✓";position:absolute;right:8px;top:8px}
+.shelf57 button{position:relative}
+.index57{right:0;width:288px;text-align:left}
+.index57 h3{font-size:24px;border-bottom:1px solid #bcaf93;padding-bottom:20px;margin-bottom:28px}
+.index57 b{font-size:23px}
+.index57 p,.index57 div{font:18px/1.8 var(--ui);margin:16px 0 28px}
+.index57 button{border:1px solid #ab9b80;background:#fffdf6;width:100%;height:56px;font:17px var(--ui);margin:12px 0 0}
+.bar57 [data-trip=visit]{display:flex;align-items:center;justify-content:center;gap:20px;color:var(--paper57);font:600 21px var(--serif)}
+.scene:not(.viewD) .head button{padding:0}
+.scene:not(.viewD) .head span{position:absolute;left:112px;top:26px;font-size:14px}
+.alt57{position:absolute;left:52px;top:56px;font-size:15px!important;height:32px}
+.viewA .alt57{left:392px}
+.scene .pick57{position:absolute;right:40px;bottom:40px;height:60px;width:184px;border:1px solid #d2bb87;background:#132d42ed;box-shadow:0 2px 8px #17233625;font:17px var(--ui);color:#fff5d8}
+[data-key=C] .pick57{bottom:28px}
+:is([data-key=D],[data-key=E]) .pick57{bottom:48px}
+.scene:not(.viewD) .head button{transform:translateY(-14px)}
+.scene .bag57 b{font-size:21px}
+
+/* E　帰る袋は藍の栞に、迎える前後の合計は半券に。 */
+[data-key=E] .ribbon57{left:420px;top:44px;transform-origin:50% 0;transform:rotate(-2deg);box-shadow:4px 8px 12px #28130377}
+[data-key=E] .ribbon57 .knot57:before{height:64px}
+[data-key=E] .moon57 .bowl{width:144px;height:144px;margin-top:-8px;margin-bottom:-8px}
+.before57{display:flex;align-items:center;gap:16px;padding:0 28px;height:100%;width:304px;font:17px var(--ui);border-right:2px dashed #927c55;background:#ecdfbc}
+.before57 b{display:block;font:600 26px/1.4 var(--serif)}
+.before57 svg{margin-left:auto}
+.before57 .crest57{margin-right:4px}

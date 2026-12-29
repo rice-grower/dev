@@ -1,0 +1,84 @@
+#notice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.history44{width:612px;height:668px;background:#202225;color:#fafafa;padding:0 24px;font-size:15px}
+.history44 button{border:1px solid #828689;border-radius:4px;height:40px;padding:0 12px;justify-content:center}
+.history44 button:enabled:hover{background:#474b4f;color:white}
+.history44 :focus-visible{outline:2px solid white;outline-offset:2px}
+.history44 .instrument-name{height:44px;margin:0;padding-top:8px}
+.history44 .instrument-name:after{order:1}
+.history44 .instrument-name button{order:2;width:36px;height:32px;padding:0}
+.history44 button[aria-pressed=true]:not(.event44){background:#f5f1e9;color:#222}
+.head44{height:56px;gap:12px}
+.head44 h2{font:600 24px var(--serif);letter-spacing:2px}
+.head44 .push{font:600 20px var(--serif)}
+.head44 small{font-size:14px;color:#ddd}
+.head44 button{font-size:14px;height:32px}
+.type44{height:48px;gap:0;padding-bottom:8px}
+.type44 button{flex:1}
+.type44 button:first-child{border-radius:4px 0 0 4px}
+.type44 button:last-child{border-radius:0 4px 4px 0}
+.type44 button:disabled{color:#b6b6b6}
+.art44{width:564px;height:332px;position:relative;isolation:isolate;overflow:hidden}
+.art44>svg{position:absolute;inset:0;z-index:-1}
+.history44 .event44{color:inherit;position:relative;border:1px solid transparent;gap:8px;font-size:14px;line-height:1.5}
+.event44 small{font-size:13px}
+.event44[aria-pressed=true]:after{content:'✓';position:absolute;right:8px;top:6px;font-size:16px}
+.art44 .event44:enabled:hover{color:inherit;filter:brightness(1.12);text-decoration:underline;text-underline-offset:3px}
+.stars44{display:inline-flex;gap:4px;align-items:center;width:128px;justify-content:center;color:#ffdf93;flex-shrink:0;background:#192833;border-radius:4px;height:36px;vertical-align:middle}
+.stars44 svg{width:20px;height:20px}
+.art44.A{background:#263335;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.logtitle{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#c7dfd8;letter-spacing:1px;padding-bottom:12px;border-bottom:1px solid #698487}
+.logtitle b{font:600 18px var(--serif)}
+.A .event44{display:grid;grid-template-columns:40px 1fr 144px;text-align:left;width:100%;height:104px;background:#314043;padding:8px 20px 8px 12px}
+.A .event44 strong,.C .event44 strong{font-size:16px}
+.A .event44 .no44{font:18px var(--mono);color:#b1d2cf}
+.A .event44 small{display:block;color:#c9dfdd;margin-top:4px;font-size:14px}
+.A .event44[aria-pressed=true]{border-color:#b0dace;background:#3c5253}
+.A .event44:enabled:hover{background:#415a5b}
+.art44.B{display:flex;align-items:center;justify-content:center;gap:20px;background:repeating-linear-gradient(96deg,#c9b49633 0 1px,transparent 1px 7px),#d5c8b1;color:#342e27}
+.B .event44{display:flex;flex-direction:column;background:#fff9e7;width:244px;height:292px;box-shadow:2px 4px 0 #64503540;padding:0;gap:6px;border-radius:1px}
+.B .event44:enabled:hover{background:#fff8df;filter:none}
+.B .event44:focus-visible{outline-color:#272a31}
+.B .event44[aria-pressed=true]{box-shadow:inset 0 0 0 2px #884131,3px 5px #73533744}
+.B .event44[aria-pressed=true]:after{color:#884131}
+.B .event44 strong{font:600 19px var(--serif);letter-spacing:2px}
+.B .event44 span.date44{font:15px var(--serif)}
+.B .event44:before{content:'';position:absolute;top:0;left:50%;width:16px;height:14px;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,100% 100%,50% 67%,0 100%);background:#b05837}
+.B .event44:last-child:before{background:#356964}
+.art44.C{display:flex;flex-direction:column;justify-content:center;align-items:end;gap:12px;background:#102633;padding-right:16px}
+.C .event44{width:228px;height:136px;background:#1d3646;border-color:#44616c;flex-direction:column;gap:4px;padding:4px}
+.C .event44[aria-pressed=true]{border-color:#8bc8dc;background:#214654}
+.C .event44:enabled:hover{background:#30566a}
+.C .event44 small{color:#c3dee5}
+.art44.D{display:flex;align-items:end;justify-content:center;gap:12px;padding-bottom:16px;background:#142943}
+.D .event44{width:256px;height:116px;flex-direction:column;gap:3px;background:#101f30ed;border:1px solid #809eae}
+.D .event44[aria-pressed=true]{border-color:#fff4c7;box-shadow:inset 0 3px #ffe4a4}
+.D .event44:enabled:hover{background:#1b3248}
+.D .event44 strong{font:600 16px var(--serif);letter-spacing:1px}
+.D .event44 small{font-size:13px;color:#e1e7f0}
+.selection44{height:104px;border-bottom:1px solid #56595b;justify-content:space-between}
+.selection44 small,.actions44 small{display:block;color:#cdd1d4;font-size:13px}
+.selection44 b{display:block;font:600 19px var(--serif);margin:4px 0}
+.selection44 .date44{font-size:14px;color:#eee}
+.selection44 button{height:48px;border-color:transparent;padding:0 4px}
+.actions44{height:84px;gap:12px}
+.actions44 button{height:44px}
+.actions44 .wind44{background:#f4efdd;color:#232728;font-weight:600}
+.motif .bookline{display:block}
+.motif h2{font:600 30px var(--serif);letter-spacing:2px;margin:12px 0}
+.motif .plate{bottom:-4px}
+.bottom span.push{border:0;color:#555}
+aside .stamp44{font-size:14px;color:#555;line-height:2;margin:12px 8px}
+dialog{width:480px;color:#222;border:0;border-radius:12px;padding:28px;line-height:1.7}
+dialog h2{font:600 22px var(--serif);margin-bottom:16px}
+dialog p{margin:12px 0}
+dialog button{width:100%;justify-content:center;height:44px;border:1px solid #b5b7b8;margin-top:8px;border-radius:5px}
+dialog button[data-act=close]{background:#222;color:white}
+dialog button[data-act=close]:hover{background:#444}
+dialog button[aria-pressed=true]{background:#e5ebea}
+dialog::backdrop{background:#10151db0}
+dialog .read44{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ccc}
+dialog small{display:block;color:#4f565d;font-size:14px}
+dialog .fact44{background:#eeecdf;padding:12px 16px;font:600 21px var(--serif);display:flex;justify-content:space-between}
+dialog details{border-bottom:1px solid #d1d1cc;padding:8px 0}
+dialog summary{cursor:pointer}
+dialog details p{font-size:15px}

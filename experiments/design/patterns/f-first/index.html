@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>稲星霜 ｜ 第51回　まだ、何も書いていない。</title>
+<link rel="stylesheet" href="first.css">
+<link rel="stylesheet" href="../f-six/six.css">
+<body>
+<header>
+  <div class="edition"><small>稲星霜　 /　 MAC　51</small><h1>まだ、何も書いていない。</h1></div>
+  <nav aria-label="最初の手帳を比較"><a href="#grid">A〜D</a><a href="#DE">DとE</a></nav>
+  <nav id="sixNav" hidden aria-label="はじまりの品種を比較"><a href="#six-grid">A〜D</a><a href="#six-CE">CとE</a></nav>
+  <button id="reset">最初に戻す</button>
+  <a id="shelf" href="../f-title/index.html#F">三冊の手帳へ</a>
+</header>
+<main id="board"></main>
+<footer>操作見本　／　三冊目の一冊を各案で共有。名前・暦・種籾はこの見本の中だけで変わります。　<a href="../f-return/index.html">第53回　月白の再導入を試す →</a></footer>
+<dialog aria-labelledby="heading">
+  <form method="dialog">
+    <button class="close" value="cancel" aria-label="閉じる">×</button>
+    <small>農業手帳　／　三冊目</small>
+    <h2 id="heading"></h2>
+    <div id="detail"></div>
+    <div class="actions"><button value="cancel">手帳に戻る</button><button value="apply"></button></div>
+  </form>
+</dialog>
+<script src="../f-six/varieties.js"></script>
+<script src="../f-six/six.js"></script>
+<script src="first.js"></script>
+</body></html>

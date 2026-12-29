@@ -10,15 +10,20 @@
 
 ### 01　タイトル・農場選択・新規開始
 
-- [ ] [タイトル](PRINCIPLES.md#起動時の三つの帽子)から[三冊の手帳](RECORDS.md#三冊の手帳)へ進み、続きのある農場と空き枠を見分ける。
-- [ ] 新しい農場を始め、最初の手帳から［種籾を迎える］へ進む。
+- [x] [タイトルのカラー八案](../../experiments/design/runs/50-mac/README.md)から[三冊の手帳](../../experiments/design/patterns/f-title/images/books.jpg)へ進み、同名の二農場と空き枠を見分ける。
+- [x] 空き枠で新しい農場を始め、[最初の手帳で採用したE案](../../experiments/design/runs/51-mac/README.md)から［種籾を迎える］で[六品種の紹介](../../experiments/design/patterns/f-first/index.html#six-E)へ進む。農場名は後からでも付けられる。
 
 ### 02　品種の導入・再導入
 
-- [ ] 導入6品種の紹介と詳細を見比べ、最初の種籾を迎える。
-- [ ] 同じ品種を迎え直し、[元の枝の始祖と新しい初代](RECORDS.md#どの始まりに戻るか)を区別する。
+- [x] [「はじまりの品種」E案採用](../../experiments/design/runs/52-mac/README.md)。紹介と詳細を見比べ、[最初の種籾を迎える](../../experiments/design/patterns/f-six/images/first.jpg)。
+- [x] [再導入の表紙D・四形式](../../experiments/design/patterns/f-return/index.html)で同じ週に月白を二度迎え、[導入履歴](../../experiments/design/patterns/f-return/images/receipt.jpg)から[元の枝の始祖と新しい初代](RECORDS.md#どの始まりに戻るか)を区別する。
+- [x] [第57回E「栞と半券」](../../experiments/design/patterns/f-visit/index.html)を採用。同週の導入02を読んだあとに[藍の栞で元の袋・導入01へ戻る](../../experiments/design/runs/57-mac/README.md)。[A〜Dは留保](../../experiments/design/patterns/f-visit/index.html#grid)。
 
 ### 03　畑・作付・時間経過
+
+[第55回の再比較](../../experiments/design/runs/55-mac/README.md)　望郷の頁で、第54回Cの水彩を使った[四つの帰り道](../../experiments/design/patterns/f-wayhome/index.html#grid-parent)から[A「畦を辿る」](../../experiments/design/patterns/f-wayhome/index.html)を採用。B・C・Dは留保。
+
+[第54回の再比較](../../experiments/design/runs/54-mac/README.md)　笹舟を迎えた日から作付までと、二択・五候補を[A〜Dの四案](../../experiments/design/patterns/f-paddy/index.html)で比較。次の試作の第一候補は[A「一筋の道」](../../experiments/design/patterns/f-paddy/index.html#A)。
 
 - [x] [第一圃場で採用したC案](../../experiments/design/patterns/f-field/index.html)で作付待ちと空色から一作を選び、第13週・第16週の作付予定、失う機会、[植えた直後の苗と収穫時期](../../experiments/design/patterns/f-field/images/planted.png)を確認する。
 - [x] [畑の情報画面の四場面](../../experiments/design/patterns/f-field/info.html)で稲の変化と次の作業を確認する。作付はC案へ進み、確定した週の畑に戻る。
@@ -58,24 +63,27 @@
 ### 08　系譜全体・過去の一作の検索
 
 - [x] [一つの因子の継承元](../../experiments/design/patterns/f-lineage/index.html?badges#D)を親へ辿り、発現度と伝達率を読む。
-- [ ] 系譜全体で両親から枝を辿り、[同名・在庫ゼロの米](RECORDS.md#手元からなくなった米を探す)を検索して元の一作へ戻る。
+- [x] [第41回の表紙Dと四形式](../../experiments/design/runs/41-mac/README.md)で、[今年の両親から枝を辿り](../../experiments/design/patterns/f-archive/index.html#grid-start)、[同名・在庫ゼロの米](RECORDS.md#手元からなくなった米を探す)を検索して元の一作へ戻る。
 
 ### 09　育種目標の設定
 
-- [ ] [未だ見ぬ一膳](HARVEST.md#未だ見ぬ一膳)で食味の目標を描き、配合ごとに残す。
-- [ ] 収穫結果に今回と両親の目標を一つずつ重ね、[台帳](HARVEST.md#我稲の軌跡)から読み返す。
+- [x] [第56回の四案](../../experiments/design/runs/56-mac/README.md)で表紙の月と◆を再比較。[D「水鏡の一番星」](../../experiments/design/patterns/f-moon/index.html)を採用。A・B・Cは留保。
+- [x] [未だ見ぬ一膳](HARVEST.md#未だ見ぬ一膳)の[表紙D「星を蒔く田」](../../experiments/design/patterns/f-goal/index.html)で任意の軸に目標を描き、[四形式](../../experiments/design/patterns/f-goal/index.html#grid-scent)を切り替える。0.0、空欄、台帳からの複写、ヒントを確認する。
+- [x] [収穫の見本](../../experiments/design/patterns/f-goal/index.html#B-pair-read0)に今回と両親の目標を一つずつ重ね、[一致と差を読み分ける](../../experiments/design/runs/42-mac/README.md)。
+- [x] [通常と片親待機の下書き](../../experiments/design/patterns/f-chronicle/index.html#A-drafts)を分け、成立時に目標を固定する。[第43回の表紙Dと四形式](../../experiments/design/runs/43-mac/README.md)で作付した一作の目標を[台帳](HARVEST.md#我稲の軌跡)から読み返す。
 
 ### 10　星の評価・履歴
 
-- [ ] [星の評価履歴](RECORDS.md#星は何をいつ測ったか)を開き、収穫物と採取した種籾の星を区別する。
-- [ ] 星の数が変わらなかった場合も、評価の時点と後から判明した内容を読み返す。
+- [x] [星の評価履歴](RECORDS.md#星は何をいつ測ったか)を開き、[笹舟の収穫物と採取した種籾](../../experiments/design/patterns/f-stars/index.html#A-boat)の星を区別する。
+- [x] [星の数が変わらなかった夏音](../../experiments/design/runs/44-mac/README.md)でも、評価の時点と後から判明した内容を読み返す。
 
 ### 11　中断・再開・各種設定
 
-- [ ] 手帳を保存して中断し、[比較中の一作や進行予定の続き](RECORDS.md#手帳の続きを開く)に戻る。
-- [ ] 表示モードや[環境音・効果音](PRINCIPLES.md#手帳の向こうの田んぼ)の設定を確認する。
+- [x] [筆を擱いて中断し、親の比較に戻る](../../experiments/design/patterns/f-resume/index.html#D-spring-compare)。[思案の栞と残りの予定を読む](../../experiments/design/runs/45-mac/README.md)。
+- [x] [望郷の頁](../../experiments/design/runs/46-mac/README.md)から寄り道の出発地点に戻り、[1単位を採った例](../../experiments/design/patterns/f-home/index.html#C-taken)で残りの予定を再開する。
+- [x] [手帳の設定](../../experiments/design/runs/47-mac/README.md)で表示モードを替え、右の「現在の設定」で[スキンを切り替えながら環境音と効果音を調整・試聴する](../../experiments/design/patterns/f-settings/index.html)。
 
 ### 12　稲便り・星霜の文箱
 
-- [ ] 稲便りで初回の案内をオフラインでも読む。
-- [ ] [星霜の文箱](RECORDS.md#三冊の手帳)から手帳を書き出し、復元で三冊すべてが戻る時点を確定前に確認する。
+- [x] [稲便りの丸ポスト（D採用）](../../experiments/design/runs/48-mac/README.md)で[タイトル](../../experiments/design/patterns/f-letter/index.html#P-title)と[農業手帳](../../experiments/design/patterns/f-letter/index.html#D-book)から初回の案内をオフラインで読み、元の場所に戻る。
+- [x] [星霜の文箱（B・C・Dのランダム表示）](../../experiments/design/runs/49-mac/README.md)から三冊を書き出し、[復元の直前](../../experiments/design/patterns/f-case/index.html#random-compare)に書き出し日時と「夕凪」が空き枠になることを確認する。

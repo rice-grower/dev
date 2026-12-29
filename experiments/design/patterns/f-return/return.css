@@ -1,0 +1,133 @@
+.scene{width:1200px;height:800px;transform:scale(var(--zoom));transform-origin:0 0;isolation:isolate;overflow:hidden;position:relative;color:#253b35;font:20px/1.6 var(--serif);--ui:-apple-system,"Hiragino Sans",sans-serif}
+.scene button:focus-visible{outline:4px solid #b5612f}
+.scene button:hover,.scene button:focus-visible{text-decoration:underline;text-underline-offset:6px}
+.scene :is(h2,h3,p){margin:0}
+.head,.bottom,.dateLine,.welcome,.line{display:flex;align-items:center;justify-content:space-between}
+.head,.dateLine,.bottom small,.welcome span,.line,.quantity em,.price,.ancestor,.stub span{font:17px/1.5 var(--ui)}
+.head{margin:0 52px;height:104px;border-bottom:1px solid;position:relative}
+.head h2{font:600 34px var(--serif);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:.12em}
+.head button,.dateLine button,.ancestor{padding:12px 0}
+.bottom{position:absolute;bottom:0;left:0;right:0;padding:0 56px;height:144px;border-top:1px solid #8d8066;font-size:24px;font-weight:bold}
+.bottom small{display:block;margin-top:8px;opacity:.9}
+.bottom div span{font:18px var(--ui);margin-left:16px}
+.welcome{width:340px;padding:0 28px;height:80px;color:#fffbea;background:#213e49;outline:1px solid #e3c273;outline-offset:-6px;font:600 25px var(--serif);letter-spacing:.06em}
+.welcome:hover{background:#315d62}
+.firstSeed{display:inline-block;width:12px;height:22px;vertical-align:middle;transform:rotate(20deg);border-radius:100% 16%;background:linear-gradient(80deg,currentColor 48%,transparent 50% 53%,currentColor 55%)}
+.land,.bowl{display:block;background:url(../f-six/art/scenes.png) left top/300% 200%;width:156px;height:156px;clip-path:circle(47%);margin:auto}
+.bowl{background-image:url(../f-six/art/bowls.png);clip-path:none;mix-blend-mode:multiply}
+/* A　品種の短冊をそのまま種籾帳に挟む */
+.viewA{background:linear-gradient(#92573345,#9e580c77),url(../f-title/art/B.jpg) center/cover}
+.viewA aside{position:absolute;left:64px;top:56px;width:216px;height:688px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;background:linear-gradient(#fffef1,#f7efd6);border-block:10px solid #294466;color:#283b5e;outline:1px solid #b2955e;outline-offset:-7px;box-shadow:0 12px 28px #512a195c}
+.viewA aside i{margin:0;width:148px;height:148px}
+.viewA aside strong{writing-mode:vertical-rl;white-space:nowrap;line-height:1.25;font-size:36px;letter-spacing:.12em}
+.viewA aside span{font:16px var(--ui);letter-spacing:.2em}
+.viewA aside p{writing-mode:vertical-rl;white-space:nowrap;height:192px;line-height:1.8;font-size:18px}
+.viewA aside>*{flex:none}.viewA aside small{font:17px var(--ui);border-top:1px solid #b09365;padding:12px 8px 0}
+.book{position:absolute;inset:0 0 0 340px;background:linear-gradient(90deg,#65887812 1px,transparent 1px) 0 0/20px 20px,linear-gradient(#65887812 1px,transparent 1px) 0 0/20px 20px,#fcf8e9;box-shadow:-12px 0 32px #4b26065c,inset 12px 0 #2c493d,inset 16px 0 #d0b377}
+.table{margin:32px 52px 0}
+.table h3{font-size:20px;color:#775938}
+.table h3 small{font:16px var(--ui);margin-left:164px}
+.quantity{font:56px/1.4 var(--latin);margin:0 0 12px}
+.quantity strong{color:#a24226;font-weight:500}
+.quantity b{font:28px var(--serif);margin:0 44px;color:#ae8540}
+.line{display:grid;grid-template-columns:1.2fr 1.3fr .8fr .7fr;text-align:left;width:100%;height:68px;border-bottom:1px solid #8c865f70;font-size:19px}
+.line span:first-child{padding-left:12px;font:600 21px var(--serif)}
+.line span:last-child{text-align:right;padding-right:16px}
+.labels{height:40px;color:#6a6957}
+.labels span,.labels span:first-child{font:16px var(--ui)}
+.highlight{background:#244c46;color:#fffbe3}
+.table p{margin-top:20px;font-size:18px}
+.viewA .bottom{padding:0 48px 0 52px}
+.viewA .bottom div span{font-size:16px;margin-left:8px}
+/* B　一本の継承線。無関係な初代の間は空白 */
+.viewB{background:linear-gradient(90deg,#06192df5,#092535ce 75%,#10233880),url(../f-title/art/E.jpg) center/cover;color:#fcf7df}
+.viewB .head{border-color:#e4bc7099}
+.diagram{position:relative;margin:28px 52px 0;height:500px;background:linear-gradient(#93c3bf0b 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#93c3bf0b 1px,transparent 1px) 0 0/24px 24px}
+.railLabel{position:absolute;top:84px;color:#abd4d2;font:18px var(--ui);border-left:4px solid;padding-left:12px}
+.railLabel.lower{top:300px;color:#f6d08b}
+.node{position:absolute;top:12px;left:156px;width:364px;height:168px;padding-left:144px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border:1px solid #96c9c7;background:#0c293ae6;font:18px/1.8 var(--ui)}
+.node b{font:600 34px/1.6 var(--serif);letter-spacing:.16em}
+.node small{font-size:16px;color:#b3d5dc}
+.node i{position:absolute;width:116px;height:116px;left:16px}
+.node.child{left:auto;right:0}
+.child i{border-radius:50%;background:url(../f-title/art/D.jpg) 72% center/cover;border:3px solid #e3cf92}
+.link{position:absolute;top:96px;left:520px;width:212px;border-top:2px solid #9ed5ce;text-align:center;font:17px/3 var(--ui);color:#bcece6}
+.link:after{content:"";position:absolute;right:4px;top:-8px;transform:rotate(45deg);width:12px;height:12px;border-top:2px solid;border-right:2px solid}
+.fresh{top:228px;border-color:#f9ce85;background:#3a352ddd;color:#ffdf99}
+.fresh small{color:#fff3d3}
+.apart{position:absolute;top:264px;left:576px;font-size:28px;letter-spacing:.06em}
+.apart small{display:block;font:18px/2.4 var(--ui);letter-spacing:.02em}
+.origin{position:absolute;bottom:0;width:100%;left:0;border-top:1px solid #91aabb65;text-align:left;padding:20px 0;font:17px var(--ui);color:#d0dfed}
+.viewB .bottom{background:#061b29d9}
+.viewB .welcome{background:#f3d296;color:#172e38;outline-color:#94683c}
+/* C　同じ意匠の種袋。日付と役割を同じ位置に置く */
+.viewC{background:linear-gradient(#f9eabe50,#7f591e30),url(../f-title/art/G.jpg) center/cover}
+.viewC .head{background:#fff8e9ec;border:0;box-shadow:0 4px 16px #342b0f4f;padding:0 40px;margin:0}
+.packets{display:flex;justify-content:center;gap:52px;margin-top:56px}
+.packet{position:relative;width:284px;height:440px;display:flex;flex-direction:column;align-items:center;padding-top:88px;background:linear-gradient(98deg,#9d6d3633,transparent 24%,#fff6 56%,transparent),#f9eccf;box-shadow:inset 0 -8px #ab753538,0 16px 28px #45241080;color:#293543}
+.packet:before,.packet:after{position:absolute;content:"";pointer-events:none}
+.packet:before{inset:0 0 auto;height:64px;background:linear-gradient(#fff3cc6b,#bd91542b),#e3c48d;clip-path:polygon(0 0,100% 0,98% 87%,90% 100%,10% 100%,2% 87%);box-shadow:inset 0 4px 4px #fff4}
+.packet:after{inset:0;background:url(../f-first/grain.svg);mix-blend-mode:multiply;opacity:.48}
+.packet .land{width:124px;height:124px;margin:12px 0 8px}
+.packet b{font:600 40px var(--serif);letter-spacing:.2em;text-indent:.2em}
+.packet small{font:18px var(--ui);margin-top:8px}
+.packet .tag{border-block:1px solid;font:600 22px/1.8 var(--serif);letter-spacing:.16em;padding:0 12px}
+.packetNote{font:19px/1.6 var(--serif);margin-top:16px}
+.old{transform:rotate(-4deg);filter:sepia(.5);background-color:#dfcda5}
+.used{transform:rotate(1deg)}
+.new{transform:rotate(4deg);background-color:#fff9e5}
+.new .tag{color:#96321e}
+.tag:before{position:absolute;content:"";top:48px;left:0;right:0;border-block:2px solid;height:3px}
+.tag:after{position:absolute;content:"";top:28px;left:120px;width:44px;height:44px;border-radius:50%;border:2px solid #ecd49d;box-shadow:0 2px 4px #6f432051;background:radial-gradient(circle at 60% 38%,currentColor 36%,transparent 38%),radial-gradient(circle,#ffe4a3 47%,currentColor 49%)}
+.viewC .bottom{background:#fff8e9f5}
+.viewC .welcome{background:#80321e}
+/* D　月白の店先 */
+.viewD{background:#f1dfb8 url(art/shop.png) center/cover;color:#372c24}
+.order{width:448px;padding:56px 44px 0 52px}
+.dateLine{border-bottom:1px solid #805d40;padding-bottom:12px;font-size:16px}
+.order h2{font:600 36px/1.5 var(--serif);letter-spacing:.06em;color:#192f52;margin:44px 0 32px;white-space:nowrap}
+.order p{font-size:20px;line-height:2;letter-spacing:.02em;margin-bottom:24px}
+.stub{border-block:3px double #8e6947;padding:16px 0;margin-top:40px;color:#243654;display:grid;grid-template-columns:1fr auto;align-items:center}
+.stub strong{grid-row:1/3;grid-column:1;font-size:40px;letter-spacing:.14em}
+.stub small{letter-spacing:.08em}
+.stub span{grid-column:2;font-size:17px}
+.price{text-align:center;margin:32px 0 12px}
+.order .welcome{width:100%;background:#203356;color:#fff5da}
+.ancestor{display:block;margin:12px auto;color:#56341f}
+/* 一粒ごとの照合 */
+dialog{width:min(880px,94vw);color:#243e3b}
+dialog h2{font-size:clamp(20px,3vw,32px)}
+.records{display:grid;grid-template-columns:36% 1fr;gap:24px}
+#entries{overflow-y:auto;max-height:360px;padding:4px}
+#entries button{display:block;width:100%;border-bottom:1px solid #8e8562;text-align:left;padding:16px 12px}
+#entries button[aria-pressed=true]{background:#213e49;color:#fffbea}
+#entries button:hover{box-shadow:inset 0 0 0 2px #af8851}
+#entries small{display:block;font-size:14px;margin-top:4px}
+#facts h3{font:600 21px var(--serif);margin:4px 0 12px}
+#facts strong{color:#864129}
+#facts p{margin:12px 0}
+.factors{padding:16px 20px;background:#e8e8d7;font-size:14px}
+.factors div{display:flex;justify-content:space-between;margin-top:6px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.records{display:block}#entries{max-height:140px;margin-bottom:20px}}
+/* 採用版　店先から四つの見方へ。四案比較は判断時のまま残す。 */
+.adopted .head{flex-direction:column;align-items:flex-start;justify-content:center}
+.adopted .head h2{top:50%;transform:translate(-50%,-50%)}
+.adopted .head button{padding:4px 0}
+.adopted .head span{font-size:15px}
+.formats,.scene .panel-picker{position:absolute;right:48px;color:#fff5d8;font:17px var(--ui)}
+.formats,.scene .panel-picker .primary{background:#132d42ed;border:1px solid #d2bb87;box-shadow:0 2px 8px #17233625}
+.formats{top:28px;display:flex;padding:3px;gap:4px}
+.formats button{display:grid;place-items:center;width:40px;height:40px}
+.formats button[aria-pressed=true]{background:#f5dca7;color:#172e41}
+.formats button:hover{box-shadow:inset 0 0 0 1px #e8c787}
+.formats button:focus-visible{outline-offset:0}
+.scene .panel-picker{bottom:44px;width:176px}
+.scene .panel-picker button{display:flex;align-items:center}
+.scene .panel-picker .primary{width:100%;justify-content:center;height:56px;gap:12px}
+.scene #panel-options{background:#fffaec;color:#253b35;width:220px}
+.scene #panel-options button{height:48px}
+.scene #panel-options button[aria-pressed=true]{background:#efdfbc;color:#132d42}
+.scene #panel-options button:is(:hover,:focus-visible){background:#203855;color:#fffbe8}
+.adopted .bottom{padding-right:244px}
+.viewA.adopted .bottom div span{display:block;margin:0}
+.viewA.adopted .welcome{width:280px;padding:0 20px;font-size:22px}

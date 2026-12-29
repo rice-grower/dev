@@ -1,0 +1,105 @@
+:root{--ink:#1c3c38;--paper:#fffbef;--metal:#eac688;--night:#162f33;--rule:#b7b59b;--squares:linear-gradient(90deg,#69847612 1px,transparent 1px) 0 0/20px 20px,linear-gradient(#69847612 1px,transparent 1px) 0 0/20px 20px}
+body{background:#f1eee5}
+#controls{margin-top:16px}
+.title span,.toolbar button,#question,.caption span,.links a{color:#32514b}
+.toolbar button{border-radius:0!important;border-color:var(--rule);background:#faf9f2}
+.toolbar button[aria-pressed=true],.caption b{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.caption{font:600 19px var(--serif);letter-spacing:.06em}
+.caption b{font:18px Georgia}
+.links{text-align:center;margin:20px auto;font-size:14px}
+#board>div{box-shadow:0 3px 8px #3e341216}
+#board .caption{background:#f1eee5}
+/* 比較中は四冊とも同じ紙、同じ計測面。 */
+.notebook,.notebook aside,.macbar,.bottom{background:var(--squares),var(--paper);border-color:var(--rule)}
+.macbar,.bottom{background:#fcf8ed}
+.macbar span:first-child{color:#b9af95}
+.motif .bookline,.motif .bookline p,.notebook aside p,.bottom span.push{color:var(--ink)}
+.motif .plate{mix-blend-mode:multiply}
+.notebook aside button{color:var(--ink);background:#fffdf7;border-color:#c4bea8;border-radius:3px}
+.notebook aside button:hover,.bottom button[data-act=save]:hover{background:#efe4c8}
+.notebook .index-info{color:#3c534b}
+.bottom .seed-switch{background:#184d42;border-radius:3px}
+.bottom button[data-menu]:disabled{background:#ece8da;border-color:#d9d4c5;color:#746e63;border-radius:3px}
+.return46{background:var(--night);color:var(--paper)}
+.return46 .instrument-name,.return46 .corner46{color:var(--metal)}
+.instrument-name:after{background:repeating-linear-gradient(90deg,#a98c60 0 1px,transparent 1px 8px)}
+.return46 .bright,.return46 [aria-pressed=true]{background:#f6e4b9;color:#1b382f;border-color:#f6e4b9}
+.read46 small,.title46 span,.plan46 button{color:#cbdbd4}
+.plan46,.read46{border-color:#46635f}
+.scene{--red:#9a341d;--gold:#ffdd93;--dark:#133f3c;position:relative;background:var(--paper);isolation:isolate}
+.scene:after{position:absolute;inset:0;content:"";background:url(../f-first/grain.svg);opacity:.09;mix-blend-mode:multiply;pointer-events:none}
+.scene .trail,.scene .night{position:absolute;inset:0;z-index:0;pointer-events:none}
+.trail .bed{stroke:#fffaea;stroke-width:5}
+.trail .path{stroke:#9e4527;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 5}
+.pin{color:#244d44}
+.pin.here{color:#b33c21}
+.pin .hit{pointer-events:all;cursor:pointer}
+.pin .hit:hover{stroke:currentColor;stroke-width:2}
+.scene .stop46{position:absolute;z-index:1;display:flex;flex-direction:column;gap:0;width:140px;height:60px;padding:4px;border:1px solid #9e9e86;border-radius:2px;color:var(--ink);background:#fffbedfa;box-shadow:0 2px 6px #332a1830}
+.scene .stop46 strong{font-size:19px;letter-spacing:.09em}
+.scene .stop46[aria-current=page]{background:#184d43;color:#fff9e8;border-color:#15322a}
+.scene .stop46[data-page="0"][aria-current=false]:after{content:"";position:absolute;right:-1px;top:-1px;width:16px;height:16px;background:linear-gradient(45deg,#f6c374 48%,#6e4c2a 49%,#ffe8ad 52%)}
+.scene:not(.view-B) .stop46:enabled:hover{background:#31594e;color:white}
+.view-B .stop46:enabled:hover .porthole{outline-width:3px}
+.scene .stop46:focus-visible{outline:3px solid #d96032;outline-offset:2px}
+.scene .stop46:before{content:"";position:absolute;pointer-events:none}
+/* A — 第54回の俯瞰。家と林を避けて三方の余白に札を置く。 */
+.view-A{background:var(--squares),#fffbef}
+.paddy{position:absolute;left:78px;top:12px;width:408px;height:272px;background:url(../f-first/art/map.png) center/contain no-repeat;mix-blend-mode:multiply}
+.north{position:absolute;left:28px;top:12px;font:14px Georgia}
+.north:after{display:block;content:"";width:16px;height:32px;margin:4px 0 0 -3px;background:linear-gradient(90deg,#214b42 50%,#c8b68e 50%);clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%)}
+.view-A .stop46{width:128px}
+.view-A [data-page="0"]{left:12px;top:148px}
+.view-A [data-page="1"]{right:32px;top:16px}
+.view-A [data-page="2"]{right:12px;bottom:20px}
+.view-A .stop46:before{border-top:1px solid #725d3b;transform-origin:left}
+.view-A [data-page="0"]:before{left:84px;top:0;width:52px;transform:rotate(-55deg)}
+.view-A [data-page="1"]:before{left:-126px;top:44px;width:126px}
+.view-A [data-page="2"]:before{left:-4px;top:-27px;width:36px;transform:rotate(52deg)}
+/* B — 丸窓を含む札全体が操作対象。 */
+.view-B{background:radial-gradient(ellipse at 50% 60%,#27504c,#0c2227);outline:1px solid #bfa36a88;outline-offset:-6px}
+.contours{position:absolute;inset:0;opacity:.28;background:repeating-radial-gradient(ellipse at 22% 60%,transparent 0 15px,#92c7ba80 16px,transparent 17px 22px)}
+.view-B .bed,.view-D .bed{stroke:#4f361d8c;stroke-width:6}
+.view-B .path,.view-D .path{stroke:#ffd480;stroke-width:2.5;stroke-dasharray:none}
+.view-B .stop46{top:24px;left:22px;width:152px;height:248px;justify-content:flex-end;padding-bottom:8px;background:none!important;border:none;box-shadow:none;color:#fffcf0}
+.view-B .stop46:nth-of-type(2){left:206px}
+.view-B .stop46:nth-of-type(3){left:390px}
+.view-B .stop46[aria-current=page]{color:#ffe59e}
+.view-B .stop46 span{margin-top:4px;font-size:15px}
+.porthole{position:absolute;top:12px;width:132px;height:132px;border-radius:50%;border:3px solid #fff8e2;outline:1px solid #ecce90;outline-offset:4px;background:#fffae8 url(../f-first/art/map.png) 5% 11%/608px auto no-repeat}
+.view-B [data-page="1"] .porthole{background-position:49% 0;top:-4px;background-size:510px}
+.view-B [data-page="2"] .porthole{background-position:73% 62%;background-size:492px}
+.view-B [aria-current=page] .porthole{border-color:#ffe3a0;box-shadow:0 0 0 5px #c98a36,0 0 28px #ffcc7b99}
+.view-B .stop46[data-page="0"][aria-current=false]:after{top:6px;right:8px}
+.view-B .here,.view-D .here{color:#ffc453}
+.view-B .pin{display:none}
+.view-B .trail{transform:translateY(-44px)}
+/* C — 一枚の風景を三つに折り、畦の下に行き先を添える。 */
+.view-C{background:#dac39c}
+.folds{position:absolute;inset:0;background:#f9f3dd url(../f-first/art/spring.png) center 35%/cover;display:flex}
+.folds i{flex:1;background:linear-gradient(90deg,#69422415,transparent 20% 80%,#7d55123d),linear-gradient(transparent 52%,#fff5d8 81%);border-right:1px solid #785e3855}
+.folds i:nth-child(2){background:linear-gradient(90deg,#36231928,transparent 28% 92%,#fffae666),linear-gradient(transparent 52%,#f6e7c8 81%)}
+.view-C .stop46{width:164px;height:68px;left:12px;bottom:12px;background:none;border:1px solid transparent;box-shadow:none}
+.view-C .stop46:nth-of-type(2){left:200px}
+.view-C .stop46:nth-of-type(3){left:388px}
+.view-C .stop46[aria-current=page]{color:#8e301c;background:#fff5dc8c;border-color:#b25639}
+.view-C .vertical{position:absolute;left:4px;top:-200px;background:#fff8e4e8;font:600 21px/36px var(--serif);width:32px;border-top:3px solid #17483e;color:#193e38;box-shadow:0 2px 6px #153b3540}
+.view-C [aria-current=page] .vertical{border-color:#963520;color:#963520}
+.view-C .stop46:before{bottom:76px;left:77px;height:36px;border-left:1px solid #844726}
+.view-C [data-page="1"]:before{height:72px}
+.view-C .bed{stroke:#fff9e1;stroke-width:6}
+.view-C .path{stroke:#854328;stroke-width:2.5;stroke-dasharray:1 5}
+/* D — 帰る場所の暖色と現在地の表示を分ける。 */
+.valley{position:absolute;inset:0;background:linear-gradient(180deg,#07183f,#756081 27%,#ed9764 44%,#4b526a 55%,#16203b 80%),url(../f-first/art/spring.png) center top/100% auto;background-blend-mode:multiply}
+.valley:after{position:absolute;inset:0;content:"";background:radial-gradient(ellipse 38px 22px at 80px 146px,#ffad3a9c,transparent),linear-gradient(0deg,#111c30 0%,#13223f26 50%,#27367a22)}
+.lit,.view-D .path{filter:drop-shadow(0 0 4px #ffaf42)}
+.view-D .path{stroke:#ffe199;stroke-width:2;stroke-dasharray:1 5}
+.view-D .bed{stroke:#c6763455}
+.view-D .stop46{bottom:20px;left:16px;width:148px;color:#fcf2df;background:#132239e0;border:1px solid #d7c79896}
+.view-D .stop46:nth-of-type(2){left:190px}
+.view-D .stop46:nth-of-type(3){left:384px}
+.view-D .stop46[aria-current=page]{background:#ffe9b6;color:#372818;border-color:#ffebc6}
+.view-D .stop46:before{bottom:100%;height:20px;border-left:1px solid #ffeac2}
+.view-D .stop46:nth-of-type(1):before{height:48px}
+.view-D .stop46:nth-of-type(2):before{height:66px}
+.view-D .stop46:nth-of-type(3):before{height:36px}

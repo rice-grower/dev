@@ -1,0 +1,129 @@
+nav[hidden]{display:none}
+.firstMark{top:356px;left:var(--x);display:flex;align-items:center;gap:12px;font-size:18px;color:#215657;letter-spacing:.05em}
+.firstMark:before{content:"";width:12px;height:20px;background:linear-gradient(80deg,#225259 48%,#ebe6c5 49% 55%,#225259 56%);border-radius:90% 12% 90% 12%;transform:rotate(14deg)}
+#more{padding:8px 0;border-bottom:1px solid}
+.six{width:1200px;height:800px;transform:scale(var(--zoom));transform-origin:0 0;overflow:hidden;position:relative;isolation:isolate;font:20px/1.5 var(--serif);color:#203d39;background:#fdf9eb;--rules:linear-gradient(90deg,#66857415 1px,transparent 1px) 0 0/20px 20px,linear-gradient(#66857415 1px,transparent 1px) 0 0/20px 20px}
+.six:after{content:"";position:absolute;inset:0;background:url(../f-first/grain.svg);opacity:.13;mix-blend-mode:multiply;pointer-events:none}
+.six button:focus-visible{outline:3px solid #d38632;outline-offset:2px;z-index:1}
+.headline{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0 56px;height:112px;border-bottom:1px solid;letter-spacing:.08em}
+.headline h2{position:absolute;left:50%;transform:translateX(-50%);margin:0;font:600 36px var(--serif);letter-spacing:.2em}
+.headline button,.headline span{font:16px -apple-system,sans-serif;letter-spacing:.06em}
+.headline button{padding:12px 0}
+.headline button:hover{text-decoration:underline;text-underline-offset:6px}
+.choices{display:grid;position:relative}
+.choice{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:box-shadow .15s}
+.choice:hover{box-shadow:inset 0 0 0 3px currentColor}
+.portrait{display:block;flex:none;width:var(--size);height:var(--size);background:url(art/scenes.png) var(--col) var(--row)/300% 200%;clip-path:circle(47%)}
+.variety{display:flex;align-items:center;gap:12px}
+.variety b{font-size:32px;letter-spacing:.14em}
+.variety small,.turn small{font:15px -apple-system,sans-serif;letter-spacing:.1em}
+.season{font:16px -apple-system,sans-serif;letter-spacing:.08em}
+.intro{font-size:20px;line-height:1.65;text-wrap:balance}
+/* A　開いた図鑑。綴じ目に揃えた二列 */
+.layoutA.list{background:linear-gradient(90deg,#fff6df33,transparent 44%,#6b533313 48%,#57443849 50%,#fffef085 51%,transparent 57%),var(--rules),#fffdf3;border:12px solid #334f41;box-shadow:inset 0 0 0 3px #c8b793}
+.layoutA .headline{margin:0 40px;height:108px}
+.layoutA .headline h2{background:#fffbee;padding:8px 28px;box-shadow:0 2px 6px #5f46212e;border-block:3px double #ac8d51}
+.layoutA .choices{margin:12px 40px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,208px);gap:0 72px;grid-auto-flow:column}
+.layoutA .choice{padding:12px 8px 12px 172px;text-align:left;align-items:flex-start;border-bottom:1px solid #a99b7977;gap:4px}
+.layoutA .choice .portrait{position:absolute;left:0;--size:156px}
+.layoutA .season{font-size:15px;color:var(--tone);order:-1}
+.layoutA .variety b{color:var(--tone)}
+.layoutA .intro{font-size:19px;max-width:324px}
+.layoutA .choice:after{content:"›";position:absolute;right:4px;top:76px;font:30px Georgia;color:#746447}
+/* B　作付月を共通の縦軸に */
+.layoutB.list{background:var(--rules),radial-gradient(ellipse at top,#233e43,#102429);color:#fcf7e9}
+.layoutB.list .headline{border-bottom:1px solid #e6d093;color:#f3dca6}
+.layoutB .choices{margin:24px 56px;grid-template-rows:repeat(3,196px);gap:16px}
+.month{display:grid;grid-template-columns:120px 1fr 1fr;gap:16px}
+.monthHead{border-block:1px solid;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--tint);background:#ffffff06}
+.month:nth-child(1){--tint:#f5c4c5}
+.month:nth-child(2){--tint:#a8dcd1}
+.month:nth-child(3){--tint:#f3d299}
+.monthHead strong{font:36px var(--serif);letter-spacing:.08em}
+.monthHead span{font:16px -apple-system,sans-serif;margin:4px 0 20px;letter-spacing:.2em}
+.monthHead b{font:20px var(--serif);letter-spacing:.16em}
+.month .choice{border:1px solid #b1d3d044;padding:8px 20px 8px 164px;align-items:flex-start;gap:12px;text-align:left;background:linear-gradient(110deg,#aaccbc19,#aaccbc08)}
+.month .choice:before{position:absolute;content:"";inset:0;background:linear-gradient(var(--tint) 0 0) left top/16px 2px,linear-gradient(var(--tint) 0 0) left top/2px 16px,linear-gradient(var(--tint) 0 0) right bottom/16px 2px,linear-gradient(var(--tint) 0 0) right bottom/2px 16px;background-repeat:no-repeat}
+.month .season{display:none}
+.month .portrait{--size:128px;position:absolute;left:16px}
+.month .intro{font:18px/1.6 -apple-system,sans-serif}
+.month .variety small{color:var(--tint)}
+/* C・E　名前と一行を縦に読む */
+.slips.list{color:#47301e;background:linear-gradient(100deg,#ba864e70,#f3da98a3 40%,#e6af62b5),url(../f-title/art/B.jpg) center/cover}
+.slips .headline{margin:0 52px;border:none}
+.slips .choices{margin:4px 52px;grid-template-columns:repeat(6,1fr);gap:16px}
+.slips .choice{height:632px;color:#2e3833;background:linear-gradient(180deg,#fffbed 65%,#f5ebcf);box-shadow:0 12px 20px #4a270e42,inset 0 0 0 4px #fffbef,inset 0 0 0 5px #c9ad70;border-top:8px solid var(--tone);border-bottom:8px solid var(--tone);justify-content:start}
+.slips .choice:hover{box-shadow:0 0 0 4px #614621}
+.slips .portrait{--size:136px;margin-top:24px}
+.slips .variety{writing-mode:vertical-rl;position:relative;height:112px;justify-content:center;color:var(--tone);gap:0}
+.slips .variety small{position:absolute;left:100%;font-size:13px;letter-spacing:.14em}
+.slips .variety b{font-size:36px}
+.slips .intro{writing-mode:vertical-rl;height:288px;text-align:start;letter-spacing:.02em;font-size:18px;line-height:1.8}
+.slips .season{border-top:1px solid #a69265;margin-top:4px;padding:12px 4px;color:var(--tone);font-size:15px}
+/* D　生成りの敷き紙に六膳 */
+.layoutD.list{background:repeating-linear-gradient(1deg,#723e150d 0,transparent 5px,transparent 12px,#f3d08c29 14px,transparent 16px),linear-gradient(110deg,#b78656,#e8c490 40%,#be8857)}
+.layoutD .headline{height:104px;margin:0;padding:0 60px;color:#fff8e4;background:#203f48;box-shadow:0 4px 12px #45200642;border-bottom:4px double #e4bd78}
+.layoutD .headline h2:after{content:"六膳";vertical-align:middle;display:inline-block;margin-left:16px;border:1px solid #f7dfaf;padding:4px;writing-mode:vertical-rl;font-size:14px;letter-spacing:1px;color:#fff2cf;background:#a2462b;transform:rotate(5deg)}
+.layoutD .choices{margin:28px 48px;gap:24px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,308px)}
+.layoutD .choice{background:#fffcf1;box-shadow:0 6px 12px #361b1140,inset 0 0 0 6px #fffdf6,inset 0 0 0 7px #ccb7938c;justify-content:flex-start;padding:8px 16px}
+.layoutD .choice:hover{box-shadow:0 8px 16px #25110955,inset 0 0 0 4px var(--tone)}
+.layoutD .portrait,.layoutE .bowl{background-image:url(art/bowls.png);clip-path:none;mix-blend-mode:multiply}
+.layoutD .choice .portrait{--size:152px}
+.layoutD .choice .variety{color:var(--tone)}
+.layoutD .choice .variety b{font-size:29px}
+.layoutD .choice .intro{font-size:18px;line-height:1.5;margin-top:4px}
+.layoutD .choice .season{position:absolute;bottom:20px;font-size:14px;color:#625142;letter-spacing:.12em}
+.layoutD .choice .season:before,.layoutD .choice .season:after{content:"";display:inline-block;vertical-align:middle;width:36px;height:1px;margin:0 12px;background:#ba9968}
+/* E　景色から食卓までを一枚の札に */
+.layoutE.list .headline{height:96px}
+.layoutE .choices{margin-block:0}
+.layoutE .choice{height:668px}
+.layoutE .choice .portrait{--size:116px;margin-top:12px}
+.layoutE .variety{height:96px}
+.layoutE .variety b{font-size:32px}
+.layoutE .intro{height:268px;flex:none}
+.layoutE .choice .bowl{--size:112px;margin-top:0}
+/* 共通の詳細と、一筆を読んだあとの操作 */
+.six.detail{background:var(--rules),#fbf8eb}
+.spec{display:grid;margin:24px 56px;grid-template-columns:424px 1fr;gap:24px 36px;grid-template-rows:484px 128px}
+.plate{text-align:center}
+.plate .portrait{--size:236px;margin:auto}
+.turn{display:flex;align-items:center;justify-content:space-between}
+.turn button{border:1px solid #948d72;font:26px var(--serif);width:52px;height:48px}
+.turn button:hover{background:#e4dec8}
+.turn h3{font-size:36px;color:var(--tone);letter-spacing:.16em;margin:0}
+.turn small{display:block}
+.plate p{margin:12px 0;font-size:20px;line-height:1.45;min-height:60px;text-wrap:balance}
+.period{border-top:1px solid #8f947b;padding-top:12px;text-align:left;font:17px/1.8 -apple-system,sans-serif}
+.period span{float:right}
+.measures{background:linear-gradient(145deg,#25464b,#112730);color:#fcf8e9;padding:28px 32px;box-shadow:0 4px 12px #1b1f2526;font:19px -apple-system,sans-serif;display:flex;flex-direction:column}
+.tabline{display:flex;gap:8px}
+.tabline button{flex:1;border:1px solid #b9ddd458;padding:12px 0}
+.tabline button[aria-pressed=true]{background:#e2eddf;color:#153843}
+.tabline button:hover{border-color:#fff}
+.metrics{flex:1;display:flex;justify-content:center;flex-direction:column}
+.bar{display:grid;align-items:center;grid-template-columns:148px 1fr 56px;height:50px}
+.bar i{background:#466369;height:8px}
+.bar b{display:block;background:#b4dec4;height:100%}
+.bar strong,.metrics td:not(:first-child){font:20px Menlo,monospace;text-align:right}
+.metrics table{border-collapse:collapse;font:19px -apple-system,sans-serif}
+.metrics th{text-align:right;font-size:16px;color:#b4dec4}
+.metrics th:first-child{text-align:left}
+.metrics tr{height:56px;border-bottom:1px solid #c2d2bd40}
+.rating{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #b6cdbf77;padding-top:16px}
+.rating span{letter-spacing:6px;font-size:26px;color:#efd096}
+.letter{align-self:center}
+.letter b{display:block;letter-spacing:.14em;color:#7e5936;font:16px -apple-system,sans-serif;margin-bottom:12px}
+.letter span{font:23px/1.5 "Klee",var(--serif)}
+.take{align-self:center;justify-self:end;width:336px;background:#204d46;color:#fff9e6;font-size:23px;letter-spacing:.12em;padding:16px;outline:1px solid #d3c189;outline-offset:-6px}
+.take small{display:block;font:15px -apple-system,sans-serif;margin-top:4px}
+.take:enabled:hover{background:#336456}
+/* 六枚の位置は固定。左右52pxのうち、間隔16pxを引いた36pxに隣の札が覗く。 */
+.layoutE .rail{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 80px)/6);margin:-8px 0 0;padding:8px 52px 36px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:52px;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail .choice{scroll-snap-align:start}
+.pager{display:flex;align-items:center;gap:8px}
+.pager span{font-variant-numeric:tabular-nums;width:132px;text-align:center}
+.pager button{display:grid;place-items:center;width:44px;height:44px;padding:0 0 5px;background:#2c443b;color:#fff9e7;border:1px solid #38422d;border-radius:50%;font:36px/1 Georgia,serif}
+.pager button:enabled:hover{background:#87532a;text-decoration:none}
+.pager button:disabled{background:#fff7de;color:#47301e}

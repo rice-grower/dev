@@ -6,6 +6,12 @@
 
 初期の画面番号01〜08と、第21〜33回で増えた場面を対象にした。同じ米の表示形式、操作前後、途中の確認はまとめて数える。試作欄は表紙としての進み具合を示す。元の計測面の採用記録と初回リリースの範囲は別に残す。
 
+## 品種の再導入
+
+[第57回E「栞と半券」](../../experiments/design/runs/57-mac/README.md)を採用。[種籾帳から店先へ](../../experiments/design/patterns/f-visit/index.html#ledger)出たら、藍の栞で元の袋へ戻り、半券で迎える前後の在庫を読む。[A〜Dは留保](../../experiments/design/patterns/f-visit/index.html#grid)。[D・E比較](../../experiments/design/patterns/f-visit/index.html#pair)も残す。
+
+[第53回「月白を、もう一度。」](../../experiments/design/runs/53-mac/README.md)は[Dの店先](../../experiments/design/patterns/f-return/index.html)を表紙に採用。月白を迎え、夕凪の始祖を辿れる。種籾帳・系譜・三つの種袋にも切り替えられる。
+
 ## 新しい表紙を試したい六画面
 
 上から試したい順。今のワイヤーを比較用に残し、表紙を加えても同じ作業に余分な一手が増えないか確かめる。
@@ -47,7 +53,33 @@
 | [今週の期限と一括廃棄／第23回](../../experiments/design/runs/23-mac/README.md) | 手放す米と残る米を上下で照合する。両方の件数と単位数をすぐ読めるようにする |
 | [子の予想／第24回](../../experiments/design/runs/24-mac/README.md)・[配合と作期／第25回](../../experiments/design/patterns/f-season/index.html) | 親選びの続き。予想の範囲、二親の向き、成立週と作付週の違いを隠さない。作期はDからA・Cへ切り替える |
 
-全系譜の検索や星の評価・履歴は、まだ独立したワイヤーがない。[未作成の領域](CHECKLIST.md)で扱う。一個の因子を辿る08と、系譜全体を探す画面は別に考える。
+## 系譜全体・過去の一作の検索
+
+[第41回](../../experiments/design/runs/41-mac/README.md)は[表紙D「月の出る里」](../../experiments/design/patterns/f-archive/index.html)を採用。月白の月から当時の手帳を開ける。系譜図・台帳・二親の照合に切り替えても、選んだ一粒と検索条件を保つ。
+
+一個の因子を辿る08と、系譜全体を探す画面は別に考える。
+
+## 育種目標　未だ見ぬ一膳
+
+[第56回](../../experiments/design/runs/56-mac/README.md)では、表紙Dの月の大きさを保ち、目標の◆を追えるか[四案で再比較](../../experiments/design/patterns/f-moon/index.html#grid-scent)。◆の光が田に届く[D「水鏡の一番星」](../../experiments/design/patterns/f-moon/index.html)を採用。
+
+[第42回](../../experiments/design/runs/42-mac/README.md)は[表紙D「星を蒔く田」](../../experiments/design/patterns/f-goal/index.html)を採用。田の上に星を一つだけ置いてもいい。六つのものさし・二親の輪郭・ひとつまみずつに切り替えても、選んだ食味と◆を保つ。
+
+## 我稲の軌跡　配合台帳
+
+[第43回](../../experiments/design/runs/43-mac/README.md)は[表紙D「春を綴じる」](../../experiments/design/patterns/f-chronicle/index.html)を採用。棚田の年札から一作を選び、Aの台帳、[Bの和本](../../experiments/design/patterns/f-chronicle/index.html#B-planted)、Cの目標と実績へ切り替えられる。植えた年にだけ一冊が増える。
+
+## 秘めたる力　星霜の一頁
+
+[第44回](../../experiments/design/runs/44-mac/README.md)は[表紙D「風鈴の夜」](../../experiments/design/patterns/f-stars/index.html)を採用。星が一つでも五つでも同じ夜を描く。田を見渡す軒先で選んだ日を、Aの原簿、[Bの二枚の栞](../../experiments/design/patterns/f-stars/index.html#B-summer)、Cの星盤でも読み返せる。
+
+## 手帳の続き　思案の栞
+
+[第45回](../../experiments/design/runs/45-mac/README.md)は[D「朝の書きかけ」](../../experiments/design/patterns/f-resume/index.html)を採用。再開したら[前回の比較](../../experiments/design/patterns/f-resume/index.html#D-spring-compare)へ直接戻る。栞を開いたときだけ、机と書き置きを残して[窓の四景](../../experiments/design/patterns/f-resume/images/scenery.gif)を切り替える。[菜の花の田園線](../../experiments/design/patterns/f-resume/index.html?window=train)にはCの山霞駅と同じ車両が登場する。
+
+## 寄り道の帰り先　望郷の頁
+
+[第46回](../../experiments/design/runs/46-mac/README.md#cの採用理由)は[C「田んぼの見取図」](../../experiments/design/patterns/f-home/index.html)を採用。家、林、田を一本の道で結び、初収穫に付けた折り目と寄り道の現在地を同時に見せる。
 
 ## 最初に試したい収穫結果
 
