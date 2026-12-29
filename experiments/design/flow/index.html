@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一粒、また春へ。｜稲星霜　画面遷移図</title>
+<link rel="stylesheet" href="map.css">
+<header>
+  <div class="mark">稲<br>星<br>霜</div>
+  <div><div class="kicker">LEGACY OF THE GRAIN　 /　 MAC　 01 — 57</div>
+    <h1>一粒、また春へ。<small>画面遷移図</small></h1></div>
+  <nav aria-label="辿る道を選ぶ"><button id="all">全体図</button></nav>
+</header>
+<main>
+ <div class="atlas" id="map">
+  <div class="legend"><b>田園線　<span>路線案内</span></b><span><i></i>見本内で進める</span><span><i class="dash"></i>これからつなぐ</span><span>○　駅名を選ぶと詳細へ</span></div>
+  <div class="scroll">
+  <div class="paper">
+   <svg viewBox="0 0 1160 784" aria-hidden="true" id="drawing">
+    <defs>
+     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".8" fill="#a4946b" opacity=".22"/></pattern>
+     <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="148" x2="1004"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     <mask id="mist" maskUnits="userSpaceOnUse" x="148" y="235" width="856" height="103"><rect width="1160" height="784" fill="url(#fade)"/></mask>
+     <g id="cedar"><path d="M0 0l-6 0 4-8h-3l4-8h-2l3-10 4 10h-2l4 8h-3l4 8Z" fill="#506e61"/></g>
+     <g id="pole"><path d="M0 3V-47M-9-43H9M-5-41V-46M5-41V-46" stroke="#796d53" stroke-width="1.6"/></g>
+     <g id="car">
+      <rect y="-26" width="85" height="24" rx="3" fill="#b64a2f"/>
+      <path d="M0-22h85v13H0Z" fill="#fff2ce"/><path d="M-1-25H86" stroke="#40574e" stroke-width="3"/>
+      <path d="M5-16h13m3 0h13m3 0h12m3 0h12m3 0h12" stroke="#385254" stroke-width="8"/>
+      <path d="M0-2H86" stroke="#343f3b" stroke-width="2"/><circle cx="12" r="3"/><circle cx="72" r="3"/>
+     </g>
+    </defs>
+    <rect width="1160" height="784" fill="url(#dots)"/>
+    <g id="lines"></g>
+    <g mask="url(#mist)">
+     <circle cx="842" cy="282" r="34" fill="#ebad61" opacity=".77"/>
+     <path fill="#d6dfcf" d="M32 320Q115 288 158 288L207 264 232 270 284 243 324 260 344 256 425 290 489 275 515 279 610 245 675 265 698 260 788 294 913 258 1032 296 1102 273V327H32Z"/>
+     <path fill="#afc4b0" d="M49 316L174 280 216 287 277 270 419 306 566 269 641 287 689 277 778 299 880 275 945 291 1058 244 1140 295V328H49Z"/>
+     <path fill="#86a18c" d="M55 309Q178 266 330 310Q400 284 589 308Q702 272 866 305Q960 279 1112 289V325H55Z"/>
+     <g id="trees"></g>
+     <path d="M35 313L1111 313V333H35Z" fill="#e1c67e"/>
+     <path d="M40 321H1114M145 334L301 313M259 334L354 313M445 334L499 313M656 334L626 313M872 334L765 313M1010 334L846 313" stroke="#fffbef" stroke-width="3"/>
+     <path d="M35 310H1110" stroke="#6e6a4a" stroke-width="4"/>
+     <path d="M177 262q103 24 206 0q103 24 206 0q103 24 206 0q103 24 206 0" fill="none" stroke="#786e5e"/>
+     <use href="#pole" x="177" y="305"/><use href="#pole" x="383" y="305"/><use href="#pole" x="589" y="305"/><use href="#pole" x="795" y="305"/><use href="#pole" x="1001" y="305"/>
+     <use href="#car" x="446" y="305"/><use href="#car" x="534" y="305"/>
+     <path d="M695 245q8-2 12 4q4-7 12-8m20 13q6-2 10 3q5-6 10-5" fill="none" stroke="#765f45" stroke-width="2"/>
+    </g>
+    <path d="M40 448H1120" stroke="#c0b69a"/>
+    <text x="46" y="483" class="sub">寄り道の索引</text>
+    <text x="1114" y="482" text-anchor="end" class="fine">同じ段は関連する頁。順番は自由です。</text>
+   </svg>
+   <div id="stations"></div>
+  </div>
+  </div>
+  <div class="detours">
+    <div><b>翌春の山霞</b><button id="calendar">採取を保留<small>暦で翌年第13週へ</small></button><button id="empty">種籾帳  0単位<small>まだ採れる収穫  1件</small></button><button id="history">収穫履歴<small>昨年の山霞へ戻る</small></button></div>
+    <div><b>配合の見直し</b><button id="waiting">待機の取消<small>1単位は戻らない</small></button><button id="paired">配合の放棄<small>2単位は戻らない</small></button><button id="choice">別の米を植える<small>来春は残る？</small></button></div>
+  </div>
+ </div>
+ <aside id="detail" aria-label="選んだ画面の詳細">
+   <div class="toolbar"><button id="undo" disabled>← 一つ戻る</button><select id="index" aria-label="全画面から選ぶ"></select></div>
+   <div id="pager" hidden><button id="prev" aria-label="前へ">←</button><span id="step"></span><button id="next">次へ →</button></div>
+   <div id="guide" hidden></div>
+   <div id="meta"></div>
+   <h2 tabindex="-1" id="heading" aria-live="polite"></h2>
+   <div id="ticket" hidden></div>
+   <a id="preview" target="_blank" rel="noopener"><img id="screen" alt=""></a>
+   <div id="sources"><a id="demo" target="_blank" rel="noopener">操作見本を開く　↗</a><a id="run" target="_blank" rel="noopener">試作記録　↗</a></div>
+   <p id="desc"></p>
+   <h3>ここから辿る</h3>
+   <div id="exits"></div>
+   <a id="return" href="#map">↑ 地図へ戻る</a>
+ </aside>
+</main>
+<footer><span>稲星霜　／　全12領域　　「採用」は見本の接続前。各画面は独立した固定例。見本を移ると、作物・年・在庫は引き継がれません。</span><a href="../selection/index.html#all">採用画面を見渡す ↗</a></footer>
+<script src="routes.js"></script>
+<script src="map.js"></script>
+</html>

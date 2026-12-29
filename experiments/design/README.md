@@ -1,5 +1,7 @@
 # ライグロのデザイン実験
 
+**Mac版の画面遷移図「一粒、また春へ。」**　[全体図を操作](flow/index.html) · [一枚で見る](flow/map.png) · [採用した三点と六つの道](flow/README.md)。第57回までの12領域に、翌春の山霞と配合を見直す道を追加。通しの試遊はこれから。
+
 **第57回　品種の再導入「夕凪の頁を開いたまま。」（E「栞と半券」採用）**　[採用版を開く](patterns/f-visit/index.html) · [D・E比較](patterns/f-visit/index.html#pair) · [留保した四案を操作](patterns/f-visit/index.html#grid) · [比較画像](patterns/f-visit/images/grid.jpg) · [種籾帳から](patterns/f-visit/index.html#ledger) · [二度迎えたあと](patterns/f-visit/images/twice.jpg) · [理論と手法・確認記録](runs/57-mac/README.md)
 
 **第56回　星を蒔く田「月と、ひとつの望み。」（D「水鏡の一番星」採用）**　[採用版を開く](patterns/f-moon/index.html) · [四案を操作](patterns/f-moon/index.html#grid-scent) · [香り95.0](patterns/f-moon/images/grid.jpg) · [月の縁で65.0](patterns/f-moon/images/near.jpg) · [四冊の全景](patterns/f-moon/images/full.jpg) · [理論と手法・確認記録](runs/56-mac/README.md)

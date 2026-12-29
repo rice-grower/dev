@@ -1,5 +1,7 @@
 # ライグロ｜画面ラフとワイヤーフレームの進捗
 
+**Mac版の画面遷移図「一粒、また春へ。」**　[全体図を操作](../../experiments/design/flow/index.html) · [一枚で見る](../../experiments/design/flow/map.png) · [採用した三点と六つの道](../../experiments/design/flow/README.md)。第57回までの12領域に、翌春の山霞と配合を見直す道を追加。通しの試遊はこれから。
+
 [作成済みワイヤーの比較リスト（8画面）](../../experiments/design/SCREENS.md) · [画面を横断する操作性のチェックリスト](../../experiments/design/INTERACTIONS.md) · [ワイヤーのチェックリスト（12領域）](CHECKLIST.md) · [端末別の進捗](#画面ごとの進捗) · [デザインの基本理念](PRINCIPLES.md) · [作品紹介](../../README.md) · [こまちのアイデア帳](../../idea/README.md)
 
 **2026-12-27 更新**　[初回版の構想書](../development/README.md#構想と開発の進め方)を `5dd0689` まで照合。[初回版の収穫演出](HARVEST.md#盟約の契り)と、配合理論書の導入後に[命名の前後を読み返す例](RECORDS.md#収穫に帰ってくる名前)を分けて記録した。Mac は三画面の配置を比較し、収穫結果の計測パネルを四案試作。実機での試遊はこれから。
