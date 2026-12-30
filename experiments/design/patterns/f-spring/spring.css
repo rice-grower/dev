@@ -1,0 +1,43 @@
+/* 操作見本の外枠と版の切替は仕上げ帖側にまとめる。 */
+body{margin:0;padding:0;overflow:hidden}
+body>header,body>footer,.caption{display:none!important}
+body>main{margin:0!important;padding:0!important;width:1200px!important}
+.frame{width:1200px;height:800px}
+body[data-pass=before] .dews image{display:none}
+body:not([data-pass=before]){
+  .dews :is(.bead,.falling)>:not(image){display:none}
+  .slot{position:relative;padding-left:44px}
+  .slot::before{content:"";position:absolute;left:8px;top:50%;transform:translateY(-50%);width:24px;height:56px;background:url(assets/06-binding.svg) 0 0/300% 100%}
+  .slot:nth-of-type(2)::before{background-position:50% 0}
+  .slot:nth-of-type(3)::before{background-position:100% 0}
+  .page.E .pencil{width:32px;height:336px;top:396px;left:1130px;background:url(assets/07-pencil.svg) center/contain no-repeat;box-shadow:none}
+  .page.E .pencil::before,.page.E .pencil::after{content:none}
+  .layoutE .bowl{background-image:url(assets/08-bowls.svg);mix-blend-mode:normal}
+  .bar i{position:relative}
+  .bar i::after{content:"";position:absolute;inset:-8px 0;background:url(assets/09-ruler.svg) center/100% 100%;pointer-events:none}
+  .A .left .water{background:url(assets/10-paddy.svg) center/100% 100%}
+  .A:not(.planted) .one{position:relative}
+  .A:not(.planted) .one::before{content:"";position:absolute;top:-16px;left:50%;width:196px;height:196px;transform:translateX(-50%);background:url(assets/11-hollow.svg) center/contain;pointer-events:none}
+  .A .panel .option[aria-pressed]{background-image:url(assets/12-slips.svg);background-size:100% 200%;background-position:top center}
+  .A .panel .option[aria-pressed=true]{background-position:bottom center}
+  .A.planted .water::after{content:"";position:absolute;width:96px;height:96px;left:118px;bottom:8px;background:url(assets/13-shoot.svg) center/contain}
+}
+body[data-pass=final]{
+  .dews image{transform:scale(var(--glint));transform-origin:0 5px}
+  .slot::before{transform:translateY(-50%) scale(.86)}
+  .page.E .pencil{filter:drop-shadow(3px 4px 2px #37231644);transform:rotate(7deg)}
+  .layoutE .choice .bowl{filter:drop-shadow(0 3px 2px #45352128);transform:translateY(-4px)}
+  .bar i::after{opacity:.72}
+  .A .left .water{mask-image:linear-gradient(transparent,#000 15%)}
+  .A:not(.planted) .one::before{opacity:.84}
+  .A:not(.planted) .one .portrait{clip-path:circle(76px)}
+  .A .panel .option[aria-pressed]{border-color:transparent;background-origin:border-box;box-shadow:none}
+  .A .panel .option[aria-pressed=false]{color:#e1e9de}
+  /* 水口の向こうには小さな列を残し、手前の一株には空が映る余白を。 */
+  .A.planted .water::after{top:286px;bottom:auto}
+  .A.planted .shoots{top:268px;opacity:.70}
+  .A.planted .shoots g:nth-child(-n+10),
+  .A.planted .shoots g:nth-child(n+41){display:none}
+  .A.planted .shoots g:nth-child(10n+5),
+  .A.planted .shoots g:nth-child(10n+6){opacity:.28}
+}

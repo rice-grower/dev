@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="46" height="108" viewBox="0 0 46 108" lang="ja">
+  <title>稲光こまち</title>
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="46" y2="87">
+      <stop stop-color="#b43322"/><stop offset=".4" stop-color="#bf3925"/><stop offset=".75" stop-color="#a9281b"/><stop offset="1" stop-color="#b93222"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#ink)">
+    <g id="cap">
+      <path d="M.2 12L0 3Q.2.6 2.4.3L11 0L13 .4L18 .2L36.8 .1L39.6 3.3L40 4.4L40.6 4L46 9V12H43.2L43.4 10L35.7 2.6L26 2.4L23 2.9L21.9 2.5L3.5 2.8L2.7 3.6L2.8 12Z"/>
+      <path d="M5 12L4.8 5.1L11.1 5.3L12 5.8L12.9 5.1L34.9 4.7L41.2 11V12H40.1L34.4 5.8L6.1 6L6 12Z"/>
+    </g>
+    <!-- Keep cap fixed. For each added glyph, stretch shaft by 18 and shift foot down by 18. -->
+    <g id="shaft" transform="translate(0 12)">
+      <path d="M.2 0H2.8L2.5 10L2.9 19L2.4 22L2.8 25L2.6 46L3 54L2.5 71L2.8 84H.1L0 66L.7 65L0 64L.4 48L.1 36L.2 11Z"/>
+      <path d="M43.2 0H46L45.7 16L45.2 17L45.9 18L45.8 25L45.4 26L45.9 28L45.7 50L46 60L45.5 77L45.9 84H43.4L43.2 64L43.8 54L43.5 37L43.8 30L43 15Z" opacity=".9"/>
+      <path d="M5 0H6L6.2 16L5.8 28L5 26ZM5.2 29L6 30L6 51L6.3 66L5.9 84H4.8L5.1 61ZM40.1 0H41.2L41 6L41.2 31L40.4 34ZM40.2 35L41 36L41.3 58L40.9 59L41 84H40.1Z"/>
+      <path d="M3.4 4H4V5H3.4ZM42 17H42.8V17.8H42ZM4 64H4.7V65H4ZM42 60H42.5V62H42Z"/>
+    </g>
+    <g id="foot" transform="translate(0 96)">
+      <path d="M.1 0H2.8L3 8.6L15 9.1L26 8.8L30.1 9.4L31 9L42.5 8.9L43.4 8V0H45.9L46 9.7Q45.8 11.5 43.4 11.8L30 11.6L16 12L11 11.6L8 11.9L2.6 11.7Q.2 11.2.1 9Z"/>
+      <path d="M4.8 0H5.9L6 5.9L20 5.8L21 6.4L22 5.8L40.1 6V0H41L41.3 7L29 6.8L14 7.2L5 7Z"/>
+    </g>
+    <text x="23 23 23 23 23" y="24 42 60 78 96" text-anchor="middle" font-family="Hiragino Mincho ProN, Hiragino Mincho Pro, Yu Mincho, Noto Serif CJK JP, Noto Serif JP, serif" font-size="17" font-weight="600" font-kerning="none">稲光こまち</text>
+  </g>
+</svg>

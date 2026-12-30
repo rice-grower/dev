@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<link rel="stylesheet" href="scene.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 思案の栞</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-resume/resume.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　45</span><h1>手帳の続き　思案の栞</h1></div>
+  <div class="toolbar">
+    <nav aria-label="表示"><button data-view="grid">四案</button><button data-view="full">全景</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button><button data-view="D">採用 D</button></nav>
+    <nav aria-label="見本"><button data-case="spring">月白と初霞</button><button data-case="twins">同名の夕立</button>
+      <button data-case="gone">残数ゼロ</button></nav>
+    <label><input type="checkbox" id="fail"> 保存失敗を試す</label>
+  </div>
+  <div id="question"></div>
+</div>
+<div id="viewport"><div id="board"></div></div>
+<dialog aria-labelledby="title"><h2 id="title"></h2><div id="message"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="../base.js"></script>
+<script src="../f-stars/drawings.js"></script>
+<script src="../f-time/covers.js"></script>
+<script src="../f-resume/window.js"></script>
+<script src="../f-resume/resume.js"></script>
+<script src="scene.js"></script>
+</body></html>

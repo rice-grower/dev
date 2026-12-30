@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 七十五年後の命名</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-naming/naming.css">
+<link rel="stylesheet" href="finish.css">
+<body data-scene="autumn">
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　31</span><h1>種籾の命名・改名</h1></div>
+  <div class="toolbar">
+    <nav aria-label="デザイン案の比較"><button data-view="D">採用 D</button><button data-view="grid">四案</button><button data-view="full">全景</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button></nav>
+    <nav aria-label="独立した見本"><button data-scene="late">七十五年後</button><button data-scene="fresh">採取直後</button><button data-scene="rename">改名</button><button data-scene="intro">導入種籾</button><button data-scene="raw">未採取</button></nav>
+    <label><input type="checkbox" id="blind"> 説明を隠す</label>
+    <button id="reset">この場面を戻す</button>
+  </div>
+  <div id="question">A〜Cは留保したデザイン案です。どの案でも同じ一粒の下書きと履歴を確認できます。記録は再読み込みで消えます。</div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="sliver"><path d="M-6 -122 Q100 -42 16 103Q60 -40 -6 -122Z"/></clipPath>
+</defs></svg>
+<div id="viewport"><div id="board"></div></div>
+<div role="status" id="notice"></div>
+<dialog aria-labelledby="detail"><form method="dialog" class="row"><h2 id="detail"></h2><button autofocus>閉じる　×</button></form><div id="content"></div></dialog>
+<script src="../base.js"></script>
+<script src="../f-naming/records.js"></script>
+<script src="../f-naming/drawings.js"></script>
+<script src="../f-naming/naming.js"></script>
+<script src="finish.js"></script>
+</body>
+</html>

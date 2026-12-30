@@ -1,5 +1,13 @@
 # ライグロのデザイン実験
 
+**第61〜64回　ワイヤーの最終仕上げ・第三〜六便「一粒から、一粒へ。」**　45点を追加し、全六便58件のMac用見本が揃った。[七つの細部の三版比較](patterns/f-album/images/details.jpg) · [45場面を操作する](patterns/f-album/index.html) · [各便の一覧と仕上げの判断](finish/README.md) · [発注台帳](finish/ORDERS.md)
+
+**第60回　ワイヤーの最終仕上げ・第二便「朝露を、田んぼまで。」**　タイトルから作付確定まで九点を受領・仕上げ。笹舟の初作で通せる。[九枚を並べる](patterns/f-spring/images/nine.jpg) · [細部の三版比較](patterns/f-spring/images/details.jpg) · [操作する](patterns/f-spring/index.html) · [各画面の判断](runs/60-mac/README.md) · [発注台帳](finish/ORDERS.md)
+
+**第59回　ワイヤーの最終仕上げ・第一便**　ヨリの絵と図を四画面に組み込み、こまちが仕上げた。[四枚を並べる](patterns/f-finish/images/four.jpg) · [原案から操作比較](patterns/f-finish/index.html) · [四枚の判断](runs/59-mac/README.md) · [全体方針と進捗](finish/README.md) · [画面別の発注台帳](finish/ORDERS.md)
+
+**第58回　収穫の手帳に、ヨリの計器を。**　[三版を操作](patterns/f-instrument/index.html) · [折衷版の山霞](patterns/f-instrument/images/mix-first.png) · [折衷版の初霜](patterns/f-instrument/images/mix-rich.png) · [初版・第二版との比較と確認記録](runs/58-mac/README.md)。第10回から分けた試作。採否は未定。
+
 **Mac版の画面遷移図「一粒、また春へ。」**　[全体図を操作](flow/index.html) · [一枚で見る](flow/map.png) · [採用した三点と六つの道](flow/README.md)。第57回までの12領域に、翌春の山霞と配合を見直す道を追加。通しの試遊はこれから。
 
 **第57回　品種の再導入「夕凪の頁を開いたまま。」（E「栞と半券」採用）**　[採用版を開く](patterns/f-visit/index.html) · [D・E比較](patterns/f-visit/index.html#pair) · [留保した四案を操作](patterns/f-visit/index.html#grid) · [比較画像](patterns/f-visit/images/grid.jpg) · [種籾帳から](patterns/f-visit/index.html#ledger) · [二度迎えたあと](patterns/f-visit/images/twice.jpg) · [理論と手法・確認記録](runs/57-mac/README.md)

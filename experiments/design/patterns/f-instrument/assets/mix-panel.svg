@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 432">
+<defs>
+ <linearGradient id="enamel" x2=".36" y2="1"><stop stop-color="#1a343b"/><stop offset=".44" stop-color="#10252b"/><stop offset="1" stop-color="#0b1d23"/></linearGradient>
+ <linearGradient id="rim" x2=".58" y2="1"><stop stop-color="#829690"/><stop offset=".3" stop-color="#475f60"/><stop offset=".6" stop-color="#233e44"/><stop offset="1" stop-color="#526665"/></linearGradient>
+ <radialGradient id="dial"><stop stop-color="#1b383c"/><stop offset="1" stop-color="#10262d"/></radialGradient>
+ <linearGradient id="focus"><stop stop-color="#513f2b" stop-opacity=".8"/><stop offset=".8" stop-color="#3e3629" stop-opacity=".63"/><stop offset="1" stop-color="#443927" stop-opacity=".75"/></linearGradient>
+ <g id="pin"><circle r="4" fill="#0b1a1e" stroke="#5e7473"/><path d="M-2 1L2 -1" stroke="#627674" stroke-linecap="round"/></g>
+<radialGradient id="brassHead" cx=".35" cy=".2" r=".8">
+  <stop stop-color="#ffe5aa"/><stop offset=".72" stop-color="#b49a6a"/><stop offset="1" stop-color="#6f5a3f"/>
+ </radialGradient>
+ <g id="stud">
+  <circle r="5" fill="#0a1523" stroke="#425066"/>
+  <circle r="3.5" fill="url(#brassHead)"/>
+  <path d="M-2 1.5L2 -1.5" stroke="#433b2b" stroke-width="1.2"/>
+ </g>
+</defs>
+<g transform="scale(.564 .83077)">
+<path d="M20 1H964L999 36V500Q999 519 980 519H20Q1 519 1 500V20Q1 1 20 1Z" fill="url(#enamel)" stroke="#07191f" stroke-width="2"/>
+ <path d="M20 4H963L996 37V500Q996 516 980 516H20Q4 516 4 500V20Q4 4 20 4Z" fill="none" stroke="url(#rim)" stroke-width="3"/>
+ <path d="M21 10H960L990 40V499Q990 510 979 510H21Q10 510 10 499V21Q10 10 21 10Z" fill="none" stroke="#425a5c"/>
+ <path d="M26 5H104M112 5H137M967 10l23 23M6 428v55M890 515h47" fill="none" stroke="#c6c4a0" opacity=".37"/>
+</g>
+<use href="#stud" x="12" y="12" transform="rotate(0 12 12)"/>
+<use href="#stud" x="12" y="420" transform="rotate(96 12 420)"/>
+<use href="#stud" x="552" y="420" transform="rotate(19 552 420)"/>
+</svg>

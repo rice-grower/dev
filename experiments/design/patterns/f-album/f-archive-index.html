@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<link rel="stylesheet" href="scene.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 七十五年前の一粒</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-archive/archive.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　41</span><h1>系譜全体・過去の一作の検索</h1></div>
+  <div class="toolbar">
+    <nav aria-label="表示"><button data-view="grid">四案</button><button data-view="full">全景</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button><button data-view="D">表紙 D</button></nav>
+    <nav aria-label="試す場面"><button data-scene="late">七十五年前</button><button data-scene="twins">同名の二粒</button>
+      <button data-scene="start">今年から探す</button></nav>
+    <label><input type="checkbox" id="blind"> 説明を隠す</label>
+    <button id="reset">場面を戻す</button>
+  </div>
+  <div id="question">87年目の秋。二親から遡ると、どこで同じ一粒に出会う？　手帳右上のアイコンで四形式を切り替えられます。</div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="sliver"><path d="M-6 -122Q100 -42 16 103Q60 -40 -6 -122Z"/></clipPath>
+</defs></svg>
+<div id="viewport"><div id="board"></div></div>
+<div role="status" id="notice"></div>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button data-close>閉じる　×</button></div><div id="content"></div></dialog>
+<script src="../base.js"></script>
+<script src="../f-naming/records.js"></script>
+<script src="../f-naming/drawings.js"></script>
+<script src="../f-archive/scenes.js"></script>
+<script src="../f-archive/archive.js"></script>
+<script src="scene.js"></script>
+</body></html>

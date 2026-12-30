@@ -28,6 +28,8 @@
 
 ### 1　アートディレクション
 
+制作を頼むときは[目的と裁量を決める](../art-direction/00-brief.md)。絵を受け取ったら[作者への講評](../art-direction/03-review.md)と[画面に戻して確かめること](../art-direction/04-integration.md)を参照。
+
 - [ビジュアル・ピラーと採否の基準](theories/considerations/pillars.md)　言葉だけで二案のどちらを残すか決められるか
 - [カラースクリプト](methods/design/script.md)　同じ田んぼに一年が流れたと伝わるか
 - [ムードボードとスタイルガイド](methods/patterns/guide.md)　別の人が描いた一枚を同じ手帳に綴じられるか

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<link rel="stylesheet" href="scene.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 種籾帳に残した一粒</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-lineage/badges.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-ledger/ledger.css">
+<link rel="stylesheet" href="../f-ledger/covers.css">
+<body data-harvest>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　22</span><h1>種籾帳に残した一粒</h1></div>
+  <div class="toolbar">
+    <strong id="edition"></strong>
+    <nav aria-label="比較と操作">
+      <button data-mode="grid">四案</button><button data-mode="full">全景</button>
+      <button data-mode="A">A</button><button data-mode="B">B</button><button data-mode="C">C</button><button data-mode="D">D</button>
+    </nav>
+    <label><input id="mono" type="checkbox"> 白黒</label>
+    <label class="compare-only"><input id="blind" type="checkbox"> 説明を隠す</label>
+    <button id="reset">最初に戻す</button>
+  </div>
+  <div id="question">月白は何件、何単位？　今週末まで使えるのはどれ？　御贔屓にした一粒をもう一度探してみよう。</div>
+</div>
+<div id="viewport"><div id="board"></div></div>
+<dialog aria-labelledby="detailTitle">
+  <form method="dialog"><button autofocus>←　種籾帳に戻る</button><strong id="detailTitle"></strong></form>
+  <a id="planting"></a>
+  <div id="detailBody"></div>
+</dialog>
+<script src="../base.js"></script>
+<script src="../f-notebook/samples.js"></script>
+<script src="../f-ranks/ranks.js"></script>
+<script src="../f-lineage/crests.js"></script>
+<script src="../f-ledger/stock.js"></script>
+<script src="../f-ledger/covers.js"></script>
+<script src="../f-ledger/ledger.js"></script>
+<script src="../f-ledger/paddy-sky.js"></script>
+<script src="../f-ledger/weather.js"></script>
+<script src="scene.js"></script>
+</body></html>

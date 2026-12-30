@@ -1,0 +1,102 @@
+/* 1200 × 800 の操作面だけを表示。外側で一括して縮尺を合わせる。 */
+body { margin:0; overflow:hidden }
+body>#controls, body>nav, body>.tools, #board .caption { display:none }
+body #viewport, #stage { margin:0; width:1200px!important; height:800px!important }
+#board, #sheet { transform:none!important }
+
+/* 01　手帳の紙と稲の線の間に、田を一枚敷く。 */
+body[data-pass]:not([data-pass=before])[data-scene=field] .window[data-page="0"] .motif {
+  background:url(assets/01-field.svg) center/364px 668px no-repeat;
+}
+/* 02　窓と卓を残し、一膳につき同じ絵を一度置く。比較解除で右の器も消える。 */
+body[data-pass]:not([data-pass=before]) .artD>svg>g[transform^="translate(145 194)"],
+body[data-pass]:not([data-pass=before]) .artD>svg>g[transform^="translate(419 194)"] { display:none }
+body[data-pass]:not([data-pass=before]) .artD .dish38:has(.sweet38)::before {
+  content:""; position:absolute; top:100px; left:25px; width:240px; height:200px;
+  background:url(assets/02-bowl.svg) center/contain no-repeat; pointer-events:none;
+}
+body[data-pass]:not([data-pass=before]) .artD button.dish38:has(.sweet38)::before { left:17px }
+/* 03　数と空欄は表示側で管理し、通常因子の正負だけを描き替える。 */
+body[data-pass]:not([data-pass=before]) .kernels { gap:0 }
+body[data-pass]:not([data-pass=before]) .kernels i:not(.gem) {
+  width:16px; height:20px; transform:none; box-shadow:none; border-radius:0;
+  background:url(assets/03-kernels.svg) left center/200% 100% no-repeat;
+}
+body[data-pass]:not([data-pass=before]) .kernels.k1 i:not(.gem) { background-position:right center }
+/* 04　過去の秋と、現在の手で書く札は独立させる。 */
+body[data-pass]:not([data-pass=before]) .page31 { background:url(assets/04-autumn.svg) center/100% 100% no-repeat }
+body[data-pass]:not([data-pass=before]) .page31>svg { visibility:hidden }
+
+/* こまちの仕上げ。紙・墨・計器を四景で共有し、朱は保存の印に残す。 */
+body[data-pass=final] {
+  --paper:#fcfaf2; --forest:#183d3d; --ink:#233735; --line:#c8c9bb;
+  --face:#10262d; --reading:#96ded0; --rule:#3d585c; --ivory:#fff9e8;
+}
+[data-pass=final] :is(.window,.notebook) { background:var(--paper) }
+[data-pass=final] :is(.macbar,article>header,.bottom,article>footer) {
+  background:#f1f0e7; color:var(--ink); border-color:var(--line);
+}
+[data-pass=final] :is(.notebook aside,.indexed .rail) {
+  background:linear-gradient(90deg,#e4e2d7,#f2f0e6 9px,#f5f3ea 98%); border-color:#d4d4c6;
+}
+[data-pass=final] :is(aside button,aside a,.rail .waypoint) {
+  color:var(--forest); background:#fffef8; border-color:#bfc7ba;
+}
+[data-pass=final] :is(aside button,aside a,.rail .waypoint):enabled:hover,
+[data-pass=final] aside a:hover { background:#e0e9e0 }
+[data-pass=final] :is(.rail .waypoint[aria-current],aside button[aria-pressed=true],
+article>footer .primary,.bottom button[data-menu],.bottom .seed-switch) {
+  background:var(--forest); border-color:var(--forest); color:var(--ivory);
+}
+[data-pass=final] .plate path[fill="#fafafa"] { fill:#dae5ce; stroke:#29483d }
+[data-pass=final] .plate path[stroke="#777"] { stroke:#58705c }
+[data-pass=final] #hull path:first-child { fill:#fff5d9; stroke:#504c33 }
+[data-pass=final] #hull path+path { stroke:#807046 }
+[data-pass=final] .plate>rect:first-child { opacity:.58 }
+[data-pass=final][data-scene=field] .window[data-page="0"] .motif {
+  background-color:#fffdf6; background-blend-mode:multiply;
+}
+[data-pass=final] :is(.select29,.name31,main:has(.catalog),main.catalog) {
+  background:linear-gradient(155deg,var(--face),#0b1b20 72%);color:var(--ivory);
+}
+[data-pass=final] :is(.instrument-name,.catalog .instrument) { color:#bdd1cb }
+[data-pass=final] :is(.instrument-name:after,.catalog .instrument i) {
+  background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 8px);
+}
+[data-pass=final] :is(.name31,.select29) button:not(.dish38):not([aria-pressed=true]):not(:disabled) {
+  border-color:#638280; background:#163337; color:#f4f0e4;
+}
+[data-pass=final] :is(.name31,.select29) button:not(.dish38):not(:disabled):hover { background:#315453; color:white }
+[data-pass=final] :is(.select29 button[aria-pressed=true],.name31 .actions31 button:last-child:not(:disabled),.select29 .foot29 .row button:last-child:not(:disabled)) {
+  background:var(--ivory);color:#183431;
+}
+[data-pass=final] .select29 :is(.tools29,.fixed29), [data-pass=final] .name31 :is(.now31,.entry31,.saved31) { border-color:var(--rule) }
+/* 卓に接する高さはそのまま。窓辺に集落と湯気を見せる。 */
+body[data-pass=final] .artD .dish38:has(.sweet38)::before { transform-origin:50% 92%; transform:scale(.90) }
+[data-pass=final] .artD .sweet38 { color:#ffe1a3 }
+[data-pass=final] .artD .status38 { border-color:#cdb287 }
+/* 数は同じ面積で読む。3粒なら横幅56、4粒以上では間を詰める。 */
+[data-pass=final] .matrix { background:#10262d;border-color:#536b68 }
+[data-pass=final] .matrix-head { background:#1e383c; color:#f5f1df }
+[data-pass=final] .matrix .matrix-row { border-color:#324c51 }
+[data-pass=final] .matrix .matrix-row:nth-child(odd) { background:#132c32 }
+[data-pass=final] .matrix .matrix-row.start { border-color:#758782 }
+[data-pass=final] .matrix :is(.crop-grid,.harvest-head,.harvest-head strong) { border-color:#506868 }
+[data-pass=final] .matrix .matrix-row[aria-current=true] {
+  background:linear-gradient(90deg,#53412d,#3a342a);box-shadow:inset 4px 0 #ddbf81;
+}
+[data-pass=final] .catalog .matrix button.matrix-row:hover { background:#284849 }
+[data-pass=final] .matrix .crop-grid b {color:var(--reading)}
+[data-pass=final] .matrix-row .kernels:not(:has(i:nth-child(4))) { gap:4px }
+[data-pass=final] .matrix-row .kernels>span { color:#b4c4bf }
+/* 札と右下の日付は動かさず、月明かりに紙の縁だけ浮かせる。 */
+[data-pass=final] .page31 { border-color:#a28c63 }
+[data-pass=final] .vertical31 {
+  color:#2b302a; background:linear-gradient(100deg,#f3e4c6,#fffaeb 23%,#faf1dc 89%,#e6d3ac);
+  border-color:#ffe6b6; outline-color:#aa8d56; box-shadow:2px 3px 8px #07182866;
+}
+[data-pass=final] .page31 small {color:#fff3d4;background:#101c2fbf}
+[data-pass=final] .entry31 input { background:#0c2026; color:var(--ivory); border-color:#94b5ac }
+[data-pass=final] .sheet31 path[fill=white] { fill:#f5e9c9;stroke:#5c563b }
+[data-pass=final] .matrix-row .kernels:has(i:nth-child(4)) i { flex:0 0 14px; height:17.5px }
+[data-pass=final] .matrix-row .kernels:has(i:nth-child(5)) i { flex-basis:10px; height:12.5px }

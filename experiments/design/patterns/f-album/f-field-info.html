@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<link rel="stylesheet" href="scene.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 第一圃場の一年</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-field/field.css">
+<link rel="stylesheet" href="../f-field/info.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　27</span><h1>第一圃場の一年</h1></div>
+  <div class="toolbar">
+    <nav aria-label="見本の開始地点">
+      <button data-view="full">四場面</button><button data-view="grid">計測面</button>
+      <button data-view="empty">未作付</button><button data-view="growing">栽培中</button>
+      <button data-view="ready">収穫可能</button><button data-view="done">収穫済み</button>
+    </nav>
+    <button id="reset" data-view="full">見本をリセット</button>
+  </div>
+  <div id="question">山霞の一年を追う固定見本。見出しで一場面を開きます。［作付する］からはC案で選び、田んぼに戻れます。上のボタンで各場面の最初に戻ります。</div>
+</div>
+<div id="viewport"><div id="board"></div></div>
+<dialog aria-labelledby="detail">
+  <h2 id="detail"></h2><div id="content"></div>
+  <div class="row"><button autofocus data-close>閉じる</button><button data-plant>この米を作付する</button></div>
+</dialog>
+<script src="../base.js"></script>
+<script src="../f-field/paddy.js"></script>
+<script src="../f-field/season-art.js"></script>
+<script src="../f-field/fork.js"></script>
+<script src="../f-field/info.js"></script>
+<script src="scene.js"></script>
+</body></html>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="64" viewBox="0 0 768 64" lang="ja">
+  <defs>
+    <symbol id="lineage" viewBox="0 0 192 64">
+      <rect x="4.5" y="4.5" width="183" height="55" rx="6" fill="#faf5e6" stroke="#b29761"/>
+      <path d="M59.5 17V47M13 55.5H27M165 8.5H179" stroke="#b29761" stroke-linecap="round"/>
+      <g transform="translate(32 32)" fill="#652d52">
+        <path d="M-1-10H1V13H-1ZM0-19Q-6-14 0-10Q6-14 0-19Z"/>
+        <path d="M-15 14C-14 5-8 3-2 2Q-4 12-15 14ZM15 14C14 5 8 3 2 2Q4 12 15 14ZM-8 15Q0 10 8 15Q0 20-8 15Z"/>
+        <g transform="scale(1 1)">
+          <path d="M2-6Q2-13 11-14Q10-7 2-6ZM2 0Q4-7 13-6Q10 0 2 0ZM10 3Q13-3 19-3Q18 4 10 3Z"/>
+        </g>
+        <g transform="scale(-1 1)">
+          <path d="M2-6Q2-13 11-14Q10-7 2-6ZM2 0Q4-7 13-6Q10 0 2 0ZM10 3Q13-3 19-3Q18 4 10 3Z"/>
+        </g>
+      </g>
+      <text x="72" y="39" font-family="Hiragino Mincho ProN, Hiragino Mincho Pro, Yu Mincho, Noto Serif CJK JP, Noto Serif JP, serif" font-weight="600" font-size="19" letter-spacing="2" fill="#652d52">名族の矜持</text>
+    </symbol>
+    <symbol id="pulse" viewBox="0 0 192 64">
+      <rect x="4.5" y="4.5" width="183" height="55" rx="6" fill="#faf5e6" stroke="#b29761"/>
+      <path d="M59.5 17V47M13 55.5H27M165 8.5H179" stroke="#b29761" stroke-linecap="round"/>
+      <g transform="translate(32 32)" fill="#a33224">
+        <path transform="rotate(0)" d="M-1-3C-5-7-1-14 6-13C11-12 15-7 18-2C16-17 1-24-8-14C-12-9-9-1-1-3Z"/>
+        <path transform="rotate(120)" d="M-1-3C-5-7-1-14 6-13C11-12 15-7 18-2C16-17 1-24-8-14C-12-9-9-1-1-3Z"/>
+        <path transform="rotate(240)" d="M-1-3C-5-7-1-14 6-13C11-12 15-7 18-2C16-17 1-24-8-14C-12-9-9-1-1-3Z"/>
+      </g>
+      <text x="72" y="39" font-family="Hiragino Mincho ProN, Hiragino Mincho Pro, Yu Mincho, Noto Serif CJK JP, Noto Serif JP, serif" font-weight="600" font-size="19" letter-spacing="2" fill="#a33224">血脈の躍動</text>
+    </symbol>
+    <symbol id="encounter" viewBox="0 0 192 64">
+      <rect x="4.5" y="4.5" width="183" height="55" rx="6" fill="#faf5e6" stroke="#b29761"/>
+      <path d="M59.5 17V47M13 55.5H27M165 8.5H179" stroke="#b29761" stroke-linecap="round"/>
+      <g transform="translate(32 32)" fill="#12655e">
+        <path d="M-4-17C-3-8-1-5 8-4C-1-3-3 0-4 10C-5 0-8-3-18-4C-8-5-5-8-4-17ZM9-1Q10 7 19 8Q10 9 9 18Q8 9-1 8Q8 7 9-1Z"/>
+        <path d="M-15-7C-12-17 0-20 9-15L7-13Q-4-18-11-8ZM-16-1Q-14 13 3 13L5 16Q-15 18-19-1ZM13-11Q18-6 17 4L14 2Q15-5 11-9Z"/>
+        <circle cx="10" cy="-12" r="2.5"/>
+      </g>
+      <text x="72" y="39" font-family="Hiragino Mincho ProN, Hiragino Mincho Pro, Yu Mincho, Noto Serif CJK JP, Noto Serif JP, serif" font-weight="600" font-size="19" letter-spacing="2" fill="#12655e">邂逅の導き</text>
+    </symbol>
+    <symbol id="pact" viewBox="0 0 192 64">
+      <rect x="4.5" y="4.5" width="183" height="55" rx="6" fill="#faf5e6" stroke="#b29761"/>
+      <path d="M59.5 17V47M13 55.5H27M165 8.5H179" stroke="#b29761" stroke-linecap="round"/>
+      <g transform="translate(32 32)" fill="#854808">
+        <path transform="rotate(0)" d="M-5-6L-8-9C-11-15-6-19 0-19C6-19 11-14 8-9L1-2L-2-5L5-12C5-16-5-16-5-12L-2-9Z"/>
+        <path transform="rotate(90)" d="M-5-6L-8-9C-11-15-6-19 0-19C6-19 11-14 8-9L1-2L-2-5L5-12C5-16-5-16-5-12L-2-9Z"/>
+        <path transform="rotate(180)" d="M-5-6L-8-9C-11-15-6-19 0-19C6-19 11-14 8-9L1-2L-2-5L5-12C5-16-5-16-5-12L-2-9Z"/>
+        <path transform="rotate(270)" d="M-5-6L-8-9C-11-15-6-19 0-19C6-19 11-14 8-9L1-2L-2-5L5-12C5-16-5-16-5-12L-2-9Z"/>
+      </g>
+      <text x="72" y="39" font-family="Hiragino Mincho ProN, Hiragino Mincho Pro, Yu Mincho, Noto Serif CJK JP, Noto Serif JP, serif" font-weight="600" font-size="19" letter-spacing="2" fill="#854808">盟約の契り</text>
+    </symbol>
+  </defs>
+  <use xlink:href="#lineage" x="0" y="0" width="192" height="64"/>
+  <use xlink:href="#pulse" x="192" y="0" width="192" height="64"/>
+  <use xlink:href="#encounter" x="384" y="0" width="192" height="64"/>
+  <use xlink:href="#pact" x="576" y="0" width="192" height="64"/>
+</svg>

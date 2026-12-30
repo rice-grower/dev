@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 一粒から、一粒へ。</title>
+<link rel="stylesheet" href="../f-finish/desk.css">
+<link rel="stylesheet" href="album.css">
+<body>
+<main>
+<header>
+  <div class="mark"><img src="assets/23-section.svg" width="38" height="48" alt="">
+    <div><small>稲星霜　／　仕上げ帖</small><h1>一粒から、一粒へ。</h1></div>
+  </div>
+  <nav aria-label="便を選ぶ">
+    <a href="../f-finish/index.html"><b>01</b>軸の四枚</a>
+    <a href="../f-spring/index.html"><b>02</b>春</a>
+    <a href="#14"><b>03</b>生育と収穫</a>
+    <a href="#24"><b>04</b>種と二親</a>
+    <a href="#37"><b>05</b>名前と由来</a>
+    <a href="#48"><b>06</b>願いと寄り道</a>
+  </nav>
+</header>
+<div class="bar">
+  <div class="move">
+    <button id="prev" aria-label="前の場面">〈</button>
+    <select aria-label="全45場面から選ぶ"></select>
+    <button id="next" aria-label="次の場面">〉</button>
+  </div>
+  <div class="group" role="group" aria-label="同じ場面で版を切り替える">
+    <button data-pass="before">原案</button><button data-pass="layout">組み込み</button><button data-pass="final">仕上げ</button>
+  </div>
+  <div id="options"></div>
+  <a id="source" target="_blank" rel="noopener">ヨリの原画 ↗</a>
+  <a id="shot" target="_blank" rel="noopener">初期例の原寸 ↗</a>
+  <button id="reset">場面を戻す</button>
+</div>
+<div id="paper"><iframe title="仕上げの操作見本" width="1200" height="800"></iframe></div>
+<footer>
+  <p aria-live="polite"></p>
+  <a id="spread" target="_blank" rel="noopener">この便を並べる ↗</a>
+  <a id="notes">仕上げの記録</a>
+</footer>
+</main>
+<script src="catalog.js"></script>
+<script src="album.js"></script>
+</body></html>

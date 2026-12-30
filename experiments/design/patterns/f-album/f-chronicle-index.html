@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<link rel="stylesheet" href="scene.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 我稲の軌跡</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-chronicle/chronicle.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　43</span><h1>我稲の軌跡　配合台帳</h1></div>
+  <div class="toolbar">
+    <nav aria-label="表示"><button data-view="grid">四案</button><button data-view="full">全景</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button><button data-view="D">表紙 D</button></nav>
+    <nav aria-label="見本を読み直す"><button data-scene="start">23年目の春から</button><button data-scene="drafts">二枚の下書き</button><button data-scene="fixed">成立直後</button><button data-scene="planted">植えた春</button></nav>
+  </div>
+  <div id="question">同じ台帳を四つの見方で。年を選ぶと、当時の目標を読み返せます。上の場面ボタンで見本に戻ります。</div>
+</div>
+<div id="viewport"><div id="board"></div></div>
+<dialog aria-labelledby="title"><h2 id="title"></h2><div id="message"></div><button data-do="close">閉じる</button></dialog>
+<div role="status" id="notice"></div>
+<script src="../base.js"></script>
+<script src="../f-chronicle/pages.js"></script>
+<script src="../f-chronicle/chronicle.js"></script>
+<script src="scene.js"></script>
+</body></html>

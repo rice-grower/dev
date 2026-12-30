@@ -1,0 +1,90 @@
+/* 第10回の枠（564 × 432）を使い、針・表・凡例は同じ値を読む。 */
+body {
+  --rim:url(assets/mix-panel.svg); --ear:url(assets/v1-ear.svg);
+  --seal:url(assets/v2-seal.svg); --badges:url(assets/v1-badges.svg);
+  --face:#10262d; --body:#0b1b20; --high:#1b383c; --grid:#416063;
+  --ink-on:#f3f0df; --muted:#b1c8c6; --fresh:#91e0d2; --metal:#ddbf81;
+  --lit:linear-gradient(90deg,#513f2bcc,#3e3629a1 80%,#443927bf);
+  --selected:#ffe1a2;
+}
+body[data-edition=v1] {
+  --rim:url(assets/v1-panel.svg); --seal:url(assets/v1-seal.svg);
+}
+body[data-edition=v2] {
+  --rim:url(assets/v2-panel.svg); --ear:url(assets/v2-ear.svg);
+  --badges:url(assets/v2-badges.svg);
+  --face:#12283f; --body:#0a1422; --high:#1e3951; --grid:#43576b;
+  --ink-on:#f8efda; --muted:#becadc; --fresh:#94e6fe;
+  --lit:linear-gradient(#f3e4bd,#e2c791); --selected:#142339;
+}
+#stage main {
+  color:var(--ink-on); --line:var(--grid); --sub:var(--muted);
+  background:linear-gradient(160deg,var(--face),var(--body) 72%);
+}
+#stage .instrument { color:var(--muted) }
+#stage .instrument svg { width:20px; height:20px; background:var(--ear) center/contain no-repeat }
+#stage .instrument svg * { display:none }
+#stage .instrument i { background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px) }
+#stage .stats, #stage .stat { border-color:var(--grid) }
+#stage .panel { border:none; background:var(--rim) center/100% 100% no-repeat }
+#stage .section { background:none; padding:4px 24px 0; border-color:var(--grid) }
+[data-edition=v2] #stage .section { border-color:#b39967 }
+#stage .section .tabs { gap:4px }
+#stage .tabs button { color:var(--muted); height:52px }
+#stage .tabs .selected { color:var(--ink-on); border-color:var(--fresh) }
+#stage .switch, #stage .chart-picker { background:var(--body); border-color:var(--grid) }
+#stage .switch .selected { background:var(--ink-on); color:var(--body) }
+#stage .bench .legend { height:52px; padding:0 4px; gap:12px }
+#stage .legend [data-only=crop], #stage .focus-value, #stage .entry b,
+#stage .bench-row b, #stage .chart-picker button { color:var(--fresh) }
+#stage .legend [data-only=base] { color:var(--ink-on) }
+#stage .legend .mono, #stage .inspect, #stage .bench-head { color:var(--muted) }
+#stage .chart-picker button { border-color:var(--grid); padding:0 6px; height:26px }
+#stage .chart-picker button svg { width:22px; height:22px }
+#stage .chart-picker [aria-pressed=true] { color:var(--body); background:var(--fresh) }
+#stage main button:not(:disabled):hover { background-color:var(--grid); color:white }
+#stage .radar svg {
+  background:url(assets/ticks.svg) 50% calc(50% + 2px)/200px 200px no-repeat,
+    radial-gradient(circle at 128px 134px,var(--high),var(--face) 97px,transparent 98px);
+}
+[data-edition=v1] #stage .radar svg, #stage .radar:not(:has([data-action=item5])) svg { background:radial-gradient(circle at 128px 134px,var(--high),var(--face) 97px,transparent 98px) }
+#stage .radar svg>g:first-child { stroke:var(--grid) }
+#stage .radar svg>path { stroke:var(--metal) }
+#stage .base polygon,#stage .base circle { stroke:var(--ink-on) }
+#stage .base circle { fill:var(--face) }
+#stage .crop polygon { stroke:var(--fresh); fill:var(--fresh); fill-opacity:.1 }
+#stage .crop circle { fill:var(--fresh); stroke:var(--face) }
+#stage .radar .axis { color:var(--ink-on); padding:2px 4px }
+#stage .radar .axis[aria-pressed=true] { color:var(--body); background:var(--metal); border-radius:3px }
+#stage .entry, #stage .strips .bench-row { border-color:var(--grid) }
+#stage .entry { grid-template-columns:88px 52px 52px 56px; padding:0 8px; font-size:15px }
+#stage .entry.heading, #stage .entry.heading span { color:var(--muted) }
+body:not([data-edition=v1]) .readings { box-shadow:0 0 0 1px var(--grid); border-radius:4px; overflow:hidden; grid-template-rows:32px }
+body:not([data-edition=v1]) .entry.heading { background:#0002 }
+body:not([data-edition=v1]) .entry.heading span+span { border-left:1px solid var(--grid) }
+#stage .entry[aria-pressed=true], #stage .bench-row.chosen {
+  background:var(--lit); box-shadow:inset 4px 0 var(--metal); color:var(--selected); font-weight:600;
+}
+#stage .bench [aria-pressed=true]:is(.entry,.bench-row)>* { color:inherit; font-weight:600 }
+#stage .ring { background:var(--face); border-color:var(--ink-on) }
+#stage .point, #stage .plus, #stage .key-plus:before { background:var(--fresh) }
+#stage .fill { background:var(--grid) }
+/* 印の抜きは紙で受ける。小紋は右の記録の中だけ。 */
+#stage .brand {
+  width:46px; height:108px; padding:0; border:0; outline:0; color:transparent;
+  font-size:0; background:#fffdf5 var(--seal) no-repeat center/contain;
+}
+#stage .records[data-record=effects] { display:grid; grid-template-columns:96px 84px; padding-inline:2px; gap:4px; justify-content:center; text-align:left }
+#stage .records [data-tone] {
+  width:90px; height:30px; border:0; border-radius:0; font-size:0; color:transparent;
+  background:var(--badges) no-repeat left center/400% 100%;
+}
+#stage .records [data-tone=pact] { margin-left:-6px; background-position:right center }
+
+/* 右欄の小紋は小さいので、発現記録でもう一度、原寸で読む。 */
+#detail .emblems { display:flex; justify-content:center; margin-inline:-4px }
+#detail .emblems span {
+  flex:0 0 192px; height:64px; font-size:0;
+  background:var(--badges) no-repeat left center/400% 100%;
+}
+#detail .emblems span:last-child { background-position:right center }

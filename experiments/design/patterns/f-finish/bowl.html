@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 次に残す一作</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-field/field.css">
+<link rel="stylesheet" href="../f-select/select.css">
+<link rel="stylesheet" href="../f-select/covers.css">
+<link rel="stylesheet" href="finish.css">
+<body data-scene="bowl">
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　29</span><h1>次に残す一作</h1></div>
+  <div class="toolbar">
+    <nav aria-label="試作の種類"><a href="?release=first">初回版</a><a href="?release=all">将来版</a><a href="index.html">四案比較</a><a href="?covers">表紙四案</a></nav>
+    <nav id="comparison" aria-label="表示"><button data-view="grid">四案</button><button data-view="full">全景</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button><button data-view="D">D</button></nav>
+    <nav aria-label="見本の開始場面"><button data-start="pair">甘み50の二作</button><button data-start="past">採取済み</button>
+      <button data-start="expired">期限切れ</button><button data-start="last">昨年の収穫直後</button></nav>
+    <label><input type="checkbox" id="blind"> 説明を隠す</label><button id="reset">最初に戻す</button>
+  </div>
+  <div id="question">同じ甘み50。香りと粘りはどう違う？　●を起点に○を探し、種籾を採る一作を確かめます。見出しで全景へ。場面を替えると採取前に戻ります。</div>
+</div>
+<div id="viewport"><div id="board"></div></div>
+<dialog aria-labelledby="title29">
+  <div class="row"><h2 id="title29"></h2><button id="close" class="push">閉じる　×</button></div>
+  <div id="detail29"></div>
+</dialog>
+<div aria-live="polite" id="live"></div>
+<script src="../base.js"></script>
+<script src="../f-select/selection.js"></script>
+<script src="../f-select/covers.js"></script>
+<script src="../f-select/select.js"></script>
+<script src="finish.js"></script>
+</body>
+</html>

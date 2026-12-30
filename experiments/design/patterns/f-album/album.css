@@ -1,0 +1,11 @@
+.bar,.move,#options{display:flex;align-items:center;gap:8px}
+.group{margin:0 auto 0 8px}
+.move{gap:0}
+.move button{font-size:17px;padding:2px 8px}
+select{font:inherit;font-weight:600;color:inherit;background:#fffcf4;border:1px solid #9ba9a2;border-radius:4px;padding:5px 8px;max-width:65vw}
+#options{gap:0}
+#options button{padding:4px 8px;border-radius:4px}
+#reset{padding:4px 0 4px 12px}
+footer p{font:16px/1.8 "Hiragino Mincho ProN","Yu Mincho",serif;margin-right:auto}
+#paper{background:#e1dfd5}
+@media(max-width:850px){header{gap:4px}nav{gap:4px}.group{margin:0}.bar{gap:8px}footer p{width:100%}}

@@ -6,6 +6,7 @@
 
 ## ライグロで試していること
 
+- [アートディレクションの実験室](art-direction/README.md)　発注から引き継ぎまでの六段階と横断の判断。[制作を頼む・感想を返す・条件を変える](art-direction/TEMPLATE.md)ときに使う。
 - [デザイン実験室](design/README.md)　画面構成、情報の見せ方、操作と復帰を比較する。
 - [グラフィックの実験室](graphics/README.md)　絵づくり・描画・素材管理の8領域、花火の7領域、[風景の8領域](graphics/subjects/environment/README.md)。[成果物別の索引](graphics/subjects/README.md)からも引ける。[稲の姿と画材](graphics/patterns/README.md)と[開演40秒の帽子](graphics/patterns/hanabi.md)は比較案。
 - [音の実験室](sound/README.md)　音楽、操作音、効果音、環境音を含む八分野の専門知識を整理した。[秋の田んぼと朱の丸](sound/patterns/README.md)は試聴前の比較案。

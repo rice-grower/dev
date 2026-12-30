@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<link rel="stylesheet" href="scene.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 手帳の設定</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-settings/settings.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　47</span><h1>手帳の設定　田んぼの音と手元の音</h1></div>
+  <div class="toolbar">
+    <nav aria-label="デザイン案の比較"><button data-view="grid">四案</button><button data-view="full">全景</button><button data-view="eq">聴き比べ</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button><button data-view="D">D</button><button data-view="E">E</button><button data-view="F">F</button></nav>
+    <nav aria-label="試聴の準備"><button data-act="mute">両方を切る</button><button data-act="reset">見本をリセット</button></nav>
+  </div>
+  <div id="question">［秋の田んぼ　試聴］で8秒間。D・E・Fで環境音の低・中・高を調整できます。音量つまみは上下にドラッグ。全案で設定を共有します。</div>
+</div>
+<div id="viewport"><div id="board"></div></div>
+<dialog aria-labelledby="title"><h2 id="title"></h2><div id="message"></div><button data-act="close">閉じる</button></dialog>
+<div id="notice" role="status"></div>
+<script src="../base.js"></script>
+<script src="../f-home/land.js"></script>
+<script src="../f-settings/art.js"></script>
+<script src="../f-settings/preview.js"></script>
+<script src="../f-settings/settings.js"></script>
+<script src="scene.js"></script>
+</body></html>

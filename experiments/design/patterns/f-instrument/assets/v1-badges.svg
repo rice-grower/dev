@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="64" viewBox="0 0 768 64" lang="ja">
+  <title>配合理論の小紋</title>
+  <defs>
+    <linearGradient id="grape" x2=".12" y2="1"><stop stop-color="#673852"/><stop offset="1" stop-color="#411d38"/></linearGradient>
+    <linearGradient id="scarlet" x2=".12" y2="1"><stop stop-color="#aa4135"/><stop offset="1" stop-color="#77242a"/></linearGradient>
+    <linearGradient id="celadon" x2=".12" y2="1"><stop stop-color="#36766e"/><stop offset="1" stop-color="#174d4d"/></linearGradient>
+    <linearGradient id="amber" x2=".12" y2="1"><stop stop-color="#935e21"/><stop offset="1" stop-color="#643608"/></linearGradient>
+    <path id="tile" d="M9 4H176L188 16V55Q188 60 183 60H9Q4 60 4 55V9Q4 4 9 4Z"/>
+    <path id="inlay" fill="none" stroke="currentColor" opacity=".69" d="M10 8.5H174.2L183.5 17.8V54Q183.5 55.5 182 55.5H10Q8.5 55.5 8.5 54V10Q8.5 8.5 10 8.5ZM57.5 19V45"/>
+    <g id="ear">
+      <path d="M0-18Q-5-14 0-10Q5-14 0-18ZM-7-13Q-7-7-1-6Q-1-11-7-13ZM7-13Q7-7 1-6Q1-11 7-13ZM-7-7Q-7-1-1 0Q-1-5-7-7ZM7-7Q7-1 1 0Q1-5 7-7Z"/>
+    </g>
+    <path id="eddy" d="M-16 2C-17-9-9-17 1-17C11-17 16-11 15-6C14-1 7 1 4-4C2-7 4-10 6-11C-3-15-13-9-16 2Z"/>
+    <path id="star" d="M0-18L4-7L0-2L-4-7ZM-1-5L0-11L1-5Z" fill-rule="evenodd"/>
+    <path id="knot" d="M-11-5L0-16L11-5L1 5L-1 3L7-5L0-12L-7-5L-5-3L-7-1Z"/>
+    <symbol id="lineage" viewBox="0 0 192 64" color="#efbbda">
+      <use xlink:href="#tile" fill="url(#grape)"/><use xlink:href="#inlay"/>
+      <g transform="translate(33 32)" fill="#ffdeef">
+        <use xlink:href="#ear"/>
+        <path d="M-1 1H1V14H-1ZM-17-6Q-4-3-2 10Q-15 8-17-6ZM17-6Q4-3 2 10Q15 8 17-6ZM-16 3Q-10 11-2 12V16Q-13 14-16 3ZM16 3Q10 11 2 12V16Q13 14 16 3Z"/>
+      </g>
+      <text x="72" y="39">名族の矜持</text>
+    </symbol>
+    <symbol id="pulse" viewBox="0 0 192 64" color="#ffa58d">
+      <use xlink:href="#tile" fill="url(#scarlet)"/><use xlink:href="#inlay"/>
+      <g transform="translate(33 32)" fill="#ffdbbf">
+        <use xlink:href="#eddy"/><use xlink:href="#eddy" transform="rotate(180)"/>
+        <path d="M-6 1Q-5-5 1-6Q-1-1-6 1ZM6-1Q5 5-1 6Q1 1 6-1Z"/>
+      </g>
+      <text x="72" y="39">血脈の躍動</text>
+    </symbol>
+    <symbol id="encounter" viewBox="0 0 192 64" color="#91e0d2">
+      <use xlink:href="#tile" fill="url(#celadon)"/><use xlink:href="#inlay"/>
+      <g transform="translate(33 32)" fill="#c0f7e3">
+        <use xlink:href="#star"/><use xlink:href="#star" transform="rotate(90)"/>
+        <use xlink:href="#star" transform="rotate(180)"/><use xlink:href="#star" transform="rotate(270)"/>
+        <path d="M-12-12Q-6-12-4-4Q-12-6-12-12ZM12-12Q6-12 4-4Q12-6 12-12ZM12 12Q6 12 4 4Q12 6 12 12ZM-12 12Q-6 12-4 4Q-12 6-12 12Z"/>
+      </g>
+      <text x="72" y="39">邂逅の導き</text>
+    </symbol>
+    <symbol id="pact" viewBox="0 0 192 64" color="#ffd082">
+      <use xlink:href="#tile" fill="url(#amber)"/><use xlink:href="#inlay"/>
+      <g transform="translate(33 32)" fill="#ffe4a1">
+        <use xlink:href="#knot"/><use xlink:href="#knot" transform="rotate(180)"/>
+        <path d="M-10-3L-13-6L-18 0L-13 6L-10 3L-12 1L-13 2L-14.5 0L-13-2L-12-1ZM10-3L13-6L18 0L13 6L10 3L12 1L13 2L14.5 0L13-2L12-1Z"/>
+      </g>
+      <text x="72" y="39">盟約の契り</text>
+    </symbol>
+  </defs>
+  <style>text{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;font-size:19px;font-weight:600;letter-spacing:1px;fill:#fff8e9}</style>
+  <use xlink:href="#lineage" width="192" height="64"/>
+  <use xlink:href="#pulse" x="192" width="192" height="64"/>
+  <use xlink:href="#encounter" x="384" width="192" height="64"/>
+  <use xlink:href="#pact" x="576" width="192" height="64"/>
+</svg>

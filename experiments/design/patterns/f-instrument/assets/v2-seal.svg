@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="46" height="108" viewBox="0 0 46 108" lang="ja">
+  <title>稲光こまち</title>
+  <defs>
+    <linearGradient id="pressure" x1="0" y1="0" x2=".94" y2=".48">
+      <stop stop-color="#a2291c"/><stop offset=".46" stop-color="#b4301d"/><stop offset=".87" stop-color="#c14029"/><stop offset="1" stop-color="#cc4930"/>
+    </linearGradient>
+    <mask id="impression" maskUnits="userSpaceOnUse" x="0" y="0" width="46" height="108" style="mask-type:luminance">
+      <rect width="46" height="100%" fill="white"/>
+      <g fill="none" stroke="black" stroke-linejoin="round" stroke-linecap="round">
+        <g id="cap">
+          <path d="M3.6 10L3.8 6Q4 3.5 6.5 3.5L20 3.8L22 3.5L36 3.5M37.8 3.6Q42.4 3.3 42.3 7L42.2 10"/>
+          <path d="M9 1.4L13 1.6M32 5.3L33.6 5.1" opacity=".55" stroke-width=".8"/>
+        </g>
+        <!-- For each extra character add 18 to height and viewBox, scale shaft by (88 + 18n)/88, translate foot 18n farther down. -->
+        <g id="shaft" transform="translate(0 10)">
+          <path d="M3.6 0L3.8 21L3.3 37L3.8 52L3.5 68M3.6 70L3.6 88M42.2 0L41.9 19M42 20L42.5 30L42 51L42.4 68L42.2 88"/>
+          <path d="M1.6 10L1.6 14M5.2 57L5.4 58M43.9 40L44.2 35M40.2 53L40.1 55M44 75L43.6 79M41 87L41 85" opacity=".72" stroke-width=".7"/>
+        </g>
+        <g id="foot" transform="translate(0 98)">
+          <path d="M3.6 0L3.5 3Q3.7 6.3 7 6.3L19 6.1L28 6.5M29.5 6.4L37 6.3Q42.7 6.7 42.2 2L42.2 0"/>
+          <path d="M37 7.9L36.1 8M14 8.2L18.1 8.1M41 4L40 4.7" opacity=".72" stroke-width=".7"/>
+        </g>
+      </g>
+      <text font-family="Hiragino Mincho ProN, Hiragino Mincho Pro, Yu Mincho, Noto Serif CJK JP, Noto Serif JP, serif" font-size="17" font-weight="600" text-anchor="middle" fill="black"><tspan x="23" y="24">稲</tspan><tspan x="23" y="42">光</tspan><tspan x="23" y="60">こ</tspan><tspan x="23" y="78">ま</tspan><tspan x="23" y="96">ち</tspan></text>
+    </mask>
+  </defs>
+  <rect width="46" height="108" rx="6" fill="url(#pressure)" mask="url(#impression)"/>
+</svg>

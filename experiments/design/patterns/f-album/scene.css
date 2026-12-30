@@ -1,0 +1,39 @@
+html:root,html:root body{margin:0!important;padding:0!important;width:1200px!important;height:800px!important;min-width:0!important;overflow:hidden}
+html body>:is(header,footer,nav,#controls,#status,#hint,#next),html body .caption{display:none!important}
+html body :is(#viewport,#stage,#board,#sheet){margin:0!important;padding:0!important;width:1200px!important;height:800px!important;transform:none!important;max-width:none!important}
+html body :is(#viewport,#stage,main#board){position:absolute!important;inset:0!important;z-index:1}
+html body #board article,html body #board .frame{--scale:1}
+/* 絵は入力を受け取らない。文字と操作判定、保存済みかどうかの判断は元の見本で行う。 */
+html body .finish-art{display:block;position:fixed;pointer-events:none;user-select:none;z-index:4;margin:0;padding:0;border:0;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+html body.dialog-open .finish-art{pointer-events:none}
+body:not([data-pass="before"]) {
+  .bench-old,.kernel.saved>path{display:none}
+  .axis29 :is(i,em){border:none;width:20px;height:20px;background:url(assets/21-dots.svg) left/200% 100%}
+  .axis29 i{background-position:right}
+  .entry+.bundle,.bundle[data-open]{position:relative}
+  .bundle[data-open]::after{content:"";position:absolute;left:48%;top:6px;width:42px;height:36px;background:url(assets/25-cord.svg) left/200% 100%;pointer-events:none}
+  .bundle[data-open][aria-expanded=true]::after{background-position:right}
+  .slot[data-do^=side]{position:relative}
+  .slot[data-do^=side]::after{content:"";position:absolute;bottom:-1px;width:116px;height:45px;right:2px;background:url(assets/29-rests.svg) left/200% 100%;pointer-events:none}
+  .slot[data-do=side1]::after{background-position:right}
+}
+body[data-pass=final]{
+  .axis29 i{z-index:1}
+  .axis29 em{transform:translate(-50%,-50%) scale(1.12)}
+  .bundle[data-open]::after{transform:scale(.82);left:49%}
+}
+body:not([data-pass=before]){
+  .soundbox .dial .knob::before,.soundbox .dial .knob i::before{display:none}
+  .soundbox .dial .knob i{background:url(assets/56-dial.svg) center/contain no-repeat;inset:0}
+  .route48>.post48~svg,.route48>svg:nth-of-type(2){visibility:hidden}
+  .art44.D svg g[transform^="translate(471 74)"]{visibility:hidden}
+}
+body[data-pass=final]{
+  .soundbox .dial .knob i{inset:9px;box-shadow:0 4px 7px #160e08b8}
+  .slot[data-do^=side]::after{width:68px;height:26px;bottom:0;right:8px}
+  .art37.art-D>svg{mask-image:linear-gradient(#000 54%,#0008 84%,#000)}
+}
+body[data-pass=final][data-plate="38"] .diagram .divider{visibility:hidden}
+body[data-pass=final] .route48 .post48:focus-visible{outline-offset:4px}
+body[data-pass=final] .art44.D path[d^="M471 6"]{visibility:hidden}
+body[data-pass=final] .finish-art[data-art="51"]{font:600 12px/22px "Hiragino Mincho ProN",serif;text-align:center;color:#593718;letter-spacing:.05em}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 432">
+<defs>
+ <linearGradient id="night" x2="0" y2="1">
+  <stop stop-color="#23374e"/><stop offset=".18" stop-color="#14253b"/><stop offset=".75" stop-color="#101e32"/><stop offset="1" stop-color="#0b192b"/>
+ </linearGradient>
+ <linearGradient id="brass" x2=".94" y2=".3">
+  <stop stop-color="#79603e"/><stop offset=".07" stop-color="#e8cd8f"/><stop offset=".21" stop-color="#917345"/><stop offset=".35" stop-color="#e6cc97"/><stop offset=".46" stop-color="#b59257"/><stop offset=".68" stop-color="#886c44"/><stop offset=".95" stop-color="#c9ad77"/><stop offset="1" stop-color="#705939"/>
+ </linearGradient>
+ <linearGradient id="wheat" x2="0" y2="1">
+  <stop stop-color="#f3e4bd"/><stop offset="1" stop-color="#e2c791"/>
+ </linearGradient>
+ <linearGradient id="grain" x2=".3" y2=".95">
+  <stop stop-color="#f4deaa"/><stop offset=".64" stop-color="#dab675"/><stop offset="1" stop-color="#ab874a"/>
+ </linearGradient>
+ <radialGradient id="dial">
+  <stop stop-color="#1e3951"/><stop offset=".74" stop-color="#12283f"/><stop offset="1" stop-color="#0c192c"/>
+ </radialGradient>
+ <radialGradient id="brassHead" cx=".35" cy=".2" r=".8">
+  <stop stop-color="#ffe5aa"/><stop offset=".72" stop-color="#b49a6a"/><stop offset="1" stop-color="#6f5a3f"/>
+ </radialGradient>
+ <g id="stud">
+  <circle r="5" fill="#0a1523" stroke="#425066"/>
+  <circle r="3.5" fill="url(#brassHead)"/>
+  <path d="M-2 1.5L2 -1.5" stroke="#433b2b" stroke-width="1.2"/>
+ </g>
+</defs>
+<g transform="scale(.564 .83077)">
+<rect width="1000" height="520" rx="12" fill="#060e1b"/>
+ <rect x="2" y="2" width="996" height="516" rx="10" fill="url(#night)" stroke="url(#brass)" stroke-width="2"/>
+ <rect x="8.5" y="8.5" width="983" height="503" rx="6" stroke="#ae9361" stroke-opacity=".72" fill="none"/>
+</g>
+<use href="#stud" x="12" y="12" transform="rotate(0 12 12)"/>
+<use href="#stud" x="12" y="420" transform="rotate(96 12 420)"/>
+<use href="#stud" x="552" y="420" transform="rotate(19 552 420)"/>
+<use href="#stud" x="552" y="12" transform="rotate(68 552 12)"/>
+</svg>

@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f1efe7;color:#243e3c;font:14px/1.5 -apple-system,"Hiragino Sans",sans-serif}
+main{max-width:1232px;margin:auto;padding:0 16px}
+header,footer,nav,.mark,.bar,.group{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{padding:16px 0;border-bottom:1px solid #bcbbae;justify-content:space-between}
+.mark{gap:8px}
+small{font-size:11px;letter-spacing:.08em;color:#53635a}
+h1{font:600 21px/1.4 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.06em;margin:0}
+a,button{color:inherit;cursor:pointer;text-underline-offset:4px}
+a:hover,button:hover{color:#974024}
+button{font:inherit;border:0;background:none;padding:4px 12px}
+nav a{text-decoration:none;padding:8px 4px;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:#b94e32;color:#77331f;font-weight:600}
+nav b{font:12px Menlo,monospace;color:#986536;margin-right:8px}
+.bar{padding:12px 0;font-size:13px}
+.group{border:1px solid #a1ada1;border-radius:5px;gap:0;margin-right:auto}
+.group button{border-radius:4px}
+button[aria-pressed=true]{color:#fffff1;background:#173b3d}
+#reset{border-left:1px solid #a1ada1}
+#paper{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:#fff;box-shadow:0 8px 24px #35352318}
+iframe{position:absolute;inset:0;border:0;display:block;transform-origin:0 0}
+footer{padding:16px 0 24px;font-size:13px;justify-content:space-between}
+footer p{margin:0}
+:focus-visible{outline:2px solid #a34023;outline-offset:3px}
+@media(max-width:760px){nav{gap:4px}nav a{font-size:12px}header{gap:4px}.bar{gap:8px}.group{margin-right:20%}}
