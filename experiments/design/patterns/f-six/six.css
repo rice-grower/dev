@@ -67,7 +67,7 @@ nav[hidden]{display:none}
 .layoutD .choices{margin:28px 48px;gap:24px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,308px)}
 .layoutD .choice{background:#fffcf1;box-shadow:0 6px 12px #361b1140,inset 0 0 0 6px #fffdf6,inset 0 0 0 7px #ccb7938c;justify-content:flex-start;padding:8px 16px}
 .layoutD .choice:hover{box-shadow:0 8px 16px #25110955,inset 0 0 0 4px var(--tone)}
-.layoutD .portrait,.layoutE .bowl{background-image:url(art/bowls.png);clip-path:none;mix-blend-mode:multiply}
+.layoutD .portrait,.layoutE .bowl{background-image:url(../f-bowl/art/watercolor.svg),url(art/bowls.png);clip-path:none;mix-blend-mode:multiply}
 .layoutD .choice .portrait{--size:152px}
 .layoutD .choice .variety{color:var(--tone)}
 .layoutD .choice .variety b{font-size:29px}

@@ -28,25 +28,29 @@ const harvestCovers=(()=>{
       `<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   }
   // 固定した粒の並びで、相手を替えても盛りの良さが変わらないようにする。
-  function rice(top=false){
+  function rice(top=false,paint){
     let seed=275;
     const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
-    const kernels=Array.from({length:top?268:206},()=>{
+    const kernels=Array.from({length:top?268:206},(_,i)=>{
       const r=Math.sqrt(rnd()),angle=6.283*rnd();
       const x=r*Math.cos(angle),y=r*Math.sin(angle);
       const px=+(x*(top?64:98)).toFixed(1);
       const py=+(top?y*64:y*33-9*(1-x*x)).toFixed(1);
       const color=['#efe2c5','#fff8e8','#fffdf5','#f9f1db','#fffbed'][Math.floor(rnd()*5)];
-      return [py,group(`translate(${px} ${py}) rotate(${Math.round(rnd()*150-75)})`,
+      const angleDeg=Math.round(rnd()*150-75);
+      return [py,group(`translate(${px} ${py}) rotate(${angleDeg})`,
+        paint ? paint({i,px,py,angleDeg,color}) :
         oval(0,1,8,4.8,'#ad875b66')+oval(0,0,8,4.6,color)+line('M-5 0Q-3 -3 3 -2','#ffffffcf',1.6))];
     });
     return oval(0,top?0:-5,top?67:99,top?67:33,'#e9dbbf')+kernels.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
   }
-  const mound=rice(),topRice=rice(true);
+  // 俯瞰の試食帖は268粒のまま、前後の距離だけを一膳に合わせる。
+  const paint=cookedRice72.paint();
+  const mound=rice(false,paint),topRice=rice(true,g=>paint({...g,py:g.py*.5-10}));
   function flower(x,y,z,c){
     return place(x,y,z,repeat(5,i=>group('rotate('+72*i+')',oval(0,-6,4,6,c)))+oval(0,0,2,2,'#edbc76'));
   }
-  function bowl(k){
+  function bowl(k,grains=mound,steam=true){
     const outline='M-112 0Q-92 28 0 28Q92 28 112 0Q99 78 0 82Q-99 78 -112 0';
     const glaze='url(#glaze'+k+')';
     const design=k==='A'?repeat(13,i=>{
@@ -61,12 +65,12 @@ const harvestCovers=(()=>{
     return `<g>${oval(0,89,106,13,'#1815294d')}${oval(0,89,58,9,'#19142780')}
       ${path('M-40 69v17Q0 102 40 86V69',glaze,'#474740')}
       ${line('M-39 84Q0 98 39 84','#bd995d',3)}
-      ${oval(0,0,112,29,'#fff2de')}${mound}
+      ${oval(0,0,112,29,'#fff2de')}${grains}
       ${path(outline,glaze,'#433926',1.5)}${design}
       ${line('M-111 2C-87 38 87 38 111 2','#fff7df',4)}
       ${line('M-110 7C-86 43 86 43 110 7',k==='A'?'#2c5577':'#d4b478',2.5)}
       ${line('M-84 48Q-4 102 84 48',k==='A'?'#265073':'#d8b475',2)}
-      ${repeat(3,i=>group('translate('+(i-1)*34+' '+(i===1?-46:-40)+')',
+      ${!steam?'':repeat(3,i=>group('translate('+(i-1)*34+' '+(i===1?-46:-40)+')',
         path('M0 0C28 -23 -20 -32 5 -57C-32 -32 17 -19 0 0','#fffaf16b')))}</g>`;
   }
   function lacquer(){
@@ -142,10 +146,14 @@ const harvestCovers=(()=>{
     if(!art[id]){
       const colors={A:['#8c999e','#faf7eb','#fffff6','#eaded4','#91959c'],C:['#173e48','#426c73','#518083','#27454b','#112433'],D:['#17172d','#29334c','#365279','#202d4c','#130f23']};
       const [x,y,z]=({A:[150,149,.9],B:[142,125,1],C:[146,118,.61],D:[145,194,1]})[k];
-      const serving=k==='B'?topView():bowl(k);
+      // 仕上げ帖の「原案」だけは比較用の旧い楕円を残す。仕上げ時はヨリの器が重なる。
+      const original=k==='D'&&document.body.dataset.scene==='bowl';
+      const serving=k==='B'?topView():bowl(k,original?rice():mound);
+      const dish=serving.replaceAll('url(#pearl','url(#pearl'+k);
       art[id]=`<svg viewBox="0 0 564 380" width="564" height="380" aria-hidden="true">
+        <defs>${cookedRice72.pearl.replaceAll('id="pearl','id="pearl'+k)}</defs>
         ${colors[k]?gradient('glaze'+k,colors[k]):''}${({A:lacquer,B:notebook,C:lab,D:morning})[k]()}
-        ${place(x,y,z,serving)}${paired?place(564-x,y,z,serving):''}</svg>`;
+        ${place(x,y,z,dish)}${paired?place(564-x,y,z,dish):''}</svg>`;
     }
     return art[id];
   }
@@ -167,5 +175,10 @@ const harvestCovers=(()=>{
       <div class="dish38">${ticket(origin,false)}</div>
       <button class="dish38" data-do="search" title="比較相手を探す" aria-description="比較相手を探す">${ticket(other,true)}</button></div>`;
   }
-  return {render,tabs,titles};
+  // 第72回の試し炊き。表紙と同じ206粒、同じ器を使って米の描き方だけを替える。
+  function breakfast(paint,steam=true){
+    return {back:morning()+gradient('glazeD',['#17172d','#29334c','#365279','#202d4c','#130f23']),
+      dish:bowl('D',rice(false,paint),steam)};
+  }
+  return {render,tabs,titles,breakfast};
 })();

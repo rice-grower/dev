@@ -13,7 +13,7 @@ body[data-pass]:not([data-pass=before]) .artD>svg>g[transform^="translate(145 19
 body[data-pass]:not([data-pass=before]) .artD>svg>g[transform^="translate(419 194)"] { display:none }
 body[data-pass]:not([data-pass=before]) .artD .dish38:has(.sweet38)::before {
   content:""; position:absolute; top:100px; left:25px; width:240px; height:200px;
-  background:url(assets/02-bowl.svg) center/contain no-repeat; pointer-events:none;
+  background:var(--serving, url(assets/02-bowl.svg)) center/contain no-repeat; pointer-events:none;
 }
 body[data-pass]:not([data-pass=before]) .artD button.dish38:has(.sweet38)::before { left:17px }
 /* 03　数と空欄は表示側で管理し、通常因子の正負だけを描き替える。 */
@@ -72,7 +72,7 @@ article>footer .primary,.bottom button[data-menu],.bottom .seed-switch) {
 }
 [data-pass=final] .select29 :is(.tools29,.fixed29), [data-pass=final] .name31 :is(.now31,.entry31,.saved31) { border-color:var(--rule) }
 /* 卓に接する高さはそのまま。窓辺に集落と湯気を見せる。 */
-body[data-pass=final] .artD .dish38:has(.sweet38)::before { transform-origin:50% 92%; transform:scale(.90) }
+body[data-pass=final] .artD .dish38:has(.sweet38)::before { --serving:url(../f-bowl/art/breakfast.svg); transform-origin:50% 92%; transform:scale(.90) }
 [data-pass=final] .artD .sweet38 { color:#ffe1a3 }
 [data-pass=final] .artD .status38 { border-color:#cdb287 }
 /* 数は同じ面積で読む。3粒なら横幅56、4粒以上では間を詰める。 */

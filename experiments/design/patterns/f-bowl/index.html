@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山霞、炊けました。｜ 稲星霜　観察手帳 072</title>
+<link rel="stylesheet" href="../f-husk/folio.css">
+<style>
+:root{--ink:#243750;--label:#685642;--line:#c8bda8;--paper:#fffaed}
+body{background:#dcd0bb}main{background:var(--paper)}
+.corner,.key,button[aria-pressed=true]{background:#243750}
+.legend{background:#f6ead6}
+.cell svg,#detail svg{display:block;width:100%}
+#detail svg{height:auto;max-height:64vh}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="stock"></defs></svg>
+<main>
+  <header>
+    <div>
+      <small>稲星霜　 /　観察手帳　 072</small>
+      <h1>山霞、炊けました。</h1>
+    </div>
+    <nav aria-label="比較条件">
+      <button id="steam" aria-pressed="false">湯気を消す</button>
+      <button id="blind" aria-pressed="false">案名を伏せる</button>
+    </nav>
+  </header>
+  <section id="grid" aria-label="山霞の炊き上がりを四案、三場面で比較"></section>
+  <footer><span id="help">絵を押すと拡大。左右で案を、上下で距離を替えられます。</span><span>山霞　 ／　 12年目と11年目　 ／　 甘みはともに50</span></footer>
+</main>
+<dialog aria-labelledby="caption">
+  <div class="bar">
+    <button id="prev" aria-label="前の案">←</button>
+    <h2 id="caption"></h2>
+    <button id="next" aria-label="次の案">→</button>
+    <button id="close" aria-label="閉じる">×</button>
+  </div>
+  <div id="detail"></div>
+  <nav id="scenes" aria-label="場面"></nav>
+</dialog>
+<script src="../f-select/selection.js"></script>
+<script src="rice.js"></script>
+<script src="../f-select/covers.js"></script>
+<script src="draw.js"></script>
+<script src="folio.js"></script>
+</body></html>

@@ -12,6 +12,8 @@
 
 [種籾の比較案 11](../subjects/grain/README.md#trial-11)　ひと握りの粒ぞろいを、通常75%・白銀82.5%・白輝90%・稲華95%で見比べる。[第69回の四枚と観察記録](../../design/runs/69-mac/README.md)。[第70回で採用](../../design/runs/70-mac/README.md)。
 
+[山霞の比較案 12](../subjects/grain/README.md#trial-12)　[第72回](../../design/runs/72-mac/README.md)で炊いた米の粒立ちと艶を試した。D案採用・反映済み。
+
 ## 一株から始める
 
 以下の01〜03は未実施の比較計画。素材は[デザイン実験・第9回](../../design/runs/09-mac/README.md)から借りる。既存の画像と、これから作る差分を区別する。

@@ -52,7 +52,7 @@ rt{font:12px var(--serif);letter-spacing:.14em}
 .slip p{font:500 18px/1.7 var(--serif);color:#393224;letter-spacing:.06em}
 .slip span{border-top:1px solid #ad8c69;padding:10px 6px 4px;font-size:14px}
 .portrait{display:block;width:132px;height:132px;flex:none;background:url(../f-six/art/scenes.png) var(--x) var(--y)/300% 200%;clip-path:circle(47%)}
-.bowl{width:116px;height:116px;background-image:url(../f-spring/assets/08-bowls.svg);clip-path:none;mix-blend-mode:multiply}
+.bowl{width:116px;height:116px;background-image:url(../f-bowl/art/slips.svg);clip-path:none;mix-blend-mode:multiply}
 header,footer{display:flex;align-items:center;gap:16px;padding:0 32px}
 header{height:60px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
 header em{color:#be9f78;font-style:normal}

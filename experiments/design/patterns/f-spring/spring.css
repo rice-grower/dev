@@ -41,3 +41,7 @@ body[data-pass=final]{
   .A.planted .shoots g:nth-child(10n+5),
   .A.planted .shoots g:nth-child(10n+6){opacity:.28}
 }
+
+/* 受領した器は配置版に残す。仕上げと翌春の通し見本では同じご飯を盛る。 */
+body[data-pass=before] .layoutE .bowl{background-image:url(../f-six/art/bowls.png)}
+body[data-pass=final] .layoutE .bowl{background-image:url(../f-bowl/art/slips.svg)}

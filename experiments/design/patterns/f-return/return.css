@@ -14,7 +14,7 @@
 .welcome:hover{background:#315d62}
 .firstSeed{display:inline-block;width:12px;height:22px;vertical-align:middle;transform:rotate(20deg);border-radius:100% 16%;background:linear-gradient(80deg,currentColor 48%,transparent 50% 53%,currentColor 55%)}
 .land,.bowl{display:block;background:url(../f-six/art/scenes.png) left top/300% 200%;width:156px;height:156px;clip-path:circle(47%);margin:auto}
-.bowl{background-image:url(../f-six/art/bowls.png);clip-path:none;mix-blend-mode:multiply}
+.bowl{background-image:url(../f-bowl/art/watercolor.svg),url(../f-six/art/bowls.png);clip-path:none;mix-blend-mode:multiply}
 /* A　品種の短冊をそのまま種籾帳に挟む */
 .viewA{background:linear-gradient(#92573345,#9e580c77),url(../f-title/art/B.jpg) center/cover}
 .viewA aside{position:absolute;left:64px;top:56px;width:216px;height:688px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;background:linear-gradient(#fffef1,#f7efd6);border-block:10px solid #294466;color:#283b5e;outline:1px solid #b2955e;outline-offset:-7px;box-shadow:0 12px 28px #512a195c}

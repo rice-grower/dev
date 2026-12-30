@@ -1,5 +1,7 @@
 # ライグロのデザイン実験
 
+**第72回　山霞、炊けました。D案採用・反映済み**　[三場面×四案](patterns/f-bowl/images/sheet.png) · [湯気なし](patterns/f-bowl/images/still.png) · [食卓を開く](patterns/f-bowl/index.html) · [理論・手法と確認記録](runs/72-mac/README.md)。[甘み50の二膳](patterns/f-bowl/images/pair.png)から[六つの品種札](patterns/f-spring/images/bowls.png)まで、粒立ちと艶を揃えた。
+
 **第71回　穂から離れても、山霞。D案採用・反映済み**　[三場面×四案](patterns/f-husk/images/sheet.png) · [一粒を拡大して見比べる](patterns/f-husk/index.html) · [線画](patterns/f-husk/images/ink.png) · [理論・手法と確認記録](runs/71-mac/README.md)。穂の籾と標本には張りのある胴と片側に寄せた合わせ目。[採取の丸](patterns/f-seed/images/icons-first.png)では細い陰と照りを省く。
 
 **第70回　種籾帳に、ひと握り。採用・反映済み**　[初霜の窓辺](patterns/f-ledger/images/cover-switch.png) · [種籾帳を操作](patterns/f-ledger/index.html?covers) · [小雨](patterns/f-handful/images/adopt70.jpg) · [米屋からの帰り](patterns/f-visit/images/home.jpg) · [山霞の一年](patterns/f-handful/images/year70.jpg) · [採用理由と反映範囲](runs/70-mac/README.md)。一袋の粒ぞろいと一粒の線画を同じ頁に残す。初霜は［稲を見る］で一株にも戻れる。

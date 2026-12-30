@@ -39,7 +39,7 @@ stop('spring',3,'次の作期',40,'time/cover-resume.png','index.html?covers#C-r
   ['field','翌年の第一圃場へ'],['due','途中の期限を確認'],['ledger','別の一粒を探す']]);
 stop('measure',4,'計測・食味',10,'harvest/finish/field-before.png','index.html#first','01 収穫結果。初作の山霞は標準と比較。前年と同じ甘み50を掘り下げるときは、二作のある初霜の標本に切り替える。',[
   ['+parent','02 親の記録'],['list','04 因子一覧'],['+collect','03 採取確認'],['select','比較相手を選ぶ'],['harvest','表紙へ戻る']]);
-stop('select',4,'選抜・比較',38,'select/finish/bowl-before.png','index.html?covers','今年と過去の収穫を並べる。比較中の二作を保ち、どちらから採るのかを確かめる。期限内の未採取の一作だけが対象。',[
+stop('select',4,'選抜・比較',38,'select/bowl/pair.png','index.html?covers','今年と過去の収穫を並べる。比較中の二作を保ち、どちらから採るのかを確かめる。期限内の未採取の一作だけが対象。',[
   ['+collect','採る一作を決める'],['list','二作の因子を読む'],['archive','過去の一作を探す'],['harvest','収穫に戻る']]);
 stop('parent',4,'親の記録',14,'harvest/ref-rail-parent.png','reference.html#B-start','02 山霞の初作の親は第1世代の一粒だけ。前年の収穫はない。二作の比較中なら比較相手を上端に残す。閉じたら、さっきの項目と比較基準に戻る。',[
   ['+measure','01 元の計測へ'],['archive','親の枝を辿る'],['home','望郷の頁で帰り道を見る']]);

@@ -41,7 +41,7 @@ em{font:17px "Hiragino Sans",sans-serif;letter-spacing:.08em;padding:6px 12px;bo
 .water{background:url(../f-first/art/spring.png) center/cover;overflow:hidden}
 .shoots{position:absolute;left:0;width:100%;height:auto;top:61%;stroke:none}
 .portrait{display:block;flex:none;width:var(--size,60px);aspect-ratio:1;background:url(../f-six/art/scenes.png) 0 0/300% 200%;clip-path:circle(47%);border-radius:50%}
-.portrait.bowl{background-image:url(../f-six/art/bowls.png);mix-blend-mode:multiply;clip-path:none;border-radius:0}
+.portrait.bowl{background-image:url(../f-bowl/art/watercolor.svg),url(../f-six/art/bowls.png);mix-blend-mode:multiply;clip-path:none;border-radius:0}
 .unknown{display:grid;place-items:center;background:#a65849;color:white;font:600 24px var(--min)}
 .pairIcon{display:flex;flex:none;align-items:center;width:var(--size,60px);height:var(--size,60px)}
 .pairIcon .portrait{width:60%}.pairIcon .portrait+.portrait{margin-left:-20%}
