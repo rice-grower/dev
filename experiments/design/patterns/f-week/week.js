@@ -129,7 +129,8 @@
     return `<article class="notebook">
       <div class="macbar"><span>● ● ●</span>${icon('book')} 農業手帳 <em></em> 今週の作業
       <b class="push">第一圃場</b><em></em>${icon('calendar',16)} 23年目　${after?'4月 第1週　第13週':'3月 第4週　第12週'}</div>
-      <div class="motif">
+      ${stage==='work'?seedPage70.page({title:'忘れ香',caption:'月白　／　第37世代',note:'御贔屓　・　種籾 '+(used?4:5)+' 単位',
+        foot:'使用期限　23年目 3月 第4週末'}):`<div class="motif">
         <div class="bookline">${stamp}<div>月白　／　第37世代<strong>忘れ香</strong>
           <p>御贔屓　・　種籾 ${after?0:used?4:5} 単位<br>使用期限　23年目 3月 第4週末</p></div></div>
         <svg viewBox="0 0 464 668" class="plate" aria-label="忘れ香の稲穂の見本" role="img">
@@ -138,7 +139,7 @@
           <text x="52" y="36" font-size="13" letter-spacing="2" fill="#626262" style="font-family:var(--mono)">FIG. 04　/　TSUKISHIRO</text>
           ${earDrawing}
         </svg>
-      </div>
+      </div>`}
       ${panel(k,s)}
       <aside><h2>${icon('book')} 今週の手帳</h2><p>23年目　／　第${after?13:12}週</p>
         <button data-do="work" aria-pressed="${stage==='work'}" ${done?'disabled':''}>${icon('seed')}<span>種籾帳<small>手元　${current.length} 件</small></span></button>

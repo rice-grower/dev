@@ -53,7 +53,8 @@ window.shopTrip=({board,layouts,controls,today,latest,num,next,action,cost,ances
     const ids=Array.from({length:latest()+1},(_,i)=>i);
     return `<div class="ledger57">
       <div class="ledgerHead57">${icon('book',26)} 農業手帳　／　種籾帳<span>第一圃場　　　${today}</span></div>
-      <aside><i class="land"></i><h2>月白</h2><small>つきしろ</small><p>甘く、柔らかく、<br>どこまでも粘り強い。</p><i class="bowl"></i></aside>
+      <aside class="book57">${seedPage70.page({title:bag?'導入 '+num(bag):'夕凪',caption:'月白　／　'+generation(bag),
+        note:bag?'導入種籾　早生':'育種種籾　早生',foot:'甘く、柔らかく、どこまでも粘り強い。'})}</aside>
       <section class="stock57"><div class="rule57">SEED　 /　 STOCK　　 14・09</div>
         <h2>種籾帳　<span>月白　／　${ids.length}袋　${total()}単位</span></h2>
         <div class="window57"><div class="bag57">${stamp}<b>${name(bag)}</b><span>${units(bag)}単位　／　${generation(bag)}</span></div></div>

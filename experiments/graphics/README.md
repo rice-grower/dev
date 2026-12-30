@@ -6,6 +6,10 @@
 
 2026-12-29　[稲の一株と田んぼの五項目](subjects/rice/README.md)を加え、全102項目に適用条件・適用しない条件・検証方法を置く。一つの絵に全部使う必要はない。
 
+2026-12-30　[元気な稲を描くための七項目](subjects/rice/README.md#vigor)を追加。全109項目。手帳で見る一穂と、畦から見る一面の違いも扱う。
+
+2026-12-30　[来年に残す一粒、今夜の一膳](subjects/grain/README.md)に八項目を追加。全117項目。種籾の充実、玄米と精白米の姿、炊いたご飯の艶と粒立ちを扱う。
+
 **同じ109粒の稲華なのに、片方がずしりと重そうに見えるのはなぜだろう。** [茎の反りだけを変えた二株](../design/patterns/f-ranks/images/arch-pair.png)を見ながら、まずは[姿勢を貫く一本の線](methods/design/gesture.md)から試せる。
 
 **開演40秒、あの帽子が夜空に開く。** [花火の比較案](patterns/hanabi.md)では、つばに残す光の点から、その直前に空けておく夜空、録画した一夜の終わりまでを辿る。時刻や高度な合成技術は試作候補。
@@ -14,6 +18,7 @@
 
 - [背景・環境](subjects/environment/README.md)　田の向こうに同じ山が見えるか
 - [稲の一株と田んぼ](subjects/rice/README.md)　同じ109粒のどこに重さを預けるか
+- [米と種籾](subjects/grain/README.md)　穂の一粒、手帳の標本、茶碗のご飯を描き分ける
 - [キャラクター](subjects/character/README.md)　稲華を重く、凛と立たせられるか
 - [アイテム・プロップ](subjects/props/README.md)　一粒、印、しおりを取り違えないか
 - [VFX・エフェクト](subjects/vfx/README.md)　朱の丸が付いた時点で保存できているか
@@ -57,6 +62,21 @@
 ### 4　自然物の描画
 
 - [植物形態学と稲の観察](theories/principles/botany.md)　茎はどこから伸び、籾は何につながるか
+- [生育段階と稲の輪郭](theories/principles/rice-stages.md)　どこを見れば穂が出る前と出た後を区別できるか
+- [分げつと株の開き](theories/principles/rice-tillers.md)　扇をつくる線は茎か、葉か
+- [止葉の幅と姿勢](theories/principles/rice-flag.md)　穂を垂らしたまま葉に張りを出せるか
+- [稈と葉鞘の支え](theories/principles/rice-culm.md)　穂の重みと株の傾きを描き分けられるか
+- [穂の抽出と登熟](theories/principles/rice-heading.md)　手元で黄金の穂が、遠くからは緑に見えるのはなぜか
+- [葉色と枯れ上がり](theories/principles/rice-green.md)　実ったときに緑が残るのはどの葉か
+- [水田の根と表面の色](theories/principles/rice-roots.md)　洗った根に見える白と赤茶をどう扱うか
+- [籾・玄米・精白米の境目](theories/principles/grain-layers.md)　殻や胚芽はどこまで残っているか
+- [籾殻の合わせ目と芒](theories/principles/grain-husk.md)　一方向から見える筋はどれか
+- [種籾の充実と発芽の見分け方](theories/principles/grain-seed.md)　丸みからどこまで分かるか
+- [米粒の長さ・幅・厚み](theories/principles/grain-shape.md)　大きさと細長さをどう比べるか
+- [透ける粒と白く見える場所](theories/principles/grain-white.md)　光を動かすとどの白が残るか
+- [粒ぞろいと傷の見え方](theories/principles/grain-lot.md)　揃っているのは向きか、粒の大きさか
+- [炊いた一粒の艶と張り](theories/principles/grain-gloss.md)　みずみずしさと水っぽさをどう描き分けるか
+- [一膳の粒立ちと食味](theories/principles/grain-bowl.md)　茶碗のどこに一粒ずつの境を残すか
 - [植物の形態形成と反復単位](theories/principles/phytomer.md)　葉が一枚伸びても、昨日の葉を指せるか
 - [穀粒の荷重と穂の弾性変形](theories/principles/panicle-load.md)　同じ粒数でも重さの配分でどれだけ垂れるか
 - [フラクタルとノイズの階層](methods/implementation/noise.md)　田面に細波を足しても大きな流れが残るか

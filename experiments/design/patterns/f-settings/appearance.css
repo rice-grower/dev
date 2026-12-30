@@ -1,0 +1,82 @@
+/* 第67回。機器の素材色とその上の文字は、機器のスキンが持つ。 */
+.first [data-ui] .motif img{position:absolute;left:0;top:-48px;width:1200px;height:800px}
+.first [data-ui] :is(.macbar,aside,.bottom){color:var(--ui-text);background:var(--ui-paper);border-color:var(--ui-edge)}
+.first [data-ui] .macbar span:first-child{color:var(--ui-cta)}
+.first [data-ui] :is(.macbar em,.index-info,.skinNow){border-color:var(--ui-edge)}
+.first [data-ui] :is(aside p,.index-info strong,.bottom .push){color:var(--ui-sub)}
+.first [data-ui] .index-info{color:var(--ui-text);padding-top:12px}
+.first [data-ui] aside button{color:var(--ui-text);background:var(--ui-card);border-color:var(--ui-edge)}
+.first [data-ui] aside button:hover{border-color:var(--ui-cta);text-decoration:underline;text-underline-offset:4px}
+.first [data-ui] .skins{margin-top:16px}
+.first #openAppearance{display:grid;grid-template-columns:1fr auto;align-content:center;gap:0 8px;margin:12px 0 0;height:60px;background:var(--ui-cta);color:var(--ui-ctaInk);border:none}
+#openAppearance small{margin:0}
+#openAppearance:after{content:"›";grid-area:1/2/3/3;font-size:24px}
+.first [data-ui] :is(#skinToggle,.bottom .seed-switch){background:var(--ui-nav);color:var(--ui-navInk)}
+.first [data-ui] #skinList{background:var(--ui-card);border-color:var(--ui-edge)}
+.first [data-ui] #skinList button[aria-checked=true]{background:var(--ui-nav);color:var(--ui-navInk)}
+.first [data-ui] .bottom [disabled]{background:var(--ui-card);color:var(--ui-sub);opacity:.68;border-color:var(--ui-edge)}
+.first [data-ui] .bottom button:hover:enabled{color:var(--ui-ctaInk);background:var(--ui-cta)}
+.first [data-ui] :is(aside,.bottom) button:focus-visible{outline:3px solid var(--ui-cta)}
+.first [data-ui] .sound47{background:linear-gradient(145deg,var(--ui-face),var(--ui-body));color:var(--ui-ink)}
+.first [data-ui] .soundbox{color:#f8f7f3}
+.first [data-ui] .instrument-name{color:var(--ui-muted)}
+.first [data-ui] .instrument-name:after{background:repeating-linear-gradient(90deg,var(--ui-grid) 0 1px,transparent 1px 8px)}
+.first [data-ui] .skinTitle{color:var(--ui-metal)}
+.first [data-ui] :is(.heading47,.listen) button{background:var(--ui-high);border-color:var(--ui-grid);color:var(--ui-ink)}
+.first [data-ui] .listen button:disabled{color:var(--ui-muted)}
+.first [data-ui] .heading47 [aria-pressed=true]{background:var(--ui-ink);color:var(--ui-body)}
+.first [data-ui] .ticket{background:var(--ui-card);color:var(--ui-text)}
+.first [data-ui] .ticket b{color:var(--ui-cta)}
+.first [data-ui] .ticket small{color:var(--ui-sub)}
+.first [data-ui] .sound47 :is(.heading47,.listen,.ticket) :focus-visible,
+.first [data-ui] .ticket:focus-visible{outline-color:var(--ui-fresh)}
+
+/* 外観の見本帳は選んだ色に影響されない台紙にする。 */
+#appearance{width:min(1200px,96vw);max-width:96vw;max-height:96vh;padding:20px 24px;background:#f6f6ef;color:#193735;font:15px/1.5 -apple-system,"Hiragino Sans",sans-serif;box-shadow:0 20px 80px #061b2655}
+#appearance::backdrop{background:#081d26aa}
+#appearance h2{margin:0 24px 0 0;font-size:24px;letter-spacing:2px}
+#appearance button{width:auto;margin:0;padding:0 16px;height:40px;color:#254644;background:transparent;border:1px solid #a6b8b2;border-radius:6px;font-size:14px}
+#appearance button.push{margin-left:auto}
+#appearance button:hover{background:#e6eee7;border-color:#236b62}
+#appearance button:focus-visible{outline:3px solid #ab5525;outline-offset:2px}
+#appearance :is(#scenes button[aria-pressed=true],#usePair){background:#125951;color:white;border-color:#125951;font-weight:600}
+#appearance #usePair:hover{background:#0c403b}
+#appearance #dismiss{border:0;font-size:24px;width:40px;padding:0}
+#scenes{display:flex;gap:4px}
+#appearance #scenes button{border:none}
+#single:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:24px;margin:20px 0}
+#single figure{align-self:center}
+#single figcaption{margin-top:12px;text-align:center;font-weight:500;letter-spacing:1px}
+.spread{position:relative;aspect-ratio:3/2;overflow:hidden;box-shadow:0 2px 8px #112f321a;border-radius:6px}
+.spread img{display:block;width:100%;height:100%}
+/* 共通の1200×800の台紙から、左列 x=0..364、y=48..716 だけ重ねる。 */
+.spread img+img{position:absolute;inset:0;clip-path:inset(6% 69.66666667% 10.5% 0)}
+#palette{align-self:center}
+#palette section+section{margin-top:24px}
+#palette h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font:600 19px var(--serif)}
+#palette small{font:13px -apple-system,"Hiragino Sans",sans-serif;color:#506563}
+#palette button[data-side]{height:52px;width:100%;justify-content:flex-start;gap:12px;padding:0 12px;background:#fffef9;border-color:#ced6ca;margin-top:4px}
+#palette button[data-side]:hover{border-color:#125951}
+#palette button[aria-pressed=true]{background:#e0eee6;box-shadow:inset 0 0 0 1px #125951;border-color:#125951;font-weight:600}
+#palette button:after{content:"";width:16px}
+#palette button[aria-pressed=true]:after{content:"✓"}
+#palette b{font:600 16px var(--mono);color:#126453}
+#palette span{margin-left:auto;display:flex;border-radius:4px;overflow:hidden;border:1px solid #17363020}
+#palette i{width:16px;height:24px}
+#matrix:not([hidden]){display:grid;grid-template-columns:152px repeat(4,minmax(0,1fr));gap:8px;margin:12px auto 20px;align-items:center;max-width:min(100%,calc(144vh - 164px))}
+#matrix b{font-size:14px;font-weight:500;text-align:center}
+#matrix b:nth-child(5n+1){text-align:left}
+#matrix button.spread{padding:0;height:auto;width:100%;border:none}
+#matrix button[aria-pressed=true]{outline:3px solid #125951;outline-offset:1px}
+#matrix button[aria-pressed=true]:after{content:"✓";position:absolute;right:4px;bottom:4px;color:white;background:#125951;border-radius:50%;width:24px;line-height:24px}
+#matrix button:hover{outline:3px solid #ab5525}
+#appearance .actions{padding-top:16px;border-top:1px solid #c2cec4}
+@media(max-width:980px){
+  #appearance .row{flex-wrap:wrap}
+  #appearance #scenes{order:3;width:100%;flex-wrap:wrap}
+  #single:not([hidden]){grid-template-columns:1fr}
+  #palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+  #palette section+section{margin:0}
+  #matrix:not([hidden]){grid-template-columns:80px repeat(4,minmax(0,1fr))}
+  #matrix b{font-size:12px}
+}

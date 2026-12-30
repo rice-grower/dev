@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穂から離れても、山霞。｜ 稲星霜　観察手帳 071</title>
+<link rel="stylesheet" href="folio.css">
+<body>
+<main>
+  <header>
+    <div>
+      <small>稲星霜　 /　観察手帳　 071</small>
+      <h1>穂から離れても、山霞。</h1>
+    </div>
+    <nav aria-label="比較条件">
+      <button id="ink71" aria-pressed="false">線画で見る</button>
+      <button id="blind71" aria-pressed="false">案名を伏せる</button>
+    </nav>
+  </header>
+  <section id="grid" aria-label="山霞の一粒を四案、三場面で比較"></section>
+  <footer><span id="help">横に見比べて、縦に一粒を辿る。絵を押すと拡大します。</span><span>品種　山霞　 ／　 第２世代</span></footer>
+</main>
+<dialog aria-labelledby="caption">
+  <div class="bar">
+    <button id="prev" aria-label="前の案">←</button>
+    <h2 id="caption"></h2>
+    <button id="next" aria-label="次の案">→</button>
+    <button id="close" aria-label="閉じる">×</button>
+  </div>
+  <div id="detail"></div>
+  <nav id="scenes" aria-label="場面"></nav>
+</dialog>
+<script src="../f-leaf/blade.js"></script>
+<script src="../f-husk/grain.js"></script>
+<script src="../base.js"></script>
+<script src="draw.js"></script>
+<script src="folio.js"></script>
+</body></html>

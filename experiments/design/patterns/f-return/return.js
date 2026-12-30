@@ -40,8 +40,7 @@
     return `<div class="bottom"><div>新しい第1世代　<span>${next()}</span><small>${cost}</small></div>${action()}</div>`;
   }
   function A(){
-    return `<aside><i class="land"></i><strong>月白</strong><span>つきしろ</span>
-      <p>${moon.intro.replace('柔らかく、','柔らかく、<br>')}</p><i class="bowl"></i><small>早生　3月作付</small></aside>
+    return `<aside class="order70">${seedPage70.page({title:'月白',caption:'つきしろ　／　早生',note:'導入種籾　3月作付',foot:moon.intro})}</aside>
       <div class="book">${heading('月白の種籾帳')}
         <div class="table">
           <h3>手元の月白<small>今回の導入後</small></h3>
@@ -156,7 +155,8 @@
       draw();
       board.querySelector('article[data-key="'+key+'"] .welcome').focus({preventScroll:true});
       show(0,true);
-    }else show(b.hasAttribute('data-log')?historyRows.indexOf(selected):Number(b.dataset.record),false);
+    }else if(b.hasAttribute('data-log'))show(historyRows.indexOf(selected),false);
+    else if(b.hasAttribute('data-record'))show(Number(b.dataset.record),false);
   };
   $('.close').onclick=$('#dismiss').onclick=()=>dialog.close();
   $('#reset').onclick=()=>{historyRows.splice(0,historyRows.length-2);selected=root;trip?.reset();draw()};

@@ -2,7 +2,9 @@
 
 2026-12-29　こまち。Mac 版 F 案。**マスターと初回のスキンはA・D・F、初期表示はD「仕事机のラジオ」に決定。**
 
-[初回の設定画面を操作](../../patterns/f-settings/index.html) · [スキンを選ぶ](../../patterns/f-settings/images/skin-list.png) · [切り替えの様子（無音GIF）](../../patterns/f-settings/images/skins.gif) · [A　音の設定表](../../patterns/f-settings/images/first-A.png) · [D　仕事机のラジオ](../../patterns/f-settings/images/first-D.png) · [F　納屋のミニコンポ](../../patterns/f-settings/images/first-F.png)
+[第67回で手帳の外観を追加](../67-mac/README.md)。以下は音響機器だけを着せ替える当時の見本。
+
+[初回の設定画面を操作](../../patterns/f-settings/index.html?classic) · [スキンを選ぶ](../../patterns/f-settings/images/skin-list.png) · [切り替えの様子（無音GIF）](../../patterns/f-settings/images/skins.gif) · [A　音の設定表](../../patterns/f-settings/images/first-A.png) · [D　仕事机のラジオ](../../patterns/f-settings/images/first-D.png) · [F　納屋のミニコンポ](../../patterns/f-settings/images/first-F.png)
 
 ![仕事机のラジオで開いた手帳。右の「現在の設定」から三つのスキンを選べる](../../patterns/f-settings/images/first-D.png)
 

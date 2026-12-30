@@ -17,6 +17,55 @@ const harvestCover=(()=>{
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>
         </button>`).join('')+'</div>';
   }
+  const illustration=()=>harvestIllustration(variant,rich);
+  function decorate(){
+    if(page!==0) return;
+    stage.dataset.cover=variant;
+    const tabs=select('.tabs'), menu=select('#panel-options');
+    const panel=select('.panel');
+    if(open){
+      tabs.querySelector('.selected')?.classList.remove('selected');
+      menu.querySelector('[aria-pressed=true] svg:last-child')?.remove();
+      menu.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+      select('.switch')?.remove();
+      panel.replaceChildren(select('.section'));
+      select('.section').insertAdjacentHTML('beforeend',formatPicker());
+      select('.waypoint[aria-current] small').textContent=(rich?'第12':'第2')+'世代　表紙';
+      panel.insertAdjacentHTML('beforeend','<div class="frontispiece">'+illustration()+'</div>');
+    }
+    tabs.insertAdjacentHTML('afterbegin',`<button data-cover class="${open?'selected':''}" aria-pressed="${open}">表紙</button>`);
+    menu.insertAdjacentHTML('afterbegin',`<button data-cover aria-pressed="${open}">${icon('book',20)}表紙${open?icon('check',20):''}</button>`);
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button:enabled');
+    if(!b) return;
+    const {cover,panel,read,action,format}=b.dataset;
+    if(format && b.closest('.cover-formats')){
+      if(variant!==format){
+        variant=format;
+        stage.dataset.cover=variant;
+        select('.cover-formats [aria-pressed=true]').setAttribute('aria-pressed','false');
+        b.setAttribute('aria-pressed','true');
+        select('.frontispiece').innerHTML=illustration();
+      }
+      return;
+    }
+    if(cover!==undefined||read!==undefined){
+      e.stopImmediatePropagation();
+      open=cover!==undefined;
+      if(!open){state.tab=0;state.item=Number(read)}
+      const fromMenu=b.closest('#panel-options');
+      render();
+      select(fromMenu?'[data-panels]':open?'[data-cover]':'[data-action=tab0]').focus({preventScroll:true});
+    }else if(panel!==undefined||/^(tab\d|favorite|compare)$/.test(action)){
+      open=false;
+    }
+  },true);
+  return {decorate};
+})();
+
+// 第65回でも同じ収穫の表紙を使う。最終週まで待った年は十月。
+function harvestIllustration(variant,rich,month='九月'){
   const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
   const serif='"Hiragino Mincho ProN","Yu Mincho",serif';
   const ink='#2f342f', paper='#f6f2e7';
@@ -27,15 +76,13 @@ const harvestCover=(()=>{
     return `<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
   }
   // 籾殻の縦筋と芒。ざる・標本・記録の三か所で同じ輪郭を使う。
-  const grainShape=`<g id="cover-hull" stroke-linecap="round">
-    <path d="M-51 0 Q-33-28 4-23 Q32-20 51-2 Q42 16 11 22 Q-27 28-51 0Z" fill="url(#husk)" stroke="#574632" stroke-width="1.6"/>
-    <g fill="none" stroke="#6d583e" stroke-width="1">
-      <path d="M-66 -4L-47 0 Q-5-21 43-4 M-46 0Q-12-30 47-3 M-48 1Q-7-6 48-2 M-42 6Q5 25 46 1 M-48 2Q8 13 45-1 M-37 11Q5 32 44 4"/>
-      <path d="M37 -11 Q56 -5 37 12 L54 2 56-4Z" fill="#a89471"/>
-    </g><path d="M-34 -7Q-9-20 19-13" fill="none" stroke="#ffffed" stroke-width="3" opacity=".85"/>
-    </g>`;
+  // 第71回。手帳の一粒を横に寝かせる。ざるの小粒には採取印の省略を使う。
+  const grainShape=['cover-hull','cover-small'].map((id,i)=>
+    `<g id="${id}" transform="rotate(-124)" stroke-linecap="round">
+      ${riceHusk71.specimen(.41,'D',{tiny:i===1,fill:'url(#husk)',edge:'#574632',ink:'#6d583e',vein:'#94774a'})}
+    </g>`).join('');
   function hull(x,y,rotation,scale){
-    return `<use href="#cover-hull" transform="translate(${x} ${y}) rotate(${rotation}) scale(${scale})"/>`;
+    return `<use href="#${scale<.68?'cover-small':'cover-hull'}" transform="translate(${x} ${y}) rotate(${rotation}) scale(${scale})"/>`;
   }
 
   function sieve(rand){
@@ -162,67 +209,20 @@ const harvestCover=(()=>{
       <rect y="286" width="562" height="88" fill="url(#shade)"/>
       ${label(110,344,rich?'初霜　／　初恋':'山霞',22,paper,'letter-spacing="3"')}
       <path d="M106 355H448" stroke="${paper}" opacity=".6"/>
-      ${label(448,344,'第一圃場　九月',15,paper,'text-anchor="end"')}`;
+      ${label(448,344,'第一圃場　'+month,15,paper,'text-anchor="end"')}`;
   }
 
-  function illustration(){
-    // 同じ米を開き直しても粒や刈り跡を動かさない。
-    let seed=34;
-    const rand=()=>((seed=seed*16807%2147483647)/2147483647);
-    const draw={A:sieve,B:specimen,C:journal,D:landscape}[variant];
-    const description={A:'竹ざると収量の札',B:(rich?'香り':'甘み')+'の比較。食味をひらく',C:'圃場と親を記した収穫票',D:rich?'二十二年目の秋。':'はじめての秋。'}[variant];
-    const art=`<svg width="562" height="374" role="img" aria-label="${description}" style='font-family:${serif}' xmlns="http://www.w3.org/2000/svg">
-      <defs>${gradient('husk','#fffbea',rich?'#df9f37':'#cabda1')}${grainShape}</defs>${draw(rand)}</svg>`;
-    if(variant!=='B') return art;
-    const item=rich?2:0;
-    const [,value,base]=taste[item];
-    const other=state.compareParent?(rich?'秋の雫':'導入時'):'品種標準';
-    const name=description+'　'+num(value)+'　'+other+'との差 '+delta(value,base);
-    return `<button aria-label="${name}" data-read="${item}">${art}</button>`;
-  }
-
-  function decorate(){
-    if(page!==0) return;
-    stage.dataset.cover=variant;
-    const tabs=select('.tabs'), menu=select('#panel-options');
-    const panel=select('.panel');
-    if(open){
-      tabs.querySelector('.selected')?.classList.remove('selected');
-      menu.querySelector('[aria-pressed=true] svg:last-child')?.remove();
-      menu.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
-      select('.switch')?.remove();
-      panel.replaceChildren(select('.section'));
-      select('.section').insertAdjacentHTML('beforeend',formatPicker());
-      select('.waypoint[aria-current] small').textContent=(rich?'第12':'第2')+'世代　表紙';
-      panel.insertAdjacentHTML('beforeend','<div class="frontispiece">'+illustration()+'</div>');
-    }
-    tabs.insertAdjacentHTML('afterbegin',`<button data-cover class="${open?'selected':''}" aria-pressed="${open}">表紙</button>`);
-    menu.insertAdjacentHTML('afterbegin',`<button data-cover aria-pressed="${open}">${icon('book',20)}表紙${open?icon('check',20):''}</button>`);
-  }
-  document.addEventListener('click',e=>{
-    const b=e.target.closest('button:enabled');
-    if(!b) return;
-    const {cover,panel,read,action,format}=b.dataset;
-    if(format && b.closest('.cover-formats')){
-      if(variant!==format){
-        variant=format;
-        stage.dataset.cover=variant;
-        select('.cover-formats [aria-pressed=true]').setAttribute('aria-pressed','false');
-        b.setAttribute('aria-pressed','true');
-        select('.frontispiece').innerHTML=illustration();
-      }
-      return;
-    }
-    if(cover!==undefined||read!==undefined){
-      e.stopImmediatePropagation();
-      open=cover!==undefined;
-      if(!open){state.tab=0;state.item=Number(read)}
-      const fromMenu=b.closest('#panel-options');
-      render();
-      select(fromMenu?'[data-panels]':open?'[data-cover]':'[data-action=tab0]').focus({preventScroll:true});
-    }else if(panel!==undefined||/^(tab\d|favorite|compare)$/.test(action)){
-      open=false;
-    }
-  },true);
-  return {decorate};
-})();
+  // 同じ米を開き直しても粒や刈り跡を動かさない。
+  let seed=34;
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  const draw={A:sieve,B:specimen,C:journal,D:landscape}[variant];
+  const description={A:'竹ざると収量の札',B:(rich?'香り':'甘み')+'の比較。食味をひらく',C:'圃場と親を記した収穫票',D:rich?'二十二年目の秋。':'はじめての秋。'}[variant];
+  const art=`<svg width="562" height="374" role="img" aria-label="${description}" style='font-family:${serif}' xmlns="http://www.w3.org/2000/svg">
+    <defs>${gradient('husk','#fffbea',rich?'#df9f37':'#cabda1')}${grainShape}</defs>${draw(rand)}</svg>`;
+  if(variant!=='B') return art;
+  const item=rich?2:0;
+  const [,value,base]=taste[item];
+  const other=state.compareParent?(rich?'秋の雫':'導入時'):'品種標準';
+  const name=description+'　'+num(value)+'　'+other+'との差 '+delta(value,base);
+  return `<button aria-label="${name}" data-read="${item}">${art}</button>`;
+}

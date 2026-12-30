@@ -1,4 +1,4 @@
-// Mac 01 · shared data, drawings and controls, frozen at ef1f71c.
+// Mac 01 · shared data, drawings and controls, based on ef1f71c, with the right leaf from study 68.
 'use strict';
 const names=['収穫結果','親の記録','採取確認'];
 const note=['品種標準と比べる','導入時の一粒を辿る','来年に残す数を決める'];
@@ -31,8 +31,7 @@ function blade(d,veins){
 }
 function panicle(study=null){
  const longLeaves=[
-  study?.leaf || blade('M334 692 Q344 336 426 92 Q390 178 377 242 Q321 425 327 692Z',
-    'M332 688Q337 331 424 97 M336 464Q355 248 417 121 M332 530Q324 373 401 168'),
+  study?.leaf || blade(riceLeafE.outline,riceLeafE.veins),
   blade('M342 682 Q320 454 227 417 Q152 382 66 481 Q168 364 276 485 Q333 548 342 682Z',
     'M342 676Q278 281 68 480 M124 432Q261 379 320 565 M113 443Q231 386 307 535 M146 429Q245 399 303 526'),
  ].join('');
@@ -82,22 +81,11 @@ function panicle(study=null){
  // 根元で左右の短い葉が茎を包み、長い葉はその奥に伸びる。
  return study?.layered?longLeaves+stalk+shortLeaves+ears:longLeaves+shortLeaves+stalk+ears;
 }
-const hull=`<g id="hull" stroke-linecap="round" stroke-linejoin="round">
- <path d="M0 0 Q-5 2 -4 5 C-12 21 -4 29 1 33 C10 26 10 13 4 5 L4 0 L1 2Z" fill="#fff" stroke="#222" stroke-width="1.35"/>
- <path d="M-3 5L3 6M-2 7Q-9 20 1 32M1 7Q5 20 1 32M3 8Q9 20 2 30M1 33L2 38" fill="none" stroke="#666" stroke-width=".84"/>
-</g>`;
-function seed(scale=1){
- const hatch=series(19,i=>`M${-53+i*5} ${-106+i*10}l92 -48`);
- return `<g transform="rotate(34) scale(${scale})" stroke-width="1.8">
- <path d="M-6 -123Q-88 -63 -60 51Q-45 109 -10 116L-6 126L6 127L12 115Q58 89 62 4Q70 -82 -6 -123Z" stroke="#252525" fill="white"/>
- <path d="M-6 -123L-8 -151M-7 114L0 109L12 115 M-10 115L12 120M-6 -120Q13 -79 3 -10Q-16 81 0 112" stroke="#333" fill="none"/>
- <path d="${series(7,i=>`M-6 -122 C${-120+i*38} -14 ${-29+i*14} 99 0 112`)}" fill="none" stroke="#777" stroke-width=".85"/>
- <path d="${hatch}" clip-path="url(#sliver)" stroke-width=".9" stroke="#999"/>
- </g>`;
-}
-function mark(saved){
+const hull=riceHusk71.tip();
+const seed=riceHusk71.specimen;
+function mark(saved,key){
  return `<g transform="translate(142 556)">
- ${seed(.27)}
+ ${seed(.27,key)}
  <path d="${saved?'M-36 31C-66 -6 10 -73 42 -33 C75 8 -7 68 -37 30Q-46 20 -41 6':'M-32 36C-80 1 14 -80 45 -30Q61 1 20 34'}" stroke="${saved?'#222':'#888'}" stroke-width="${saved?3.4:1.6}" fill="none" stroke-linecap="round"/>
  </g>`;
 }

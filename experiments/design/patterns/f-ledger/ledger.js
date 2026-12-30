@@ -3,6 +3,14 @@
   const $ = s => document.querySelector(s);
   const board = $('#board');
   const crop = notebookSamples.rich;
+  const comparison=document.body.hasAttribute('data-compare');
+  const sky=new URLSearchParams(location.search).has('sky');
+  let showRice=sky;
+  if(!comparison){
+    for(const [key,color] of Object.entries(colors66.B)){
+      if(typeof color==='string'&&color.startsWith('#'))document.body.style.setProperty('--b-'+key,color);
+    }
+  }
   const covers=new URLSearchParams(location.search).has('covers');
   // 第35回の採用版。ハッシュ付きの比較見本は従来の四案と単案を残す。
   const adopted=covers&&!location.hash;
@@ -66,6 +74,7 @@
     cover='D';
     face='cover';
     selected=stock[0];
+    showRice=sky;
     favorites=new Set(['scent','mist']);
     filter='すべて';
     variety='全品種';
@@ -187,12 +196,20 @@
         <path d="M-165 0H165M0 -165V165" stroke="#ccc"/>${seed(1.05)}</svg>
       <b>種籾の秘めたる力　${stars(s)}</b></div></div>`;
   }
+  function leftPage(k,s){
+    const rich=s.id==='mist';
+    if(comparison)return rich?plates[k]:specimen(s);
+    const toggle=rich?`<button class="swap70" data-grain-mode="${showRice?'seeds':'rice'}">${showRice?'種籾を見る':'稲を見る'}　↗</button>`:'';
+    if(rich&&showRice)return `<div class="rice70">${plates[k]}${toggle}</div>`;
+    return seedPage70.page({title:s.name,caption:s.v+'　／　第'+s.g+'世代',
+      note:origin(s)+'種籾　'+season[s.end],rank:rich?crop.rank:s.rank,stars:s.stars,extra:toggle});
+  }
   function book(k,list){
     const s=selected;
     return `<article class="notebook ripe">
       <div class="macbar"><span>● ● ●</span>${icon('book')} 農業手帳 <em></em> 種籾帳
       <b class="push">第一圃場</b><em></em>${icon('calendar',16)} 23年目　3月 第4週　第12週</div>
-      ${s.id==='mist'?plates[k]:specimen(s)}${panel(k,list)}
+      ${leftPage(k,s)}${panel(k,list)}
       <aside><h2>${icon('book')} 品種索引</h2><p>全在庫　／　4品種</p>
         ${varieties.map(v=>`<button data-index="${v}" aria-pressed="${variety===v}">${icon('grain',18)}
           <span>${v}<small>${total(stock.filter(item=>item.v===v))}</small></span>
@@ -319,6 +336,13 @@
     if(!btn?.hasAttribute('data-menu')) closeMenu();
     if(!btn) return;
     const d=btn.dataset;
+    if(d.grainMode){
+      showRice=d.grainMode==='rice';
+      const key=btn.closest('[data-case]').dataset.case;
+      draw();
+      board.querySelector('[data-case="'+key+'"] [data-grain-mode]')?.focus({preventScroll:true});
+      return;
+    }
     if(covers&&'unwrap' in d){
       face='A';
       opened.add('月白');

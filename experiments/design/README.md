@@ -1,5 +1,19 @@
 # ライグロのデザイン実験
 
+**第71回　穂から離れても、山霞。D案採用・反映済み**　[三場面×四案](patterns/f-husk/images/sheet.png) · [一粒を拡大して見比べる](patterns/f-husk/index.html) · [線画](patterns/f-husk/images/ink.png) · [理論・手法と確認記録](runs/71-mac/README.md)。穂の籾と標本には張りのある胴と片側に寄せた合わせ目。[採取の丸](patterns/f-seed/images/icons-first.png)では細い陰と照りを省く。
+
+**第70回　種籾帳に、ひと握り。採用・反映済み**　[初霜の窓辺](patterns/f-ledger/images/cover-switch.png) · [種籾帳を操作](patterns/f-ledger/index.html?covers) · [小雨](patterns/f-handful/images/adopt70.jpg) · [米屋からの帰り](patterns/f-visit/images/home.jpg) · [山霞の一年](patterns/f-handful/images/year70.jpg) · [採用理由と反映範囲](runs/70-mac/README.md)。一袋の粒ぞろいと一粒の線画を同じ頁に残す。初霜は［稲を見る］で一株にも戻れる。
+
+**第69回　ひと握りの種籾。**　[山霞の四つの格](patterns/f-handful/images/four.jpg) · [名前を伏せて比べる](patterns/f-handful/index.html#blind) · [印つき](patterns/f-handful/images/marks.jpg) · [理論・手法と確認記録](runs/69-mac/README.md)。比較案11の40粒を第70回で採用。通常75%・白銀82.5%・白輝90%・稲華95%は作画上の目安。
+
+**第68回　穂はお辞儀。葉はどうする？　E案採用**　[通常・白銀・白輝・稲華の基準画](patterns/f-leaf/images/grades-E.jpg) · [山霞の収穫画面](patterns/f-leaf/images/book-E.jpg) · [B・E・Dの葉幅を比べる](patterns/f-leaf/index.html#width) · [採用理由と作画記録](runs/68-mac/README.md)。右奥の長い葉はBの立ち方で、幅はBとDの中間。[既存ワイヤーに反映済み](runs/68-mac/README.md#既存ワイヤーへの反映)。[四つの配色で見る](patterns/f-colors/index.html)。
+
+**第67回　十六通りの農業手帳**　[設定パネルで試す](patterns/f-settings/index.html) · [挿絵と操作系を選ぶ](patterns/f-settings/images/editor67.jpg) · [山霞の16通り](patterns/f-settings/images/pairs67.jpg) · [採用理由・手法と確認記録](runs/67-mac/README.md)。手帳の初期色は両方ともB「田園と科学」。音響機器は独立してD「仕事机のラジオ」。
+
+**第66回　稲星霜の色を探す**　[三画面×四案を見比べる](patterns/f-colors/index.html) · [12枚の一覧](patterns/f-colors/images/grid.jpg) · [配色の理論と手法・確認記録](runs/66-mac/README.md)。山霞の初収穫、稲華の収穫結果、因子の継承元を同じ条件で比較。第67回で四案とも選べるようにした。
+
+**第65回　山霞で一年、そして翌春へ。**　[Mac版の通し見本を開く](patterns/f-year/index.html) · [タイトル](patterns/f-year/images/title.jpg) · [試遊後のメモと確認記録](runs/65-mac/README.md)。最初の一粒から翌春まで、固定標本で操作確認済み。初見の試遊はこれから。
+
 **第61〜64回　ワイヤーの最終仕上げ・第三〜六便「一粒から、一粒へ。」**　45点を追加し、全六便58件のMac用見本が揃った。[七つの細部の三版比較](patterns/f-album/images/details.jpg) · [45場面を操作する](patterns/f-album/index.html) · [各便の一覧と仕上げの判断](finish/README.md) · [発注台帳](finish/ORDERS.md)
 
 **第60回　ワイヤーの最終仕上げ・第二便「朝露を、田んぼまで。」**　タイトルから作付確定まで九点を受領・仕上げ。笹舟の初作で通せる。[九枚を並べる](patterns/f-spring/images/nine.jpg) · [細部の三版比較](patterns/f-spring/images/details.jpg) · [操作する](patterns/f-spring/index.html) · [各画面の判断](runs/60-mac/README.md) · [発注台帳](finish/ORDERS.md)
@@ -8,7 +22,7 @@
 
 **第58回　収穫の手帳に、ヨリの計器を。**　[三版を操作](patterns/f-instrument/index.html) · [折衷版の山霞](patterns/f-instrument/images/mix-first.png) · [折衷版の初霜](patterns/f-instrument/images/mix-rich.png) · [初版・第二版との比較と確認記録](runs/58-mac/README.md)。第10回から分けた試作。採否は未定。
 
-**Mac版の画面遷移図「一粒、また春へ。」**　[全体図を操作](flow/index.html) · [一枚で見る](flow/map.png) · [採用した三点と六つの道](flow/README.md)。第57回までの12領域に、翌春の山霞と配合を見直す道を追加。通しの試遊はこれから。
+**Mac版の画面遷移図「一粒、また春へ。」**　[全体図を操作](flow/index.html) · [一枚で見る](flow/map.png) · [採用した三点と六つの道](flow/README.md)。第57回までの12領域に、翌春の山霞と配合を見直す道を追加。山霞の通し見本は第65回へ。
 
 **第57回　品種の再導入「夕凪の頁を開いたまま。」（E「栞と半券」採用）**　[採用版を開く](patterns/f-visit/index.html) · [D・E比較](patterns/f-visit/index.html#pair) · [留保した四案を操作](patterns/f-visit/index.html#grid) · [比較画像](patterns/f-visit/images/grid.jpg) · [種籾帳から](patterns/f-visit/index.html#ledger) · [二度迎えたあと](patterns/f-visit/images/twice.jpg) · [理論と手法・確認記録](runs/57-mac/README.md)
 
@@ -32,7 +46,7 @@
 
 **第48回　稲便り（丸ポストD・通常更新は封書B・季節の便りと特別更新は絵葉書C）**　[丸ポストから取り出す](patterns/f-letter/index.html) · [二通を取り出す](patterns/f-letter/index.html#pair-cover) · [二通の画像](patterns/f-letter/images/pair.png) · [受け取りと開封](patterns/f-letter/images/delivery.gif) · [理論・手法と確認記録](runs/48-mac/README.md)
 
-**第47回　手帳の設定（初回A・D・F、初期表示D）**　[［スキンを選ぶ］を試す](patterns/f-settings/index.html) · [一覧を開いたところ](patterns/f-settings/images/skin-list.png) · [切り替えの様子](patterns/f-settings/images/skins.gif) · [初期表示](patterns/f-settings/images/first-D.png) · [採用前の四案](patterns/f-settings/index.html#grid) · [環境音EQの三台](patterns/f-settings/index.html#eq) · [採用理由・手法と確認記録](runs/47-mac/README.md)
+**第47回　手帳の設定（初回A・D・F、初期表示D）**　[［スキンを選ぶ］を試す](patterns/f-settings/index.html?classic) · [一覧を開いたところ](patterns/f-settings/images/skin-list.png) · [切り替えの様子](patterns/f-settings/images/skins.gif) · [初期表示](patterns/f-settings/images/first-D.png) · [採用前の四案](patterns/f-settings/index.html#grid) · [環境音EQの三台](patterns/f-settings/index.html#eq) · [採用理由・手法と確認記録](runs/47-mac/README.md)
 
 **第46回　望郷の頁（C採用）**　[田んぼの見取図](patterns/f-home/index.html) · [Cの全景](patterns/f-home/images/map.png) · [初収穫から](patterns/f-home/index.html#C-home) · [四案を操作](patterns/f-home/index.html#grid-parent) · [比較画像](patterns/f-home/images/grid.png) · [理論・手法と確認記録](runs/46-mac/README.md)
 

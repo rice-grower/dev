@@ -45,16 +45,15 @@ window.rankStudy=(()=>{
  const grains=pigments.map(([light,shade],i)=>`<linearGradient id="amber${i}" x2="95%" y2="25%">
    <stop stop-color="${shade}"/><stop offset=".32" stop-color="${light}"/><stop offset=".5" stop-color="#fff1a8"/>
    <stop offset=".68" stop-color="${light}"/><stop offset="1" stop-color="${shade}"/></linearGradient>`+
-   hull.replace('id="hull"',`id="ripe${i}"`).replace('#fff',`url(#amber${i})`).replace('#222','#93530c').replace('#666','#ba730a')).join('');
+   hull.replace('id="hull"',`id="ripe${i}"`).replace('#fff',`url(#amber${i})`).replace('#222','#93530c').replace('#666','#ba730a').replace('stroke="white"','stroke="#ffefb6"')).join('');
  document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${grains}
    <linearGradient id="jade" x1="0" y1="1" x2="0" y2="0">
     <stop stop-color="#103f39"/><stop offset=".4" stop-color="#00755a"/><stop offset=".7" stop-color="#1ca36e"/>
     <stop offset=".91" stop-color="#8bc74a"/><stop offset="1" stop-color="#e2e678"/>
    </linearGradient></defs></svg>`);
- const outline='M326 694C309 491 345 228 426 92C367 267 358 496 336 694Z';
- const veins='M331 684C328 478 354 255 425 95M328 524Q344 278 410 128M349 452Q365 273 407 151';
+ const {outline,veins,shine}=riceLeafE;
  const jade=`<g class="jade"><path d="${outline}" fill="url(#jade)" stroke="#176d47" stroke-width="1.6"/>
-   <path d="M331 684C328 478 354 255 425 95C367 267 358 496 336 694Z" fill="#dded58" opacity=".28"/>
+   <path d="${shine}" fill="#dded58" opacity=".28"/>
    <path d="${veins}" stroke="#e0f898" fill="none" stroke-width="1" opacity=".84"/></g>`;
  const shortOutline='M328 688C333 583 279 536 229 493Q303 520 320 573Q338 623 328 688Z';
  const shortVeins='M328 680Q340 570 232 495 M328 639Q330 552 253 510';

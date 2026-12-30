@@ -1,0 +1,73 @@
+/* 第66回専用。F案と折衷版の寸法には触れない。 */
+#stage .window{--ink:var(--text);--line:var(--edge);color:var(--text);background:var(--paper)}
+#stage .window :is(header,footer,.rail){
+  background:linear-gradient(135deg,#ffffff08,#b7945510),var(--paper);
+  color:var(--text);border-color:var(--edge)
+}
+#stage .window .rail{border-right:0;box-shadow:inset 1px 0 var(--edge)}
+#stage .window :is(.bookmark,.bookmark svg,.field,.sub,.memory,.records,.faded,.outline){color:var(--sub);border-color:var(--edge)}
+#stage .window :is(.memory strong,.records b,.bookmark strong,.bookmark p){color:var(--text)}
+#stage .window .rule{background:var(--edge)}
+#stage .window .lights i{background:var(--edge);border-color:var(--edge)}
+#stage .window .lights i:first-child{background:var(--cta)}
+#stage .window .rail-links:before{border-color:var(--sub)}
+#stage .window .waypoint{background:var(--card);color:var(--text);border-color:var(--edge)}
+#stage .window .waypoint[aria-current],#stage footer .primary{background:var(--nav);color:var(--navInk);border-color:var(--nav)}
+#stage .window footer>.primary,#stage .lineage-menu>.primary{background:var(--cta);color:var(--ctaInk);border-color:var(--cta)}
+#stage footer button:disabled{color:var(--sub);opacity:.77}
+#stage .window .motif{isolation:isolate;background:var(--paper)}
+#stage .valley{position:absolute;inset:0;width:364px;height:668px;z-index:-1}
+#stage .plate>rect{opacity:.24}
+#stage .plate>text{fill:var(--text);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+#stage .plate>path[stroke="#555"]{stroke:var(--stem)}
+#stage .plate>path[stroke="#555"]:last-of-type{stroke:var(--text)}
+#stage .plate>path[stroke="#333"]{stroke:var(--leafEdge);fill:url(#blade66)}
+#stage .plate>path[stroke="#777"]{stroke:var(--leafShine);opacity:.94}
+#stage .plate>path[stroke="#282828"]{stroke:var(--stem);fill:url(#stalk66)}
+#stage .plate>path[stroke="#666"]{stroke:var(--leafShine)}
+#stage .crest span{color:var(--text);background:var(--paper);border-radius:2px}
+#stage .special-crests:before{content:"";position:absolute;inset:-12px -8px -14px;z-index:-1;background:linear-gradient(transparent,var(--paper) 65%)}
+#stage .special-crests{isolation:isolate}
+#stage .window main{
+  --sub:var(--muted);--line:var(--grid);--ink:var(--ink-on);
+  background:linear-gradient(148deg,var(--face),var(--body) 84%);color:var(--ink-on)
+}
+#stage main .panel{background:var(--rim) center/100% 100% no-repeat}
+#stage main :is(.instrument,.generation,.tag,.stat dt,.lineage-title span,.lineage-nav small,.lineage-detail){color:var(--muted);border-color:var(--grid)}
+#stage .instrument i{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+#stage main :is(.favorite,.favorite b,.lineage-nav strong,.lineage-detail b,.stat dd,.identity,.tabs .selected){color:var(--ink-on)}
+#stage main :is(.favorite strong,.rank,.stars,.lineage-title strong){color:var(--metal)}
+#stage main :is(.entry.heading,.readings .entry.heading span){background:transparent;color:var(--muted)}
+#stage .entry:not(.heading):not([aria-pressed=true]) span{color:var(--ink-on)}
+#stage main .lineage-nav button{color:var(--ink-on);border-color:var(--muted)}
+#stage main .lineage-nav button:disabled{opacity:.65}
+#stage .trace{background:linear-gradient(145deg,var(--high),var(--body));box-shadow:inset 0 0 0 1px var(--grid);border-radius:6px}
+#stage .trace text{fill:var(--ink-on)}
+#stage .trace :is(.quiet,.meta,.role){fill:var(--muted)}
+#stage .trace .num{fill:var(--fresh)}
+#stage .trace .hair{stroke:var(--grid)}
+#stage .trace .wire{stroke:var(--fresh)}
+#stage .trace .kin{stroke:var(--muted)}
+#stage .trace rect{fill:var(--body);stroke:var(--grid)}
+#stage .trace .backdrop{fill:var(--face);stroke:var(--grid)}
+#stage .trace .selectable circle{fill:var(--body);stroke:var(--fresh)}
+#stage .trace .selectable path[fill="#fafafa"]{fill:var(--fresh)}
+#stage .trace .selectable path[fill=none]{stroke:var(--body)}
+#stage .trace [aria-pressed=true] .backdrop{fill:var(--lit);stroke:var(--metal)}
+#stage .trace [aria-pressed=true] text{fill:var(--selected)}
+#stage .trace [aria-pressed=true] circle{fill:var(--metal);stroke:var(--metal)}
+#stage .trace [aria-pressed=true] path[fill="#222"]{fill:var(--body)}
+#stage .trace [aria-pressed=true] path[fill=none]{stroke:var(--metal)}
+#stage .window:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--fiber);opacity:.055;mix-blend-mode:luminosity}
+body[data-theme=A] #stage .window:after,body[data-theme=D] #stage .window:after{opacity:.105;mix-blend-mode:multiply}
+body[data-theme=D] #stage .window main{box-shadow:inset 0 0 0 2px #cca359,inset 0 0 0 5px #153854,inset 0 0 0 6px #bc9258}
+body[data-theme=D] #stage .window header{border-bottom:2px solid #b1833f}
+body[data-theme=D] #stage .window .waypoint[aria-current]{box-shadow:inset 0 0 0 3px var(--nav),inset 0 0 0 4px #d9ae65}
+body[data-theme=C] #stage .window :is(.bookmark strong,.identity h1){color:var(--metal)}
+body[data-theme=C] #stage .plate>text{fill:#fff4d8}
+body[data-theme=C] #stage .plate use{filter:drop-shadow(0 1px 1px #09143180)}
+body[data-theme=A] #stage .instrument svg{filter:brightness(.45)}
+#stage .plate>path[stroke="#555"]:last-of-type{filter:drop-shadow(0 1px 1px var(--paper))}
+#stage .plate>text:last-child{stroke-width:7px;font-weight:600}
+body[data-theme=C] #stage .waypoint[aria-current] small{color:var(--navInk)}
+body[data-theme=A] #stage .window main .switch .selected{color:var(--paper)}

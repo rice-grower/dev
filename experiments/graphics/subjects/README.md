@@ -7,7 +7,9 @@
 方向を決める段階なら、[ビジュアル・ピラー](../theories/considerations/pillars.md)で何を守るかを決め、[ムードボード](../methods/patterns/guide.md)で見本を揃える。稲も花火も、[構図と視線](../theories/heuristics/composition.md)は一番見てほしい場所を決めてから比べる。
 
 - [背景・環境](environment/README.md)　田の向こうに同じ山が見えるか
+- [元気な稲を描くには](rice/README.md#vigor)　生育段階、株の開き、止葉、稈、穂、葉色、根を見分ける
 - [稲の一株と田んぼ](rice/README.md)　形、重み、風、光、描き込みを汎用棚・案件棚・自分棚から引く
+- [米と種籾](grain/README.md)　来年に残す一粒、今夜の一膳を見分ける八項目
 - [キャラクター](character/README.md)　稲華を重く、凛と立たせられるか
 - [アイテム・プロップ](props/README.md)　一粒、印、しおりを取り違えないか
 - [VFX・エフェクト](vfx/README.md)　朱の丸が付いた時点で保存できているか

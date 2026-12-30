@@ -1,0 +1,37 @@
+/* 第70回。窓辺と品種別の仕上げを第67回のB配色で見る。 */
+body{background:#dfe9e2;color:var(--b-text);min-width:0}
+.controls70,.controls70 div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.controls70,.hint70{max-width:1200px;width:calc(100% - 24px);margin:16px auto;font-size:14px}
+.controls70 h1{font:600 22px var(--serif);margin-right:auto}
+.controls70 small{font:12px var(--mono);letter-spacing:1px;margin-right:16px}
+.controls70 button,.controls70 a{border:1px solid #8ba6a3;border-radius:4px;padding:8px 12px;text-decoration:none;color:var(--b-nav)}
+.controls70 button[aria-pressed=true]{color:white;background:var(--b-nav)}
+.controls70 button:disabled{opacity:.45}
+.controls70 a:hover{background:white}
+#viewport{box-shadow:0 8px 24px #142f331a;overflow:hidden}
+.hint70{color:var(--b-sub)}
+.notebook .macbar,.notebook .bottom,.notebook aside{background:var(--b-paper);border-color:var(--b-edge)}
+.notebook .macbar span:first-child{color:#8eaaa1}
+.notebook aside button{background:var(--b-card);border-color:var(--b-edge);color:var(--b-text)}
+.notebook aside button:hover{background:#dae7da}
+.notebook aside button[aria-pressed=true]{background:var(--b-nav);color:var(--b-navInk)}
+.bottom .seed-switch{background:var(--b-cta)}
+.bottom .seed-switch:hover{background:var(--b-nav)}
+.notebook .ledger{background:var(--b-body);color:var(--b-ink)}
+.ledgerTitle,.ledger .guide,.ledger .entries{border-color:var(--b-grid)}
+.ledger .instrument-name,.ledgerTitle>span,.ledger .guide{color:var(--b-muted)}
+.ledgerTitle .total b{color:var(--b-fresh)}
+.ledger .pickers>*,.ledger .guide button,.ledger .formats button{background:var(--b-face);border-color:#749d98;color:var(--b-ink)}
+.ledger .formats button[aria-pressed=true]{background:var(--b-selected);color:var(--b-body)}
+.ledger button[data-detail]{background:var(--b-card);color:var(--b-text)}
+.ledger:not(.spring-book) .entries{background:var(--b-body)}
+.ledger :is(.time,.band,.bundle,.batch){background:var(--b-face);border-color:var(--b-grid)}
+.ledger .entry{background:#103037;border-color:#315356}
+.ledger .entry.chosen{background:var(--b-selected);color:var(--b-body)}
+.ledger :is(.pickers,.guide,.reading) button:hover,.ledger button.bundle:hover{background:var(--b-high);color:white}
+/* ヨリの窓枠と紙縒り。文字とクリック領域は元の帳面に残す。 */
+body:not([data-plate]) .sill:after{content:"";position:absolute;inset:-7px 0 auto;height:284px;pointer-events:none;background:url(../f-album/assets/24-window.svg) center/100% 100%;opacity:.85}
+.sill .window-note{bottom:36px;z-index:1;background:#493323cf;color:white;font-size:13px;padding:4px 12px;border-radius:2px}
+body:not([data-plate]) .bundle[data-open]{position:relative}
+body:not([data-plate]) .bundle[data-open]:after{content:"";position:absolute;left:48%;top:6px;width:42px;height:36px;background:url(../f-album/assets/25-cord.svg) left/200% 100%;pointer-events:none}
+body:not([data-plate]) .bundle[data-open][aria-expanded=true]:after{background-position:right}

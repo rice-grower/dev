@@ -1,0 +1,50 @@
+/* 第70回。標本、線画、拡大を種籾帳の各入口で共有する。 */
+.sample70{position:relative;width:100%;height:100%;text-align:left;color:#142f33;--b-nav:#10494d;--b-sub:#445f5e;--b-text:#142f33;--mono:Menlo,monospace;--serif:"Hiragino Mincho ProN","Yu Mincho",serif}
+.sample70 .bookline{position:absolute;display:flex;align-items:center;gap:12px;font:14px/1.5 "Hiragino Sans",sans-serif}
+.sample70 .bookline strong{display:block;margin-top:4px}
+.sample70 .study{font:12px/1.2 var(--mono);letter-spacing:.08em}
+.sample70 .study svg{display:block}
+.sample70 .print70{border:0;border-radius:0}
+.sample70 button:focus-visible{outline:3px double #10494d;outline-offset:2px}
+#loupe70 form{display:flex;align-items:center;justify-content:space-between}
+#loupe70 button{border:1px solid #8ba6a3;border-radius:4px;padding:8px 12px;color:#10494d}
+#loupe70{inset:0;position:fixed;margin:auto;transform:none;max-width:94vw;max-height:96vh;height:fit-content;color:#142f33;border:none;border-radius:8px}
+/* 左ページ。上の貼り込みと下の線画は同じ袋から。 */
+.sample70{background:linear-gradient(90deg,transparent 94%,#63562e12),repeating-linear-gradient(#faf7ec 0 31px,#e2e4d9 31px 32px)}
+.sample70 .bookline{top:24px;left:24px;color:var(--b-sub)}
+.sample70 .bookline strong{font:600 32px/40px var(--serif);letter-spacing:.16em;color:var(--b-text)}
+.sample70 .bookline p{margin-top:4px;color:var(--b-sub)}
+.rank70{position:absolute;right:32px;top:36px;padding:6px 4px;border:1px solid;outline:1px solid;outline-offset:3px;writing-mode:vertical-rl;font:600 16px/24px var(--serif);letter-spacing:3px;color:#943e26;transform:rotate(4deg)}
+.sample70 button.print70{position:absolute;left:16px;top:144px;width:calc(100% - 32px);display:block;padding:8px;background:#fffef7;transform:rotate(-1.5deg);box-shadow:0 2px 4px #442a0e55,0 8px 16px #442a0e12;cursor:zoom-in}
+.print70:before{content:"";position:absolute;top:-10px;left:calc(50% - 44px);width:88px;height:20px;background:repeating-linear-gradient(85deg,#d6c391a6 0 1px,#ece0bac7 1px 4px);transform:rotate(3deg);border-inline:1px dashed #ad8f5375}
+.print70 img{display:block;width:100%}
+.print70 svg{position:absolute;right:16px;bottom:16px;width:28px;padding:4px;background:#fffef7eb;border-radius:50%;fill:none;stroke:var(--b-text);stroke-width:2}
+.sample70 button.print70:hover{box-shadow:0 3px 10px #442a0e65;outline:1px solid var(--b-nav)}
+.sample70 .study{position:absolute;inset:360px 24px 20px;margin:0;background:radial-gradient(#69796933 .8px,transparent 1px) 0 0/12px 12px;color:var(--b-sub)}
+.sample70 .study svg{width:224px;margin:-8px auto 0}
+.sample70 .study circle{fill:#fffcf0c9;stroke:#88988b}
+.sample70 .study g path:first-child{fill:#f4d28b;stroke:#533818}
+.sample70 .study g path:nth-child(2){stroke:#6a4521;stroke-width:3}
+.sample70 .study g path:nth-child(n+3){stroke:#99602f}
+.sample70 .study b{position:absolute;bottom:0;left:0;width:100%;display:block;text-align:center;background:#f5f0df;border-block:1px solid #a69b79;color:var(--b-nav);font:600 16px/40px var(--serif)}
+#loupe70{padding:16px;width:min(92vw,142vh,1600px);background:#fffaf0}
+#loupe70 form{margin-bottom:12px}
+#loupe70 img{display:block;width:100%}
+#loupe70::backdrop{background:#061a1ed9}
+.sample70 .bookline p{font:16px/24px var(--serif);margin:4px 0 0}
+.sample70 .study svg{max-width:100%}
+.sample70 .print70 img{height:auto;max-width:none}
+.sample70 .print70 svg{box-sizing:border-box;height:28px}
+.notebook .rice70{position:relative;height:668px}
+.notebook .swap70{position:absolute;right:20px;top:364px;z-index:2;background:#fffdf3;color:#184c49;font:13px/24px "Hiragino Sans",sans-serif;border:1px solid #739b91;border-radius:4px;padding:0 8px}
+.notebook .swap70:hover{background:#e6eee1}
+.rice70 .swap70{top:152px;right:16px}
+.ledger57 aside.book57{padding:0}
+.viewA aside.order70{left:20px;width:300px}
+:is(.book57,.order70) .sample70 .bookline{left:16px;top:20px}
+:is(.book57,.order70) .sample70 .bookline strong{writing-mode:horizontal-tb;font-size:28px;letter-spacing:.06em}
+:is(.book57,.order70) .sample70 .study{inset:316px 12px 16px}
+:is(.book57,.order70) .sample70 .study b{font-size:13px;letter-spacing:0}
+.order70 .sample70 .study{top:332px}
+.order70 .sample70 .bookline p{writing-mode:horizontal-tb;height:auto}
+.order70 .sample70 .rank70{letter-spacing:3px}

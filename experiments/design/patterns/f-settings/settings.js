@@ -110,7 +110,7 @@
     return `<div class="skins">
       <div class="skinNow">${art47.mini[skin]}${variants[skin]}</div>
       <button id="skinToggle" aria-haspopup="menu" aria-expanded="false" aria-controls="skinList">
-        スキンを選ぶ<span aria-hidden="true">⌃</span>
+        ${window.appearance67?'音響機器を選ぶ':'スキンを選ぶ'}<span aria-hidden="true">⌃</span>
       </button>
       <div id="skinList" role="menu" aria-labelledby="skinToggle" hidden>
         ${skins.map(k=>`<button role="menuitemradio" aria-checked="${k===skin}" tabindex="-1" data-skin="${k}">
@@ -154,7 +154,9 @@
         ${entry('mode','fold','表示モード','手帳の読み方')}
         ${entry('plan','calendar','巡りの契り','2年目　第13週まで')}
         ${entry('sound','info','試聴のしかた','風と稲穂と朝露')}
-        <div class="index-info">現在の設定<strong></strong>${first?skinPicker():''}</div>
+        <div class="index-info">現在の設定<strong></strong>
+          ${first&&window.appearance67?'<button id="openAppearance" aria-haspopup="dialog">手帳の外観<small></small></button>':''}
+          ${first?skinPicker():''}</div>
       </aside>
       <div class="bottom">${button('reset','見本をリセット')}<span class="push">操作の見本　／　画面内のみ</span>
       <button class="seed-switch" data-act="mute"></button><button ${first?'disabled':'data-act="menu"'} data-menu>パネルを選ぶ　⌃</button></div>
@@ -207,6 +209,7 @@
     if(view==='first'){
       board.className='first';
       board.innerHTML=book(skin,true);
+      window.appearance67?.mount(board.querySelector('.notebook'));
       paint();fit();
       return;
     }
@@ -256,6 +259,8 @@
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
+    if(b.id==='openAppearance')return window.appearance67.open();
+    if(b.closest('#appearance'))return;
     if(b.id==='skinToggle')return showSkins($('#skinList').hidden,true);
     if(b.dataset.skin){
       if(b.dataset.skin!==skin)switchSkin(b.dataset.skin);
@@ -290,7 +295,10 @@
     if(act==='flat'||act==='reset')sound.tone.forEach((_,i)=>sound.tune(i,0));
     if(act==='reset'){
       sound.silence();mode=last=0;levels=[60,35];enabled=[true,true];
-      if(viewKey()==='first')switchSkin(initialSkin);
+      if(viewKey()==='first'){
+        switchSkin(initialSkin);
+        window.appearance67?.reset();
+      }
     }
     if(act==='close')dialog.close();
     if(help[act]){

@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../base.css">
 <link rel="stylesheet" href="../f-seed/seed.css">
 <link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="appearance.css">
 <body>
 <div id="controls">
   <div class="title"><span>稲星霜　 /　 MAC　47</span><h1>手帳の設定　田んぼの音と手元の音</h1></div>
@@ -19,9 +20,34 @@
 <div id="viewport"><div id="board"></div></div>
 <dialog aria-labelledby="title"><h2 id="title"></h2><div id="message"></div><button data-act="close">閉じる</button></dialog>
 <div id="notice" role="status"></div>
+<dialog id="appearance" aria-labelledby="appearanceTitle">
+  <div class="row">
+    <h2 id="appearanceTitle">手帳の外観</h2>
+    <div id="scenes" role="group" aria-label="見本の場面"></div>
+    <button id="overview" class="push" aria-pressed="false">16通りを並べる</button>
+    <button id="dismiss" aria-label="変更せずに閉じる">×</button>
+  </div>
+  <div id="single">
+    <figure>
+      <div class="spread"><img alt=""><img alt=""></div>
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <div id="palette"></div>
+  </div>
+  <div id="matrix" hidden></div>
+  <div class="row actions">
+    <button id="defaults">初期色に戻す　B × B</button>
+    <button id="cancelPair" class="push">キャンセル</button>
+    <button id="usePair">この組み合わせを使う</button>
+  </div>
+</dialog>
+<script src="../f-leaf/blade.js"></script>
+<script src="../f-husk/grain.js"></script>
 <script src="../base.js"></script>
 <script src="../f-home/land.js"></script>
 <script src="art.js"></script>
 <script src="preview.js"></script>
+<script src="../f-colors/colors.js"></script>
+<script src="appearance.js"></script>
 <script src="settings.js"></script>
 </body></html>

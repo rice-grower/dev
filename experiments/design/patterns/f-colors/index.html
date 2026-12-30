@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜の色を探す ｜ 第66回</title>
+<link rel="stylesheet" href="gallery.css">
+<header>
+ <div>
+  <span class="folio">稲星霜　 /　 MAC　　VOL. 66</span>
+  <h1>稲星霜の色を探す</h1>
+ </div>
+ <p>同じ一粒、四つの色。<br>画面を押すと、一枚ずつ見比べられます。</p>
+ <nav aria-label="比較する画面">
+  <a href="#all">全12枚</a><a href="#first">山霞</a><a href="#rich">稲華</a><a href="#tree">継承元</a>
+ </nav>
+ <label><input type="checkbox" id="gray"> 白黒で確認</label>
+</header>
+<main></main>
+<footer><span>一案の見出しを押すと、その配色の三画面を並べます。</span>
+ <a href="images/grid.jpg">一覧画像</a>
+ <a href="../../runs/66-mac/README.md">実験メモ</a></footer>
+<dialog aria-labelledby="detail">
+ <section>
+  <div class="bar"><strong id="detail"></strong><a id="source" target="_blank" rel="noopener">原寸画像 ↗</a>
+  <button type="button" id="close">閉じる　×</button></div>
+  <img id="focus" alt="">
+  <div class="bar">
+   <button id="prev" aria-label="前の配色">←</button>
+   <div id="themes"></div>
+   <button id="next" aria-label="次の配色">→</button>
+   <div id="pages"></div>
+  </div>
+ </section>
+</dialog>
+<script src="colors.js"></script>
+<script src="gallery.js"></script>
+</html>

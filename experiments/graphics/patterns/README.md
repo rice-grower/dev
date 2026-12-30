@@ -6,6 +6,12 @@
 
 [稲華の比較案 08](../subjects/rice/README.md#trial-08)　同じ粒数、同じ総重量で枝ごとの重さの配分を変える。
 
+[山霞の比較案 09](../subjects/rice/README.md#trial-09)　同じ84粒のまま、葉の立ち方と幅を別々に変える。[第68回の四案と特別演出](../../design/runs/68-mac/README.md)で作画を比較した。
+
+[山霞の比較案 10](../subjects/grain/README.md#trial-10)　穂の籾、拡大標本、採取の丸で、胴の丸みと殻の合わせ目を比べる。[第71回の12枚と観察記録](../../design/runs/71-mac/README.md)。D案採用・反映済み。
+
+[種籾の比較案 11](../subjects/grain/README.md#trial-11)　ひと握りの粒ぞろいを、通常75%・白銀82.5%・白輝90%・稲華95%で見比べる。[第69回の四枚と観察記録](../../design/runs/69-mac/README.md)。[第70回で採用](../../design/runs/70-mac/README.md)。
+
 ## 一株から始める
 
 以下の01〜03は未実施の比較計画。素材は[デザイン実験・第9回](../../design/runs/09-mac/README.md)から借りる。既存の画像と、これから作る差分を区別する。
