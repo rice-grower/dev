@@ -114,7 +114,7 @@ const seedCovers=(()=>{
       const title=tied?'導入 '+bundle.length+'件':s.name;
       const q=tied?quantity(bundle):s.units;
       const action=tied?'data-unwrap':choice(s);
-      const label=s.v+' '+title+'　'+q+'単位　'+deadline(s)+(tied?'　一粒ずつ見る':'');
+      const label=s.v+' '+title+'　'+q+'単位　'+deadline(s)+(tied?'　導入の束を開く':'');
       const mark=favorites.has(s.id)?'<span class="ribbon" aria-label="御贔屓">'+stamp(true)+'</span>':'';
       const unit=`<b>${q}<small> 単位</small></b>`;
       const date=`<small class="${s.end===week?'urgent':''}">${deadline(s)}</small>`;

@@ -56,7 +56,7 @@
     '期限が近い':s=>s.end===week,'導入':s=>s.batch,'育種':s=>!s.batch
   };
   const sorts = {
-    '取得の新しい順':(a,b)=>b.order-a.order,
+    '新しく手に入れた順':(a,b)=>b.order-a.order,
     '期限の早い順':(a,b)=>a.end-b.end || b.order-a.order,
     '星の多い順':(a,b)=>b.stars-a.stars || b.order-a.order
   };
@@ -101,7 +101,7 @@
       if(s!==bundle[0]) return '';
       return `<button class="batch" data-split="${k}" aria-expanded="${loose}">
         ${icon('seed',16)} ${k==='A'?'':'月白　'}導入種籾　${total(bundle)} <span class="urgent">${deadline(s)}</span>
-        <u>${loose?'束に戻す':'一粒ずつ見る'}</u></button>`+(loose?bundle.map(s=>row(s,k)).join(''):'');
+        <u>${loose?'束に戻す':'導入の束を開く'}</u></button>`+(loose?bundle.map(s=>row(s,k)).join(''):'');
     }).join('');
   }
   function byVariety(list){

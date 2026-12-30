@@ -55,7 +55,7 @@ const factorList=(()=>{
         </button>`;
       }).join('')}
     </div>
-    <div class="list-note row">${study?study.legend+"　― 保有なし":gold?'<span class="kernels" style="width:16px"><i></i></span>通常品種因子　<em>◆ 黄金品種因子</em>　― 保有なし':'<span class="kernels"><i></i></span>籾一粒で因子1個　　― 保有なし'}<span class="push">行を選んで内訳へ</span>${icon('right',16)}</div>`;
+    <div class="list-note row">${study?study.legend+"　― 保有なし":gold?'<span class="kernels" style="width:16px"><i></i></span>通常品種因子　<em>◆ 黄金品種因子</em>　― 保有なし':'<span class="kernels"><i></i></span>籾一粒で因子1個　　― 保有なし'}<span class="push">行を選んで因子の内訳へ</span>${icon('right',16)}</div>`;
   }
 
   function gauge(n){
@@ -115,7 +115,7 @@ const factorList=(()=>{
     </div>
     <div class="list-note row">${study?study.legend:gold?'<span>◇ 通常品種因子</span>　<em>◆ 黄金品種因子</em>':icon('info',16)+'伝達率は種籾を採るときに残る確率です。'}
       ${stacks.length?`<button class="push" data-fold-all>${folded?'すべて展開':'重なりを畳む'}</button>`:
-        `<span class="push">行を選んで内訳へ</span>${icon('right',16)}`}
+        `<span class="push">行を選んで因子の内訳へ</span>${icon('right',16)}`}
     </div>`;
   }
 

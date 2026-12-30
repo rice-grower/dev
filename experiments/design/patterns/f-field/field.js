@@ -74,7 +74,7 @@
         ${pair&&!s.now?'<span class="later">翌年 3月まで作期外</span>':plot()}
         <span class="detail-line">${pair?'消費':'残数'}<b>${pair?'追加なし':'1 → 0 単位'}</b></span>
         <span class="detail-line">作期<b>${pair?when(s):week===16?'今週まで':'第16週末まで'}</b></span>
-        <span class="effect">${pair?s.now?'この配合を育てる':'今は植えられない':s.now?'配合の機会を失う':'配合は翌春へ'}</span>`);
+        <span class="effect">${pair?s.now?'この配合を育てる':'今は植えられない':s.now?'作付の機会を失う':'配合は翌春へ'}</span>`);
     }).join('')}</div>`;
   }
   const fieldState=s=>s.pair?'作付済み':s.loss?'機会喪失':'翌春まで維持';

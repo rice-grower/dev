@@ -36,7 +36,7 @@ const book65=(()=>{
       <label>農場名　<small>省略可・12文字まで</small><input name="farm" maxlength="12" autocomplete="off" placeholder="名もない農場" value="${esc(u.draft)}"></label>
       <div>${btn('title','タイトルへ','bare')}<button class="next">種籾を迎える　→</button></div></form></section>`;
     const colors=['#344a78','#28715f','#93633f','#236989','#15605e','#a34f29'];
-    return `<section class="varieties"><div>${btn('intro','←　手帳に戻る','bare')}<h1>はじまりの品種</h1><span>品種を選んで詳しく見る</span></div>
+    return `<section class="varieties"><div>${btn('intro','←　手帳に戻る','bare')}<h1>はじまりの品種</h1><span>品種を選ぶと、特徴が読めます。</span></div>
       <div class="slips">${varieties52.map((v,i)=>btn('variety:'+i,scene(i)+
       `<div><b><ruby>${v.name}<rt>${v.reading}</rt></ruby></b><p>${v.intro.replace('<br>','')}</p></div>`+
       scene(i,'bowl')+`<span>${['早生　3月作付','中生　4月作付','晩生　5月作付'][i>>1]}</span>`,'slip')
@@ -75,7 +75,7 @@ const book65=(()=>{
   }
   const sourceName=id=>({first:'導入種籾',child:'収穫から残した山霞',fresh:'迎え直した山霞'})[id];
   const fromSeed=(s,id)=>id==='child'?date(s.taken)+' 採取　／　第2世代':'導入'+(id==='fresh'?' 02':' 01')+'　／　第1世代';
-  const note=s=>s.second?'今日から、ここで育つ。':s.t>last?'今年の作期が過ぎました。':s.t>=spring?'水を張った田に、また春が来た。':s.harvest?'今年の刈り跡を、来年まで。':ready(s)?'稲穂が重たくなりました。':s.planted?'山の端まで、風が通ります。':'この一粒の春は、少し先。';
+  const note=s=>s.second?'今日から、ここで育つ。':s.t>last?'今年の作期が過ぎました。':s.t>=spring?'水を張った田に、また春が来た。':s.harvest?'今年の刈り跡を、来年まで。':ready(s)?'稲穂が重たくなりました。':s.planted?'山の端まで、風が通ります。':s.t===13?'この一粒にも、春が来た。':'この一粒の春は、少し先。';
   function field(s,u){
     const end=s.second||s.t>last;
     const headline=end?(s.second?'二度目の春':'作期を終えて'):s.t>=spring?'今年、何を植えよう。':s.harvest?'刈り入れのあと':ready(s)?'山霞の収穫期':s.planted?'今年の一作':'はじめての作付';
@@ -96,6 +96,7 @@ const book65=(()=>{
     }else if(!s.harvest){
       sub='作付　1年目 第13週';
       detail=`<div class="weekline"><small>収穫できる週　／　第33〜38週</small><div>${series(6,i=>`<b class="${s.t===i+33?'now':s.t>i+33?'past':''}">${i+33}</b>`)}</div></div>`;
+      if(s.choice==='wait')detail+='<p>第38週までは畑で収穫できます。第38週末を過ぎると、自動で収穫します。</p>';
       if(s.choice==='last')detail+='<p>第38週末に収穫する予定です。今週の収穫にも変更できます。</p>';
       if(ready(s))foot=btn('reap','今週収穫する');
       foot+=next('train','時を進める');
@@ -112,6 +113,13 @@ const book65=(()=>{
       `<span>${icon('grain')} 手元の種籾　${units(stock(s))}</span><span class="push"></span>`+foot,'畑の手帳',note(s));
   }
   function train(s,u){
+    // 初作の固定見本は第13週に植えるまで暦が止まる。翌春にはこの制約を持ち込まない。
+    if(!s.planted&&s.t===13){
+      return shell(s,u,'時を進める',tag('TIME　／　48 WEEKS','時を進める')+
+        '<svg class="station" viewBox="0 0 564 150" aria-label="田園線、山霞駅">'+station+'</svg>'+
+        '<p class="closing">山霞を植えると、時を進められます。</p>',
+        back()+'<span class="push"></span>'+next('sow','作付を確認する'),'暦と記録',note(s));
+    }
     const destinations=s.t<13?[[13,'第13週へ']]:s.t<spring?[[spring,'翌春へ'],[s.t+1,'1週間'],[s.t+4,'1か月'],[s.t+12,'1季節']]:[[s.t+1,'1週間'],[last,'第16週へ'],[last+1,'作期のあとへ']];
     if(s.t<33&&s.planted)destinations.push([33,'収穫期まで']);
     if(ready(s))destinations.push([39,'最終週を終える']);
@@ -119,7 +127,7 @@ const book65=(()=>{
     if(s.target)unique.set(s.target,'予定を再開');
     const target=unique.has(u.to)?u.to:unique.keys().next().value;
     const stop=year65.advance(s,target,true).t;
-    const reason=stop===33?'収穫の選択':stop===39&&!s.harvest?'自動収穫':stop===last?'作期の最終週':stop===spring?'翌春の作付':'到着';
+    const reason=stop===33?'収穫するか決める':stop===39&&!s.harvest?'自動収穫':stop===last?'作期の最終週':stop===spring?'翌春の作付':'到着';
     const journey=`<svg class="station" viewBox="0 0 564 150" aria-label="田園線、山霞駅">${station}</svg>
       <div class="ticket"><b>田 園 線　 ／　 ${s.target===target?'第'+week(s.origin)+'週発の続き':'山霞発'}</b><strong>＋ ${target-s.t} 週</strong>
         <div class="railway"><span>いま<b>${date(s.t)}</b></span>
@@ -159,7 +167,7 @@ const book65=(()=>{
   function rice(s,u){
     let mid='',foot='',description='';
     const page=u.page;
-    const pick=available(s)?next('pick','種籾を採る'):s.taken?next('result','継承結果'):btn('none','採取期限を経過','',true);
+    const pick=available(s)?next('pick','採る単位数を選ぶ'):s.taken?next('result','継承結果'):btn('none','採取期限を経過','',true);
     const tabs='<div class="choices">'+[['harvest','表紙'],['measure','食味'],['factors','保有因子']].map(([id,label])=>btn(id,label,id===page?'chosen':'')).join('')+'</div>';
     const title={harvest:'収穫結果',parent:'親の記録',measure:'選抜・比較',factors:'保有因子',pick:'種籾採取',result:'継承結果'}[page];
     const rail=side('parent','親の記録','導入時の山霞','branch')+side('measure','選抜・比較','品種標準と食味','compare')+
@@ -221,18 +229,18 @@ const book65=(()=>{
     if(key==='variety'||key==='standard'){
       const i=key==='standard'?2:Number(n),v=varieties52[i];
       return [v.name+'　'+v.reading,scene(i)+'<p>'+v.intro+'</p><p>'+v.note+'</p><div class="mini">'+labels.map((label,j)=>'<span>'+label+'<b>'+v.taste[j]+'</b></span>').join('')+'</div><small>品種標準　／　'+['早生','中生','晩生'][i>>1]+'</small>',
-        cancel+(key==='standard'?'':i===2?next('welcome','一粒を迎える'):'<small>第65回の作付は山霞で試せます。</small>')];
+        cancel+(key==='standard'?'':i===2?next('welcome',canResume?'三冊目を置き換えて迎える':'一粒を迎える'):'<small>第65回の作付は山霞で試せます。</small>')];
     }
     switch(key){
       case 'new':return ['農業手帳を選ぶ',`<div class="books"><p>一冊目　我稲庵 <small>125年目　見本</small></p><p>二冊目　我稲庵 <small>2年目　見本</small></p>
         ${item('start','三冊目　'+(canResume?esc(s.farm):'空き枠'),canResume?'新しく書き直す':'最初の頁を開く','pencil')}</div>`,cancel];
-      case 'replace':return ['三冊目を新しくしますか','今の記録は山霞を迎えたときに置き換わります。',cancel+next('intro','新しい手帳へ')];
+      case 'replace':return ['三冊目を新しくしますか','山霞を迎えると、三冊目の今の記録が置き換わります。',cancel+next('intro','新しい手帳へ')];
       case 'about':return ['山霞で一年、そして翌春へ。','第65回　／　Mac版の通し見本<br>はじまりの六品種を眺め、山霞を一粒迎えられます。数値と継承結果は固定例です。<br><br>'+local,cancel];
       case 'pause':return ['手帳に栞を挟む',date(s.t)+'　／　'+esc(s.farm)+'<p>'+local+'</p>',cancel+next('title','タイトルへ')];
       case 'sow':return ['第一圃場に山霞を植えますか',sourceName(u.source)+'　／　自殖　1 単位を使用<p>手元の種籾　'+stock(s)+' → '+(stock(s)-1)+' 単位</p>この年に植えられるのは一度だけです。',cancel+next('plant','山霞を植える')];
-      case 'fork':return ['山霞を収穫できます',date(s.t)+'　／　収穫期は第33〜38週。<p>今週を含め、あと6週あります。</p>',btn('wait','もう少し待つ')+btn('last','最終週に収穫する')+btn('reap','今週収穫する')];
-      case 'due':return ['この週を終えますか',(available(s)?'昨年の山霞は、今週末を過ぎると採取できません。<br>':'')+(stock(s)?'手元の山霞 '+units(stock(s))+' は今週末が使用期限です。<br>':'')+'収穫の記録は残ります。',cancel+(available(s)?btn('harvest','収穫へ戻る'):btn('field','畑へ戻る'))+btn('expire','このまま時を進める')];
-      case 'shop':return ['もう一度、山霞を迎える',scene(2)+'<p>導入 02　／　第1世代　1単位</p>最初の山霞と、その収穫記録は手帳に残ります。',cancel+next('buy','迎え直す')];
+      case 'fork':return ['山霞を収穫できます',date(s.t)+'　／　収穫期は第33〜38週。<p>今週を含め、あと6週あります。</p>',btn('wait','もう少し待つ')+btn('last','最終週まで待つ')+btn('reap','今週収穫する')];
+      case 'due':return ['この週を終えますか',(available(s)?'昨年の山霞は、今週末を過ぎると採取できません。<br>':'')+(stock(s)?'手元の山霞 '+units(stock(s))+' は今週末が使用期限です。<br>':'')+'収穫の記録は残ります。',cancel+(available(s)?btn('harvest','収穫結果へ戻る'):btn('field','畑へ戻る'))+btn('expire','このまま時を進める')];
+      case 'shop':return ['もう一度、山霞を迎える',scene(2)+'<p>導入 02　／　第1世代　1単位</p>最初の山霞と、その収穫記録は手帳に残ります。',cancel+next('buy','新たに山霞を迎える')];
       case 'memo':return ['心控　／　1年目の山霞','<label>この一作に残すひと言<input id="memo" maxlength="64" value="'+esc(s.memo)+'"></label>',cancel+next('write','記す')];
     }
   }

@@ -49,7 +49,7 @@
     return rows;
   }
   function selection(){
-    if(s.pick==='resume'&&s.plan)return {id:'resume',label:'予定の週まで進む',to:s.plan.to};
+    if(s.pick==='resume'&&s.plan)return {id:'resume',label:'予定を再開する',to:s.plan.to};
     return options().find(o=>o.id===s.pick);
   }
   function due(w){
@@ -60,7 +60,7 @@
   // 到着週の作業はまだ行える。途中の確認は、その週を終える直前。
   function firstStop(to){
     for(let w=s.now;w<=to;w++){
-      if(w===33&&w>s.now&&!s.harvest)return {at:w,label:'収穫の選択'};
+      if(w===33&&w>s.now&&!s.harvest)return {at:w,label:'収穫するか決める'};
       if(w<to&&due(w))return {at:w,label:due(w)};
       if(w===38&&w<to&&!s.harvest)return {at:w,label:'週末に自動収穫'};
     }
@@ -131,7 +131,7 @@
   function preview(o){
     const stop=firstStop(o.to);
     const note=o.to===s.now?'週は進みません。作業の内容を開きます。':
-      stop?short(stop.at)+'　'+stop.label+(stop.at===o.to?'（到着週）':stop.at===38?'':'で一度止まります。'):
+      stop?short(stop.at)+'　'+stop.label+(stop.at===o.to?'（到着週）':stop.at===38?'':stop.at===33?'ために、一度止まります。':'で一度止まります。'):
       '途中で止まる作業はありません。';
     const label=o.to===s.now?'今週の作業を開く':o.id==='resume'?o.label:'時を進める';
     return `<div class="preview28"><div class="row"><b>${date(o.to)}　／　第${week(o.to)}週</b><strong class="push">${distance(o)}</strong></div>
@@ -225,7 +225,7 @@
         return;
       }
       show('山霞を収穫できます',`<p>${short(s.now)}　／　収穫期は第33〜38週です。</p>${remaining()}`,
-        act('wait','もう少し待つ')+act('harvest','今週収穫する')+act('last','最終週に収穫する'));
+        act('wait','もう少し待つ')+act('harvest','今週収穫する')+act('last','最終週まで待つ'));
     }else if(s.harvest&&s.now<=64&&!s.units){
       show('山霞から種籾を採る',`<p>1年目 第${s.harvest}週の収穫　／　収量 35</p>
         <p>採取上限は4単位。今回は1単位を採る見本です。後から追加できません。</p>

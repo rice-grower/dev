@@ -57,7 +57,7 @@
     if(state==='edit')return `<label for="brand-${k}" class="row">${icon('pencil',18)}ブランド名<small class="push counter"></small></label>
       <input id="brand-${k}" type="text" placeholder="ブランド名を入力" autocomplete="off" aria-describedby="hint-${k}">
       <p class="hint" id="hint-${k}" aria-live="polite"></p>
-      <div class="actions">${act('wait','今は見送る')}${act('save',icon('check',18)+'この名で設立する')}</div>`;
+      <div class="actions">${act('wait','今は見送る')}${act('save',icon('check',18)+'この名でブランドを設立する')}</div>`;
     const done=state==='done';
     return `<div class="result" role="status">${done?
       '<small>3年目　第33週　／　ブランド設立</small><strong data-name></strong>':

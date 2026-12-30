@@ -185,7 +185,7 @@ function quantityPanel(s){
  <button class="outline" aria-label="1単位増やす" data-action="plus" ${q===4?'disabled':''}>${icon('plus',24)}</button>
  <button class="outline max" data-action="max" ${q===4?'disabled':''}>最大</button></div>
  <div class="row slots">${series(4,i=>`<i class="${i<q?'on':''}"></i>`)}</div>
- <p class="line">今回採らない分<b>${4-q} 単位</b></p>
+ <p class="line">採らずに手放す分<b>${4-q} 単位</b></p>
  <p class="line">採取後の種籾の使用期限<b>2年目 4月 第4週の終了まで</b></p>
  <div class="row warning">${icon('info')}<p><strong>確定後に追加で採ることはできません。</strong><br>何単位採っても、受け継ぐ因子はすべて同じです。</p></div>`;
 }
@@ -204,7 +204,7 @@ function footer(p,s){
  ${button('この米と比べる','compare','primary','compare')}`;
  return `${button(s.compareParent?'品種標準へ':'親と比べる','compare','','compare')}${button('系譜','parent','','branch')}${button('心控に記す','','','pencil')}${button('余白の叡智','','','light')}
  ${button('手帳に戻る','','outline push')}
- ${s.saved?`<span class="row status" role="status">${icon('check')}${s.saved}単位を採取済み</span>`:button('種籾を採る'+icon('right'),'quantity','primary')}`;
+ ${s.saved?`<span class="row status" role="status">${icon('check')}${s.saved}単位を採取済み</span>`:button('採る単位数を選ぶ'+icon('right'),'quantity','primary')}`;
 }
 function screen(p,s){
  const parent=p===1;

@@ -51,7 +51,7 @@ function render(){
   q('#fail').disabled=!['pick','start','hold'].includes(scene)||strip;
   q('#prompt').textContent=live()?'手帳の中で操作。Esc で保留。上の操作で見本を作り直します。':
     strip?'採った数と、まだ採れるかを見比べる。説明を隠すと順番が変わります。':
-    ['pick','failed','saving'].includes(scene)?'◆ は［種籾を採る］を押した位置。もう一度ここを押すと？':'各案を押すと、この場面から操作できます。';
+    ['pick','failed','saving'].includes(scene)?'◆ は［採る単位数を選ぶ］を押した位置。もう一度ここを押すと？':'各案を押すと、この場面から操作できます。';
   q('#note').textContent=live()?'保存は模擬動作です':strip?'一粒　／　採取欄　／　手帳の下部':'各案を押して操作';
   board.replaceChildren();
   if(strip){

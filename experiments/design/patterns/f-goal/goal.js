@@ -91,7 +91,7 @@
       find('.editor span').textContent=labels[axis];
       if(reading){
         const a=actual()[axis];
-        find('.diff').innerHTML=`<span style="color:#8bd6dc">● 実績 ${num(a)}</span>　<span class="gold">◆ ${num(v)}</span>　目標との差　${v==null?'—':delta(a,v)}`;
+        find('.diff').innerHTML=`<span style="color:#8bd6dc">● 実績 ${num(a)}</span>　<span class="gold">◆ ${num(v)}</span>　実績 − 目標　${v==null?'—':delta(a,v)}`;
       }else{
         const input=find('input');
         input.value=v==null?'':num(v);

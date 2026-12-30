@@ -18,7 +18,7 @@
   const list=farms=>`<div class="inventory"><div class="row">${icon('book')} 手帳の目録<span class="push">全 03 枠</span></div>
     ${farms.map((f,i)=>`<div class="ledger"><b>0${i+1}</b><span>${slot(i)}</span><strong>${f?.name||'空き枠'}</strong><span class="push">${f?.when||'記録なし'}</span></div>`).join('')}</div>`;
   const art=(k,farms)=>k==='A'?list(farms):k==='B'?craft49.wrapped(farms):k==='C'?craft49.travel:craft49.lacquer;
-  const titles={cover:'星霜の文箱',save:'手帳を書き出す',read:'手帳を読み込む',compare:'三冊を復元しますか',saved:'文箱に収めました',restored:'三冊を復元しました',error:'手帳は変わっていません'};
+  const titles={cover:'星霜の文箱',save:'手帳を書き出す',read:'復元する文箱を選ぶ',compare:'三冊を復元しますか',saved:'文箱に収めました',restored:'三冊を復元しました',error:'手帳は変わっていません'};
   const covers=['B','C','D'];
   const pickCover=()=>covers[Math.floor(Math.random()*covers.length)];
   let view,start,states,cover;
@@ -33,7 +33,7 @@
     const home=back('cover','表紙へ');
     if(page==='cover')return frame(`<div class="art49">${art(k,farms)}</div><h3>${variants[k][1]}</h3>
       <p>空き枠も含め、一つのファイルにまとめます。<br>復元すると、三冊とも書き出した時点に戻ります。</p>`,
-      btn('save',icon('book')+'手帳を書き出す','bright')+btn('read',icon('fold')+'手帳を読み込む'));
+      btn('save',icon('book')+'手帳を書き出す','bright')+btn('read',icon('fold')+'復元する文箱を選ぶ'));
     if(page==='save')return frame(`<p>保存を終えた三冊をまとめます。　${now}</p>${list(farms)}
       <p>保存先を選んでください。紛失や故障に備え、端末の外にも保管を。</p>`,
       btn('cover','取り消す')+btn('local','このMacへ')+btn('drive','外付けドライブへ','bright'));
@@ -48,12 +48,12 @@
         <div class="heads"><span>手帳</span><span>いまの記録</span><span></span><span>復元後</span></div>
         ${farms.map((f,i)=>`<div class="diff ${f&&!file.farms[i]?'loss':''}"><b>${slot(i)}</b>${cell(f)}${icon('right')}${cell(file.farms[i])}</div>`).join('')}
         <p class="caution49">三冊すべてが、この日時の記録に置き換わります。<br>${losses.length?losses.join('、')+'は空き枠になり、今の記録は残りません。':'書き出した後の変更は残りません。'}</p>`,
-        btn('cancel','取り消す')+btn('restore','三冊を復元する','restore'));
+        btn('cancel','取り消す')+btn('restore','三冊すべてを置き換える','restore'));
     }
     if(page==='error')return frame(`<div class="error49">${icon('info',32)}<h3>${error[0]}</h3><p>${error[1]}</p></div>${list(farms)}`,home+btn('read','文箱を選び直す'));
     const done=page==='saved';
     return frame(`<div class="date49">${done?'書き出し日時':'復元した時点'}<strong>${done?saved.date:file.date}</strong></div>${list(farms)}
-      <p>${done?saved.place+' に一つのファイルとして書き出しました。':'三冊の切り替えが終わりました。'}</p>`,home+(done?btn('read','手帳を読み込む'):''));
+      <p>${done?saved.place+' に一つのファイルとして書き出しました。':'三冊の切り替えが終わりました。'}</p>`,home+(done?btn('read','復元する文箱を選ぶ'):''));
   }
   function book(k){
     const {farms,page}=stateFor(k);

@@ -1,5 +1,15 @@
 # ワイヤーフレームのチェックリスト
 
+**第76回　手帳の声を聴く。採用版**　[監修前と採用版を見比べる](../../experiments/design/patterns/f-words/index.html) · [採否と判断理由](../../experiments/design/runs/76-mac/README.md) · [山霞で一年](../../experiments/design/patterns/f-year/index.html) · [穂が垂れる週](../../experiments/design/patterns/f-day/index.html?flow#29)。ルカ案を31か所で採用、8か所を調整、51か所は原文維持。Mac用の操作見本に反映。
+
+- [ ] 試遊で、採取の仮選択と確定、文箱の選択と三冊の置き換えを区別できたか聞く。
+
+**第75回　手帳の声を聴く。**　[ルカの監修案を原画面と見比べる](../../experiments/design/patterns/f-words/index.html) · [90か所の一覧と照合記録](../../experiments/design/runs/75-mac/README.md)。仕上げ帖58景、山霞の一年、季節の短文。推敲44・維持46の提案。採否は第76回で決定。
+
+- [x] 仕上げ帖の全58景から代表的な言葉を拾い、ルカの監修を受けて原文・提案・理由を並べる。
+- [x] 第65回で初作を植える前の第13週に、選べる行き先と到着週を一致させる。
+- [x] 推敲案の採否を決め、親選びのボタン幅と、採取・復元の確認を実際の操作で確かめる。
+
 **第74回　一年を、一日に。　A×AからC×Cへ移る一冊を採用**　[一冊でA×AからC×Cへ](../../experiments/design/patterns/f-day/passage.html) · [移り変わりの動画](../../experiments/design/patterns/f-day/images/passage.mp4) · [山霞の48週をA×AとC×Cで見比べる](../../experiments/design/patterns/f-day/index.html) · [72秒の動画](../../experiments/design/patterns/f-day/images/year.mp4) · [八景の対照](../../experiments/design/patterns/f-day/images/pair.jpg) · [光の時刻表と理論・手法](../../experiments/design/runs/74-mac/README.md)。第33週の西日から第38週の残照までを長く取った色彩実験。
 
 - [x] 山霞の同じ一作で、季節と一日の光が移る二つの手帳を比較できるようにする。

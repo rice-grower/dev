@@ -37,8 +37,8 @@
     const reading=pos===2?'導入時　'+name+'　'+standard.toFixed(1):pos===1?'初代の自殖　／　第2世代へ':
       name+'　'+value.toFixed(1)+(ref?'　／　'+ref+'　'+standard.toFixed(1):'　／　比較なし');
     const action=pos?button('back',icon('left',16)+' 戻る')+
-      (pos===2?button('compare','この米と比べる'):button('parent','親の記録へ'))+button('home','元の一作へ '+icon('right',16),'bright push'):
-      button('ref',ref?'比較を解除':'品種標準と比較')+button('visit','系譜を辿る')+
+      (pos===2?button('compare','この米と比べる'):button('parent','親の記録へ'))+button('home','山霞の収穫へ戻る '+icon('right',16),'bright push'):
+      button('ref',ref?'比較をやめる':'品種標準と比較')+button('visit','系譜を辿る')+
       (taken?'<a href="'+timeURL+'" class="bright push">時を進める　→</a>':button('collect','種籾を採る '+icon('right',16),'bright push'));
     return `<section class="return46">
       <div class="instrument-name">NOTEBOOK　 /　 RETURN</div>
@@ -61,13 +61,13 @@
         <svg class="plate" viewBox="0 0 464 668" aria-hidden="true"><rect x="24" y="36" width="408" height="588" fill="url(#dots)"/>${earDrawing}${taken?mark(true):''}</svg></div>
       ${panel(k)}
       <aside><h2>${icon('book')} 手帳の索引</h2><p>初収穫　／　${taken?'採取済み':'未採取'}</p>
-        ${pos?entry('home','fold','元の一作へ','山霞の初収穫'):entry('visit','branch','系譜を辿る','初代からの自殖')}
+        ${pos?entry('home','fold','山霞の収穫へ戻る','山霞の初収穫'):entry('visit','branch','系譜を辿る','初代からの自殖')}
         ${entry('note','book','思案の栞','手を止めたところ')}
         ${entry('plan','calendar','巡りの契り','2年目　第13週まで')}
         <div class="index-info">採取期限　2年目 第16週末<strong>${taken?'1単位を採取済み':'収量 35　／　最大4単位'}</strong></div>
       </aside>
       <div class="bottom">${button('save','筆を擱く')}<span class="push">操作の見本　／　画面内のみ</span>
-      ${pos?button('home','元の一作へ','seed-switch'):button('visit','系譜を辿る','seed-switch')}<button data-menu disabled>パネルを選ぶ　⌃</button></div>
+      ${pos?button('home','山霞の収穫へ戻る','seed-switch'):button('visit','系譜を辿る','seed-switch')}<button data-menu disabled>パネルを選ぶ　⌃</button></div>
     </article>`;
   }
   function fit(){

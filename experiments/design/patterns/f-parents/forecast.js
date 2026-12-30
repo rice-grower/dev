@@ -27,7 +27,7 @@ const parentForecast=(()=>{
       <div class="instrument-name">${icon('branch',16)} INHERITANCE　/　23・12</div>
       <div class="heading"><h2>公開因子の継承予想</h2><small>交配前</small>
         <button data-do="how" class="push">${icon('info',16)} 数字の見方</button><button data-do="ranges">子の予想</button></div>
-      <div class="odds">交配成立時に提供親の由来を一つ抽選<span class="push">由来の選出率</span>
+      <div class="odds">交配成立時に提供親の由来を一つ抽選<span class="push">由来ごとの確率</span>
         <strong>${origins.length===1?'100%':'各 '+100/origins.length+'%'}</strong></div>
       <table aria-label="由来ごとの上限適用前の候補">
         <colgroup><col style="width:140px"><col style="width:68px"><col style="width:72px"><col style="width:72px"></colgroup>

@@ -14,5 +14,5 @@ function fieldFork(s,choice,until,solo){
         <circle cx="282" cy="36" r="4" fill="white"/></svg>
       <div class="twins">${['pair','solo'].map(id=>option(id,`<b>${id==='pair'?s.title:solo}</b><small>${id==='pair'?until+'　／　追加なし':'山霞　／　1 単位を使う'}</small>`)).join('')}</div>
       <div class="twins"><div>↓<b>${s.now?'作付待ちを終える':'今はまだ植えられない'}</b>${s.now?'この畑で育てる':'翌春の畑へ'}</div>
-      <div>↓<b>${s.now?'配合の機会を失う':'配合を残せる'}</b>${s.now?'今年はもう植えられない':'翌年3月に植えられる'}</div></div></div>`;
+      <div>↓<b>${s.now?'作付の機会を失う':'配合を残せる'}</b>${s.now?'今年はもう植えられない':'翌年3月に植えられる'}</div></div></div>`;
   }

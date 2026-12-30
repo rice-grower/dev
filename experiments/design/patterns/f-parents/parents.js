@@ -36,7 +36,7 @@
     onCover=covers;
     view=[...Object.keys(titles),'grid','full'].includes(v)?v:'D';
     scene=['manual','blank'].includes(m)?m:covers&&m!=='auto'?'manual':'auto';
-    phase='pick';scope=scopes[0];side=1;manual=['scent','dusk'];order='取得の新しい順';
+    phase='pick';scope=scopes[0];side=1;manual=['scent','dusk'];order='新しく手に入れた順';
     slots=[choose('scent'),null];
     if(scene==='blank'){slots[0]=null;side=0;}
     else slots[1]=scene==='auto'?choose(candidates().auto.id,1):choose('dusk');
@@ -153,7 +153,7 @@
       s?`<div><b>${role[side]}　${s.name}</b>　${cost(s)}<span class="push">${s.units===1?'この種籾の最後の1単位':'使用予定　1単位'}</span></div>`:'<div>まだ種籾を選んでいません。</div>';
     return `${head('親を選ぶ')}${parents}
       <div class="controls"><select aria-label="選択範囲">${options(scopes,scope)}</select>
-        ${cmd('list',icon('book',16)+'一粒ずつ見る') }
+        ${cmd('list',icon('book',16)+role[side]+'を一粒ずつ') }
         ${cmd('auto',icon('compare',16)+'おまかせで選ぶ',!c.auto)}</div>
       ${onCover?'':`<div class="study">${layouts[covers?'D':k](c)}</div>`}
       <div class="status">${use}
@@ -180,7 +180,7 @@
       <div class="calendar">${icon('calendar',24)}<div><b>${info[0]}</b><strong>${info[1]}</strong>${info[2]}</div></div>
       <div class="status"><div>第一圃場　／　${done&&plan==='self'?'作付済み':'未作付'}<span class="push">育種目標　指定なし</span></div>
       <small>${done?'確認用の見本です。実際の保存・抽選は行いません。':'ここで戻っても、週と手元の数量は変わりません。'}</small></div>
-      <div class="actions review ${plan}">${done?cmd('again','見本の最初に戻る'):cmd('back','選び直す')+cmd('confirm',action[plan]+'を確定する')}</div>`;
+      <div class="actions review ${plan}">${done?cmd('again','見本の最初に戻る'):cmd('back','選び直す')+cmd('confirm',plan==='self'?'自殖して植える':action[plan]+'を確定する')}</div>`;
   }
   const estimates=()=>tasteRanges.calculate(parentForecast.factors(parent(0)),parentForecast.factors(parent(1)));
   function prediction(){
@@ -211,7 +211,7 @@
         <div class="index-info">月白<b>${count(moon)-used} 単位</b></div>
         <div class="index-info">ほかの3品種<b>9 単位</b></div>
       </aside>
-      <div class="bottom">${cmd('list',icon('book')+' 一粒ずつ見る',off)}${cmd('auto',icon('compare')+' おまかせで選ぶ',off||!candidates().auto)}
+      <div class="bottom">${cmd('list',icon('book')+' '+role[side]+'を一粒ずつ',off)}${cmd('auto',icon('compare')+' おまかせで選ぶ',off||!candidates().auto)}
       <span class="push">月白　／　今週まで</span><button disabled data-menu>パネルを選ぶ　⌃</button></div></article>`;
   }
   function fit(){
@@ -244,7 +244,7 @@
   }
   function list(){
     const items=candidates().list.sort((a,b)=>(order==='星の多い順'?b.stars-a.stars:0)||b.order-a.order);
-    show(role[side]+'を一粒ずつ選ぶ',`<p>${scope}　／　${items.length} 件<select aria-label="表示順">${options(['取得の新しい順','星の多い順'],order)}</select></p>
+    show(role[side]+'を一粒ずつ選ぶ',`<p>${scope}　／　${items.length} 件<select aria-label="表示順">${options(['新しく手に入れた順','星の多い順'],order)}</select></p>
       <div class="options">${items.map(s=>cmd('id-'+s.id,`<span>${s.fav?'◆ ':''}${s.name}<small>${s.v}　／　第${s.g}世代</small></span>
         <span>${stars(s)}<small>${s.units} 単位</small></span>
         <span>${blocked(s,side)||(s===parent(1-side)?'同じ種籾・自殖を確認':s.named?'命名済み':'導入種籾')}<small>使用期限　第${s.end}週末</small></span>`,!!blocked(s,side))).join('')}</div>`);

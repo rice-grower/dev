@@ -142,7 +142,7 @@
       case 'travel':return travel(Number(arg));
       case 'wait':case 'last':
         s=Y.decide(s,cmd);redraw();
-        return notice(cmd==='last'?'第38週末を越すとき、自動で収穫します。':'第38週まで、畑から収穫できます。');
+        return notice(cmd==='last'?'第38週末を越すとき、自動で収穫します。':'収穫を保留しました。今週のままです。');
       case 'reap':s=Y.reap(s);return go('harvest',true);
       case 'expire':return travel(65,true);
       case 'compare':u.compare=true;return go('measure');

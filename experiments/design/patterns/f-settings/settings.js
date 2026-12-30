@@ -166,7 +166,7 @@
     paintEQ();meter();
     for(const b of all('[data-mode]'))b.setAttribute('aria-pressed',+b.dataset.mode===mode);
     for(const e of all('.elapsed'))e.textContent=mode?'出発　1年目 第13週　／　20週経過':'到着予定　2年目 第13週';
-    for(const b of all('[data-act="mute"]'))b.textContent=enabled.some(Boolean)?'両方を切る':'両方を入れる';
+    for(const b of all('[data-act="mute"]'))b.textContent=enabled.some(Boolean)?'環境音と効果音を切る':'環境音と効果音を入れる';
     for(const e of all('.index-info strong'))e.innerHTML=modes[mode]+'<br>'+labels.map((t,i)=>t+'　'+(enabled[i]?levels[i]+'%':'切')).join('<br>');
     for(const e of all('.tuner i')){
       e.style.left=(10+levels[last]*2.5)+'px';

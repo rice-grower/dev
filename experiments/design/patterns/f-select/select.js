@@ -59,7 +59,7 @@
     return `<div class="instrument-name">HARVEST　 /　 食味　＋　選抜${covers?harvestCovers.tabs(sheet,view):picker()}</div>
       <div class="fixed29">${ref(s.origin,'起点','●')}${button('swap',icon('compare',18)+' 入れ替える',!s.other)}${ref(s.other,'相手','○')}</div>
       <div class="tools29">${button('search',icon('book',18)+' 比較相手を探す')}
-        ${button('clear','比較を解除',!s.other)}<small>${covers&&sheet==='cover'?'● 採取元　／　○ 比較相手':'差は ● − ○'}</small></div>`;
+        ${button('clear','比較をやめる',!s.other)}<small>${covers&&sheet==='cover'?'● 採取元　／　○ 比較相手':'差は ● − ○'}</small></div>`;
   }
   function table(compact=false){
     return `<div class="numbers29 ${compact?'compact':''}">
@@ -133,7 +133,7 @@
     const r=s.origin,can=study.available(r);
     const flag=s.saved&&r.year===study.now?s.saved+'単位を採取済み':study.status(r);
     return `<div class="foot29"><div class="row"><b>● ${title(r)}</b><span>${flag}</span><small class="push">${study.why(r)}</small></div>
-      <div class="row">${button('memo','甘みの内訳')}${can?button('pick',icon('seed')+' 種籾を採る'):r.year!==study.now?button('backNow','今年を起点に戻す'):button('receipt','採取の記録を見る')}</div></div>`;
+      <div class="row">${button('memo','甘みの内訳')}${can?button('pick',icon('seed')+' 採る単位数を選ぶ'):r.year!==study.now?button('backNow','今年を起点に戻す'):button('receipt','採取の記録を見る')}</div></div>`;
   }
   function picking(){
     const r=s.origin,n=s.quantity,rest=r.limit-n;

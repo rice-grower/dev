@@ -76,7 +76,7 @@ const six52 = (() => {
         <div class="rating">秘めたる力 <span aria-label="星${v.stars.split('☆')[0].length}つ">${v.stars}</span></div>
       </div>
       <div class="letter"><b>${v.scene?'操作見本':'先人の一筆'}</b><span>${v.note}</span></div>
-      <button class="take" data-take="${i}" ${v.scene||held?'disabled':''}>${v.scene?'仮札のため導入できません':held?'この手帳に迎えました':'種籾を迎える　→'}<small>${v.name}　／　1単位</small></button>
+      <button class="take" data-take="${i}" ${v.scene||held?'disabled':''}>${v.scene?'仮札のため導入できません':held?'この手帳に迎えました':v.name+'を迎える　→'}<small>${v.name}　／　1単位</small></button>
     </div>`;
   }
   function pager() {
@@ -141,7 +141,7 @@ const six52 = (() => {
   function render(view,i,t,stock) {
     const total=count(view), extended=total>capacity;
     const grid=Object.hasOwn(groups,view), pair=view==='E';
-    const hint=i<0?'品種を選んで詳しく見る':catalog[i].scene?'仮の品種　／　表示例':'品種標準　／　導入時';
+    const hint=i<0?'品種を選ぶと、特徴が読めます。':catalog[i].scene?'仮の品種　／　表示例':'品種標準　／　導入時';
     const caption=extended?`　（${total}品種・7枚目から仮札）`:'';
     return (groups[view] || [extended?'E':view]).map(k=>`<article data-key="${k}">
       <a class="caption" href="#six-${grid?k:extended?'E':pair?'CE':'grid'}"><b>${k}</b>${names[k]}${caption}<span>${grid?'一案で開く　↗':extended?'六品種に戻る　↖':pair?'CとEを比較　↖':'四案に戻る　↖'}</span></a>

@@ -62,10 +62,10 @@
   function actions(s,k){
     const w=s.week;
     if(k==='empty')return btn('choose','作付する　'+icon('right'));
-    if(k==='growing')return btn('advance','収穫できる時期まで進む　'+icon('right'));
+    if(k==='growing')return btn('advance','収穫期の初週まで進む　'+icon('right'));
     if(k==='done')return btn('record','収穫の記録を見る　'+icon('book'));
     if(s.wait||w>33)return btn('harvest','今週収穫する　'+icon('grain'));
-    return btn('harvest','今週収穫する')+btn('wait','もう少し待つ')+btn('last','最終週に収穫する');
+    return btn('harvest','今週収穫する')+btn('wait','もう少し待つ')+btn('last','最終週まで待つ');
   }
   function header(s,title){
     return `<div class="instrument-name">FIELD　01　 /　 23 · ${s.week}</div>

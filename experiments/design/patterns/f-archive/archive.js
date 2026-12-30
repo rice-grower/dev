@@ -167,6 +167,9 @@
     const fields=()=>({...Object.fromEntries(new FormData(form)),scope:Number(form.elements.scope.value)});
     const preview=()=>{
       const hits=search(fields());
+      const submit=form.querySelector('button.primary');
+      submit.disabled=!hits.length;
+      submit.textContent=hits.length?'該当する'+hits.length+'件を見る':'該当なし';
       $('.matches').innerHTML=`<small>${hits.length} 件　／　年の古い順</small>`+hits.map(r=>
         `<button type="button" data-hit="${r.id}"><b>${r.title}</b><span>${r.v}　${r.year}年　${r.id}</span></button>`).join('');
     };
@@ -176,7 +179,7 @@
       preview();form.elements.q.focus();
     };
     function finish(id){
-      if(!form.reportValidity())return;
+      if(!form.reportValidity()||form.querySelector('button.primary').disabled)return;
       apply(fields());
       if(id)chosen=found.find(r=>r.id===id);
       dialog.close();draw('[data-act=search]');

@@ -118,7 +118,7 @@
       return `<button class="route" data-do="${r?'hill':'moon'}" aria-pressed="${chosen}" ${!s.planning?'disabled':''}>
         <span><small>${chosen?s.planning?'● 検討中':'● 固定済み':'○ 比較用'}</small>
         <b>${a.parents.map(p=>p.v).join(' × ')}</b></span>
-        <span class="travel"><small>${a.delay?a.delay+'週後':'同じ週'}</small><i class="${a.delay?'later':''}"></i></span>
+        <span class="travel"><small>${a.delay?a.delay+'週後':'成立週から'}</small><i class="${a.delay?'later':''}"></i></span>
         <span><strong>${a.when}</strong><small>${a.weeks}</small></span></button>`;
     }
     return `<div class="parallel"><div class="chart-meta">基幹親 × 提供親<span>成立から作付まで</span><span>子の作期</span></div>
@@ -142,7 +142,7 @@
     const box=(p,i)=>`<button class="parent25" data-do="parent${i}"><span>${slotName[i]}<small>${p.name}　／　第${p.g}世代</small></span>
       <span><b>${p.v}</b><small>${p.end/4}月　第${p.end-3}〜${p.end}週</small></span></button>`;
     const next={plan:['wait','月白の待機を確認'],waiting:['advance','第13週の見本へ'],match:['pair','配合の確認へ'],ready:['extra','別の一粒を待機'],both:['slots','二つの枠を見る']}[phase];
-    const desc={plan:'第13週に成立したら',waiting:'月白は使用済み　／　待機期限なし',match:'今週成立したら',ready:'成立済み　／　作付期限を固定',both:'成立済み　／　別の待機と併存'}[phase];
+    const desc={plan:'第13週に成立したら',waiting:'月白は使用済み　／　待機期限なし',match:'今週成立したら',ready:'成立・作付待ち　／　作付期限を固定',both:'成立・作付待ち　／　別の待機と併存'}[phase];
     return `<section class="season">
       <div class="instrument-name">${icon('calendar',16)} SEASON　/　23・${String(s.week).padStart(2,'0')}<span>${phases[phase]}</span></div>
       <div class="head25"><h2>配合と作期</h2><small>第${s.week}週</small>${formats(k)}
@@ -220,7 +220,7 @@
   }
   function slots(s){
     show('手帳の二枠',`<h3>配合待機　${s.wait?'1 / 1':'0 / 1'}</h3>
-      <p>${s.wait?`${s.wait.name}（${s.wait.v}）　${s.wait===other?'基幹親':slotName[Number(reversed)]}<br>23年目 第${s.wait===other?13:9}週から　／　期限なし<br>1単位使用済み。取り消しても戻りません。由来は未抽選です。`:'空き。相手を待つ片親を一件だけ置けます。'}</p>
+      <p>${s.wait?`${s.wait.name}（${s.wait.v}）　${s.wait===other?'基幹親':slotName[Number(reversed)]}<br>23年目 第${s.wait===other?13:9}週から　／　期限なし<br>1単位使用済み。待機を取り消しても、使った種籾は戻りません。由来は未抽選です。`:'空き。相手を待つ片親を一件だけ置けます。'}</p>
       <h3>成立済み・作付待ち　${s.paired?'1 / 1':'0 / 1'}</h3>
       <p>${s.paired?`${s.parents.map(p=>p.name).join(' × ')}　／　子の品種　${s.parents[0].v}<br>作付期限　${s.deadline}<br>両親から各1単位使用済み。植えるときの追加消費はありません。`:'空き。成立した二親と作付期限を一件だけ置けます。'}</p>
       ${s.paired?'<p class="notice">作付待ちが埋まっています。次の配合はまだ成立できません。</p>':''}`);

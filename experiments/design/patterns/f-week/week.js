@@ -94,7 +94,7 @@
       <div class="details">${layouts[k](s)}</div>
       <div class="hint">${icon('info',16)}${note}<button class="push" data-do="${w?'lineage':'choose'}">${w?'系譜を確かめる':'対象を選び直す'}</button></div>
       <div class="actions review-actions">${control('work',w?'今週の作業に戻る':'種籾帳に戻る','変更せずに戻る')}
-      ${control('confirm',w?'このまま時を進める':'選んだ種籾を廃棄する',s.picks.length+'件・'+total(s.picks)+'単位'+(w?'が期限切れ':'を全数廃棄'),!s.picks.length)}</div>`;
+      ${control('confirm',w?'この週を終える':'選んだ種籾を廃棄する',s.picks.length+'件・'+total(s.picks)+'単位'+(w?'が期限切れ':'を全数廃棄'),!s.picks.length)}</div>`;
   }
   function work(s){
     const entry=(key,label,records)=>`<button class="other" data-do="${key}">${label}<span class="push">${count(records)}</span>${icon('right',16)}</button>`;

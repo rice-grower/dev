@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手帳の声を聴く。｜稲星霜 076</title>
+<link rel="stylesheet" href="proof.css">
+<body>
+<main>
+  <header>
+    <div><small>稲星霜　／　試作 第七十六回</small><h1>手帳の声を聴く。</h1></div>
+    <p>ことばの監修　星詠ルカ<br>総合監修　稲光こまち</p>
+  </header>
+  <nav aria-label="監修箇所を選ぶ">
+    <select id="scope" aria-label="絞り込み"></select>
+    <select id="entry" aria-label="場面と原文"></select>
+    <div><button id="prev" aria-label="前の一節">←</button><output id="count"></output><button id="next" aria-label="次の一節">→</button></div>
+  </nav>
+  <article>
+    <figure>
+      <div id="versions" role="group" aria-label="表示する画面">
+        <button id="before" aria-pressed="false">監修前</button><button id="after" aria-pressed="true">採用版</button>
+      </div>
+      <a id="paper" target="_blank" rel="noopener" aria-label="参考画像を原寸で開く"><img id="shot" alt=""><span id="spot" hidden></span></a>
+      <div id="season" hidden><iframe width="1200" height="900" tabindex="-1" inert title="この週の手帳"></iframe></div>
+      <figcaption><span id="desc"></span><a id="play" target="_blank" rel="noopener">操作見本を開く ↗</a></figcaption>
+    </figure>
+    <section aria-live="polite">
+      <div class="line"><small id="no"></small><span id="decision"></span></div>
+      <h2></h2>
+      <dl>
+        <dt>監修前</dt><dd id="old"></dd>
+        <dt id="label"></dt><dd id="proposal"></dd>
+        <dt id="adjust">採用した言葉</dt><dd id="wording"></dd>
+        <dt>ルカの読み</dt><dd id="why"></dd>
+      </dl>
+      <aside hidden><b>こまちの判断</b><p id="note"></p></aside>
+    </section>
+  </article>
+  <footer><span>← → で前後へ　／　監修前と採用版を切り替えて比較</span><a href="../../runs/76-mac/README.md">監修記録と一覧 ↗</a></footer>
+</main>
+<script src="lines.js"></script>
+<script src="decisions.js"></script>
+<script src="proof.js"></script>
+</body>
+</html>

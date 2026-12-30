@@ -1,5 +1,9 @@
 # ライグロのデザイン実験
 
+**第76回　手帳の声を聴く。採用版**　[監修前と採用版を見比べる](patterns/f-words/index.html) · [採否と判断理由](runs/76-mac/README.md) · [山霞で一年](patterns/f-year/index.html) · [穂が垂れる週](patterns/f-day/index.html?flow#29)。ルカ案を31か所で採用、8か所を調整、51か所は原文維持。Mac用の操作見本に反映。
+
+**第75回　手帳の声を聴く。**　[ルカの監修案を原画面と見比べる](patterns/f-words/index.html) · [90か所の一覧と照合記録](runs/75-mac/README.md)。仕上げ帖58景、山霞の一年、季節の短文。推敲44・維持46の提案。採否は第76回で決定。
+
 **第74回　一年を、一日に。　A×AからC×Cへ移る一冊を採用**　[一冊でA×AからC×Cへ](patterns/f-day/passage.html) · [移り変わりの動画](patterns/f-day/images/passage.mp4) · [山霞の48週をA×AとC×Cで見比べる](patterns/f-day/index.html) · [72秒の動画](patterns/f-day/images/year.mp4) · [八景の対照](patterns/f-day/images/pair.jpg) · [光の時刻表と理論・手法](runs/74-mac/README.md)。第33週の西日から第38週の残照までを長く取った色彩実験。
 
 **第73回　色にも、役目がある。**　[色彩設計の共通ルール案](../../docs/visuals/COLORS.md) · [16通りと白黒で試す](patterns/f-colors/roles.html) · [初期色B×B](patterns/f-colors/images/roles-B.png) · [理論・手法と確認記録](runs/73-mac/README.md)。採取の朱、比較の輪、正負、配合の印、操作と注意の見分け方を整理。

@@ -74,7 +74,7 @@
       ${button('plan',icon('calendar')+' 予定を見る','push')}</div>
       <div class="row foot45">${button('save',icon('pencil')+' 筆を擱く')}
         ${scene==='spring'?'':button('stock','夕立の残数')}
-        ${reading?button('compare','親の比較へ '+icon('right'),'bright push'):button('note',icon('mark45')+' 思案の栞','bright push')}</div>
+        ${reading?button('compare','親の比較を再開する '+icon('right'),'bright push'):button('note',icon('mark45')+' 思案の栞','bright push')}</div>
     </div>`;
   }
   function book(k){
@@ -98,7 +98,7 @@
         <div class="index-info">${scene==='spring'?'提供親　初霞':'提供親　夕立（笹舟）<strong>今年二度目　残数 '+(empty('second')?0:1)+'</strong>'}</div>
       </aside>
       <div class="bottom">${button('save','筆を擱く')}<span class="push">保存の見本　／　この画面内のみ</span>
-      ${page==='note'?button('compare','親の比較へ'):button('note','思案の栞')}${button('menu','パネルを選ぶ　⌃')}</div>
+      ${page==='note'?button('compare','親の比較を再開する'):button('note','思案の栞')}${button('menu','パネルを選ぶ　⌃')}</div>
     </article>`;
   }
   function fit(){
@@ -117,7 +117,7 @@
     for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.view===view||b.dataset.case===scene);
     $('#question').textContent=page==='closed'?'［つづきから］で直前の親の比較へ。再読み込みで見本を初期化します。':
       page==='note'&&view==='D'?'窓の風景は8秒ごとに替わります。矢印で好きな一枚に止められます。手帳の保存は画面内の見本です。':
-      page==='note'?'四案とも同じ一枚。［親の比較へ］で印を変え、［筆を擱く］から再開を試せます。保存は画面内の見本です。':
+      page==='note'?'四案とも同じ一枚。［親の比較を再開する］で印を変え、［筆を擱く］から再開を試せます。保存は画面内の見本です。':
       '目標の印を選べます。栞を読まなくても比較を続けられます。保存は画面内の見本です。';
     history.replaceState(null,'','#'+view+'-'+scene+(page==='compare'?'-compare':''));
     scenery45.refresh();

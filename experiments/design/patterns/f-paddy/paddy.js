@@ -60,7 +60,7 @@ function line(r,i){
 }
 function list(){return '<div class="options">'+rows.map(line).join('')+'</div>'}
 function summary(){
-  return '<div class="stats"><span>'+(planted?'作付週':'作付期間')+'<b>'+(planted?'第'+week+'週':'第'+pick.open+'〜'+pick.end+'週')+'</b></span><span>'+(early()?'収穫予定（第9週作付）':'収穫予定')+'<b>'+range(pick)+'</b></span><span>'+(pick.pair?'種籾':planted?'種籾の残り':'種籾の使用前後')+'<b>'+units(pick)+'</b></span></div>';
+  return '<div class="stats"><span>'+(planted?'作付週':'作付期間')+'<b>'+(planted?'第'+week+'週':'第'+pick.open+'〜'+pick.end+'週')+'</b></span><span>'+(early()?'収穫予定（第9週作付）':'収穫予定')+'<b>'+range(pick)+'</b></span><span>'+(pick.pair?'種籾':planted?'種籾の残り':'作付前後の在庫')+'<b>'+units(pick)+'</b></span></div>';
 }
 function route(){
   const data=multi()?rows:[pick];

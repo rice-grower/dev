@@ -108,7 +108,7 @@
       <input id="name${k}" autocomplete="off" aria-describedby="tip${k}" placeholder="品種名を入力">
       <small id="tip${k}">別の名も選べます。過去の山霞の記録は変わりません。</small>
       <p class="review">この枝で品種を立てると、やり直せません。<br>品種の誕生日は、${now()}です。</p>
-      </div><div class="choices">${act('confirm','この名で品種を立てる')}${act('back','もう少し考える')}</div>`;
+      </div><div class="choices">${act('confirm','この名で品種を確立する')}${act('back','もう少し考える')}</div>`;
   }
   function reply(k){
     return `<div class="reply"><small>${now()}　／　品種確立</small>

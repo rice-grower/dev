@@ -140,7 +140,7 @@ document.addEventListener('click',event=>{
   const {action,chart,record,badge}=btn.dataset;
   if(record||badge||(rich&&action==='parent')) return showRichRecord(record||badge||action);
   if(!action&&!chart) return;
-  // 同じ位置の［種籾を採る］のダブルクリックで確定しない。
+  // 同じ位置の［採る単位数を選ぶ］のダブルクリックで確定しない。
   if(collectStudy&&action==='take'&&event.detail>1) return;
   const before=page;
   // 親の小窓では「秋の雫と比べる」を再度押しても同じ親を選ぶ。

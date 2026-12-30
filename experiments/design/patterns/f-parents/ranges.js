@@ -116,7 +116,7 @@ const tasteRanges=(()=>{
     }
     return `<div class="forecast estimates">
       <div class="instrument-name">${icon('branch',16)} PROJECTION　/　23・12</div>
-      <div class="heading"><h2>子のパラメータ予想</h2><small>食味　／　試算</small>
+      <div class="heading"><h2>子の食味予想</h2><small>食味　／　試算</small>
         <button data-do="how" class="push">${icon('info',16)} 試算の条件</button></div>
       <div class="odds">基幹親　<b>${base.name}</b>× 提供親　<b>${donor.name}</b>
         <button class="push" data-do="factors">公開因子を見る ${icon('right',16)}</button></div>
