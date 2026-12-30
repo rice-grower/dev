@@ -1,5 +1,17 @@
 # ワイヤーフレームのチェックリスト
 
+**第74回　一年を、一日に。　A×AからC×Cへ移る一冊を採用**　[一冊でA×AからC×Cへ](../../experiments/design/patterns/f-day/passage.html) · [移り変わりの動画](../../experiments/design/patterns/f-day/images/passage.mp4) · [山霞の48週をA×AとC×Cで見比べる](../../experiments/design/patterns/f-day/index.html) · [72秒の動画](../../experiments/design/patterns/f-day/images/year.mp4) · [八景の対照](../../experiments/design/patterns/f-day/images/pair.jpg) · [光の時刻表と理論・手法](../../experiments/design/runs/74-mac/README.md)。第33週の西日から第38週の残照までを長く取った色彩実験。
+
+- [x] 山霞の同じ一作で、季節と一日の光が移る二つの手帳を比較できるようにする。
+- [x] 一年の48週で和紙の朝から星霜の夜へ移り、翌春にまた朝を迎える。
+- [ ] 左右の外観設定と季節連動の選び方を整理する。
+- [ ] 収穫日の光を記録に残すか、他の作期でどう見えるかを検討する。
+
+**第73回　色にも、役目がある。**　[色彩設計の共通ルール案](COLORS.md) · [16通りと白黒で試す](../../experiments/design/patterns/f-colors/roles.html) · [初期色B×B](../../experiments/design/patterns/f-colors/images/roles-B.png) · [理論・手法と確認記録](../../experiments/design/runs/73-mac/README.md)。採取の朱、比較の輪、正負、配合の印、操作と注意の見分け方を整理。
+
+- [x] 役割ごとの色と、白黒でも残す線・形・言葉の見本を作る。
+- [ ] B×Bで既存の画面に当て、背景と重なったときの読みやすさを確認する。
+
 **第72回　山霞、炊けました。D案採用・反映済み**　[三場面×四案](../../experiments/design/patterns/f-bowl/images/sheet.png) · [湯気なし](../../experiments/design/patterns/f-bowl/images/still.png) · [食卓を開く](../../experiments/design/patterns/f-bowl/index.html) · [理論・手法と確認記録](../../experiments/design/runs/72-mac/README.md)。[甘み50の二膳](../../experiments/design/patterns/f-bowl/images/pair.png)から[六つの品種札](../../experiments/design/patterns/f-spring/images/bowls.png)まで、粒立ちと艶を揃えた。
 
 **第71回　穂から離れても、山霞。D案採用・反映済み**　[三場面×四案](../../experiments/design/patterns/f-husk/images/sheet.png) · [一粒を拡大して見比べる](../../experiments/design/patterns/f-husk/index.html) · [線画](../../experiments/design/patterns/f-husk/images/ink.png) · [理論・手法と確認記録](../../experiments/design/runs/71-mac/README.md)。穂の籾と標本には張りのある胴と片側に寄せた合わせ目。[採取の丸](../../experiments/design/patterns/f-seed/images/icons-first.png)では細い陰と照りを省く。

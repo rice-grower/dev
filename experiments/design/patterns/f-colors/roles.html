@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色にも、役目がある。｜稲星霜　観察手帳 073</title>
+<link rel="stylesheet" href="roles.css">
+<body>
+<main>
+<header>
+  <div><small>稲星霜　／　観察手帳　073</small><h1>色にも、役目がある。</h1></div>
+  <nav aria-label="見本の外観">
+    <label>挿絵<select id="art"></select></label><label>操作系<select id="ui"></select></label>
+    <button id="gray" aria-pressed="false">白黒で見る</button><button id="reset">初期色に戻す</button>
+  </nav>
+</header>
+<div id="book">
+  <div class="band"><b>農業手帳　 ／　 色と印の見本</b><span>挿絵は山霞　・　各欄は独立した例</span></div>
+  <div class="spread">
+    <div class="picture"><img alt="山霞、第2世代。甘みと粘りが増し、香りは少し控えめです。"></div>
+    <section class="meter">
+      <div class="index">01　／　MEASURE</div>
+      <h2>ふたつの、甘み50。</h2>
+      <div class="legend"><span><i class="origin"></i>今年の収穫</span><span><i class="peer"></i>去年の収穫</span><span>差</span></div>
+      <div id="scale"></div>
+      <div class="explain">同じ値なら、同じ目盛りに。外の輪が比較相手。</div>
+      <div class="index">02　／　FACTOR</div>
+      <h3>甘みの発現効果　<small>相殺の例</small></h3>
+      <div class="bars"><span>− 2.50</span><i></i><b>＋ 2.50</b></div>
+      <div class="net"><span>弱める</span><strong>合成　± 0</strong><span>強める</span></div>
+      <div class="strip"><span>発現度 0%　／　未発現</span><span>なし　／　保有なし</span></div>
+      <p class="small">＋と−は働く向き。どちらを残したいかは、育てる人が決める。</p>
+    </section>
+    <section class="notes">
+      <div class="index">03　／　RECORD</div>
+      <h2>一粒を残す。</h2>
+      <div class="record" aria-live="polite"><svg id="seed" viewBox="-58 -52 116 104" aria-hidden="true"></svg>
+        <div><strong id="status"></strong><p id="note"></p></div></div>
+      <label class="sim">採取の状態を試す<select id="phase">
+        <option value="idle">未採取</option><option value="review">数量を確認</option><option value="busy">保存中</option>
+        <option value="failed">保存失敗</option><option value="done">保存成功</option>
+      </select></label>
+      <div class="index">04　／　CONTROL</div>
+      <h3>表示中のパネル</h3>
+      <div id="tabs" role="group" aria-label="操作状態の見本"><button aria-pressed="true">食味</button><button aria-pressed="false">米粒</button><button disabled>因子</button></div>
+      <p id="tabNote" class="small"></p>
+      <p class="small">✓ 表示中　／　枠 キーボード　／　下線 ポインタ</p>
+      <div class="alert"><b>△　今週末まで</b><span>種籾の期限　・　2年目 第16週</span></div>
+    </section>
+  </div>
+  <div class="samples">
+    <section class="theory">
+      <div class="index">05　／　LINEAGE</div>
+      <h3>配合理論の手掛かり</h3>
+      <div id="badges" role="group" aria-label="四つの印の見本"></div>
+      <div class="trace"><span>親</span><i></i><span>子</span><output id="hint"></output></div>
+      <p class="small">押すと手掛かりを固定。実際の継承は矢印で残す。</p>
+    </section>
+    <section class="crests">
+      <div class="index">06　／　EMBLEM</div>
+      <h3>稲の下にだけ現れる印 <small>将来案</small></h3>
+      <div id="mon"></div>
+      <p class="small">公開できる成立分だけ、横に最大四つ。普段は枠ごと隠す。</p>
+    </section>
+  </div>
+  <div class="band end"><span><b class="target">◆</b> 目標　 ／　 ★ 星の記録　 ／　 <em>◇</em> 黄金品種因子（将来案）</span><b id="pair"></b></div>
+</div>
+<details><summary>色の役目と色番号を開く</summary><div id="swatches"></div></details>
+<footer>この頁では配色と印だけを試せます。設定や種籾は保存しません。</footer>
+</main>
+<script src="colors.js"></script><script src="roles.js"></script>
+<script src="../f-husk/grain.js"></script><script src="../f-lineage/crests.js"></script>
+<script src="specimen.js"></script>
+</body></html>

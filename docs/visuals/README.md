@@ -1,5 +1,9 @@
 # ライグロ｜画面ラフとワイヤーフレームの進捗
 
+**第74回　一年を、一日に。　A×AからC×Cへ移る一冊を採用**　[一冊でA×AからC×Cへ](../../experiments/design/patterns/f-day/passage.html) · [移り変わりの動画](../../experiments/design/patterns/f-day/images/passage.mp4) · [山霞の48週をA×AとC×Cで見比べる](../../experiments/design/patterns/f-day/index.html) · [72秒の動画](../../experiments/design/patterns/f-day/images/year.mp4) · [八景の対照](../../experiments/design/patterns/f-day/images/pair.jpg) · [光の時刻表と理論・手法](../../experiments/design/runs/74-mac/README.md)。第33週の西日から第38週の残照までを長く取った色彩実験。
+
+**第73回　色にも、役目がある。**　[色彩設計の共通ルール案](COLORS.md) · [16通りと白黒で試す](../../experiments/design/patterns/f-colors/roles.html) · [初期色B×B](../../experiments/design/patterns/f-colors/images/roles-B.png) · [理論・手法と確認記録](../../experiments/design/runs/73-mac/README.md)。採取の朱、比較の輪、正負、配合の印、操作と注意の見分け方を整理。
+
 **第72回　山霞、炊けました。D案採用・反映済み**　[三場面×四案](../../experiments/design/patterns/f-bowl/images/sheet.png) · [湯気なし](../../experiments/design/patterns/f-bowl/images/still.png) · [食卓を開く](../../experiments/design/patterns/f-bowl/index.html) · [理論・手法と確認記録](../../experiments/design/runs/72-mac/README.md)。[甘み50の二膳](../../experiments/design/patterns/f-bowl/images/pair.png)から[六つの品種札](../../experiments/design/patterns/f-spring/images/bowls.png)まで、粒立ちと艶を揃えた。
 
 **第71回　穂から離れても、山霞。D案採用・反映済み**　[三場面×四案](../../experiments/design/patterns/f-husk/images/sheet.png) · [一粒を拡大して見比べる](../../experiments/design/patterns/f-husk/index.html) · [線画](../../experiments/design/patterns/f-husk/images/ink.png) · [理論・手法と確認記録](../../experiments/design/runs/71-mac/README.md)。穂の籾と標本には張りのある胴と片側に寄せた合わせ目。[採取の丸](../../experiments/design/patterns/f-seed/images/icons-first.png)では細い陰と照りを省く。

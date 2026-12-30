@@ -1,0 +1,49 @@
+#swap{color:inherit;text-underline-offset:4px}
+.flow{background:var(--desk);color:var(--outside)}
+.flow main{width:min(1180px,95%,150vh)}
+.flow article{display:grid;grid-template-columns:68% 32%;grid-template-rows:auto auto 1fr auto;grid-template-areas:'scene cap' 'scene light' 'scene rail' 'scene dial'}
+.flow #pair{grid-template-columns:1fr}
+.flow .scene{grid-area:scene}
+.flow .caption{grid-area:cap;gap:16px;padding:28px 28px 0}
+.flow .caption b{font-size:13px;white-space:nowrap}
+.flow .caption i{position:relative;flex:1;height:2px;background:currentColor}
+.flow .caption i:before{content:'';position:absolute;left:var(--inkPosition);width:10px;height:10px;top:50%;transform:translate(-50%,-50%) rotate(45deg);background:currentColor;border:3px solid var(--paper)}
+.flow .light{grid-area:light;display:flex;justify-content:space-between;padding:4px 28px 0;letter-spacing:.08em;font-size:12px;color:var(--sub)}
+.flow .device{grid-area:dial;padding:20px 24px;gap:16px}
+.flow .device strong{min-width:0}
+.flow .rail{grid-area:rail;display:flex;justify-content:center;gap:28px;align-items:center;flex-direction:row-reverse}
+.flow .rail div{display:flex;flex-direction:row-reverse;align-items:center;gap:12px}
+.flow .rail small,.flow .rail h2,.flow p{writing-mode:vertical-rl}
+.flow h2{font-size:clamp(40px,4.6vw,68px);font-weight:500;letter-spacing:.18em}
+.flow .rail small{font:12px "Hiragino Mincho ProN",serif;letter-spacing:.22em}
+.flow p{font-size:clamp(16px,1.6vw,22px);letter-spacing:.2em;white-space:nowrap}
+.flow footer{color:inherit;border-color:currentColor}
+.flow time{border-color:currentColor}
+.flow button,.flow select{border-color:currentColor}
+.flow .jump button{border-color:transparent}
+.flow .jump button:is(:hover,[aria-current]){border-color:currentColor}
+.flow #play{color:var(--button);background:var(--outside);border-color:var(--outside)}
+.flow select option{background:var(--desk)}
+.flow #chips i:nth-child(4n){border-right-color:var(--desk)}
+.flow :focus-visible{outline-color:currentColor}
+.flow #chips{height:40px}
+.flow input::-webkit-slider-thumb{height:48px}
+@media(max-width:960px),(max-height:600px){
+  .flow .caption{padding:12px 16px 0}
+  .flow .light{padding:4px 16px 0}
+  .flow .rail{gap:12px;padding-block:0}
+  .flow .device{gap:8px;padding:12px}
+  .flow main{width:95%}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .flow article{display:flex;flex-direction:column}
+  .flow .caption{order:-2}
+  .flow .light{order:-1;padding-bottom:12px}
+  .flow .rail,.flow .rail div{flex-direction:row;justify-content:space-between}
+  .flow .rail div{flex-direction:column;gap:0}
+  .flow .rail h2,.flow .rail small,.flow p{writing-mode:horizontal-tb}
+  .flow h2{font-size:24px}
+  .flow p{font-size:14px;letter-spacing:.04em;white-space:normal}
+  .flow section{background:var(--desk);position:static}
+}
+.flow .previous{position:absolute;inset:0;pointer-events:none}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一年を、一日に。｜稲星霜 074</title>
+<link rel="stylesheet" href="day.css">
+<link rel="stylesheet" href="passage.css">
+<body>
+<main>
+<header><div><small>稲 星 霜　 ／　 色 彩 手 帳　 074</small><h1>一年を、一日に。</h1></div>
+<div class="now"><span id="season"></span><b id="date"></b><time></time></div></header>
+<div id="pair"></div>
+<template>
+<article>
+  <div class="caption"><b></b><span></span></div>
+  <div class="scene"><canvas width="1200" height="720"></canvas><div class="ear"></div></div>
+  <div class="rail"><div><small>第一圃場　／　一年目</small><h2>山霞</h2></div><p></p></div>
+  <div class="device"><span></span><div class="dial"></div><strong></strong></div>
+</article>
+</template>
+<section aria-label="週の移動">
+  <div class="controls">
+    <div><button id="prev" aria-label="前の週">‹</button><button id="play">▶　再生</button><button id="next" aria-label="次の週">›</button>
+    <select aria-label="再生速度"><option value="2800">ゆっくり</option><option value="1500" selected>ふつう</option><option value="650">早送り</option></select></div>
+    <div class="jump"><button data-w="1">夜明け</button><button data-w="13">作付</button><button data-w="33">収穫初日</button><button data-w="38">残照</button><button data-w="45">冬の星</button></div>
+    <output></output>
+  </div>
+  <div id="tape"><div id="chips" aria-hidden="true"></div><input type="range" min="1" max="48" step="1" value="1" aria-label="山霞の週を選ぶ"></div>
+  <div class="months" aria-hidden="true"></div>
+</section>
+<footer><span id="help">色帯は上が A、下が C。左右キーでも一週ずつ。第48週の次は、また春へ。</span>
+<span>作付は第13週。最終週の第38週末まで収穫を待つ一作。時刻は演出用。</span><a id="swap" href="?flow">一冊で見る　A×A → C×C</a></footer>
+</main>
+<script src="../f-colors/colors.js"></script><script src="../f-colors/roles.js"></script>
+<script src="../f-leaf/blade.js"></script><script src="../f-husk/grain.js"></script><script src="../base.js"></script>
+<script src="season.js"></script><script src="valley.js"></script><script src="passage.js"></script><script src="day.js"></script>
+</body></html>
