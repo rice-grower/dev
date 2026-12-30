@@ -1,5 +1,20 @@
 # ワイヤーフレームのチェックリスト
 
+**第79回　初霜、二十二年目の秋。**　[山霞と初霜を並べる](../../experiments/design/patterns/f-colors/harvest-pair.html) · [初霜の手帳](../../experiments/design/patterns/f-colors/harvest.html?gold&special=4) · [星霜の夜](../../experiments/design/patterns/f-colors/images/night79.jpg) · [理論・手法と確認記録](../../experiments/design/runs/79-mac/README.md)。同じ第33週の西日で、印と紋のある収穫まで確認。
+
+- [x] 稲華の初霜で、特別な葉、四つの紋、採取の丸、親との比較を確認する。
+- [ ] 山霞と初霜で、因子の表が示す数の違いを初見で読み分けられるか聞く。
+
+**第78回　山霞、夕映えの収穫。**　[山霞の手帳](../../experiments/design/patterns/f-colors/harvest.html) · [初収穫の表紙](../../experiments/design/patterns/f-colors/images/harvest78.jpg) · [食味](../../experiments/design/patterns/f-colors/images/taste78.jpg) · [星霜の夜](../../experiments/design/patterns/f-colors/images/night78.jpg) · [理論・手法と確認記録](../../experiments/design/runs/78-mac/README.md)。第33週の西日で収穫結果をカラー化。光を替えても同じ一作を読める。
+
+- [x] 山霞の表紙、計測、採取前後を季節の光でつなぎ、白黒でも比較できるようにする。
+- [ ] 試遊で、香りが下がったことと、採取が確定した時点が伝わるか確かめる。
+
+**第77回　季節に、まかせる。**　[手帳の設定](../../experiments/design/patterns/f-settings/index.html) · [収穫日の設定画面](../../experiments/design/patterns/f-settings/images/settings77.jpg) · [星霜の夜](../../experiments/design/patterns/f-settings/images/night77.jpg) · [四季の見本と理論・手法](../../experiments/design/runs/77-mac/README.md)。初期設定は季節連動。［自分で選ぶ］では挿絵と操作系の16通りを残す。
+
+- [x] 設定画面で48週の光を試し、収穫の週と音の設定を保つ。固定色と季節連動を行き来する。
+- [ ] 試遊で、冬の見本を選んでも収穫を逃さないと伝わるか確かめる。
+
 **第76回　手帳の声を聴く。採用版**　[監修前と採用版を見比べる](../../experiments/design/patterns/f-words/index.html) · [採否と判断理由](../../experiments/design/runs/76-mac/README.md) · [山霞で一年](../../experiments/design/patterns/f-year/index.html) · [穂が垂れる週](../../experiments/design/patterns/f-day/index.html?flow#29)。ルカ案を31か所で採用、8か所を調整、51か所は原文維持。Mac用の操作見本に反映。
 
 - [ ] 試遊で、採取の仮選択と確定、文箱の選択と三冊の置き換えを区別できたか聞く。
@@ -14,13 +29,13 @@
 
 - [x] 山霞の同じ一作で、季節と一日の光が移る二つの手帳を比較できるようにする。
 - [x] 一年の48週で和紙の朝から星霜の夜へ移り、翌春にまた朝を迎える。
-- [ ] 左右の外観設定と季節連動の選び方を整理する。
+- [x] 左右の外観設定と季節連動の選び方を第77回で整理。
 - [ ] 収穫日の光を記録に残すか、他の作期でどう見えるかを検討する。
 
-**第73回　色にも、役目がある。**　[色彩設計の共通ルール案](COLORS.md) · [16通りと白黒で試す](../../experiments/design/patterns/f-colors/roles.html) · [初期色B×B](../../experiments/design/patterns/f-colors/images/roles-B.png) · [理論・手法と確認記録](../../experiments/design/runs/73-mac/README.md)。採取の朱、比較の輪、正負、配合の印、操作と注意の見分け方を整理。
+**第73回　色にも、役目がある。**　[色彩設計の共通ルール案](COLORS.md) · [16通りと白黒で試す](../../experiments/design/patterns/f-colors/roles.html) · [固定色B×B](../../experiments/design/patterns/f-colors/images/roles-B.png) · [理論・手法と確認記録](../../experiments/design/runs/73-mac/README.md)。採取の朱、比較の輪、正負、配合の印、操作と注意の見分け方を整理。
 
 - [x] 役割ごとの色と、白黒でも残す線・形・言葉の見本を作る。
-- [ ] B×Bで既存の画面に当て、背景と重なったときの読みやすさを確認する。
+- [x] B×Bを山霞の収穫結果に当て、背景と重なったときの読みやすさを確認する。
 
 **第72回　山霞、炊けました。D案採用・反映済み**　[三場面×四案](../../experiments/design/patterns/f-bowl/images/sheet.png) · [湯気なし](../../experiments/design/patterns/f-bowl/images/still.png) · [食卓を開く](../../experiments/design/patterns/f-bowl/index.html) · [理論・手法と確認記録](../../experiments/design/runs/72-mac/README.md)。[甘み50の二膳](../../experiments/design/patterns/f-bowl/images/pair.png)から[六つの品種札](../../experiments/design/patterns/f-spring/images/bowls.png)まで、粒立ちと艶を揃えた。
 
@@ -32,7 +47,7 @@
 
 **第68回　穂はお辞儀。葉はどうする？　E案採用**　[通常・白銀・白輝・稲華の基準画](../../experiments/design/patterns/f-leaf/images/grades-E.jpg) · [山霞の収穫画面](../../experiments/design/patterns/f-leaf/images/book-E.jpg) · [B・E・Dの葉幅を比べる](../../experiments/design/patterns/f-leaf/index.html#width) · [採用理由と作画記録](../../experiments/design/runs/68-mac/README.md)。右奥の長い葉はBの立ち方で、幅はBとDの中間。[既存ワイヤーに反映済み](../../experiments/design/runs/68-mac/README.md#既存ワイヤーへの反映)。[四つの配色で見る](../../experiments/design/patterns/f-colors/index.html)。
 
-**第67回　十六通りの農業手帳**　[設定パネルで試す](../../experiments/design/patterns/f-settings/index.html) · [挿絵と操作系を選ぶ](../../experiments/design/patterns/f-settings/images/editor67.jpg) · [山霞の16通り](../../experiments/design/patterns/f-settings/images/pairs67.jpg) · [採用理由・手法と確認記録](../../experiments/design/runs/67-mac/README.md)。手帳の初期色は両方ともB「田園と科学」。音響機器は独立してD「仕事机のラジオ」。
+**第67回　十六通りの農業手帳**　[設定パネルで試す](../../experiments/design/patterns/f-settings/index.html) · [挿絵と操作系を選ぶ](../../experiments/design/patterns/f-settings/images/editor67.jpg) · [山霞の16通り](../../experiments/design/patterns/f-settings/images/pairs67.jpg) · [採用理由・手法と確認記録](../../experiments/design/runs/67-mac/README.md)。当時の初期色B×B「田園と科学」は第77回から手動選択の初期値。音響機器は独立してD「仕事机のラジオ」。
 
 **第66回　稲星霜の色を探す**　[三画面×四案を見比べる](../../experiments/design/patterns/f-colors/index.html) · [12枚の一覧](../../experiments/design/patterns/f-colors/images/grid.jpg) · [配色の理論と手法・確認記録](../../experiments/design/runs/66-mac/README.md)。山霞の初収穫、稲華の収穫結果、因子の継承元を同じ条件で比較。第67回で四案とも選べるようにした。
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二つの秋 ｜ 稲星霜 079</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3efe4;color:#332e2b;font:15px/1.6 system-ui,sans-serif}
+main{width:min(96%,2424px);margin:32px auto}
+header,nav,figcaption{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header,figcaption{justify-content:space-between}
+header{border-bottom:1px solid #80725970;padding-bottom:20px}
+small{font:12px ui-monospace,monospace;letter-spacing:.15em}
+h1,b{font-family:"Hiragino Mincho ProN","YuMincho",serif;letter-spacing:.1em}
+h1{margin:0;font-size:28px}
+button{font:inherit;border:1px solid #907e6c;background:transparent;color:inherit;border-radius:4px;padding:4px 12px;cursor:pointer}
+button:hover{background:#e2d9c6}
+button[aria-pressed=true]{background:#243952;color:#fffaf0;border-color:#243952}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+figure{margin:0}
+figcaption{margin:20px 0 12px}
+b{font-size:20px}
+a{color:#27465c;text-underline-offset:4px}
+img{display:block;width:100%;height:auto;box-shadow:0 8px 20px #241b201c}
+p{text-align:center;margin:24px 0}
+@media(max-width:1000px){section{grid-template-columns:1fr;gap:4px}}
+</style>
+<main>
+  <header>
+    <div><small>稲星霜　／　色彩手帳　079</small><h1>二つの秋。</h1></div>
+    <nav aria-label="二作の同じ場面を並べる"></nav>
+  </header>
+  <section>
+    <figure>
+      <figcaption><b>山霞　<small>一年目　／　自殖</small></b><a href="harvest.html">山霞の手帳を開く ↗</a></figcaption>
+      <a href="images/harvest78.jpg"><img width="1200" height="800" src="images/harvest78.jpg" alt="山霞の表紙"></a>
+    </figure>
+    <figure>
+      <figcaption><b>初霜　<small>二十二年目　／　稲華</small></b><a href="harvest.html?gold&amp;special=4">初霜の手帳を開く ↗</a></figcaption>
+      <a href="images/harvest79.jpg"><img width="1200" height="800" src="images/harvest79.jpg" alt="初霜の表紙"></a>
+    </figure>
+  </section>
+  <p aria-live="polite">第33週　16:45　／　はじめての秋。二十二年目の秋。</p>
+</main>
+<script>
+const pairs=[
+  ['harvest','表紙','第33週　16:45　／　はじめての秋。二十二年目の秋。'],
+  ['taste','食味','同じ西日、同じ尺度。どちらも品種標準と比べています。'],
+  ['late','残照','第38週　17:45 の光　／　黄金色の粒の間に、西日の淡い粒が十六。'],
+  ['night','星霜の夜','第45週　22:20 の光　／　同じ月が、二つの穂を照らす。'],
+  ['spring','春の朝','第1週　05:00 の光　／　二作の収穫日は第33週のまま。'],
+  ['fixed','固定 B×B','田園と科学　／　同じ紙と計器で見比べる。'],
+  ['mono','白黒','甘みの軸で、点と輪が重なるのはどちら？'],
+  ['factors','因子','山霞の発現度と伝達率、初霜の正負の個数。表示の単位に注目。'],
+  ['pick','採取前','仮選択は二単位。まだ鉛筆の線が開いています。'],
+  ['saved','採取後','一粒を囲んだ朱の丸。山霞は株元に、初霜は所感の右に。']
+];
+const nav=document.querySelector('nav');
+for(const [key,label,caption] of pairs){
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.setAttribute('aria-pressed',key==='harvest');
+  button.onclick=()=>{
+    for(const item of nav.children)item.setAttribute('aria-pressed',item===button);
+    document.querySelectorAll('img').forEach((image,index)=>{
+      image.parentElement.href=image.src='images/'+key+(78+index)+'.jpg';
+      image.alt=(index?'初霜':'山霞')+'の'+label;
+    });
+    document.querySelector('p').textContent=caption;
+  };
+  nav.append(button);
+}
+</script>
+</html>

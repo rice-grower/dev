@@ -44,13 +44,13 @@ function addRice(win){
     select('.plate').replaceWith(art.content.querySelector('.plate'));
     if(!rich) select('.plate>text:last-of-type').textContent='収穫した稲穂';
   }
-  if(!rich) select('.bookmark>div').innerHTML='今回の収穫<strong>山霞　／　第2世代</strong>';
+  // 親の記録には、導入時の世代と見出しを残す。
   if(rich){
     select('.bookmark>div').innerHTML='初恋　／　第12世代<strong>初霜</strong>';
     motif.insertAdjacentHTML('beforeend','<div class="brand">稲光こまちの初恋</div>'+specialCrests.markup());
   }
   const note=rich?'ひと口目は、ほのかな甘み。<br>あとから、香りが追いかけてきます。':summary.replace('、','、<br>');
-  select('.bookmark strong').insertAdjacentHTML('afterend','<p class="crop-note">'+note+'</p>');
+  if(rich || page!==1) select('.bookmark strong').insertAdjacentHTML('afterend','<p class="crop-note">'+note+'</p>');
   if(page===2 || (state.saved && page===0)){
     // 採取を迷っている間は鉛筆の一粒だけ。確定したら同じ位置で囲む。
     const ring='<path d="M12 61C-15 16 56 -19 75 25C99 78 10 101 7 47Q6 36 11 29" stroke="#b23a2a" stroke-width="3" stroke-linecap="round" fill="none"/>';
@@ -71,7 +71,13 @@ function dressRich(win){
   select('.identity').insertAdjacentHTML('afterend',
     '<button class="favorite" data-action="favorite">偏愛の一項　 <b>香り</b><strong class="mono">'+num(value)+'</strong> 品種標準比 <b class="mono">'+delta(value,standard)+'</b>'+icon('right',16)+'</button>');
   if(state.compareParent && select('.bench')){
-    select('[data-only=base]').innerHTML='<span>○</span>秋の雫　収穫時';
+    const base=select('[data-only=base]');
+    if(base) base.innerHTML='<span>○</span>秋の雫　収穫時';
+    // 差分図には比較相手のボタンがない。個別図の目盛りにも同じ時点を記す。
+    const diff=select('.diverging .legend>span');
+    if(diff) diff.textContent='秋の雫の収穫時との差';
+    const focus=select('.focus-pair span');
+    if(focus) focus.firstChild.data='秋の雫　収穫時';
     const title=select('.bench-head>span:nth-last-child(2)');
     if(title) title.textContent='親の収穫';
     select('.radar svg')?.setAttribute('aria-label','初霜と秋の雫の収穫時の比較');
@@ -103,7 +109,8 @@ function dressRich(win){
   }else if(state.tab===3){
     select('.factors').innerHTML='<div class="trait-list">'+seriesData.map(row=>{
       const crop=row.crops[0];
-      return '<div><b>'+row.name+'</b><span>＋ '+crop.groups[0].length+'　− '+crop.groups[1].length+'</span></div>';
+      return '<div><b>'+row.name+'</b><span><span data-delta="plus">＋ '+crop.groups[0].length+
+        '</span>　<span data-delta="minus">− '+crop.groups[1].length+'</span></span></div>';
     }).join('')+'</div>';
     select('.panel-note').innerHTML='<a target="_blank" rel="noopener" href="../f-factors/switch.html?gold&ranks=3&ripe#list">因子一覧の比較見本を開く ↗</a>';
   }

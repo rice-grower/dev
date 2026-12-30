@@ -1,7 +1,7 @@
 'use strict';
 // 第16回。山霞の既存の手帳に、指定した組み合わせだけを重ねる。
 const collectStudy=(()=>{
-  const params=new URLSearchParams(location.search);
+  const params=harvestOptions;
   const key=params.get('collect');
   if(!['A','B','C','D'].includes(key)||(factorExamples.golden&&!harvestCover)) return;
   const track='BD'.includes(key), preview='CD'.includes(key);

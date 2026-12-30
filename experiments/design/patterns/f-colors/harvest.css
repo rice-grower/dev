@@ -1,0 +1,116 @@
+/* 第78回。外側だけに、光を見比べるための道具を置く。 */
+body>svg{position:absolute}
+#desk{width:min(1200px,96vw);margin:0 auto;padding:20px 0}
+#lights,#lights div[role],#legend78{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#lights,#legend78{justify-content:space-between}
+#lights{margin-bottom:16px}
+#lights small{letter-spacing:.14em;font-size:12px}
+#lights h1{font:600 26px/1.5 var(--serif);letter-spacing:.08em}
+#lights button,#legend78 button{font-size:14px;border:1px solid currentColor;padding:8px 16px;border-radius:4px}
+#lights button[aria-pressed=true],#lights button:hover,#legend78 button:hover{background:var(--outside);color:var(--desk)}
+#lights #mono{margin-left:12px}
+#legend78{margin-top:12px;font-size:14px}
+#legend78 output{font-family:var(--mono)}
+#mat{overflow:hidden;box-shadow:0 8px 28px #251d2926;border-radius:6px}
+#stage{transform-origin:top left;width:1200px;height:800px}
+#stage.mono78{filter:grayscale(1)}
+/* 表紙の奥の山と、左の一株に当たる光を合わせる。 */
+#stage .motif canvas{position:absolute;bottom:0;left:-164px;width:860px;height:516px;mask-image:linear-gradient(transparent,#000 16%);z-index:-1}
+#stage .window .motif .bookmark{color:var(--sub)}
+#stage .plate>text:last-child{font-size:16px}
+#stage .frontispiece{position:relative;width:562px;margin:auto}
+#stage[data-cover=D] .frontispiece:after{content:"";position:absolute;left:4px;top:216px;width:96px;height:80px;background:url(../f-album/assets/19-sheaf.svg) center/contain no-repeat;pointer-events:none}
+#stage #sky stop:first-child{stop-color:var(--zenith)}
+#stage #sky stop:last-child{stop-color:var(--haze)}
+#stage #field stop:first-child{stop-color:var(--stubble)}
+#stage #field stop:last-child{stop-color:var(--hill3)}
+.frontispiece :is([fill="#fff6dc"],[fill="#ffd697"]){fill:var(--sun)}
+.frontispiece :is([fill="#a5b4ac"],[fill="#b48472"]){fill:var(--hill0)}
+.frontispiece :is([fill="#81958e"],[fill="#8f6661"]){fill:var(--hill1)}
+.frontispiece :is([fill="#58716c"],[fill="#664f50"]){fill:var(--hill2)}
+.frontispiece :is([fill="#3e5852"],[fill="#453f41"]){fill:var(--hill3)}
+.frontispiece :is([fill="#233c39"],[fill="#302e33"]){fill:color-mix(in srgb,var(--hill3),#0c1324 56%)}
+.frontispiece :is([stroke="#233c39"],[stroke="#302e33"]){stroke:color-mix(in srgb,var(--hill3),#0c1324 56%)}
+.frontispiece :is([fill="#ceba88"],[fill="#cb8e51"]){fill:var(--stubble)}
+#stage .window .panel{isolation:isolate;background:url(../f-instrument/assets/mix-panel.svg) center/100% 100% no-repeat}
+#stage .panel:before{content:"";position:absolute;inset:4px;z-index:-1;clip-path:polygon(0 0,96% 0,100% 6%,100% 100%,0 100%);background:linear-gradient(150deg,var(--high),var(--body) 76%);border-radius:8px;mask:radial-gradient(circle 7px at 8px 8px,transparent 82%,black),radial-gradient(circle 7px at 8px calc(100% - 8px),transparent 82%,black),radial-gradient(circle 7px at calc(100% - 8px) calc(100% - 8px),transparent 82%,black);mask-composite:intersect}
+#stage :is(.ref-anchor,.stat.take-state,.cover-formats){background:var(--high);color:var(--ink-on);border-color:var(--grid)}
+#stage :is(.ref-anchor b,.cover-formats button){color:var(--ink-on);border-color:var(--grid)}
+#stage .cover-formats button[aria-pressed=true]{background:var(--ink-on);color:var(--body)}
+#stage .window .section{padding-inline:16px}
+#stage .section .tabs{gap:0}
+#stage .section .tabs button{padding-inline:8px}
+#stage .switch button{color:var(--ink-on)}
+#stage .switch button.selected{color:var(--body)}
+#stage .window .waypoint[aria-current] small{color:var(--navInk)}
+#stage .window .waypoint:not([aria-current]):disabled{color:var(--sub)}
+#stage .window :is(.waypoint,footer button):enabled:hover{background:var(--nav);color:var(--navInk)}
+#stage .window .stat.take-state.draft{border-color:var(--metal)}
+#stage .window .stat.take-state.done{border-color:var(--fresh)}
+#stage .stat.take-state.draft dt{color:var(--metal)}
+#stage .stat.take-state.done dt{color:var(--fresh)}
+#stage .window .bench :is(.entry,.bench-row)>b{color:var(--ink-on)}
+#stage .window .bench :is(.entry,.bench-row)>b+span{color:var(--peer)}
+#stage .window .bench span[data-delta=plus]{color:var(--plus)}
+#stage .window .bench span[data-delta=minus]{color:var(--minus)}
+#stage .window .bench span[data-delta=equal]{color:var(--ink-on)}
+#stage .window .base :is(polygon,circle){stroke:var(--peer)}
+#stage .window .base polygon{stroke-dasharray:5 3}
+#stage .window .legend [data-only=base]{color:var(--peer)}
+#stage .window .crop polygon{stroke:var(--ink-on)}
+#stage .window .crop circle{fill:var(--ink-on)}
+#stage .window .legend [data-only=crop]{color:var(--ink-on)}
+#stage .window .point{background:var(--ink-on);border-color:var(--body)}
+#stage .window .ring{border-color:var(--peer)}
+#stage .window .plus{background:var(--plus)}
+#stage .window .offset.minus{border-color:var(--minus)}
+#stage .window :is(.panel-note,.details p,.factors td,.factors th,.line,.balance){border-color:var(--grid);color:var(--ink-on)}
+#stage .window .factors [data-delta=plus]{color:var(--plus)}
+#stage .window .factors [data-delta=minus]{color:var(--minus)}
+#stage .window .meter{background:var(--grid)}
+#stage .window .meter i{background:var(--fresh)}
+#stage .window .factors td:nth-child(3) i{background:repeating-linear-gradient(-45deg,var(--ink-on) 0 2px,transparent 2px 4px)}
+#stage .window .stepper button{color:var(--ink-on);border-color:var(--muted)}
+#stage .window .slots i{color:var(--muted);background:var(--body);border-color:var(--muted)}
+#stage .window .slots .on{color:var(--body);background:var(--fresh);border-color:var(--fresh)}
+#stage .window .warning{color:var(--ink-on);background:var(--lit);box-shadow:inset 4px 0 var(--metal)}
+#stage .window :is(.warning strong,.save-message){color:var(--metal)}
+#stage .window .kernel{border-radius:50%;background:#fff9eb;box-shadow:0 0 0 4px #fff9eb}
+#stage .kernel>path{display:none}
+#stage .motif:has(.kernel):after{content:"";position:absolute;left:92px;bottom:64px;width:56px;height:56px;background:url(../f-album/assets/22-circle.svg) left/200% 100% no-repeat;pointer-events:none}
+#stage .motif:has(.kernel.saved):after{background-position:right}
+#stage .window footer .source-at-entry,#stage .outline small{color:var(--sub)}
+#stage .window footer .primary small{color:inherit}
+#stage .window #panel-options{color:var(--text);background:var(--card)}
+#stage .window #panel-options button[aria-pressed=true]{color:var(--navInk);background:var(--nav)}
+#stage .window button:focus-visible{outline:3px double currentColor;outline-offset:-4px}
+#stage .window main button:not(:disabled):hover{color:var(--ink-on);background-color:var(--high);box-shadow:inset 0 0 0 2px var(--fresh)}
+#stage .window:not(.ripe) .motif:has(.kernel) .plate>text:last-child{font-size:13px;transform:translateX(-20px)}
+#stage .plate [transform="translate(224 308)"] g path:first-child{fill:url(#rice66)}
+#stage .window .fold{background:var(--card);color:var(--text)}
+#stage .window footer .panel-picker button.primary:disabled{background:transparent;border:1px solid var(--edge);color:var(--sub);opacity:1}
+#stage[data-light-key="1"] .instrument svg{filter:brightness(.45)}
+#stage .window :is(.focus-pair span,.focus-name .mono){color:var(--muted)}
+#stage .window :is(.focus-pair b,.diverging .scale span:nth-child(3)){color:var(--ink-on)}
+#stage .window .rule-meter text{fill:var(--muted)}
+#stage .window .rule-meter .base path{stroke:var(--peer)}
+#stage .window .rule-meter .crop path{stroke:var(--ink-on)}
+#stage .window .diverging .key-plus:before{background:var(--plus)}
+#stage .window .diverging :is(.minus,.key-minus:before){background:repeating-linear-gradient(-45deg,var(--minus) 0 2px,var(--body) 2px 4px);border-color:var(--minus)}
+#stage .window .diverging .band{background:linear-gradient(90deg,transparent calc(50% - 1px),var(--muted) calc(50% - 1px) calc(50% + 1px),transparent 0),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 25%)}
+#legend78 a{color:inherit;text-underline-offset:4px}
+/* 第79回。紋は株元のまま。採取の一粒は印と重ならない所感の右肩。 */
+#stage .ripe .motif:has(.kernel):after{inset:26px 22px auto auto}
+#stage .ripe .trait-list div{border-color:var(--grid)}
+#stage .ripe .trait-list div>span{display:flex;gap:16px}
+#stage .ripe .panel-note a{color:var(--peer);text-underline-offset:4px}
+#stage .ripe .special-crests .crest:hover span{text-decoration:underline;text-underline-offset:3px}
+#stage .ripe .records:hover{background:var(--card)}
+#stage .ripe .rank{color:var(--metal)}
+#stage .ripe .favorite b:last-of-type{color:var(--plus)}
+#stage .ripe .favorite:disabled{opacity:.65}
+body:has(.ripe) dialog{background:var(--card);color:var(--text);border-color:var(--edge)}
+body:has(.ripe) dialog :is(.row,h2){border-color:var(--edge)}
+body:has(.ripe) dialog :is(a,button){color:var(--text)}
+body:has(.ripe) dialog :is(.primary,.chosen){background:var(--nav);color:var(--navInk)}
+body:has(.mono78) dialog{filter:grayscale(1)}

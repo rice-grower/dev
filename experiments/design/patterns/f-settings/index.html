@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../base.css">
 <link rel="stylesheet" href="../f-seed/seed.css">
 <link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="../f-day/landscape.css">
 <link rel="stylesheet" href="appearance.css">
 <body>
 <div id="controls">
@@ -23,9 +24,32 @@
 <dialog id="appearance" aria-labelledby="appearanceTitle">
   <div class="row">
     <h2 id="appearanceTitle">手帳の外観</h2>
+    <div id="ways" role="group" aria-label="手帳の色の決め方">
+      <button data-way="season">季節にまかせる</button>
+      <button data-way="manual">自分で選ぶ</button>
+    </div>
+    <button id="dismiss" class="push" aria-label="変更せずに閉じる">×</button>
+  </div>
+  <section id="seasonal" aria-label="季節連動の見本">
+    <figure id="almanac">
+      <div class="panorama"><canvas width="1200" height="720" role="img"></canvas><div class="ear"></div></div>
+      <figcaption><b>山霞</b><span></span><time></time></figcaption>
+    </figure>
+    <div id="chapters">
+      <h3>一年を、一日に。</h3>
+      <p>春の朝から、冬の星空まで。<br>挿絵も手帳も、週ごとに色づきます。</p>
+      <div id="moments" role="group" aria-label="季節を選んで試す"></div>
+    </div>
+    <div id="calendar">
+      <button data-step="-1" aria-label="前の週">‹</button>
+      <div id="spectrum"><input type="range" min="1" max="48" value="33" aria-label="色の見本の週"></div>
+      <button data-step="1" aria-label="次の週">›</button>
+      <output></output>
+    </div>
+  </section>
+  <div id="manualTools" class="row">
     <div id="scenes" role="group" aria-label="見本の場面"></div>
     <button id="overview" class="push" aria-pressed="false">16通りを並べる</button>
-    <button id="dismiss" aria-label="変更せずに閉じる">×</button>
   </div>
   <div id="single">
     <figure>
@@ -36,7 +60,8 @@
   </div>
   <div id="matrix" hidden></div>
   <div class="row actions">
-    <button id="defaults">初期色に戻す　B × B</button>
+    <button id="defaults">初期設定に戻す</button>
+    <small id="previewHint">見本の週を変えても、田んぼの時間は進みません。</small>
     <button id="cancelPair" class="push">キャンセル</button>
     <button id="usePair">この組み合わせを使う</button>
   </div>
@@ -48,6 +73,11 @@
 <script src="art.js"></script>
 <script src="preview.js"></script>
 <script src="../f-colors/colors.js"></script>
+<script src="../f-colors/roles.js"></script>
+<script src="../f-day/season.js"></script>
+<script src="../f-day/passage.js"></script>
+<script src="../f-day/valley.js"></script>
+<script src="../f-day/landscape.js"></script>
 <script src="appearance.js"></script>
 <script src="settings.js"></script>
 </body></html>

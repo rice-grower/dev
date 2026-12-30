@@ -1,0 +1,6 @@
+.ear{position:absolute;width:42%;bottom:-2%;right:2%;line-height:0;transform-origin:72% 100%;filter:drop-shadow(1px 3px 2px #170e2424)}
+.ear svg{width:100%;overflow:visible}
+.ear path[stroke="#333"]{stroke:var(--leafEdge);fill:var(--blade)}
+.ear path[stroke="#777"]{stroke:var(--leafLight)}
+.ear path[stroke="#282828"]{stroke:var(--stem);fill:var(--blade)}
+.ear path[stroke="#666"],.ear path[stroke="#555"]{stroke:var(--stem);stroke-width:2}

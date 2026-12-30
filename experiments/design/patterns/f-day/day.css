@@ -19,12 +19,6 @@ article{background:var(--paper);color:var(--text);border-radius:4px;overflow:hid
 .caption span{font-size:16px;letter-spacing:.16em;font-weight:600}
 .scene{position:relative;overflow:hidden}
 canvas{width:100%;display:block}
-.ear{position:absolute;width:42%;bottom:-2%;right:2%;line-height:0;transform-origin:72% 100%;filter:drop-shadow(1px 3px 2px #170e2424)}
-.ear svg{width:100%;overflow:visible}
-.ear path[stroke="#333"]{stroke:var(--leafEdge);fill:var(--blade)}
-.ear path[stroke="#777"]{stroke:var(--leafLight)}
-.ear path[stroke="#282828"]{stroke:var(--stem);fill:var(--blade)}
-.ear path[stroke="#666"],.ear path[stroke="#555"]{stroke:var(--stem);stroke-width:2}
 .rail small{color:var(--sub)}
 h2{font-size:28px;letter-spacing:.2em}
 p{font-size:clamp(14px,1.35vw,18px);letter-spacing:.08em;font-weight:500}

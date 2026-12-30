@@ -1,7 +1,7 @@
 'use strict';
 // 第20回。第16回 D の確認画面を使い、保存結果だけをページ内で模擬する。
 const boundaryStudy=(()=>{
-  const params=new URLSearchParams(location.search);
+  const params=harvestOptions;
   const variant=params.get('boundary');
   if(!collectStudy||params.get('collect')!=='D'||!['A','B','C','D'].includes(variant)) return;
   const split='CD'.includes(variant), explicit='BD'.includes(variant);
@@ -10,7 +10,7 @@ const boundaryStudy=(()=>{
   let failOnce=params.has('fail')||scene==='failed';
   const css=document.createElement('link');
   css.rel='stylesheet';
-  css.href='boundary-sample.css';
+  css.href='../f-harvest/boundary-sample.css';
   document.head.append(css);
 
   function announce(){

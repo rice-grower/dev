@@ -1,7 +1,10 @@
 'use strict';
 // 第34回。収穫結果の中にだけ表紙を差し込む。数値と操作は同じ手帳を使う。
+// 統合見本の入口で表紙・採取・確定の組み合わせを指定できる。
+const harvestOptions = new URLSearchParams(document.querySelector('[data-harvest]')?.dataset.harvest);
+for (const [key,value] of new URLSearchParams(location.search)) harvestOptions.set(key,value);
 const harvestCover=(()=>{
-  let variant=new URLSearchParams(location.search).get('cover');
+  let variant=harvestOptions.get('cover');
   if(!/^[ABCD]$/.test(variant)) return;
   let open=true;
   const formats={

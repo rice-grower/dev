@@ -85,4 +85,4 @@ function landscape66(key,c){
   });
   return art+'</svg>';
 }
-module.exports=landscape66;
+if(typeof module!=='undefined')module.exports=landscape66;
