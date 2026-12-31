@@ -1,0 +1,50 @@
+/* 第86回。系譜の表紙とその周囲。 */
+body{background:#f4f0e7;color:#23364b}
+#controls{max-width:1232px}
+#question a{color:#354c64}
+.toolbar button[aria-pressed=true]{background:#21364d}
+#board.one .caption[data-view]{display:none}
+.blind #board{filter:grayscale(1)}
+.blind #question{visibility:visible}
+#viewport{box-shadow:0 6px 24px #33231829}
+.notebook,.notebook :is(.bottom,.macbar,aside,.motif){background:var(--paper);color:var(--text);border-color:var(--edge)}
+.macbar em,.notebook .index-info,.bottom .push{border-color:var(--edge)}
+.macbar span:first-child{color:var(--edge)}
+.hour86{font:500 13px var(--mono);color:var(--sub);letter-spacing:.05em}
+aside p,.index-info,.motif .bookline{color:var(--sub)}
+.index-info b,.motif .bookline :is(strong,p){color:var(--text)}
+.notebook aside button{color:var(--text);background:var(--card);border-color:var(--edge)}
+.notebook aside button:is([aria-pressed=true],:enabled:hover),.notebook .bottom button:enabled:hover{background:var(--nav);color:var(--onNav)}
+.notebook .bottom [data-menu]:disabled{color:var(--sub);border:1px solid var(--edge);background:var(--paper)}
+.notebook .sample>div,.notebook .bottom .push,.empty-sample{color:var(--sub)}
+.sample svg>circle,.sample svg>path,.sample p{stroke:var(--edge);border-color:var(--edge)}
+.sample svg>g>path{stroke:var(--stem)}
+.sample svg>g>path:first-child{fill:url(#husk86)}
+.sample svg>g>path:last-child{stroke:var(--husk)}
+.notebook .bottom :is(.seed-switch,[data-menu]){background:var(--nav);color:var(--onNav);border-color:var(--nav)}
+.archive:has(.village86){background:var(--body);color:var(--ink)}
+.archive:has(.village86) :is(.instrument-name,.head>span,.result small,.stepper){color:var(--unit)}
+.archive:has(.village86) .result h3 em{color:var(--memory)}
+.archive:has(.village86) button:not([data-id]){background:var(--face);color:var(--ink);border-color:var(--grid)}
+.archive:has(.village86) button:is([aria-pressed=true],[data-act=detail]):not([data-id]){background:var(--accent);color:var(--body)}
+.archive:has(.village86) button:enabled:not([data-id]):hover{background:var(--ink);color:var(--body)}
+.archive:has(.village86) button:disabled:not([data-id]){opacity:.63}
+.archive:has(.village86) button:focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
+.D:has(.village86)>button[data-id]:enabled{color:#fff7dc;background:var(--slip);border-color:var(--ring)}
+.D:has(.village86)>button[data-id][aria-pressed=true]{outline:2px solid var(--ring);outline-offset:4px;box-shadow:0 0 0 7px #17284244}
+.D:has(.village86)>button[data-id="0012-09"]:enabled{
+  color:#2b2634;background:
+    radial-gradient(ellipse 14px 10px at 38% 15%,#786a770c 98%,transparent),
+    radial-gradient(ellipse 8px 12px at 18% 29%,#786a7710 95%,transparent),
+    radial-gradient(circle 12px at 23% 18%,#786a7711 98%,transparent),
+    radial-gradient(circle 7px at 88% 68%,#a7815d12 95%,transparent),
+    radial-gradient(ellipse 16px 11px at 72% 79%,#a7815d15 98%,transparent),
+    radial-gradient(circle 4px at 57% 87%,#a7815d12 95%,transparent),
+    radial-gradient(ellipse at 35% 60%,var(--moon) 46%,#ffffffbd 100%),var(--moon);
+  border:1px solid #fff9e4aa
+}
+.D:has(.village86)>button:enabled:hover{filter:brightness(1.13);text-decoration:underline}
+.D:has(.village86) .years{background:var(--slip)}
+.D:has(.village86) .years button:enabled{background:var(--slip);border-color:#ffffff72}
+.D:has(.village86) .years button:is([aria-pressed=true],:enabled:hover){background:var(--moon);color:#28202d}
+.D:has(.village86)>button:focus-visible{outline-offset:-5px;outline:2px dashed currentColor}

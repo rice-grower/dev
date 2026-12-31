@@ -1,5 +1,86 @@
 # ワイヤーフレームのチェックリスト
 
+**第96回　三冊に、幾つもの季節を。**　[文箱の十二枚](../../experiments/design/patterns/f-colors/images/cases-view96.jpg) · [文箱のパネル](../../experiments/design/patterns/f-colors/images/cases-panel96.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/cases96.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/cases.html) · [冬の山霞駅で鞄を開く](../../experiments/design/patterns/f-colors/case.html?light=45#C-cover) · [理論と手法](../../experiments/design/runs/96-mac/README.md)。藍の風呂敷B、旅立ちの鞄C、月夜の蒔絵Dに同じ金具。**三つの表紙の四季の彩色を採用。**
+
+**第95回　田んぼのあなたへ、季節の便り。**　[丸ポストと便りの八枚](../../experiments/design/patterns/f-colors/images/letters-view95.jpg) · [稲便りのパネル](../../experiments/design/patterns/f-colors/images/letters-panel95.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/letters95.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/letters.html) · [冬のポストから取り出す](../../experiments/design/patterns/f-colors/mail.html?light=45#P-cover) · [理論と手法](../../experiments/design/runs/95-mac/README.md)。稲便りDの丸ポストから、穂を添えた封書Bと春の絵葉書C。**二通の四季の彩色を採用。**
+
+**第94回　遠くまで来ても、家の灯り。**　[見取図の八枚](../../experiments/design/patterns/f-colors/images/paths-view94.jpg) · [望郷の頁のパネル](../../experiments/design/patterns/f-colors/images/paths-panel94.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/paths94.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/paths.html) · [星霜の夜に親を訪ねる](../../experiments/design/patterns/f-colors/path.html?light=45#A-parent) · [理論と手法](../../experiments/design/runs/94-mac/README.md)。親の記録から折り目で山霞の初収穫へ。家の灯りはそのまま、現在地の輪が移る。**望郷の頁Aの四季の彩色を採用。**
+
+**第93回　書きかけの向こうを、田園線がゆく。**　[窓辺の八枚](../../experiments/design/patterns/f-colors/images/desks-view93.jpg) · [思案の栞のパネル](../../experiments/design/patterns/f-colors/images/desks-panel93.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/desks93.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/desks.html) · [星霜の夜に開く](../../experiments/design/patterns/f-colors/desk.html?light=45&window=train#D-spring) · [理論と手法](../../experiments/design/runs/93-mac/README.md)。月白と初霞、書きかけの三行と残り47週を固定。**思案の栞D「田園線」と「橋と赤い傘」の四季の彩色を採用。**
+
+**第92回　風鈴は、冬にも鳴るか。**　[風鈴と栞の八枚](../../experiments/design/patterns/f-colors/images/chimes-view92.jpg) · [評価のパネル](../../experiments/design/patterns/f-colors/images/chimes-panel92.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/chimes92.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/chimes.html) · [星霜の夜に開く](../../experiments/design/patterns/f-colors/chime.html?light=45#D-summer-seed-1) · [理論と手法](../../experiments/design/runs/92-mac/README.md)。夏音の採取時と再評価はどちらも星三つ。表紙Dの短冊は冬だけ真下に垂れ、Bの栞には風が残る。**表紙D「風鈴の夜」とB「二枚の栞」の四季の彩色を採用。**
+
+**第91回　いくつもの春を、綴じて。**　[表紙と和綴じの八枚](../../experiments/design/patterns/f-colors/images/books-view91.jpg) · [配合台帳パネル](../../experiments/design/patterns/f-colors/images/books-panel91.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/books91.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/books.html) · [星霜の夜に開く](../../experiments/design/patterns/f-colors/book.html?light=45#D-planted) · [理論と手法](../../experiments/design/runs/91-mac/README.md)。配合台帳Dの年札とBの四冊。**表紙と和綴じの四季の彩色を採用。** 季節の光が替わっても、丸窓の絵柄と選んだ一作はそのまま。
+
+- [x] 年札と和綴じで選択を引き継ぐ。配合成立時は三作、翌春の作付で四作。22年目の実績と24年目の目標を照合。
+- [ ] 栞と◆を区別できるか。23年目に本がない理由を親の使用履歴から辿れるかを試遊で確認。
+
+**第90回　星をひとつ、田んぼに蒔いた。**　[水鏡の八枚](../../experiments/design/patterns/f-colors/images/wishes-view90.jpg) · [育種目標パネル](../../experiments/design/patterns/f-colors/images/wishes-panel90.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/wishes90.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/wishes.html) · [真昼に星を置く](../../experiments/design/patterns/f-colors/wish.html?light=21#D-empty) · [理論と手法](../../experiments/design/runs/90-mac/README.md)。育種目標D「水鏡の一番星」。月白と山霞の田に香り95.0の願いをひとつ。白紙と星を置いた後を四季で比較中。
+
+- [x] 四季で白紙と香り95.0を比較。二親と重なる65.0、0.0と未設定、二つの願い、解除、実績との照合を確認。
+- [ ] 昼も動かす星を見つけられるか。水面の反射を別の目標と読まないか。残り五軸を空けたままでも進めると分かるかを試遊で聞く。
+
+**第89回　十代目の秋、まだ山霞。**　[表紙と確立後の八枚](../../experiments/design/patterns/f-colors/images/blooms-view89.jpg) · [品種確立パネル](../../experiments/design/patterns/f-colors/images/blooms-panel89.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/blooms89.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/blooms.html) · [名を付ける](../../experiments/design/patterns/f-colors/bloom.html?light=45#D-now) · [理論と手法](../../experiments/design/runs/89-mac/README.md)。品種確立権の表紙D。山霞の十代目で「淡雪」を立てたとき、ヨリの枝に一輪だけ咲く。**四季の表紙と、確立後に一輪だけ咲く演出を採用。**
+
+- [x] 同じ週の表紙と確立後を四季で比較。見送り、失効、任意の一筆、確立後の標準とブランド印を確認。
+- [ ] 蕾のまま育てる選択も伝わるか。開花の理由と、手帳を照らす季節と記録の日付をどう受け取ったかを試遊で聞く。
+
+**第88回　うちの米です。**　[設立前後の八枚](../../experiments/design/patterns/f-colors/images/brand-sack88.jpg) · [設立パネル](../../experiments/design/patterns/f-colors/images/brand-panel88.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/brand88.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/brands.html) · [印を試す](../../experiments/design/patterns/f-colors/brand.html?light=45#D) · [理論と手法](../../experiments/design/runs/88-mac/README.md)。ブランド設立D「初めての米袋」。山霞の三代目、初霜の稲と米袋に「稲光こまち」の印を押す。**四季の米袋と設立前後の印の見せ方を採用。**
+
+- [x] 四季で設立前後を比較。稲と袋の縦印、八文字の寸法、見送りと再入力、設立後の三つの名前を確認。
+- [ ] 破線の試し押しと設立後の朱印を区別できるか、米袋から出荷や在庫の移動を想像しないかを試遊で確かめる。
+
+**第87回　七十五年目の、一筆。**　[命名前後の八枚](../../experiments/design/patterns/f-colors/images/ink-panel87.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/ink87.jpg) · [四季を並べる](../../experiments/design/patterns/f-colors/inscriptions.html) · [星霜の夜に名を書く](../../experiments/design/patterns/f-colors/inscription.html?light=45#D-late) · [理論と手法](../../experiments/design/runs/87-mac/README.md)。七十五年後の命名D。里で選んだ光を受け継ぎ、月白の空札に初めて「礎」と書く。**四季の色と命名前後の見せ方を採用。**
+
+- [x] 月の出る里から四季の光を引き継ぎ、空札、下書き、後世の一筆、改名、履歴、当時の表示名との照合を確認。
+- [ ] 空札から名前を付けられるか、収穫年と命名年の隔たりをどう受け取るか、試遊で確かめる。
+
+**第86回　七十五年、同じ月を見ていた。**　[四季を並べる](../../experiments/design/patterns/f-colors/villages.html) · [里の拡大](../../experiments/design/patterns/f-colors/images/villages-view86.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/villages86.jpg) · [今年の山霞から](../../experiments/design/patterns/f-colors/village.html?light=45#D-start) · [理論と手法](../../experiments/design/runs/86-mac/README.md)。系譜全体・過去の一作の検索の表紙D「月の出る里」。朝霧と夕凪の道から同じ月白へ。**四季の「月の出る里」を採用。**
+
+- [x] 四季の月白の管理番号、両親からの移動と復帰、共通の一件、同名の初香の切り替えを確認。
+- [ ] 夏の里で月が押せると気づくか、二つの枝から同じ一作を見つけられるかを試遊で確かめる。
+
+**第85回　昼にも、星はそこにある。**　[四季を並べる](../../experiments/design/patterns/f-colors/stars.html) · [星座の拡大](../../experiments/design/patterns/f-colors/images/stars-view85.jpg) · [手帳の全景](../../experiments/design/patterns/f-colors/images/stars85.jpg) · [二案の比較](../../experiments/design/patterns/f-colors/images/stars-compare85.jpg) · [月の宴から辿る](../../experiments/design/patterns/f-colors/star.html?light=21&step=2#D) · [理論と手法](../../experiments/design/runs/85-mac/README.md)。山霞由来の甘み＋①。月の宴から秋の雫へ渡った一粒を、四季の光で見る。**02「空に溶かす」を採用。** 星霜の夜は両案共通。
+
+- [x] 月の宴の発現度0％と伝達率92％を四季で保ち、星の濃さ、親子移動、継承線と記録表からの復帰を確認。
+- [ ] 真昼に未発現の一代と、実際に秋の雫へ渡ったことを読めるか試遊で確かめる。
+
+**第84回　四季を、いただきます。**　[四季を並べる](../../experiments/design/patterns/f-colors/meals.html) · [手帳の全景](../../experiments/design/patterns/f-colors/images/meals84.jpg) · [四季の挿絵](../../experiments/design/patterns/f-colors/images/meals-view84.jpg) · [操作見本](../../experiments/design/patterns/f-colors/meal.html?light=8#D-pair) · [理論と手法](../../experiments/design/runs/84-mac/README.md)。収穫物の比較・選抜の表紙D。12年目と11年目の山霞を同じ膳に置き、春の朝から星霜の夜までを比較。**四季の二膳を採用。**
+
+- [x] 四季とも二作の甘み50と採取状態を維持。左右の入れ替え、比較相手の変更、食味と公開因子からの復帰を確認。
+- [ ] 光の見本と収穫の時期を区別できるか、どちらかの茶碗が優れて見えないかを試遊で確認する。
+
+**第83回・C　枯れ草の向こうに。**　[三つの冬](../../experiments/design/patterns/f-colors/winter83.html) · [四季を並べる](../../experiments/design/patterns/f-colors/parents-grass.html) · [四季の挿絵](../../experiments/design/patterns/f-colors/images/parents-grass-view83.jpg) · [理論と手法](../../experiments/design/runs/83-mac/README.md)。**冬は[03を採用](../../experiments/design/patterns/f-colors/images/parents-grass-winter83.jpg)。** 春冬の株元を夏秋の位置へ寄せたCの冬。枯れ草の葉が一枚折れ、霞の向こうに月が残る。
+
+- [x] 三つの冬で二親と第12週の在庫を維持し、春と冬の株元を下端に揃える。
+- [x] 第83回Cの冬は03「枯れ草の向こうに。」を採用。01・02を比較用に保存。
+- [ ] 03で両方の親を選べると分かるか、左右の草丈を優劣と誤読しないか、入れ替えながら試遊で確認する。
+
+**第83回・別案　同じ月の下で、稲の一年。**　[四季を並べる](../../experiments/design/patterns/f-colors/parents-growth.html) · [手帳の全景](../../experiments/design/patterns/f-colors/images/parents-growth83.jpg) · [挿絵の拡大](../../experiments/design/patterns/f-colors/images/parents-growth-view83.jpg) · [理論と手法](../../experiments/design/runs/83-mac/README.md)。左に収穫時の標本を残し、中央に若苗、青葉、黄金の穂、雪の刈り株を描いた。冬の刈り株は比較用に保存。
+
+- [x] 刈り株も二親と一緒に入れ替わり、前案との切り替えで標本と札が変わらないことを確認する。
+- 刈り株の案は留保。選択可否を誤読しないかは採用した03で確認する。
+
+**第83回　同じ月の下で、二穂を。**　[四季を並べる](../../experiments/design/patterns/f-colors/parents.html) · [手帳の全景](../../experiments/design/patterns/f-colors/images/parents83.jpg) · [二穂の拡大](../../experiments/design/patterns/f-colors/images/parents-view83.jpg) · [理論・手法と確認記録](../../experiments/design/runs/83-mac/README.md)。忘れ香と夕凪の役割・在庫・期限を第12週に固定し、月と二枚の田に四季の光を当てた。通年の二穂は比較用に保存。
+
+- [x] 親を入れ替えると札と穂が一緒に移り、光の変更や子の予想からの復帰で二親が変わらないことを確認する。
+- [ ] 試遊で、選択中の親と作期を決める親を、白黒でも読み分けられるか確かめる。
+
+**第82回　山霞駅、四季のホーム。**　[四季を並べる](../../experiments/design/patterns/f-colors/station.html) · [手帳と切符](../../experiments/design/patterns/f-colors/images/station82.jpg) · [ホームの拡大](../../experiments/design/patterns/f-colors/images/station-view82.jpg) · [理論・手法と確認記録](../../experiments/design/runs/82-mac/README.md)。**四季のホームを採用。** 行き先を選ぶ間、山霞駅と第一圃場には今週の光が差す。
+
+- [x] 夏の収穫での中断、秋の今週の作業、冬と翌春から同じ作付週への到着を確認する。
+- [ ] 試遊で、夏の切符から最初に止まる週と到着予定を読み分けられるか確かめる。
+
+**第81回　種籾帳にも、季節が巡る。**　[四季を並べる](../../experiments/design/patterns/f-colors/ledger.html) · [ひと握りと一粒](../../experiments/design/patterns/f-colors/images/ledger81.jpg) · [稲と朱の丸](../../experiments/design/patterns/f-colors/images/ledger-rice81.jpg) · [理論・手法と確認記録](../../experiments/design/runs/81-mac/README.md)。**窓辺の季節連動を採用。** 窓の景色、種籾の標本、稲、手帳と計器に同じ季節の光を通す。
+
+- [x] 四季で同じ一袋を見比べ、表紙と帳面を往復しても選択が残るか確認する。
+- [ ] 試遊で、御贔屓のうち今週末まで使える袋を昼も夜も見つけられるか確かめる。
+
+**第80回　あの秋の頁を、いま開く。**　[四枚を並べる](../../experiments/design/patterns/f-colors/revisit.html) · [翌春](../../experiments/design/patterns/f-colors/images/spring-pair80.jpg) · [二十三年後](../../experiments/design/patterns/f-colors/images/archive-pair80.jpg) · [理論・手法と試遊の手順](../../experiments/design/runs/80-mac/README.md)。**両場面とも甲を採用。** ［季節にまかせる］では、過去の稲も手帳を開いた今の光で見る。
+
+- [x] 翌春の種籾帳と冬の系譜で、記録を開いて元の一作に戻れるか両案を確認する。
+- [ ] 試遊で、何年の収穫か、今も採れるか、また読みたいかを場面ごとに聞く。
+
 **第79回　初霜、二十二年目の秋。**　[山霞と初霜を並べる](../../experiments/design/patterns/f-colors/harvest-pair.html) · [初霜の手帳](../../experiments/design/patterns/f-colors/harvest.html?gold&special=4) · [星霜の夜](../../experiments/design/patterns/f-colors/images/night79.jpg) · [理論・手法と確認記録](../../experiments/design/runs/79-mac/README.md)。同じ第33週の西日で、印と紋のある収穫まで確認。
 
 - [x] 稲華の初霜で、特別な葉、四つの紋、採取の丸、親との比較を確認する。

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 四季を、いただきます。</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-field/field.css">
+<link rel="stylesheet" href="../f-select/select.css">
+<link rel="stylesheet" href="../f-select/covers.css">
+<link rel="stylesheet" href="meal.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　84</span><h1>四季を、いただきます。</h1></div>
+  <div class="toolbar">
+    <nav aria-label="光の見本">
+      <button data-light="8">春の朝　07:30</button><button data-light="21">夏の昼　13:00</button>
+      <button data-light="33">秋の西日　16:45</button><button data-light="45">星霜の夜　22:20</button>
+    </nav>
+    <label><input type="checkbox" id="blind"> 白黒</label>
+    <button id="reset">二膳を最初に戻す</button>
+  </div>
+  <div id="question"><a href="meals.html">← 四季を並べる</a>　12年目 第33週の収穫履歴で表紙Dの光を比較。季節を替えても採取期限は進みません。○の茶碗で相手を替えられます。</div>
+</div>
+<div id="viewport"><div id="board"></div></div>
+<dialog aria-labelledby="title29">
+  <div class="row"><h2 id="title29"></h2><button id="close" class="push">閉じる　×</button></div>
+  <div id="detail29"></div>
+</dialog>
+<div aria-live="polite" id="live"></div>
+<script src="../f-leaf/blade.js"></script>
+<script src="../f-husk/grain.js"></script>
+<script src="../base.js"></script>
+<script src="../f-select/selection.js"></script>
+<script src="../f-bowl/rice.js"></script>
+<script src="../f-select/covers.js"></script>
+<script src="colors.js"></script>
+<script src="roles.js"></script>
+<script src="../f-day/season.js"></script>
+<script src="../f-day/passage.js"></script>
+<script src="meal.js"></script>
+<script src="../f-select/select.js"></script>
+</body>
+</html>

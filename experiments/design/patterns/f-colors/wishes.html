@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星をひとつ、田んぼに蒔いた。 ｜ 稲星霜 090</title>
+<link rel="stylesheet" href="parents.css">
+<style>
+section{padding-bottom:26px}
+figure img{height:auto}
+@media(max-width:500px){figcaption small{display:inline;font-size:12px}}
+.spring{background:linear-gradient(120deg,#f8e4d9,#f1dce3)}
+.summer{background:linear-gradient(120deg,#deedda,#cee9ec)}
+.autumn{background:linear-gradient(120deg,#743e34,#422638);color:#fff4da}
+.winter{background:linear-gradient(120deg,#243a60,#0a1430);color:#fff4da}
+figcaption{padding:16px 0 12px}
+figure h2{font-size:clamp(18px,1.25vw,26px)}
+figure time{font-size:14px}
+header h1{letter-spacing:.1em}
+</style>
+<main>
+<header>
+  <div><small>稲 星 霜　 /　色彩手帳　090　　 未だ見ぬ一膳　 /　 育種目標</small>
+    <h1>星をひとつ、田んぼに蒔いた。</h1>
+    <p>月白と山霞。ふたつの米の香りは、ともに65.0。来年の一膳に、香りだけを願ってみる。</p>
+  </div>
+  <nav aria-label="見比べる範囲"><button aria-pressed="true">水鏡を大きく</button><button aria-pressed="false">育種目標パネル</button><button aria-pressed="false">手帳の全景</button></nav>
+</header>
+<div id="pairs"></div>
+<footer>四季とも同じ配合の下書き。● 月白と □ 山霞は品種標準、◆ は自分の願い。挿絵を押すと画像を原寸で開きます。
+<a href="../../runs/90-mac/README.md">第90回　実験の記録 ↗</a></footer>
+</main>
+<script>
+const lights=[
+ ['spring','春の朝',8,'07:30','#ffa582','朝の水に、ひとすじ。'],
+ ['summer','夏の昼',21,'13:00','#f8ffe7','真昼の一番星。'],
+ ['autumn','秋の西日',33,'16:45','#ffbc69','西日より、少し明るく。'],
+ ['winter','星霜の夜',45,'22:20','#fff3c7','星の中に、私の星。']
+];
+const buttons=document.querySelectorAll('nav button');
+function show(mode){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  const size=['width="1692" height="1056"','width="1224" height="1336"','width="1200" height="800"'][mode];
+  document.querySelector('#pairs').innerHTML=lights.map(([key,name,week,time,sun,note])=>
+    '<section class="'+key+'" aria-label="'+name+'">'+['before','after'].map((state,i)=>{
+      const image='images/wishes-'+['view-','panel-',''][mode]+key+'-'+state+'90.jpg';
+      const title=i?'◆ 香り　95.0':'願いを置く前';
+      return '<figure><figcaption><div><i style="--sun:'+sun+'"></i><h2>'+name+'</h2><time>'+time+'</time><small>'+title+'</small></div>'+
+        '<span class="route">'+(i?note:'')+'</span><a href="wish.html?light='+week+'#D-'+(i?'scent':'empty')+'" aria-label="'+name+'　'+title+'の手帳を開く">'+(i?'願いを動かす':'星を置く')+' ↗</a>'+
+        '</figcaption><a href="'+image+'"><img src="'+image+'" alt="'+name+'　'+title+'" '+size+'></a></figure>';
+    }).join('')+'</section>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>

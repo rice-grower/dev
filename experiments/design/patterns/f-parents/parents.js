@@ -2,9 +2,10 @@
 (() => {
   const $=s=>document.querySelector(s);
   const board=$('#board'),dialog=$('dialog');
-  const covers=new URLSearchParams(location.search).has('covers');
+  const seasons=typeof pair83==='undefined'?null:pair83;
+  const covers=!!seasons||new URLSearchParams(location.search).has('covers');
   let onCover=covers;
-  if(covers){
+  if(covers&&!seasons){
     document.body.classList.add('trial37');
     document.title='稲星霜 ｜ 二穂の親選び';
     $('.title span').textContent='稲星霜　 /　 MAC　37';
@@ -147,7 +148,7 @@
   function pick(k){
     const c=candidates(),s=c.selected;
     const assist=slots[side]?.by===1;
-    const parents=onCover?parentCovers.render(k,[parent(0),parent(1)],side,role,slots.map(t=>t&&pickName[t.by]),stamp,swapButton(),cost):pair();
+    const parents=onCover?parentCovers.render(k,[parent(0),parent(1)],side,role,slots.map(t=>t&&pickName[t.by]),stamp,swapButton(),cost,seasons?.moon):pair();
     const joint=onCover&&slots.every(Boolean);
     const use=joint?`<div><b>交配後の月白</b>　<b>${count(moon)}</b> → <b>${count(moon)-2}</b> 単位<span class="push">二親から各1単位</span></div>`:
       s?`<div><b>${role[side]}　${s.name}</b>　${cost(s)}<span class="push">${s.units===1?'この種籾の最後の1単位':'使用予定　1単位'}</span></div>`:'<div>まだ種籾を選んでいません。</div>';
@@ -233,6 +234,7 @@
     }
     for(const b of document.querySelectorAll('#controls [data-view]'))b.setAttribute('aria-pressed',view===b.dataset.view);
     for(const b of document.querySelectorAll('#controls [data-scene]'))b.setAttribute('aria-pressed',scene===b.dataset.scene);
+    seasons?.paint(board);
     fit();
     const area=board.querySelector('[data-case="'+focusKey+'"]')||board.firstElementChild;
     if(target)area.querySelector(target)?.focus({preventScroll:true});
@@ -366,5 +368,6 @@
   if(new URLSearchParams(location.search).has('export'))document.body.classList.add('export');
   window.addEventListener('hashchange',start);
   window.addEventListener('resize',fit);
+  seasons?.setup(()=>draw());
   start();
 })();

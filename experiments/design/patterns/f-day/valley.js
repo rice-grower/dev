@@ -14,8 +14,8 @@ const valley74=(()=>{
     c.putImageData(data,0,0);
     return el;
   }
-  const grain=paper();
-  function draw(canvas,f){
+  let grain;
+  function draw(canvas,f,discRatio=1){
     const {w,top,sky,haze,far,near,field,shade,sun}=f;
     const c=canvas.getContext('2d'),ink=f.ink??Number(f.key==='C');
     c.setTransform(canvas.width/600,0,0,canvas.height/360,0,0);
@@ -57,8 +57,8 @@ const valley74=(()=>{
     }
     const rad=(21+ink*5)+autumn*6+dark*10;
     glow(x,y,rad*4.4,shine,night?.3:.62);
-    oval(x,y,rad,rad,shine,night?clamp((hour-17.9)*2):.97);
-    if(ink<1&&!night)oval(x,y,rad,rad,'#d7542d',(1-ink)**2*.46*clamp((Math.abs(hour-12)-2)/3));
+    oval(x,y,rad*discRatio,rad,shine,night?clamp((hour-17.9)*2):.97);
+    if(ink<1&&!night)oval(x,y,rad*discRatio,rad,'#d7542d',(1-ink)**2*.46*clamp((Math.abs(hour-12)-2)/3));
     // 雲の薄い筆跡。夏の遠雷のように高くなる雲も同じ位置から育てる。
     const summer=clamp(1-Math.abs(w-21)/10);
     r=seed(343);
@@ -196,7 +196,7 @@ const valley74=(()=>{
       path('M'+px+' '+py+'q0 -'+h*.7+' '+lean+' -'+h,haze,.46,.9);
     }
     c.globalCompositeOperation='overlay';c.globalAlpha=.15;
-    c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(0,0,600,360);
+    c.fillStyle=c.createPattern(grain??=paper(),'repeat');c.fillRect(0,0,600,360);
     c.globalCompositeOperation='source-over';c.globalAlpha=1;
   }
   return draw;

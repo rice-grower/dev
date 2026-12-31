@@ -1,0 +1,43 @@
+/* 第94回　見取図の位置は第55回Aのまま。方眼の濃さを抑えて水彩の縁を残す。 */
+.toolbar a{color:#274b59}
+.toolbar button[aria-pressed=true]{background:#21364d;color:#fffbe9}
+#board[data-light="8"]{--sheet:#fff2e1;--mapInk:#492e35;--pin:#663245;--glint:#ffdda9}
+#board[data-light="21"]{--sheet:#edf7e5;--mapInk:#174034;--pin:#125647;--glint:#ffe59c}
+#board[data-light="33"]{--sheet:#ffdfaf;--mapInk:#512436;--pin:#6b2432;--glint:#ffcc62}
+#board[data-light="45"]{--sheet:#122143;--mapInk:#e2edff;--pin:#ffd68b;--glint:#fff3c7}
+.notebook .motif .plate{mix-blend-mode:normal}
+.notebook .motif .bookline,.notebook .motif .bookline p,.notebook .bottom span.push{color:var(--sub)}
+.notebook .motif h2,.notebook .index-info strong{color:var(--text)}
+.return46{background:var(--body);color:var(--ink)}
+.return46 :is(.instrument-name,.title46 small,.title46 span,.read46 small,.plan46 button){color:var(--unit)}
+.return46 .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.return46 :is(button,a,.read46,.plan46){border-color:var(--grid)}
+.return46 :is(.corner46,.read46 strong){color:var(--memory)}
+.return46 :is(.bright,[aria-pressed=true],button:enabled:hover,a:hover){background:var(--nav);color:var(--onNav);border-color:var(--nav)}
+.return46 :focus-visible{outline-color:var(--memory)}
+.scene.view-A{
+  --rule94:color-mix(in srgb,var(--mapInk) 8%,transparent);
+  background:linear-gradient(90deg,var(--rule94) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(var(--rule94) 1px,transparent 1px) 0 0/20px 20px,var(--sheet);
+  color:var(--mapInk)
+}
+.art46.view-A .plot94{position:absolute;left:78px;top:12px;pointer-events:none}
+[data-light="8"] .plot94{mix-blend-mode:multiply}
+.road94{position:absolute;top:207px;left:10px;pointer-events:none}
+[data-light="33"] .road94{filter:sepia(.64) saturate(1.85)}
+[data-light="45"] .road94{filter:grayscale(.72) sepia(.4) hue-rotate(178deg) saturate(1.8)}
+.view-A .north:after{background:linear-gradient(90deg,var(--mapInk) 50%,#be985d 50%)}
+.view-A .stop46:before{border-color:color-mix(in srgb,var(--mapInk) 64%,transparent)}
+.view-A .stop46{background:var(--sheet);color:var(--mapInk);border:1px solid color-mix(in srgb,var(--mapInk) 44%,transparent)}
+.view-A .stop46[aria-current=page]{background:var(--pin);color:var(--sheet);border-color:var(--pin);box-shadow:0 3px 8px #1c0c2133}
+.view-A .stop46[aria-current=page] span{font-weight:600}
+.view-A .stop46[aria-current=page]:enabled:hover{background:var(--pin);color:var(--sheet)}
+.view-A .stop46[aria-current=page]:before{border-top:2px solid #b53620}
+[data-light="45"] .view-A .stop46[aria-current=page]:before{border-color:var(--glint)}
+.view-A .pin.here{color:#c53921}
+.view-A .pin.here .hit{r:23px}
+.notebook .index-info{color:var(--sub)}
+.plate>rect{opacity:.33}
+.plate>path[stroke="#555"]{stroke:var(--stem)}
+.plate>path[stroke="#333"]{stroke:var(--edge88);fill:url(#leaf88)}
+.plate>path[stroke="#777"],.plate>path[stroke="#666"]{stroke:var(--shine88)}
+.plate>path[stroke="#282828"]{stroke:var(--stem);fill:url(#stem88)}

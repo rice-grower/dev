@@ -104,6 +104,7 @@
       if(find('.count'))find('.count').innerHTML=`${reading?family[who]:'今回'}の目標<br>${labels[axis]}　<b>${num(v)}</b>`;
     }
     if(study)board.dataset.panel=format;
+    study?.sync?.(draft,sets);
     $('#notice').textContent=`${labels[axis]}　目標 ${num(v)}${reading?'　'+decision():''}`;
   }
   function fit(){
@@ -124,7 +125,9 @@
       b.setAttribute('aria-pressed',d.view===view||d.set===scene||d.mode===(reading?'read':'edit'));
     }
     history.replaceState(null,'','#'+[view,scene,reading?'read'+who:'edit'].join('-'));
-    update();fit();
+    update();
+    study?.paint?.(board,{reading});
+    fit();
   }
   function set(v){
     draft[axis]=v==null?null:Math.max(0,Math.min(100,Math.round(v*10)/10));
@@ -210,13 +213,14 @@
   });
   function open(){
     const [v,s,m]=location.hash.slice(1).split('-');
-    view=[...formats,'full','grid'].includes(v)?v:formats[0];
+    view=study?.cover??([...formats,'full','grid'].includes(v)?v:formats[0]);
     format='D';
-    preset(Object.hasOwn(sets,s)?s:'scent');
+    preset(Object.hasOwn(sets,s)?s:(study?.initial??'scent'));
     if(/^read[012]$/.test(m)){reading=true;who=+m[4]}
     draw();
   }
   addEventListener('resize',fit);
   addEventListener('hashchange',open);
+  study?.setup?.(draw);
   open();
 })();

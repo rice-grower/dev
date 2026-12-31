@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
   const $=s=>document.querySelector(s),board=$('#board'),modal=$('dialog');
+  const seasonal=window.books91;
   const titles={A:'一作一行',B:'春の和綴じ',C:'望みと実り',D:'春を綴じる'};
   // 比較表はA〜D、手帳の切り替えは表紙から。
   const views=Object.keys(titles),formats=['D','A','B','C'];
@@ -93,6 +94,7 @@
       ${view==='grid'?panel(k):book(k)}</div>`).join('');
     for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.view===view||b.dataset.scene===scene);
     history.replaceState(null,'','#'+view+'-'+scene);
+    seasonal?.paint(board);
     fit();
     const scope=board.querySelector(`[data-case="${source}"]`)||board;
     if(focus)(scope.querySelector(focus)||scope.querySelector('[data-do=detail]'))?.focus({preventScroll:true});
@@ -191,10 +193,11 @@
   });
   function open(){
     const [v,s]=location.hash.slice(1).split('-');
-    view=[...views,'grid','full'].includes(v)?v:formats[0];
+    view=(seasonal?views:[...views,'grid','full']).includes(v)?v:formats[0];
     start(['start','drafts','fixed','planted'].includes(s)?s:'planted');
   }
   addEventListener('resize',fit);
   addEventListener('hashchange',open);
+  seasonal?.setup(()=>draw());
   open();
 })();

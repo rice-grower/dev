@@ -1,0 +1,38 @@
+/* 第90回。季節の外光と、手で動かす一粒の光。 */
+.toolbar nav button{padding:8px 12px}
+.toolbar a{color:inherit;text-underline-offset:4px}
+#question{min-height:24px}
+.notebook .motif{background-image:linear-gradient(90deg,var(--ruling) 1px,transparent 1px),linear-gradient(var(--ruling) 1px,transparent 1px);background-size:20px 20px}
+.motif .plate text{fill:var(--text)}
+.motif .plate circle{stroke:var(--edge)}
+.motif .plate circle:first-child{fill:var(--card)}
+.motif .plate path[stroke="#666"]{stroke:var(--sub)}
+.motif .plate path[fill="white"]{fill:url(#husk86);stroke:var(--stem)}
+.motif .plate path[stroke="#333"]{stroke:var(--stem)}
+.motif .plate path[stroke="#777"]{stroke:var(--trim88)}
+.motif .plate path[stroke="#999"]{stroke:var(--stem);opacity:.57}
+.motif .plate path[fill="#fafafa"]{fill:url(#leaf88);stroke:var(--edge88)}
+.motif .plate path[stroke="#555"]{stroke:var(--stem)}
+.notebook .bottom span.push,aside .count{color:var(--sub)}
+aside .count b{color:var(--text)}
+.goal{background:var(--body);color:var(--ink)}
+.goal :is(.key,.instrument-name,.actions42){color:var(--unit)}
+.goal .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.goal .gold{color:var(--memory)}
+.goal :is(.key,.diff) span:first-child{color:var(--parent90)!important}
+.goal .editor{border-color:var(--grid)}
+.goal button,.goal .editor input{color:var(--ink);background:var(--face);border-color:var(--grid)}
+.goal .editor input{color:var(--memory)}
+.goal input::placeholder{color:var(--unit);opacity:1}
+.goal button:is(.main,[aria-pressed=true]){background:var(--accent);color:var(--body);border-color:var(--accent)}
+.goal button:disabled{background:var(--body);color:var(--unit);border:1px dashed var(--grid)}
+.goal button:enabled:hover{color:var(--body);background:var(--ink)}
+.goal :focus-visible,.notebook button:focus-visible{outline:2px dashed currentColor;outline-offset:-5px}
+#board[data-panel=D] .plate42 text{font-weight:500;paint-order:stroke;stroke:#102037;stroke-width:2.6;stroke-linejoin:round}
+#board[data-panel=D] .plate42 text:first-of-type{font-weight:650;font-size:18px!important}
+#board[data-panel=D] .plate42 [data-axis]>path[stroke-dasharray="2 4"]{stroke:var(--rails)}
+#board[data-panel=D] .plate42 [data-axis]>path[stroke="#ffe8ae"]{stroke:var(--axis90);stroke-width:1.3}
+#board[data-panel=D] .plate42 [data-axis]>path[stroke="#fff5d5ab"]{stroke:var(--rails)}
+dialog [data-close]{color:var(--onNav);background:var(--nav)}
+.goal{position:relative}
+.goal .view90{position:absolute;left:24px;top:140px;width:564px;height:352px;pointer-events:none;background:#142840}

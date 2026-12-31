@@ -1,0 +1,79 @@
+/* 第81回。?covers&light でのみ読み込む。 */
+body{background:#f2eee4;color:#243244}
+#controls{max-width:1232px}
+#controls #edition{display:none}
+.lights{display:flex;flex-wrap:wrap}
+.toolbar .lights button[aria-pressed=true]{background:#203650;border-color:#203650}
+#question a{color:#305370}
+#board{color:var(--b-text)}
+.clock81{font:600 14px var(--serif);letter-spacing:.1em;border-left:1px solid var(--b-edge);padding-left:18px}
+.macbar em,.notebook .index-info{border-color:var(--b-edge)}
+.notebook .macbar span:first-child{color:var(--b-edge)}
+.notebook aside p,.index-info,.motif .bookline{color:var(--b-sub)}
+.index-info b,.motif .bookline :is(strong,p){color:var(--b-text)}
+.notebook aside button[aria-pressed=false]:hover,.notebook .swap70:hover{color:var(--b-text);background:var(--b-ruling)}
+.notebook .bottom .seed-switch{background:var(--b-cta);color:var(--b-ctaInk)}
+.notebook .bottom .seed-switch:hover{background:var(--b-nav);color:var(--b-navInk)}
+.notebook .bottom [data-menu]:disabled{background:var(--b-ruling);color:var(--b-sub);border-color:var(--b-edge)}
+.notebook :focus-visible{outline:3px double var(--b-focus);outline-offset:2px}
+
+/* 一粒を追うため、糊、罫線、ひと握りの位置を固定する。 */
+.notebook .sample70,.rice70 .motif{
+  --b-nav:inherit;--b-sub:inherit;--b-text:inherit;color:var(--b-text);
+  background:linear-gradient(90deg,transparent 94%,#432e1717),repeating-linear-gradient(var(--b-sheet) 0 31px,var(--b-ruling) 31px 32px)
+}
+.rank70{color:var(--b-warning)}
+.sample70 button.print70{background:var(--b-card)}
+.sample70 .print70 svg{background:var(--b-card)}
+.sample70 .print70:before{z-index:1}
+.sample70 .study{background:radial-gradient(var(--b-edge) .7px,transparent 1px) 0 0/12px 12px}
+.sample70 .study circle{fill:var(--b-card);stroke:var(--b-edge)}
+.sample70 .study svg>path{stroke:var(--b-edge)}
+.sample70 .study g path:first-child{fill:color-mix(in srgb,#edbc67 58%,var(--b-tint))}
+.sample70 .study b,.notebook .swap70,.motif .brand{background:var(--b-card);border-color:var(--b-edge);color:var(--b-nav)}
+.rice70 .circle>path{stroke:var(--b-saved)}
+.rice70 .circle{background:var(--b-sheet);border-radius:50%}
+.rice70 .plate>rect{opacity:.22}
+.rice70 .plate>text{fill:var(--b-sub)}
+.rice70 .plate>path[stroke="#555"]{stroke:var(--b-leafEdge)}
+.rice70 .plate>path[stroke="#333"]{stroke:var(--b-leafEdge);fill:var(--b-leaf)}
+.rice70 .plate>path[stroke="#777"],.rice70 .plate>path[stroke="#666"]{stroke:var(--b-leafShine)}
+.rice70 .plate>path[stroke="#282828"]{stroke:var(--b-leafEdge);fill:var(--b-stem)}
+.rice70 .plate [id$="-hull"] path:first-child,.rice70 .circle g path:first-child{fill:var(--b-tag)}
+.rice70 .special-crests .crest span{background:var(--b-card);color:var(--b-text)}
+body[data-light="21"] .print70 img{filter:brightness(1.045) saturate(.9)}
+body[data-light="33"] .print70 img{filter:saturate(1.23) sepia(.1)}
+body[data-light="45"] .print70 img{filter:saturate(.67) brightness(.83)}
+body[data-light="45"] .study g path:first-child{stroke:#ffe6a8}
+body[data-light="45"] .study g path:nth-child(n+3){stroke:#6d4b2d}
+
+/* 窓枠、敷居、籾、袋は元のもの。空だけを奥に置く。 */
+.sill{background:#533e30}
+.sill text{transform:translateY(9px)}
+.sill .landscape35{display:none}
+.sill canvas{position:absolute;top:24px;left:0;width:100%;height:270px;transform:scaleX(-1)}
+.sill>svg{position:relative}
+.sill .hero-bag{color:var(--b-tagInk);background:repeating-linear-gradient(94deg,#87703c10 0 1px,transparent 2px 4px),linear-gradient(55deg,#ce9d5f77,transparent 80%),var(--b-tag)}
+body[data-light="45"] .sill>svg,body[data-light="45"] .sill:after{filter:saturate(.5) brightness(.76)}
+body[data-light="33"] .sill>svg,body[data-light="33"] .sill:after{filter:saturate(1.28)}
+.spring-book .entries{--forest:#183f5c;--vermilion:#34487a}
+.spring-book .drawers{background:#554334}
+.spring-book .drawer{background:var(--b-tag);color:var(--b-tagInk)}
+.spring-book .drawer.current{background:var(--b-chosen)}
+.spring-book .drawer .urgent{color:#683700}
+.spring-book .bag.current{box-shadow:inset 0 0 0 3px var(--forest)}
+body[data-light="45"] .drawers{background:#202c46}
+body[data-light="45"] .drawer .urgent{color:#54300a}
+.sill .window-note{background:#30241cef}
+.ledger :is(.pickers>*,.guide button,.formats button){border-color:var(--b-grid)}
+.ledger .formats button[aria-pressed=true]{color:var(--b-body)}
+.ledger button[data-detail],.study35 .ledger .to-field{color:var(--b-ink);border:1px solid var(--b-grid);background:var(--b-face)}
+.ledger .reading button[data-detail]{background:var(--b-selected);color:var(--b-body)}
+.study35 .ledger .to-field:hover,.ledger .reading button[data-detail]:hover{background:var(--b-high);color:white;text-decoration:underline}
+.ledger .entry{background:var(--b-body);border-color:var(--b-grid)}
+.ledger .entry.chosen{color:var(--b-body);background:var(--b-selected)}
+.ledger :is(.bundle,.entry,.when) small,.ledger .fav{color:inherit}
+.ledger .span{background:var(--b-grid)}
+.ledger .span span{background:var(--b-ink)}
+.ledger .span:after{background:repeating-linear-gradient(to right,transparent 0 calc(100% / 9 - 2px),var(--b-face) calc(100% / 9 - 2px) calc(100% / 9))}
+.notebook .ledger :focus-visible{outline-color:var(--b-ink)}

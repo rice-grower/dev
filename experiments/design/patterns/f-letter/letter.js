@@ -27,7 +27,7 @@
     const scene={
       B:`<span class="envelope">${post48.pressed}${post48.franks}<b>田んぼのあなたへ</b><em>穣クラフト</em></span>`,
       C:`<span class="postcard">${post48.spring}<span>水を張った日。<small>田園線　春</small></span></span>`,
-      D:scenery46.sunset+post48.postbox
+      D:window.mail95 ? mail95.scene() : scenery46.sunset+post48.postbox
     };
     if(post(k)){
       const letter=k==='D'?'封書':'絵葉書';
@@ -109,13 +109,14 @@
       <button class="caption" data-view="${one?(post(k)?'pair':'grid'):k}">${post(k)?`<b class="combo48">${k==='D'?'D＋B':'D＋C'}</b>`:`<b>${k}</b>`}<strong>${variants[k]}</strong><span class="push">${one?'比較へ　↖':'全景で開く　↗'}</span></button>
       ${view==='grid'||view==='pair'?panel(k):book(k)}</div>`).join('');
     for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.view===view||b.dataset.start===start);
+    window.mail95?.paint(board);
     fit();
   }
   function open(){
     const [k,s]=location.hash.slice(1).split('-');
-    view=[...keys,'grid','full','pair'].includes(k)?k:'D';
-    start=sources.includes(s)?s:'cover';
-    states=Object.fromEntries(keys.map(t=>[t,{page:start==='cover'?'cover':'entry',from:start==='title'?'title':'book'}]));
+    view=window.mail95 ? (k==='P'?'P':'D') : ([...keys,'grid','full','pair'].includes(k)?k:'D');
+    start=window.mail95 ? (s==='receive'?'receive':'cover') : (sources.includes(s)?s:'cover');
+    states=Object.fromEntries(keys.map(t=>[t,{page:start==='receive'?'receive':start==='cover'?'cover':'entry',from:start==='title'?'title':'book'}]));
     draw();
   }
   document.addEventListener('click',e=>{
@@ -124,6 +125,7 @@
     const {view:target,start:src,act}=b.dataset;
     if(src){history.replaceState(null,'','#'+view+'-'+src);open();return;}
     if(target){
+      if(window.mail95){history.replaceState(null,'','#'+target+'-cover');open();return;}
       view=target;history.replaceState(null,'','#'+view+'-'+start);draw();
       return;
     }
@@ -143,5 +145,6 @@
   });
   window.addEventListener('resize',fit);
   window.addEventListener('hashchange',open);
+  window.mail95?.setup(draw);
   open();
 })();

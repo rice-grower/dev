@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>田んぼのあなたへ、季節の便り。 ｜ 稲星霜 095</title>
+<link rel="stylesheet" href="parents.css">
+<style>
+section{padding-bottom:26px}
+figure img{height:auto}
+@media(max-width:500px){figcaption small{display:inline;font-size:12px}}
+.spring{background:linear-gradient(120deg,#f8e4d9,#f1dce3)}
+.summer{background:linear-gradient(120deg,#deedda,#cee9ec)}
+.autumn{background:linear-gradient(120deg,#743e34,#422638);color:#fff4da}
+.winter{background:linear-gradient(120deg,#243a60,#0a1430);color:#fff4da}
+figcaption{padding:16px 0 12px}
+figure h2{font-size:clamp(18px,1.25vw,26px)}
+figure time{font-size:14px}
+header h1{letter-spacing:.06em}
+</style>
+<main>
+<header>
+  <div><small>稲 星 霜　 /　色彩手帳　095　　 稲便り　 /　 第一通</small>
+    <h1>田んぼのあなたへ、季節の便り。</h1>
+    <p>雪をかぶった丸ポストから、水を張ったばかりの春が届く。</p>
+  </div>
+  <nav aria-label="見比べる範囲"><button aria-pressed="true">丸ポストと便り</button><button aria-pressed="false">稲便りのパネル</button><button aria-pressed="false">手帳の全景</button></nav>
+</header>
+<div id="pairs"></div>
+<footer>左は通常更新の封書、右は季節・特別更新の絵葉書。どちらも第一通を取り出したところ。挿絵を押すと画像を原寸で開きます。
+<a href="../../runs/95-mac/README.md">第95回　実験の記録 ↗</a></footer>
+</main>
+<script>
+const lights=[
+ ['spring','春の朝',8,'07:30','#ffa582','投函口に、花びら。','水を張った日。'],
+ ['summer','夏の昼',21,'13:00','#f8ffe7','雲が育つ。','田植えの頃の青。'],
+ ['autumn','秋の西日',33,'16:45','#ffbc69','稲穂に西日。','遠い春の田園線。'],
+ ['winter','星霜の夜',45,'22:20','#fff3c7','雪の帽子。','手の中だけ、春。']
+];
+const buttons=document.querySelectorAll('nav button');
+function show(mode){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  const [width,height]=[[1692,1008],[1224,1336],[1200,800]][mode];
+  document.querySelector('#pairs').innerHTML=lights.map(([key,name,week,time,sun,...notes])=>
+    '<section class="'+key+'" aria-label="'+name+'">'+['D','P'].map((state,i)=>{
+      const image='images/letters-'+['view-','panel-',''][mode]+key+'-'+(i?'card':'envelope')+'95.jpg';
+      const title=i?'春の絵葉書':'穂を添えた封書';
+      return `<figure><figcaption><div><i style="--sun:${sun}"></i><h2>${name}</h2><time>${time}</time><small>${title}</small></div>
+        <span class="route">${notes[i]}</span><a href="mail.html?light=${week}#${state}-receive" aria-label="${name}　${title}の手帳を開く">手帳を開く ↗</a>
+        </figcaption><a href="${image}"><img src="${image}" alt="${name}　${title}　${notes[i]}" width="${width}" height="${height}"></a></figure>`;
+    }).join('')+'</section>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>

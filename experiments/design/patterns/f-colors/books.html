@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>いくつもの春を、綴じて。 ｜ 稲星霜 091</title>
+<link rel="stylesheet" href="parents.css">
+<style>
+section{padding-bottom:26px}
+figure img{height:auto}
+@media(max-width:500px){figcaption small{display:inline;font-size:12px}}
+.spring{background:linear-gradient(120deg,#f8e4d9,#f1dce3)}
+.summer{background:linear-gradient(120deg,#deedda,#cee9ec)}
+.autumn{background:linear-gradient(120deg,#743e34,#422638);color:#fff4da}
+.winter{background:linear-gradient(120deg,#243a60,#0a1430);color:#fff4da}
+figcaption{padding:16px 0 12px}
+figure h2{font-size:clamp(18px,1.25vw,26px)}
+figure time{font-size:14px}
+header h1{letter-spacing:.1em}
+</style>
+<main>
+<header>
+  <div><small>稲 星 霜　 /　色彩手帳　091　　 我稲の軌跡　 /　 配合台帳</small>
+    <h1>いくつもの春を、綴じて。</h1>
+    <p>二十二年目の隣に、二十四年目の春。月白と山霞を、ようやく一冊に綴じられた。</p>
+  </div>
+  <nav aria-label="見比べる範囲"><button aria-pressed="true">表紙と和綴じ</button><button aria-pressed="false">配合台帳パネル</button><button aria-pressed="false">手帳の全景</button></nav>
+</header>
+<div id="pairs"></div>
+<footer>四季とも同じ四作。二十四年目の「月白 × 山霞」を選び、光だけを替えています。◆ は目標を描いた一作。挿絵を押すと画像を原寸で開きます。
+<a href="../../runs/91-mac/README.md">第91回　実験の記録 ↗</a></footer>
+</main>
+<script>
+const lights=[
+ ['spring','春の朝',8,'07:30','#ffa582','花びらを、挟んで。'],
+ ['summer','夏の昼',21,'13:00','#f8ffe7','青葉の影が差す。'],
+ ['autumn','秋の西日',33,'16:45','#ffbc69','西日が糸を染める。'],
+ ['winter','星霜の夜',45,'22:20','#fff3c7','月明かりで、読み返す。']
+];
+const buttons=document.querySelectorAll('nav button');
+function show(mode){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  const size=['width="1692" height="936"','width="1224" height="1336"','width="1200" height="800"'][mode];
+  document.querySelector('#pairs').innerHTML=lights.map(([key,name,week,time,sun,note])=>
+    '<section class="'+key+'" aria-label="'+name+'">'+['cover','bound'].map((state,i)=>{
+      const image='images/books-'+['view-','panel-',''][mode]+key+'-'+state+'91.jpg';
+      const title=i?'B　春の和綴じ':'D　春を綴じる';
+      return '<figure><figcaption><div><i style="--sun:'+sun+'"></i><h2>'+name+'</h2><time>'+time+'</time><small>'+title+'</small></div>'+
+        '<span class="route">'+(i?note:'')+'</span><a href="book.html?light='+week+'#'+(i?'B':'D')+'-planted" aria-label="'+name+'　'+title+'の手帳を開く">'+(i?'本を開く':'年札を選ぶ')+' ↗</a>'+
+        '</figcaption><a href="'+image+'"><img src="'+image+'" alt="'+name+'　'+title+'" '+size+'></a></figure>';
+    }).join('')+'</section>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>

@@ -1,0 +1,59 @@
+.toolbar nav button{padding:8px 12px}
+.toolbar a{color:inherit;text-underline-offset:4px}
+#question{min-height:24px}
+.notebook .motif{background-image:linear-gradient(90deg,var(--ruling) 1px,transparent 1px),linear-gradient(var(--ruling) 1px,transparent 1px);background-size:20px 20px}
+.motif .plate text{fill:var(--text)}
+.motif .plate circle{stroke:var(--edge)}
+.motif .plate circle:first-child{fill:var(--card)}
+.motif .plate path[stroke="#666"]{stroke:var(--sub)}
+.motif .plate path[fill="white"]{fill:url(#husk86);stroke:var(--stem)}
+.motif .plate path[stroke="#333"]{stroke:var(--stem)}
+.motif .plate path[stroke="#777"]{stroke:var(--trim88)}
+.motif .plate path[stroke="#999"]{stroke:var(--stem);opacity:.57}
+.motif .plate path[fill="#fafafa"]{fill:url(#leaf88);stroke:var(--edge88)}
+.motif .plate path[stroke="#555"]{stroke:var(--stem)}
+.notebook .bottom span.push,aside .count{color:var(--sub)}
+/* 台帳の周りは手帳の光。紙に刷った字と机に落ちる影は別々に調整する。 */
+aside .detail43{color:var(--sub)}
+.ledger{background:var(--body);color:var(--ink)}
+.ledger :is(.heading43 span,.entry43 small,.work43 small,.next43 small,.instrument-name){color:var(--unit)}
+.ledger .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.entry43{border-color:var(--grid)}
+.ledger :is(.work43,.next43,.heading43,.entry43,.instrument-name) button{color:var(--ink);background:var(--face);border-color:var(--grid)}
+.ledger :is(.entry43,.work43) span{color:var(--memory)}
+.ledger .instrument-name button[aria-pressed=true],.ledger .next43 .primary43{background:var(--accent);color:var(--body);border-color:var(--accent)}
+.ledger :is(.work43,.next43,.heading43,.entry43,.instrument-name) button:enabled:hover{color:var(--body);background:var(--ink)}
+.ledger .work43 button:hover :is(small,span){color:inherit}
+.ledger button:focus-visible{outline-color:var(--ink)}
+.records:is(.A,.C){color:#fafafa}
+.records :is(button,.tab):focus-visible{outline-color:currentColor}
+dialog [aria-pressed=true]{background:var(--card);color:var(--text)}
+dialog input{color:#212733;background:#fffaf0}
+dialog .line43,dialog :is(th,td){border-color:var(--edge)}
+#board[data-light="8"]{--desk:#ac7759;--sunlit:#fff5db;--shadow:#e2bcad;--hem:#412435;--shine:#fff2d6;--border:#993f28;--tag:#49384a;--ruling:#7047290b}
+#board[data-light="21"]{--desk:#68523c;--sunlit:#fffde8;--shadow:#b4d9bf;--hem:#133a37;--shine:#fff8cc;--border:#18605b;--tag:#153941;--ruling:#26654b0d}
+#board[data-light="33"]{--desk:#572f28;--sunlit:#ffdf93;--shadow:#c77a55;--hem:#411e26;--shine:#ffe6a4;--border:#862621;--tag:#452334;--ruling:#ffda930c}
+#board[data-light="45"]{--desk:#152442;--sunlit:#bfcfe7;--shadow:#7891b3;--hem:#07142c;--shine:#fff0ba;--border:#162e55;--tag:#0e1c3c;--ruling:#ffda930c}
+.records.D .tab{background:var(--tag);color:#fff6e3;border:1px solid #fff0c48c;box-shadow:0 3px 7px #0003}
+.records.D .tab[aria-pressed=true]{background:var(--shine);color:var(--hem);box-shadow:0 0 14px #ffe8ac66,inset 0 -4px var(--border)}
+.records.D .tab:enabled:hover{outline:1px solid currentColor;outline-offset:-5px}
+.records.D .tab[aria-pressed=true] i,.records.B i{color:var(--border)}
+.records.B{background:repeating-linear-gradient(177deg,transparent 0 3px,#2f17141c 3.2px 4px,transparent 4.2px 9px),linear-gradient(125deg,var(--desk),var(--hem))}
+.records.B .outside{height:100%;z-index:1;pointer-events:none}
+.records.B button{
+  background:repeating-linear-gradient(70deg,#fff9df0f 0 1px,transparent 1.3px 3px),repeating-linear-gradient(2deg,#5c301509 0 1px,transparent 1.2px 2.5px),linear-gradient(115deg,var(--shadow),var(--sunlit) 42%,var(--sunlit) 69%,var(--shadow));
+  color:var(--hem);gap:5px;padding:17px 0 10px;
+  box-shadow:0 1px var(--hem),0 3px var(--shadow),0 4px var(--hem),3px 6px 4px #100c127a,inset 0 -2px #54341650;
+}
+.records.B button:before{content:"";position:absolute;inset:3px;border:1px solid #5c3f342f;pointer-events:none}
+.records.B button[aria-pressed=true]:before{border:3px double var(--border)}
+.records.B button[aria-pressed=true]:after{content:"";position:absolute;right:11px;top:9px;width:11px;height:31px;background:var(--border);clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%)}
+.records.B button:enabled:hover{filter:brightness(1.07)}
+.B .binding{background:none;height:14px;z-index:1}
+.B .binding svg{height:100%;width:100%}
+.B button>svg{height:98px;mix-blend-mode:multiply}
+.B .name{height:110px;text-align:center;position:relative;letter-spacing:1px}
+.B .name:before,.B .name:after{content:"";position:absolute;top:8px;bottom:8px;width:1px;background:linear-gradient(transparent,currentColor 20%,currentColor 80%,transparent);opacity:.22}
+.B .name:before{left:-6px}
+.B .name:after{right:-6px}
+.B small{font-weight:600}

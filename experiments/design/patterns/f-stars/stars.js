@@ -108,6 +108,7 @@
       item().fact?'同じ一作を四つの見方で。評価を選び、［青天の霹靂］でその日に判明した一項目を読み返せます。':
       '笹舟を自殖した年。［収穫時と比べる］で、採った種籾と収穫物を並べられます。';
     history.replaceState(null,'','#'+[view,scene,type,index].join('-'));
+    window.chime92?.paint(board);
     fit();
     const scope=board.querySelector(`[data-format="${source}"]`)||board;
     if(restore)scope.querySelector(restore)?.focus({preventScroll:true});
@@ -175,5 +176,6 @@
   }
   addEventListener('resize',fit);
   addEventListener('hashchange',open);
+  window.chime92?.setup(draw);
   open();
 })();

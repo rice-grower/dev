@@ -10,6 +10,10 @@
 
 2026-12-30　[来年に残す一粒、今夜の一膳](subjects/grain/README.md)に八項目を追加。全117項目。種籾の充実、玄米と精白米の姿、炊いたご飯の艶と粒立ちを扱う。
 
+2026-12-31　[侘び寂びを試すとき、何を残すか](methods/design/wabi-sabi.md)を追加。全118項目。制作指示、挿絵、操作の読みやすさを[同じ三枚の冬](../design/patterns/f-colors/winter83.html)で見直せる。
+
+2026-12-31　[侘び寂びの入口](methods/design/wabi-sabi.md)から、[美学の見方](theories/considerations/wabi-sabi.md)、[監修と引き算](methods/patterns/restraint.md)、[イラストの描線](methods/design/weathered-lines.md)、[紙面と操作性](methods/design/quiet-layout.md)へ分けた。全122項目。[第83回の冬は03を採用](../design/runs/83-mac/README.md)。
+
 **同じ109粒の稲華なのに、片方がずしりと重そうに見えるのはなぜだろう。** [茎の反りだけを変えた二株](../design/patterns/f-ranks/images/arch-pair.png)を見ながら、まずは[姿勢を貫く一本の線](methods/design/gesture.md)から試せる。
 
 **開演40秒、あの帽子が夜空に開く。** [花火の比較案](patterns/hanabi.md)では、つばに残す光の点から、その直前に空けておく夜空、録画した一夜の終わりまでを辿る。時刻や高度な合成技術は試作候補。

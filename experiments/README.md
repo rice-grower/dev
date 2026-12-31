@@ -9,6 +9,7 @@
 - [アートディレクションの実験室](art-direction/README.md)　発注から引き継ぎまでの六段階と横断の判断。[制作を頼む・感想を返す・条件を変える](art-direction/TEMPLATE.md)ときに使う。
 - [デザイン実験室](design/README.md)　画面構成、情報の見せ方、操作と復帰を比較する。
 - [グラフィックの実験室](graphics/README.md)　絵づくり・描画・素材管理の8領域、花火の7領域、[風景の8領域](graphics/subjects/environment/README.md)。[成果物別の索引](graphics/subjects/README.md)からも引ける。[元気な稲を描くための観察](graphics/subjects/rice/README.md#vigor)と[米・種籾・炊き上がりの八項目](graphics/subjects/grain/README.md)もここから。[稲の姿と画材](graphics/patterns/README.md)と[開演40秒の帽子](graphics/patterns/hanabi.md)は比較案。
+- [侘び寂びを試すとき、何を残すか](graphics/methods/design/wabi-sabi.md)　美学、監修、挿絵、紙面の四つから選ぶ。[三つの冬と採用の記録](design/runs/83-mac/README.md)で使い方を見比べる。
 - [音の実験室](sound/README.md)　音楽、操作音、効果音、環境音を含む八分野の専門知識を整理した。[秋の田んぼと朱の丸](sound/patterns/README.md)は試聴前の比較案。
 
 ### 専門知識を場面から探す
@@ -40,6 +41,16 @@
 | 「まだ、山霞。」から「まだ」を抜いたら、何が変わる？ | [話者の声を残す整文・同じ事実の書き分け](writing/voice.md) |
 
 参照元は別リポジトリ `pr-somehow` の `e43b0d5`。各頁の末尾に元の資料の場所を記した。比較案は未試遊。既にある[初回クリックや思考発話](usability/evaluation.md)、[構図と視線](graphics/theories/heuristics/composition.md)は既存の手順を使う。
+
+### 統合書庫から、試遊の聞き方を仕入れた
+
+2026-12-31　[山霞駅で、手が止まった。](usability/playtest/README.md)　Sol・ルカ・ミトリの九篇から、眺めていた時間と操作を探した時間を聞き分ける。第65回で試す案と[仕入れ元・取得版](usability/playtest/SOURCE.md)を手元に残した。未試遊。
+
+2026-12-31　[灯りのついた家は、いまいるところ？](game-design/level-design/README.md)　レベルデザインとUI設計の[五篇](game-design/level-design/SOURCE.md)から、第94回で現在地の読み方と自分で選んだ寄り道を聞く。未試遊。
+
+2026-12-31　[まだ、何も蒔いていない。](direction/README.md)　[ゲームディレクター](direction/game/README.md)と[総合演出](direction/staging/README.md)の二冊。最初の手帳で、眺めていた時間と操作を探した時間をどう聞き分けるか。[仕入れ記録](direction/SOURCE.md)。未試遊。
+
+2026-12-31　[制作総指揮（EP）の六工程](strategy/executive-production/README.md)　[一駅で試した遊びを全駅に広げる？](strategy/executive-production/TRIAL.md#example)　次の一場面で試すこと、ほかの作品に残す時間を考える。[仕入れ記録とこまちの付箋](strategy/executive-production/SOURCE.md)。
 
 ### 比較を始めたきっかけ
 

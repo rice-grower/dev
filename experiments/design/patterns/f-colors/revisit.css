@@ -1,0 +1,26 @@
+body[data-visit] #stage .window[hidden]{display:none}
+body[data-visit] #stage .bookmark{top:48px}
+body[data-visit] #stage .bookmark strong{font:600 23px/1.5 var(--serif);margin:4px 0}
+body[data-visit] #stage .bookmark p{margin-top:4px}
+body[data-visit] #stage .instrument svg{filter:none}
+body[data-visit=spring] #stage .instrument svg{filter:brightness(.45)}
+body[data-visit] #legend78 a{color:inherit;text-underline-offset:4px}
+body[data-visit] .foot80{font-size:15px;margin-right:12px}
+body[data-visit] #stage .rail-links{margin-bottom:52px}
+body[data-visit] #stage .waypoint[aria-current] small{color:var(--navInk)}
+body[data-visit] #stage .plate>text:last-child{stroke:var(--paper)}
+body[data-visit] #stage .tag{color:var(--muted)}
+.shelf80{display:grid;grid-template-columns:424px 1fr;grid-template-rows:48px 1fr;height:800px;background:var(--paper);color:var(--text)}
+#stage .shelf80 header{background:var(--card);color:var(--text);grid-column:span 2;padding:0 28px;border-bottom:1px solid var(--edge);font-size:14px}
+.field80{position:relative;overflow:hidden}
+.field80 canvas{position:absolute;bottom:0;left:-168px;width:960px;height:576px;mask-image:linear-gradient(transparent,black 24%)}
+.field80 p{position:relative;margin:80px 48px;color:var(--sub);letter-spacing:.1em}
+.field80 strong{font:600 32px/2 var(--serif);color:var(--text)}
+.list80{padding:92px 64px;border-left:1px solid var(--edge)}
+.list80 h1{font:600 32px/1.6 var(--serif);margin:28px 0 8px}
+.list80>p{color:var(--sub);margin-bottom:36px}
+.list80 :is(details,button){width:100%;padding:24px;background:var(--card);border-radius:6px;border:1px solid var(--edge);margin-bottom:16px;text-align:left}
+.list80 summary{cursor:pointer;font-weight:600}
+.list80 small{font-size:14px;font-weight:400}
+.list80 button small{display:block;margin-top:8px}
+.list80 button:hover:not(:disabled),.list80 button:focus-visible{color:var(--navInk);background:var(--nav);outline:2px solid var(--nav)}

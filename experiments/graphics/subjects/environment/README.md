@@ -8,6 +8,7 @@
 
 | 困りごと | 参照先 |
 | --- | --- |
+| 季節が過ぎたあとに何を残すか | [侘び寂びと時間の痕跡](../../methods/design/wabi-sabi.md) |
 | 画面が切り替わっても同じ場所だと分かるか | [ランドマークと画面内の方角](../../methods/design/landmark.md) |
 | 色を抜いても主役を見つけられるか | [バリューと明度のグループ化](../../theories/principles/values.md) |
 | 何年過ぎても同じ畦に見えるか | [成長・風化・生態に沿った配置](../../methods/patterns/growth.md) |

@@ -1,0 +1,34 @@
+/* 第93回。赤鉛筆と栞の朱を残し、障子越しの光を紙にも。 */
+.toolbar a{color:#274b59}
+#board[data-light="8"]{--sheet:#fff4da;--corner:#f1cec3;--pen:#492d36;--title:#913f37}
+#board[data-light="21"]{--sheet:#fffde6;--corner:#d1e8ce;--pen:#113932;--title:#21584d}
+#board[data-light="33"]{--sheet:#ffedbe;--corner:#ffa760;--pen:#482319;--title:#7b2f1c}
+#board[data-light="45"]{--sheet:#e4ecfb;--corner:#9cb9e1;--pen:#182848;--title:#293b63}
+.rest45{background:var(--body);color:var(--ink)}
+.rest45 :is(.instrument-name,.when45 small,.top45 span){color:var(--unit)}
+.rest45 .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.rest45 button,.rest45 .scenery45 button,.when45{border-color:var(--grid);color:var(--ink)}
+.rest45 .scene45,.when45 strong{color:var(--memory)}
+.rest45 button:is(:hover:enabled,.bright,[aria-pressed=true]),.notebook .bottom button[data-act=menu]{background:var(--nav);color:var(--onNav);border-color:var(--nav)}
+.rest45 button:focus-visible{outline-color:var(--ink)}
+.rest45 .ledger45,.rest45 .compare45{color:#fff}
+.rest45 .compare45 button:not(:hover,[aria-pressed=true]){color:white;border-color:#9cadb3}
+.rest45 .compare45 button[aria-pressed=true]{background:#fff6de;color:#23323f}
+.rest45 .compare45 button:focus-visible{outline-color:white}
+.notebook .motif .bookline p{color:var(--sub)}
+.memo45{
+  background:repeating-linear-gradient(107deg,#98603206 0 1px,transparent 1px 4px),linear-gradient(125deg,var(--sheet) 46%,var(--corner));
+  color:var(--pen);box-shadow:0 3px var(--corner),1px 5px 0 #31253573,1px 9px 13px #1c102661
+}
+.memo45 p{border-color:color-mix(in srgb,var(--pen) 24%,transparent)}
+.memo45 strong{color:var(--title)}
+.memo45:after{background:linear-gradient(90deg,#922f20,#d04f36 60%,#ad3624)}
+.desk45{background:var(--body)}
+[data-light="45"] .desk45>svg>g>ellipse{filter:saturate(.67)}
+.motif .plate>g>circle{stroke:var(--edge)}
+.motif .plate>g>circle:first-child{fill:var(--card)}
+.motif .plate>g>path{stroke:var(--sub)}
+.motif .plate>g>text{fill:var(--text)}
+.motif .plate>g>g>path:first-child{fill:url(#husk86);stroke:var(--stem)}
+.motif .plate>g>g>path[fill="none"]{stroke:var(--stem)}
+.motif .plate>g>g>path[clip-path]{stroke:var(--gold)}

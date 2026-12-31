@@ -2,15 +2,16 @@
 (()=>{
   const $=q=>document.querySelector(q);
   const board=$('#board'),dialog=$('dialog');
-  const covers=new URLSearchParams(location.search).has('covers');
+  const station=typeof station82==='undefined'?null:station82;
+  const covers=!!station||new URLSearchParams(location.search).has('covers');
   let onCover=covers;
-  if(covers){
+  if(covers&&!station){
     $('.title span').textContent='稲星霜　 /　 MAC　40';
     $('h1').textContent='時を進める　／　次の一年へ';
     $('#question').textContent='山霞を植えて1年後へ。最初に止まる週と到着する週は？　右上のアイコンで表紙を切り替え、［進行予定］で詳しく読めます。';
   }
   const titles=covers?timeCovers.titles:{A:'行き先と日付を一覧で読む',B:'二年の暦に重ねる',C:'進める長さで選ぶ',D:'途中の作業と到着を分ける'};
-  const samples=['plant','due','resume','arrived'];
+  const samples=station?Object.keys(station.starts):['plant','due','resume','arrived'];
   const keys=Object.keys(titles);
   const initialView=covers?'C':'D';
   const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -27,11 +28,12 @@
   function reset(id){
     stop();
     onCover=covers;
-    start=samples.includes(id)?id:'plant';
+    start=samples.includes(id)?id:samples[0];
     const resumed=start==='resume',arrived=start==='arrived';
     s={now:resumed?33:arrived?61:13,plan:resumed?{from:13,to:61}:null,
       harvest:resumed||arrived?33:0,units:resumed||arrived?1:0,old:start==='due'?2:0,
       held:false,wait:'',pick:resumed?'resume':arrived?'sow':'year',instant:false,busy:false};
+    if(station)Object.assign(s,station.starts[start]);
   }
   function load(){
     const [v,id]=location.hash.slice(1).split('-');
@@ -151,7 +153,7 @@
     const layout=()=>{
       const rows=options();
       if(!onCover)return `<div class="layout28">${({A:list,B:calendar,C:clocks,D:route})[covers?'D':k](rows,o)}</div>`;
-      return timeCovers.layout(k,{s,o,stop:firstStop(o.to),rows,choice,short,week,season});
+      return timeCovers.layout(k,{s,o,stop:firstStop(o.to),rows,choice,short,week,season,station});
     };
     return `<section class="time28 ${s.plan?'planned':''}"><div class="instrument-name">TIME　 /　 48 WEEKS${covers&&!s.busy?timeCovers.tabs(onCover,view):''}</div>
       <div class="row head"><strong>時を進める</strong><b class="push">${date(s.now)}　／　第${week(s.now)}週</b></div>
@@ -205,7 +207,9 @@
       document.querySelectorAll('nav [data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===value));
     }
     history.replaceState(null,'','#'+view+'-'+start);
+    if(station)station.paint(board,week(s.now),s.busy);
     fit();
+    if(station&&focus==='.caption')focus='.time28 [aria-pressed=true]';
     if(focus)$(`[data-case="${source}"] ${focus}`)?.focus({preventScroll:true});
   }
   function show(title,body,buttons=act('close','閉じる')){
@@ -300,7 +304,7 @@
       if(a==='harvest')work();
       return;
     }
-    if(b.id==='reset')view=initialView;
+    if(b.id==='reset'||(station&&d.start))view=initialView;
     if(b.id==='reset'||d.start){reset(d.start);draw();return}
     if(s.busy){
       if(a==='skip'){stop();advance(true)}

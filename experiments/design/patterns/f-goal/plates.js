@@ -43,6 +43,9 @@ const goalCharts=(()=>{
     const value=i=>goals[i]==null?'—':goals[i].toFixed(1);
     const mark=(i,pt)=>{
       const [a,b]=parents.map(row=>pt(row[i]));
+      if(k==='D'&&variant&&window.moonStudy?.parents){
+        return window.moonStudy.parents(a,b,reading?pt(actual[i]):null,goals[i]==null?null:pt(goals[i]));
+      }
       const stamps=reading?dot(...pt(actual[i]),6,blue):
         dot(...a,5,blue)+path(`M${b[0]-5} ${b[1]-5}h10v10h-10Z`,paper,2);
       const pos=goals[i]==null?null:pt(goals[i]);

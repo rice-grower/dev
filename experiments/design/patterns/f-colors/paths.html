@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遠くまで来ても、家の灯り。 ｜ 稲星霜 094</title>
+<link rel="stylesheet" href="parents.css">
+<style>
+section{padding-bottom:26px}
+figure img{height:auto}
+@media(max-width:500px){figcaption small{display:inline;font-size:12px}}
+.spring{background:linear-gradient(120deg,#f8e4d9,#f1dce3)}
+.summer{background:linear-gradient(120deg,#deedda,#cee9ec)}
+.autumn{background:linear-gradient(120deg,#743e34,#422638);color:#fff4da}
+.winter{background:linear-gradient(120deg,#243a60,#0a1430);color:#fff4da}
+figcaption{padding:16px 0 12px}
+figure h2{font-size:clamp(18px,1.25vw,26px)}
+figure time{font-size:14px}
+header h1{letter-spacing:.06em}
+</style>
+<main>
+<header>
+  <div><small>稲 星 霜　 /　色彩手帳　094　　 望郷の頁　 /　 山霞</small>
+    <h1>遠くまで来ても、家の灯り。</h1>
+    <p>親を辿って、橋を渡って。振り返れば、あの家がまだ見える。</p>
+  </div>
+  <nav aria-label="見比べる範囲"><button aria-pressed="true">田んぼの見取図</button><button aria-pressed="false">望郷の頁</button><button aria-pressed="false">手帳の全景</button></nav>
+</header>
+<div id="pairs"></div>
+<footer>四季とも1年目第33週、山霞の初収穫。左は親の記録、右は折り目から帰ったところ。光を替えても手帳の暦は進みません。挿絵を押すと画像を原寸で開きます。
+<a href="../../runs/94-mac/README.md">第94回　実験の記録 ↗</a></footer>
+</main>
+<script>
+const lights=[
+ ['spring','春の朝',8,'07:30','#ffa582','水を張った朝。','桜も水面に。'],
+ ['summer','夏の昼',21,'13:00','#f8ffe7','青田に白鷺。','畦の先の家。'],
+ ['autumn','秋の西日',33,'16:45','#ffbc69','黄金の田を抜けて。','最初のひと秋。'],
+ ['winter','星霜の夜',45,'22:20','#fff3c7','もう、灯っている。','ただいま。']
+];
+const buttons=document.querySelectorAll('nav button');
+function show(mode){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  const [width,height]=[[1692,888],[1224,1336],[1200,800]][mode];
+  document.querySelector('#pairs').innerHTML=lights.map(([key,name,week,time,sun,...notes])=>
+    '<section class="'+key+'" aria-label="'+name+'">'+['parent','home'].map((state,i)=>{
+      const image='images/paths-'+['view-','panel-',''][mode]+key+'-'+state+'94.jpg';
+      const title=i?'山霞の初収穫':'親の記録';
+      return `<figure><figcaption><div><i style="--sun:${sun}"></i><h2>${name}</h2><time>${time}</time><small>${title}</small></div>
+        <span class="route">${notes[i]}</span><a href="path.html?light=${week}#A-${state}" aria-label="${name}　${title}の手帳を開く">手帳を開く ↗</a>
+        </figcaption><a href="${image}"><img src="${image}" alt="${name}　${title}　${notes[i]}" width="${width}" height="${height}"></a></figure>`;
+    }).join('')+'</section>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>

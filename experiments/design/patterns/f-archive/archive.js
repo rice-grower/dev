@@ -137,6 +137,7 @@
        ${view==='grid'?panel(k):book(k)}</div>`).join('');
     document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view||b.dataset.scene===scene));
     history.replaceState(null,'','#'+view+'-'+scene);
+    window.villageSeason?.paint(board);
     fit();
     if(focus){
       const section=$('[data-case="'+source+'"]')||board;
@@ -198,7 +199,7 @@
       <p>${details(r)}</p>${r.stars?'<p>種籾の秘めたる力　★★☆☆☆　／　未命名</p>':''}
       <hr><b>今年の山霞から　／　${r.branch}</b><p>前後の記録を抜粋。移動すると全記録に戻ります。［戻る］で元の条件を復元できます。</p>
       <div class="links">${relations}</div>
-      ${r.id===late.id?'<a class="primary" target="_blank" rel="noopener" href="../f-naming/index.html#D-late">この一粒に名前を付ける　↗</a>':''}`);
+      ${r.id===late.id?'<a class="primary" target="_blank" rel="noopener" href="'+(window.villageSeason?.namingURL||'../f-naming/index.html#D-late')+'">この一粒に名前を付ける　↗</a>':''}`);
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
@@ -240,5 +241,6 @@
   }
   $('#blind').onchange=e=>document.body.classList.toggle('blind',e.target.checked);
   if(new URLSearchParams(location.search).has('export'))document.body.classList.add('export');
+  window.villageSeason?.setup(()=>draw());
   window.addEventListener('hashchange',load);window.addEventListener('resize',fit);load();
 })();

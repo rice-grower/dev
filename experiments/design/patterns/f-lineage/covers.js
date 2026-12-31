@@ -195,7 +195,9 @@ const lineageCovers=(()=>{
     // ①と②は異なる継承経路。今回の収穫だけを同じ位置に残す。
     const xy=copy?[[80,148],[213,108],[353,62],[484,139]]:[[80,148],[222,72],[350,155],[484,80]],gold='#ffe197';
     const thread=xy.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join('');
-    return (sky??=night())+line(thread,'#fdd98524',8)+line(thread,gold,1.5)+
+    const daylight=window.lineageSeason;
+    const back=daylight?daylight.sky(thread,xy,copy):(sky??=night())+line(thread,'#fdd98524',8)+line(thread,gold,1.5);
+    return back+
       times(3,i=>{
         const [x,y]=xy[i],[a,b]=xy[i+1];
         return arrow((x+a)/2,(y+b)/2,Math.atan2(y-b,x-a)*180/Math.PI,gold);
@@ -203,9 +205,10 @@ const lineageCovers=(()=>{
       rows.map((r,i)=>{
         const [x,y]=xy[i],active=i===step;
         return choose(r,i,step,[x-62,y-31,124,118],place(x,y,1,
+          (daylight?.faint()?daylight.mark(active,r[2]===0):
           times(5,j=>dot(0,0,10+j*5,'#ffd27215'))+
           (active?`<circle r="24" fill="none" stroke="${gold}" stroke-width="1.5"/>`:'')+
-          dot(0,0,12,'#182345')+(r[2]===0?`<circle r="11" fill="none" stroke="#fff1bf" stroke-width="2"/>`:sparkle(0,0,1.38,'#fff8cf'))+
+          dot(0,0,12,'#182345')+(r[2]===0?`<circle r="11" fill="none" stroke="#fff1bf" stroke-width="2"/>`:sparkle(0,0,1.38,'#fff8cf')))+
           label(0,45,gen(r),gold,14,'sky39')+label(0,70,r[1],'white',20,'brush39 sky39')+
           (i===3||r[2]===0||i===0?label(0,93,r[2]===0?'未発現 0％':role(r,i),gold,14,'sky39'):'')));
       }).join('');
@@ -214,13 +217,14 @@ const lineageCovers=(()=>{
     const r=rows[step],silent=r[2]===0;
     const sub=step?r[1]+' → '+rows[step-1][1]+(silent?'　未発現のまま伝達':''):'今回の収穫　／　'+rows[1][1]+'から';
     const title=patterns[p][1],id='山霞'+'①②'[copy];
+    const pin=window.lineageSeason?'山霞由来　甘み＋'+'①②'[copy]:id+'　甘み＋';
     const content=page?chart:`<svg class="scene39" viewBox="0 0 564 432" width="564" height="432" aria-label="${title}　${id}の甘み＋">
         ${[book,specimens,cords,stars][p](rows,step,copy)}</svg>`;
     return `<main class="panel39">
       <div class="instrument mono">${icon('branch',16)} 継承元　/　LINEAGE <i></i>
         <div class="tabs39" role="group" aria-label="継承元の見方">${tabs(p,page,single)}</div>
       </div>
-      <div class="row lineage-title"><h1>一縷の血脈</h1><strong class="push pin39">${id}　甘み＋</strong></div>
+      <div class="row lineage-title"><h1>一縷の血脈</h1><strong class="push pin39">${pin}</strong></div>
       ${content}${nav}
       <div class="lineage-detail">${icon('info',16)}${sub}<span class="push">発現度　<b>${r[2]}%</b>　　伝達率　<b>${r[3]}%</b></span></div>
     </main>`;

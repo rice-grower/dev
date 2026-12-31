@@ -10,6 +10,44 @@
 
 [第77回の決定](../../experiments/design/runs/77-mac/README.md)で、初期設定は **［季節にまかせる］**。挿絵と操作系が一年で和紙の朝から星霜の夜へ移る。［自分で選ぶ］では[第67回の16通り](../../experiments/design/runs/67-mac/README.md)を使え、最初の候補はB×B「田園と科学」。第73回で足すのは、色をどこで何のために使うかという約束。色番号は試作値。[第78回](../../experiments/design/runs/78-mac/README.md)では、既存の[山霞の収穫結果](../../experiments/design/patterns/f-colors/harvest.html)に季節の光と固定色B×Bを適用。[第79回](../../experiments/design/runs/79-mac/README.md)は稲華の初霜まで同じ配色を広げ、[山霞と並べて確認](../../experiments/design/patterns/f-colors/harvest-pair.html)。他の画面への一括反映はこれから。
 
+[第80回](../../experiments/design/runs/80-mac/README.md)で[翌春と二十三年後](../../experiments/design/patterns/f-colors/revisit.html)の両場面に **甲を採用**。［季節にまかせる］では過去の収穫記録も、手帳を開いたゲーム内の現在の週で挿絵と操作系を揃える。収穫年と週は稲の名前のそばに残し、現在の週、在庫、採取可否も文字で示す。
+
+[第81回](../../experiments/design/runs/81-mac/README.md)では[種籾帳の窓辺](../../experiments/design/patterns/f-colors/ledger.html)に**季節連動を採用**。窓の景色、標本、稲、紙と計器が同じ季節の光を受ける。御贔屓の栞、選択の枠とチェック、使用期限の下線、採取済みの朱の丸を分けた。第12週の在庫に四つの光を当てた試作で、週の進行や期限の処理には触れていない。
+
+[第82回](../../experiments/design/runs/82-mac/README.md)で[田園線の山霞駅](../../experiments/design/patterns/f-colors/station.html)の**四季の配色を採用**。切符の行き先を替えても、第一圃場と駅には今週の光を残す。四季の見本では出発週を替え、途中の作業と到着予定も同じ週から数え直した。
+
+[第83回](../../experiments/design/runs/83-mac/README.md)は[忘れ香と夕凪の親選び](../../experiments/design/patterns/f-colors/parents.html)で表紙Dの配色を比較した。春の朝と夏の昼にも月を残し、二枚の田に映る光を空と合わせた。二穂は同じ金色で、選択中の親には札の枠とチェックを付ける。第12週の在庫・作期は固定。
+
+[第83回の別案](../../experiments/design/patterns/f-colors/parents-growth.html)は季節に合わせて中央の稲の姿も替える。冬は刈り株と薄雪に、一軒だけ灯りを残した。左は収穫時の姿に今の光が差す。季節の挿絵と、手元の標本・在庫を分けて読めるかを比較する。
+
+[第83回Cの三つの冬](../../experiments/design/patterns/f-colors/winter83.html)では刈り株、手前の枯れ草、左右の草丈と月の陰影を変えた案を比較。**冬は[03「枯れ草の向こうに。」](../../experiments/design/patterns/f-colors/images/parents-grass-winter83.jpg)を採用。** 月の模様を引き、穂のなくなった空間に山と家の灯りを残す。[侘び寂びの手法](../../experiments/graphics/methods/design/wabi-sabi.md)は挿絵に限り、二親の札や操作部には従来の明度差と印を保った。
+
+[第84回](../../experiments/design/runs/84-mac/README.md)は[収穫物の比較・選抜の表紙D](../../experiments/design/patterns/f-colors/meals.html)で12年目と11年目の山霞に同じ季節の光を当てる。飯碗、盛り、照りは左右共通。冬は葉を落とし、湯気の間に一軒だけ灯す。年、●と○、採取状態、甘みの下地は四季を通じて暗く保つ。**四季の二膳を採用。**
+
+[第85回](../../experiments/design/runs/85-mac/README.md)は[因子の継承元の表紙D](../../experiments/design/patterns/f-colors/stars.html)で[夜以外の星を二案比較](../../experiments/design/patterns/f-colors/starlight.html)。02は春夏秋の星と矢印を空に溶かし、夜は01と同じ光に戻す。未発現の小さな輪、選択中の外輪、名前と数値を残す。季節の光は発現度・伝達率とは独立。**02「空に溶かす」を採用。**
+
+[第86回](../../experiments/design/runs/86-mac/README.md)は[月の出る里](../../experiments/design/patterns/f-colors/villages.html)。二本の道の先の月に共通の祖先「月白」と年産を記す。昼は月明かりを抑え、文字、選択の輪、押せる範囲は保つ。四季でも枝の実線・破線は同じ。**四季の「月の出る里」を採用。**
+
+[第87回](../../experiments/design/runs/87-mac/README.md)は[七十五年後の命名の前後](../../experiments/design/patterns/f-colors/inscriptions.html)。第86回の里から光を引き継ぎ、命名の前後で月と遠山、窓の灯りを固定。空札、薄墨の下書き、濃い墨の現在名を分け、初命名の二行を残す。**四季の色と命名前後の見せ方を採用。**
+
+[第88回](../../experiments/design/runs/88-mac/README.md)は[初めての米袋](../../experiments/design/patterns/f-colors/brands.html)。紙の折り目や裾の図案に四季の光を通す。稲と袋の試し押しは墨色の破線、設立後は朱の縦印。朱の丸は採取済みのために残す。**四季の米袋と設立前後の印の見せ方を採用。**
+
+[第89回](../../experiments/design/runs/89-mac/README.md)は[十代目の山霞と品種確立後の淡雪](../../experiments/design/patterns/f-colors/blooms.html)。手帳の光に合わせて枝の露、青葉、紅葉、雪を替える。枝先の一輪は品種を立てた記録にだけ描く。四季ともブランドの朱印は同じ。**四季の表紙と確立後の演出を採用。**
+
+[第90回](../../experiments/design/runs/90-mac/README.md)は[育種目標D「水鏡の一番星」](../../experiments/design/patterns/f-colors/wishes.html)。香りの◆は昼にも見える金の星。目標を置いた列にだけ光を落とす。月とその映り込みは外した後にも残る。四季で比較中。
+
+[第91回](../../experiments/design/runs/91-mac/README.md)は[配合台帳の表紙と和綴じ](../../experiments/design/patterns/f-colors/books.html)。棚田と紙は手帳を開いた季節の光を受ける。四冊の丸窓は日輪と山の位置を巻ごとに保ち、何度訪れても同じ本を探せるようにした。**表紙Dと和綴じBの四季の彩色を採用。**
+
+[第92回](../../experiments/design/runs/92-mac/README.md)は[夏音の風鈴と二枚の栞](../../experiments/design/patterns/f-colors/chimes.html)。手帳を開く季節で軒先と机の光を替える。冬は短冊を垂らし、風の栞はそのまま。採取時と再評価の日付、星数、選択は光から独立。**表紙D「風鈴の夜」とB「二枚の栞」の四季の彩色を採用。**
+
+[第93回](../../experiments/design/runs/93-mac/README.md)は[思案の栞Dの窓辺](../../experiments/design/patterns/f-colors/desks.html)。季節の光は窓外から机と三行の紙まで届く。田園線と橋の切替では窓外だけを重ね替え、下書きと暦を保つ。**二景の四季の彩色を採用。**
+
+[第94回](../../experiments/design/runs/94-mac/README.md)は[望郷の頁Aの四季](../../experiments/design/patterns/f-colors/paths.html)。親の記録と山霞の初収穫で畦と橋を揃え、冬の窓明かりと水面の反射は家に固定。現在地は輪、札、文字で示す。**四季の寄り道と帰着の彩色を採用。**
+
+[第95回](../../experiments/design/runs/95-mac/README.md)は[稲便りの封書と絵葉書](../../experiments/design/patterns/f-colors/letters.html)。紙の縁まで手帳を開いた季節の光が届く。絵葉書に刷られた田園線は雪の夜にも春のまま。**二通の四季の彩色を採用。**
+
+[第96回](../../experiments/design/runs/96-mac/README.md)は[星霜の文箱の三つの表紙](../../experiments/design/patterns/f-colors/cases.html)。藍の織り目、革の擦れ、黒漆と金粉に同じ季節の光を当てる。絵柄と光を替えても三冊の中身と書き出し日時はそのまま。**三つの表紙の四季の彩色を採用。**
+
 | 場所 | 一緒に替えるもの | 変えずに残すもの |
 | --- | --- | --- |
 | 左の挿絵 | 空、山、田、稲、そこに載る名前と所感 | 一作の名前と所感の内容、葉の張り、穂の重み、種籾の揃い、米の形 |

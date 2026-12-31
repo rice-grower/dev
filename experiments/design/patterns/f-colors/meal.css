@@ -1,0 +1,39 @@
+/* 第84回。収穫履歴の表紙Dを四季の光で見る。 */
+body{background:#f4f0e7;color:#23364b}
+#controls{max-width:1232px}
+#question a{color:#354c64}
+.toolbar button[aria-pressed=true]{background:#21364d}
+#board .caption[data-view]{display:none}
+.blind #board{filter:grayscale(1)}
+.blind #question{visibility:visible}
+#viewport{box-shadow:0 6px 24px #33231829}
+.notebook,.notebook :is(.bottom,.macbar,aside,.motif){background:var(--paper);color:var(--text);border-color:var(--edge)}
+.macbar em,.notebook .index-info,.bottom .push{border-color:var(--edge)}
+.macbar span:first-child{color:var(--edge)}
+.hour84{font:500 13px var(--mono);color:var(--sub);letter-spacing:.05em}
+aside p,.index-info,.motif .bookline{color:var(--sub)}
+.index-info b,.motif .bookline :is(strong,p){color:var(--text)}
+.notebook aside button{color:var(--text);background:var(--card);border-color:var(--edge)}
+.notebook aside button:is([aria-pressed=true],:enabled:hover),.notebook .bottom button:enabled:hover{background:var(--nav);color:var(--onNav)}
+.notebook .bottom [data-menu]:disabled{color:var(--sub);border:1px solid var(--edge);background:var(--paper)}
+.plate>rect{opacity:.27}
+.plate>text{fill:var(--sub)}
+.plate>path[stroke="#555"]{stroke:var(--stem)}
+.plate>path[stroke="#333"]{stroke:var(--leafEdge);fill:url(#blade84)}
+.plate>path[stroke="#777"],.plate>path[stroke="#666"]{stroke:var(--leafShine)}
+.plate>path[stroke="#282828"]{stroke:var(--stem);fill:url(#stalk84)}
+#hull path:first-child{fill:url(#rice84);stroke:var(--stem)}
+#hull path:nth-child(2){stroke:var(--husk)}
+
+.notebook .circle>path:not([stroke-dasharray]){stroke:var(--seal)}
+.notebook .bottom button[data-do=receipt]{color:var(--text);background:var(--card);border-color:var(--edge)}
+.select29:has(.scene84){color:var(--ink);background:var(--body)}
+.select29:has(.scene84) :is(small,.instrument-name){color:var(--unit)}
+.select29:has(.scene84) :is(.fixed29,.foot29 span){border-color:var(--grid)}
+.select29:has(.scene84) button:not(.dish38){color:var(--ink);background:var(--face);border-color:var(--grid)}
+.select29:has(.scene84) :is(.tabs38 button[aria-pressed=true],.foot29 .row button:last-child:enabled){color:var(--body);background:var(--accent)}
+.select29:has(.scene84) button:not(.dish38):enabled:hover{background:var(--ink);color:var(--body);text-decoration:underline}
+.select29:has(.scene84) button:focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
+.select29:has(.scene84) button:disabled{color:var(--unit);opacity:.65}
+.artD:has(.scene84){background:var(--table)}
+.artD:has(.scene84) .sweet38{color:var(--glint)}

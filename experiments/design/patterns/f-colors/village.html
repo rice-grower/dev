@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 七十五年、同じ月を見ていた。</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-archive/archive.css">
+<link rel="stylesheet" href="village.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　86</span><h1>七十五年、同じ月を見ていた。</h1></div>
+  <div class="toolbar">
+    <nav aria-label="光の見本">
+      <button data-light="8">春の朝　07:30</button><button data-light="21">夏の昼　13:00</button>
+      <button data-light="33">秋の西日　16:45</button><button data-light="45">星霜の夜　22:20</button>
+    </nav>
+    <nav aria-label="試す場面"><button data-scene="late">七十五年前</button><button data-scene="twins">同名の二粒</button>
+      <button data-scene="start">今年から探す</button></nav>
+    <label><input type="checkbox" id="blind"> 白黒</label>
+    <button id="reset">場面を戻す</button>
+  </div>
+  <div id="question"><a href="villages.html">← 四季を並べる</a>　87年目 第33週の系譜を固定して、表紙Dの光を比較。月や親の札を押して一作を選びます。</div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="sliver"><path d="M-6 -122Q100 -42 16 103Q60 -40 -6 -122Z"/></clipPath>
+</defs></svg>
+<div id="viewport"><div id="board"></div></div>
+<div role="status" id="notice"></div>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button data-close>閉じる　×</button></div><div id="content"></div></dialog>
+<script src="../f-leaf/blade.js"></script>
+<script src="../f-husk/grain.js"></script>
+<script src="../base.js"></script>
+<script src="../f-naming/records.js"></script>
+<script src="../f-naming/drawings.js"></script>
+<script src="../f-archive/scenes.js"></script>
+<script src="colors.js"></script>
+<script src="roles.js"></script>
+<script src="../f-day/season.js"></script>
+<script src="../f-day/passage.js"></script>
+<script src="village.js"></script>
+<script src="../f-archive/archive.js"></script>
+</body></html>

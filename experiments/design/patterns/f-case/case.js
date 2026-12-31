@@ -17,13 +17,18 @@
   const cell=f=>f?`<div>${f.name}<small>${f.when}</small></div>`:'<div>空き枠<small>記録なし</small></div>';
   const list=farms=>`<div class="inventory"><div class="row">${icon('book')} 手帳の目録<span class="push">全 03 枠</span></div>
     ${farms.map((f,i)=>`<div class="ledger"><b>0${i+1}</b><span>${slot(i)}</span><strong>${f?.name||'空き枠'}</strong><span class="push">${f?.when||'記録なし'}</span></div>`).join('')}</div>`;
-  const art=(k,farms)=>k==='A'?list(farms):k==='B'?craft49.wrapped(farms):k==='C'?craft49.travel:craft49.lacquer;
+  function art(k,farms){
+    if(k==='A')return list(farms);
+    if(window.case96)return case96.art(k,farms);
+    return k==='B'?craft49.wrapped(farms):k==='C'?craft49.travel:craft49.lacquer;
+  }
   const titles={cover:'星霜の文箱',save:'手帳を書き出す',read:'復元する文箱を選ぶ',compare:'三冊を復元しますか',saved:'文箱に収めました',restored:'三冊を復元しました',error:'手帳は変わっていません'};
   const covers=['B','C','D'];
   const pickCover=()=>covers[Math.floor(Math.random()*covers.length)];
   let view,start,states,cover;
   // 採用版の三冊は、表紙が替わっても同じ。比較用の四案はそれぞれ独立。
-  const stateFor=k=>states[view==='random'?'random':k];
+  // 第96回はB・C・Dを指定しても同じ三冊を引き継ぐ。
+  const stateFor=k=>states[(window.case96||view==='random')?'random':k];
   function panel(k){
     const {page,farms,file,saved,error}=stateFor(k);
     const head=`<div class="instrument-name">${icon('fold',18)} 農業手帳　 /　 星霜の文箱 <span class="push">ARCHIVE　 01 — 03</span></div>
@@ -83,11 +88,12 @@
       <button class="caption" data-view="${one?'grid':k}"><b>${k}</b><strong>${variants[k][0]}</strong><span class="push">${one?'比較へ　↖':'全景で開く　↗'}</span></button>
       ${view==='grid'?panel(k):book(k)}</div>`).join('');
     for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.view===view||b.dataset.start===start);
+    window.case96?.paint(board);
     fit();
   }
   function open(){
     const [k,s]=location.hash.slice(1).split('-');
-    view=[...keys,'grid','full'].includes(k)?k:'random';
+    view=(window.case96?covers:[...keys,'grid','full']).includes(k)?k:'random';
     if(view==='random')cover=pickCover();
     start=['compare','fail'].includes(s)?s:'cover';
     states=Object.fromEntries([...keys,'random'].map(t=>[t,{page:start==='cover'?'cover':'compare',farms:current,file:archive}]));
@@ -146,5 +152,6 @@
   });
   window.addEventListener('resize',fit);
   window.addEventListener('hashchange',open);
+  window.case96?.setup(draw);
   open();
 })();

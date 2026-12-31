@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十代目の秋、まだ山霞。 ｜ 稲星霜 089</title>
+<link rel="stylesheet" href="parents.css">
+<style>
+section{padding-bottom:26px}
+figure img{height:auto}
+@media(max-width:500px){figcaption small{display:inline;font-size:12px}}
+.spring{background:linear-gradient(120deg,#f8e4d9,#f1dce3)}
+.summer{background:linear-gradient(120deg,#deedda,#cee9ec)}
+.autumn{background:linear-gradient(120deg,#743e34,#422638);color:#fff4da}
+.winter{background:linear-gradient(120deg,#243a60,#0a1430);color:#fff4da}
+figcaption{padding:16px 0 12px}
+figure h2{font-size:clamp(18px,1.25vw,26px)}
+figure time{font-size:14px}
+header h1{letter-spacing:.1em}
+</style>
+<main>
+<header>
+  <div><small>稲 星 霜　 /　色彩手帳　089　　 十代目の枝　 /　 品種確立</small>
+    <h1>十代目の秋、まだ山霞。</h1>
+    <p>十代、控えめな甘みを守ってきた。今日、この枝に「淡雪」と名を付ける。</p>
+  </div>
+  <nav aria-label="見比べる範囲"><button aria-pressed="true">枝を大きく</button><button aria-pressed="false">品種確立パネル</button><button aria-pressed="false">手帳の全景</button></nav>
+</header>
+<div id="pairs"></div>
+<footer>四季とも10年目 第33週の同じ手帳。挿絵を押すと画像を原寸で開きます。
+<a href="../../runs/89-mac/README.md">第89回　実験の記録 ↗</a></footer>
+</main>
+<script>
+const lights=[
+ ['spring','春の朝',8,'07:30','#ffa582','ひと粒の露。'],
+ ['summer','夏の昼',21,'13:00','#f8ffe7','青葉の陰で。'],
+ ['autumn','秋の西日',33,'16:45','#ffbc69','十代目の西日。'],
+ ['winter','星霜の夜',45,'22:20','#fff3c7','雪の上に、淡雪。']
+];
+const buttons=document.querySelectorAll('nav button');
+function show(mode){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  const size=['width="1692" height="900"','width="1224" height="1336"','width="1200" height="800"'][mode];
+  document.querySelector('#pairs').innerHTML=lights.map(([key,name,week,time,sun,note])=>
+    '<section class="'+key+'" aria-label="'+name+'">'+['before','after'].map((state,i)=>{
+      const image='images/blooms-'+['view-','panel-',''][mode]+key+'-'+state+'89.jpg';
+      const title=i?'確立後　淡雪':'表紙　まだ、山霞。';
+      return '<figure><figcaption><div><i style="--sun:'+sun+'"></i><h2>'+name+'</h2><time>'+time+'</time><small>'+title+'</small></div>'+
+        '<span class="route">'+(i?note:'')+'</span><a href="bloom.html?light='+week+'#D-'+(i?'born':'now')+'" aria-label="'+name+'　'+title+'の手帳を開く">'+(i?'記録を読む':'名を付ける')+' ↗</a>'+
+        '</figcaption><a href="'+image+'"><img src="'+image+'" alt="'+name+'　'+title+'" '+size+'></a></figure>';
+    }).join('')+'</section>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>

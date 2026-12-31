@@ -1,0 +1,49 @@
+/* 第87回。手帳と計器には「月の出る里」の光を通す。 */
+#controls #example,#reset{padding:6px 12px;border-radius:5px}
+#controls button:enabled:hover{background:#345469;color:white}
+#example:disabled{opacity:.55}
+.sheet31>div,.sheet31>small,.sheet31>span{color:var(--sub)}
+.sheet31>svg>circle,.sheet31>svg>path{stroke:var(--edge)}
+.sheet31>svg>g>path{stroke:var(--stem)}
+.sheet31>svg>g>path:first-child{fill:url(#husk86)}
+.sheet31>svg>g>path:last-child{stroke:var(--husk)}
+.sheet31>p,.entry31,.saved31,.now31,.top31 small{border-color:var(--grid)}
+.sheet31>p{border-color:var(--edge)}
+.name31{background:var(--body);color:var(--ink)}
+.name31 :is(small,.instrument-name,.now31 span){color:var(--unit)}
+.name31 .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.name31 button,.entry31 input{background:var(--face);color:var(--ink);border-color:var(--grid)}
+.entry31 input{border-color:var(--unit)}
+.entry31 input::placeholder{color:var(--unit)}
+.name31 .actions31 button:last-child:enabled{background:var(--accent);color:var(--body);border-color:var(--accent)}
+.name31 button:disabled{color:var(--unit);border-style:dashed}
+.name31 button:enabled:hover,.name31 .actions31 button:enabled:hover{background:var(--ink);color:var(--body)}
+.name31 button:focus-visible,.entry31 input:focus{outline:2px dashed var(--accent);outline-offset:2px}
+.notebook :is(aside,.bottom) button:focus-visible{outline-color:var(--text)}
+.page31{border-color:var(--rim)}
+.name31 .page31 small{color:#fff5da;background:var(--slip);font-size:14px}
+.vertical31{
+  background:linear-gradient(100deg,#ab7e4928,transparent 20%,#fff3 68%,#b7804724),var(--slip-paper);
+  outline-color:var(--rim);border-color:#fff3d9;box-shadow:2px 4px 10px #06102e55; color:#242530;
+}
+.vertical31:before,.vertical31:after{content:"";position:absolute;left:27px;top:17px;width:20px;height:1px;background:var(--rim);opacity:.65}
+.vertical31:after{top:auto;bottom:17px}
+.vertical31 .preview{font-weight:500;letter-spacing:.045em;max-height:186px}
+.vertical31 .preview[data-length=brief]{font-size:43px}
+.vertical31 .preview[data-length=long]{letter-spacing:0}
+.vertical31:has([data-length=medium],[data-length=long]):before,.vertical31:has([data-length=medium],[data-length=long]):after{display:none}
+[data-state=draft] .vertical31 .preview{color:#675e53}
+[data-state=named] .vertical31 .preview{font-weight:600}
+.post31{padding:0 22px 0 32px}
+.post31 p{font-size:22px;letter-spacing:.14em;line-height:1.85;font-variant-numeric:tabular-nums}
+.post31 span{font:500 16px/2 var(--serif);color:var(--memory);border-color:currentColor;padding:0 10px}
+@media(prefers-reduced-motion:no-preference){
+  .ink31 p{animation:ink87 1.08s ease-out both}
+  .ink31 span{animation:after87 .44s .96s ease-out both}
+}
+@keyframes ink87{0%{clip-path:inset(0 100% 50% 0)}40%,55%{clip-path:inset(0 0 50% 0)}100%{clip-path:inset(0)}}
+@keyframes after87{from{opacity:0}to{opacity:1}}
+dialog{background:var(--paper);color:var(--text);border-color:var(--edge)}
+dialog button{border-color:var(--sub)}
+dialog button:enabled:hover{color:var(--onNav);background:var(--nav)}
+dialog button:focus-visible{outline-color:currentColor}

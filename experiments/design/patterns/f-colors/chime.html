@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稲星霜 ｜ 風鈴は、冬にも鳴るか。</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../f-seed/seed.css">
+<link rel="stylesheet" href="../f-stars/stars.css">
+<link rel="stylesheet" href="village.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="chime.css">
+<body>
+<div id="controls">
+  <div class="title"><span>稲星霜　 /　 MAC　92</span><h1>風鈴は、冬にも鳴るか。</h1></div>
+  <div class="toolbar">
+    <nav aria-label="光の見本">
+      <button data-light="8">春の朝　07:30</button><button data-light="21">夏の昼　13:00</button>
+      <button data-light="33">秋の西日　16:45</button><button data-light="45">星霜の夜　22:20</button>
+    </nav>
+    <nav aria-label="見本"><button data-case="summer">夏音　同じ星</button><button data-case="moon">月影　あの日の風</button>
+      <button data-case="boat">笹舟　採取直後</button><button data-case="first">山霞　未採取</button></nav>
+    <label><input type="checkbox" id="blind"> 白黒</label>
+    <a href="chimes.html">四季の八枚 ↗</a>
+  </div>
+  <p id="question"></p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div id="viewport"><main id="board"></main></div>
+<dialog aria-labelledby="title"><h2 id="title"></h2><div id="message"></div><button data-act="close">閉じる</button></dialog>
+<div role="status" id="notice"></div>
+<script src="../f-leaf/blade.js"></script>
+<script src="../f-husk/grain.js"></script>
+<script src="../base.js"></script>
+<script src="colors.js"></script>
+<script src="roles.js"></script>
+<script src="../f-day/season.js"></script>
+<script src="../f-day/passage.js"></script>
+<script src="village.js"></script>
+<script src="../f-stars/drawings.js"></script>
+<script src="brand.js"></script>
+<script src="chime.js"></script>
+<script src="../f-stars/stars.js"></script>
+</body></html>

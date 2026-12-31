@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三冊に、幾つもの季節を。 ｜ 稲星霜 096</title>
+<link rel="stylesheet" href="parents.css">
+<style>
+section{padding-bottom:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+figcaption div{gap:8px 12px}
+figcaption a{font-size:13px}
+@media(max-width:2000px){figcaption .route{display:none}}
+@media(max-width:1000px){section{grid-template-columns:1fr}}
+@media(min-width:1001px) and (max-width:1440px){figcaption a{display:block;width:100%}}
+figure img{height:auto}
+@media(max-width:500px){figcaption small{display:inline;font-size:12px}}
+.spring{background:linear-gradient(120deg,#f8e4d9,#f1dce3)}
+.summer{background:linear-gradient(120deg,#deedda,#cee9ec)}
+.autumn{background:linear-gradient(120deg,#743e34,#422638);color:#fff4da}
+.winter{background:linear-gradient(120deg,#243a60,#0a1430);color:#fff4da}
+figcaption{padding:16px 0 12px}
+figure h2{font-size:clamp(18px,1.25vw,26px)}
+figure time{font-size:14px}
+header h1{letter-spacing:.06em}
+</style>
+<main>
+<header>
+  <div><small>稲 星 霜　 /　色彩手帳　096　　 星霜の文箱　 /　 三冊一組</small>
+    <h1>三冊に、幾つもの季節を。</h1>
+    <p>ここで結んで、駅まで運んで。次の町にも、この田んぼを。</p>
+  </div>
+  <nav aria-label="見比べる範囲"><button aria-pressed="true">三つの表紙</button><button aria-pressed="false">文箱のパネル</button><button aria-pressed="false">手帳の全景</button></nav>
+</header>
+<div id="pairs"></div>
+<footer>左から藍の風呂敷、旅立ちの鞄、月夜の蒔絵。同じ三冊に四つの光を当てています。挿絵を押すと画像を原寸で開きます。
+<a href="../../runs/96-mac/README.md">第96回　実験の記録 ↗</a></footer>
+</main>
+<script>
+const lights=[
+ ['spring','春の朝',8,'07:30','#ffa582','包みに桜。','始発を待つ。','朝の金粉。'],
+ ['summer','夏の昼',21,'13:00','#e8ffdc','青もみじ。','入道雲。','青葉の影。'],
+ ['autumn','秋の西日',33,'16:45','#ffbc69','織り目に西日。','革に残る旅の跡。','金の稲穂。'],
+ ['winter','星霜の夜',45,'22:20','#fff3c7','雪明かり。','車窓に灯る。','窓と蓋に、月が二つ。']
+];
+const buttons=document.querySelectorAll('nav button');
+function show(mode){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  const [width,height]=[[1692,1008],[1224,1336],[1200,800]][mode];
+  document.querySelector('#pairs').innerHTML=lights.map(([key,name,week,time,sun,...notes])=>
+    '<section class="'+key+'" aria-label="'+name+'">'+['B','C','D'].map((state,i)=>{
+      const image='images/cases-'+['view-','panel-',''][mode]+key+'-'+state+'96.jpg';
+      const title=['藍の風呂敷','旅立ちの鞄','月夜の蒔絵'][i];
+      return `<figure><figcaption><div><i style="--sun:${sun}"></i><h2>${name}</h2><time>${time}</time><small>${title}</small></div>
+        <span class="route">${notes[i]}</span><a href="case.html?light=${week}#${state}-cover" aria-label="${name}　${title}の手帳を開く">文箱を開く ↗</a>
+        </figcaption><a href="${image}"><img src="${image}" alt="${name}　${title}　${notes[i]}" width="${width}" height="${height}"></a></figure>`;
+    }).join('')+'</section>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>

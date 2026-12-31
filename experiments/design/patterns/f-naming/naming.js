@@ -52,7 +52,7 @@
       <div class="join31">${preview}<small>${where()}　　${id()}</small></div></div>`;
   }
   function page(){
-    return `<div class="page31">${namingArt.autumn()}<div class="vertical31">${preview}</div>
+    return `<div class="page31">${window.inscription87?.landscape()??namingArt.autumn()}<div class="vertical31">${preview}</div>
        <small>${r.year}年目　${r.intro?'迎えた日':'収穫の秋'}</small></div>`;
   }
   function entry(k){
@@ -104,7 +104,8 @@
   function update(){
     const name=display(),value=r.edit.draft.trim(),n=Array.from(name).length;
     board.querySelectorAll('.preview').forEach(el=>{
-      el.textContent=name;el.title=name;
+      const blank=window.inscription87&&!r.named()&&!value;
+      el.textContent=blank?'':name;el.title=blank?'':name;
       el.dataset.length=n>10?'long':n>5?'medium':n>3?'short':'brief';
     });
     board.querySelectorAll('input').forEach(x=>{if(x!==document.activeElement)x.value=r.edit.draft});
@@ -139,6 +140,7 @@
       });
     }
     if(!r.raw)update();
+    window.inscription87?.paint(board,r);
     history.replaceState(null,'','#'+view+'-'+scene);
     fit();
     const el=focus&&$(`[data-case="${source}"] ${focus}`);
@@ -164,11 +166,16 @@
   }
   function choose(id,reset=false){
     scene=scenes.includes(id)?id:'late';
-    if(reset||!records.has(scene))records.set(scene,namingRecord(scene));
+    if(reset||!records.has(scene)){
+      const record=namingRecord(scene);
+      if(window.inscription87)record.edit.draft='';
+      records.set(scene,record);
+    }
     r=records.get(scene);draw();
   }
   function load(){
     const [v,id]=location.hash.slice(1).split('-');
+    if(window.inscription87){view='D';dialog.close();choose('late');return}
     view=['grid','full',...keys].includes(v)?v:'D';
     dialog.close();choose(id);
   }
@@ -208,5 +215,6 @@
   $('#blind').onchange=e=>document.body.classList.toggle('blind',e.target.checked);
   document.body.classList.toggle('export',new URLSearchParams(location.search).has('export'));
   window.addEventListener('resize',fit);window.addEventListener('hashchange',load);
+  window.inscription87?.setup(()=>draw());
   load();
 })();

@@ -1,0 +1,35 @@
+/* 第88回。米袋と手帳の稲に同じ版を使う。朱の縦印と採取済みの丸は別物。 */
+#controls button:enabled:hover{background:#345469;color:white}
+#plant>path[stroke="#555"]{stroke:var(--stem)}
+#plant>path[stroke="#333"]{stroke:var(--edge88);fill:url(#leaf88)}
+#plant>path[stroke="#777"],#plant>path[stroke="#666"]{stroke:var(--shine88)}
+#plant>path[stroke="#282828"]{stroke:var(--stem);fill:url(#stem88)}
+#hull path:first-child{fill:url(#grain88);stroke:var(--stem)}
+#hull path:nth-child(2){stroke:var(--husk)}
+#hull path:last-child{stroke:var(--grain)}
+.motif small,.motif .fig,.notebook .bottom span.push{color:var(--sub)}
+.brand32{background:var(--body);color:var(--ink)}
+.brand32 :is(small,.hint,.result p,.instrument-name){color:var(--unit)}
+.brand32 .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.heading span,.trait{border-color:var(--grid)}
+.sack{outline:1px solid var(--grid);outline-offset:-1px}
+.sack .paper88{filter:drop-shadow(2px 4px 4px #1e112641)}
+.sack .bagName{color:var(--trim88);left:234px;top:68px}
+.seal{color:#9a2c1d;background:var(--slip88);border-radius:1.7px}
+.sack .seal{left:282px;background:transparent}
+[data-state=edit] .seal{color:#55504d;border-style:dashed}
+[data-state=done] .seal{box-shadow:inset 0 0 0 1px #a94b2a21}
+.brand32 .entry input,.actions button{background:var(--face);color:var(--ink);border:1px solid var(--grid)}
+.brand32 .entry input{border-color:var(--unit)}
+.brand32 .entry input::placeholder{font:16px -apple-system,sans-serif;color:var(--unit)}
+.brand32 .entry input[aria-invalid=true]+.hint{color:var(--memory)}
+.brand32 .actions button:last-child:enabled{color:var(--body);background:var(--accent);border-color:var(--accent)}
+.brand32 .actions button:enabled:hover{color:var(--body);background:var(--ink)}
+.brand32 .actions button:disabled{color:var(--unit);background:var(--body);border:1px dashed var(--grid)}
+.brand32 .entry :focus-visible{outline:2px dashed var(--accent)}
+.notebook :is(aside,.bottom) button:focus-visible{outline-color:var(--text)}
+.result strong{letter-spacing:.075em}
+dialog{background:var(--paper);color:var(--text);border-color:var(--edge)}
+dialog button{border-color:var(--sub)}
+dialog button:enabled:hover{color:var(--onNav);background:var(--nav)}
+dialog button:focus-visible{outline-color:currentColor}

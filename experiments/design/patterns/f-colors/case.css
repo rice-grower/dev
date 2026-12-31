@@ -1,0 +1,28 @@
+/* 第96回　文箱の光と、三冊を確かめる紙面。 */
+.toolbar a{color:#274b59}
+.toolbar button[aria-pressed=true]{background:#21364d;color:#fffbe9}
+.notebook .motif .plate{mix-blend-mode:normal}
+.motif .bookline p,.notebook .bottom span.push{color:var(--sub)}
+.notebook .motif h2,.notebook .index-info strong{color:var(--text)}
+.notebook aside button[aria-current=page]{background:var(--nav);color:var(--onNav)}
+.plate>rect{opacity:.33}
+.plate>path[stroke="#555"]{stroke:var(--stem)}
+.plate>path[stroke="#333"]{stroke:var(--edge88);fill:url(#leaf88)}
+.plate>path[stroke="#777"],.plate>path[stroke="#666"]{stroke:var(--shine88)}
+.plate>path[stroke="#282828"]{stroke:var(--stem);fill:url(#stem88)}
+#controls{max-width:1280px}
+.toolbar nav button{padding:8px 12px}
+.notebook .side49{color:var(--sub);border-color:var(--edge)}
+.notebook .side49 strong{color:var(--text)}
+.case49,.case49 .ledger{background:var(--body);color:var(--ink)}
+.case49 :is(.instrument-name,p,small,.heads,.inventory .row){color:var(--unit)}
+.case49 :is(.inventory,.ledger,.diff,.heads,.foot49,button){border-color:var(--grid)}
+.case49 :is(.inventory,.date49,button){background:var(--face);color:var(--ink)}
+.case49 :is(.title49 span,.date49 strong,.ledger b,.caution49){color:var(--memory)}
+.case49 :is(button.bright,button:enabled:hover){background:var(--nav);color:var(--onNav)}
+.case49 button:hover small{color:inherit}
+.case49 button:focus-visible{outline:2px solid var(--ink)}
+.case49 :is(.error49,.loss,.restore){color:#fff4de;background:#492833;border-color:#cc8a68}
+.case49 :is(.error49 p,.loss small){color:#ffe4b9}
+.case49 .loss div:last-child{font-weight:700}
+.case49 button.restore:hover{background:#7b2935;color:white}

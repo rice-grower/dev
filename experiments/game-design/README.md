@@ -17,6 +17,11 @@
 - [自己決定理論](motivation.md#自己決定理論)　品種の誕生日を選ぶ、違いを説明する、先人の一筆に返事を書く場面。
 - [フロー理論](motivation.md#フロー理論)　初作と慣れた後で案内の量を調整したい。
 
+## [帰り道の実験](level-design/README.md)
+
+- [駅の時計と水門の紙上例](level-design/TRIAL.md#example)　近道がどこへ続くか分かって、あえて畦を歩いた人を見つけたい。
+- [画面をまたぐ操作の記録用紙](../design/ui/TRIAL.md)　帰ったあと、見たかった一件に戻れたかを確かめる。
+
 ## 関連する資料
 
 [採取の境界](../design/runs/20-mac/README.md) · [手帳を閉じた続き](../psychology/resumption.md) · [育てた人が語る物語](../narrative/README.md)

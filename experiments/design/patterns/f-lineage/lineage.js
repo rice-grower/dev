@@ -2,7 +2,8 @@
 (()=>{
  const badges=theoryBadges.enabled;
  const query=new URLSearchParams(location.search);
- const covers=query.has('covers');
+ const season=window.lineageSeason;
+ const covers=!!season||query.has('covers');
  let page=0;
  if(covers) lineageCovers.setup();
  const patterns=[
@@ -39,7 +40,7 @@
    document.querySelector('.tools a').href=study.list();
  }
  let copy=(gold||covers)&&paths[query.get('copy')-1]?query.get('copy')-1:0;
- const initialStep=Number(query.get('step'));
+ const initialStep=Number(query.get('step')??(season?2:0));
  let step=covers?(paths[copy][initialStep]?initialStep:0):(window.trailStudy?.initialStep??0);
  const selectedTrack=()=>study.tracks[copy];
  const branchIndex=()=>study?selectedTrack().branch:copy;
@@ -340,6 +341,7 @@
    if(study) document.body.style.setProperty('--selected',study.inks[selectedTrack().grade]);
    if(badges) theoryBadges.reset(branchIndex());
    if(!covers&&p>=0) window.trailStudy?.decorate(copy,chain(),step,patterns[p][0]);
+   season?.paint(sheet);
    fit();
    if(focus) document.querySelector(focus)?.focus({preventScroll:true});
  }
@@ -425,5 +427,6 @@
  window.addEventListener('hashchange',()=>render());
  window.addEventListener('resize',fit);
  if(badges&&!covers) specialCrests.setup(()=>render());
+ season?.setup(()=>render());
  render();
 })();

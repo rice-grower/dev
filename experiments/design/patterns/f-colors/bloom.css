@@ -1,0 +1,23 @@
+/* 第89回。選べる二つの道には、等しい紙幅と明度を。 */
+.toolbar a{color:inherit;text-underline-offset:4px}
+.rights{color:var(--ink);background:var(--body)}
+.rights :is(.instrument-name,.cue,.dates>span,.pair span,.reply label span,small){color:var(--unit)}
+.rights .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.rights :is(.dates,.origin33,.measure33,.pair div,.formats,.formats button){border-color:var(--grid)}
+.rights .mark33{color:var(--accent);border-color:currentColor}
+.rights :is(.choices button,.minor,.formats button,.pair,.editor input,.reply textarea){background:var(--face);color:var(--ink);border-color:var(--grid)}
+.rights :is(input,textarea)::placeholder{color:var(--unit)}
+.rights .choices button:disabled{background:var(--body);color:var(--unit);border:1px dashed var(--grid)}
+.rights .formats button[aria-pressed=true],.rights button:enabled:hover{background:var(--ink);color:var(--body)}
+.rights button:focus-visible{outline:2px dashed currentColor;outline-offset:-5px}
+.rights :is(input,textarea):focus-visible{outline-color:var(--accent)}
+.rights .paper small{color:#555}
+.seal33{color:#9a2c1d;background:var(--slip88);border-radius:2px}
+.night svg{display:block}
+.night .verse{color:#fff7dc;text-shadow:0 1px 4px #2919378a;gap:19px;right:64px;top:27px}
+.night .verse strong{max-height:231px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.night .verse span{letter-spacing:.21em}
+.night .verse.born strong{font-size:37px;letter-spacing:.22em}
+.night .verse.born.long strong{font-size:24px;letter-spacing:.06em}
+.night.day .verse{color:#15293d;text-shadow:0 1px 3px #ffffffb3}
+.rights .choices button,.rights .editor input,.rights .reply textarea{border:1px solid var(--grid)}

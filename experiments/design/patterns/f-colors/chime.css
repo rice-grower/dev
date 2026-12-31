@@ -1,0 +1,45 @@
+/* 第92回。手帳の光、評価を読む面、版画の色を分ける。 */
+.toolbar a{color:#274b59}
+#board[data-light="8"]{--desk:#bf886b;--stock:#fff1dc;--shade:#edbad0;--letter:#442d39;--slab:#493143;--gilt:#ffd49c}
+#board[data-light="21"]{--desk:#927155;--stock:#fffde5;--shade:#d1e7d0;--letter:#123942;--slab:#103d43;--gilt:#ffe4a3}
+#board[data-light="33"]{--desk:#763832;--stock:#ffe6b6;--shade:#f9ae66;--letter:#4c2321;--slab:#502638;--gilt:#ffd475}
+#board[data-light="45"]{--desk:#243250;--stock:#dbe5fb;--shade:#95b7dc;--letter:#172748;--slab:#0b1934;--gilt:#fff0bd}
+.history44{background:var(--body);color:var(--ink)}
+.history44 :is(.instrument-name,.head44 small,.selection44 small,.selection44 .date44,.actions44 small,.type44 button:disabled){color:var(--unit)}
+.history44 .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.history44 button,.selection44{border-color:var(--grid)}
+.history44 :is(button:enabled:hover,.wind44),.history44 button[aria-pressed=true]:not(.event44){background:var(--nav);color:var(--onNav)}
+.history44 :focus-visible{outline-color:var(--ink)}
+.history44 .selection44 button{border-color:transparent}
+.selection44 b{color:var(--memory)}
+.notebook .stamp44,.notebook .motif .bookline p{color:var(--sub)}
+.motif .plate>g>circle{stroke:var(--edge)}
+.motif .plate>g>circle:first-child{fill:var(--card)}
+.motif .plate>g>path{stroke:var(--sub)}
+.motif .plate>g>text{fill:var(--text)}
+.motif .plate>g>g>path:first-child{fill:url(#husk86);stroke:var(--stem)}
+.motif .plate>g>g>path[fill="none"]{stroke:var(--stem)}
+.motif .plate>g>g>path[clip-path]{stroke:var(--gold)}
+.art44.A,.art44.C{color:#fff}
+.history44 .art44.D{background:var(--slab);color:#fffaef}
+.art44.D .event44{background:var(--slab);border:1px solid #ffebc28c;box-shadow:0 3px 10px #11092344}
+.art44.D .event44[aria-pressed=true]{box-shadow:inset 0 3px var(--gilt),0 3px 10px #11092344;border-color:var(--gilt)}
+.art44.D .event44:focus-visible{outline-color:#fff}
+.art44.D small{color:#fff4de}
+.art44:is(.D,.B) .stars44{background:var(--slab);color:var(--gilt)}
+.art44.B{background:linear-gradient(130deg,#fff4c82e,transparent 50%,#240b262a),var(--desk);color:var(--letter)}
+.art44.B>svg:last-child{z-index:1;pointer-events:none}
+.art44.B .event44{
+  background:repeating-linear-gradient(174deg,#64411d06 1px,transparent 2px 4px),linear-gradient(120deg,var(--stock) 35%,var(--shade));
+  box-shadow:1px 2px #21121d66,3px 6px 9px #23142a66;
+  border:1px solid #fff5d099;outline:1px solid #926e4499;outline-offset:-7px;gap:7px
+}
+.art44.B .event44:before{height:29px;width:19px;left:14%;top:-3px;background:linear-gradient(90deg,#863324,#cc6c37 39%,#a03923);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.art44.B .event44:last-child:before{background:linear-gradient(90deg,#184650,#328477 39%,#175b5c)}
+.art44.B .event44[aria-pressed=true]{border-color:var(--letter);box-shadow:inset 0 0 0 2px var(--letter),3px 6px 10px #160d1e88}
+.art44.B .event44[aria-pressed=true]:after{color:var(--letter);top:11px;right:13px}
+.art44.B .event44:focus-visible{outline:3px solid white;outline-offset:1px}
+.art44.B .date44{border-top:1px solid #88624566;padding:5px 9px 0}
+.art44.B .event44 small{letter-spacing:.16em}
+.art44.B .event44>svg{width:130px;height:104px}
+.art44:is(.D,.B) .event44:hover{filter:brightness(1.05)}

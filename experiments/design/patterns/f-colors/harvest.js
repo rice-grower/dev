@@ -42,10 +42,12 @@
     return {ui,roles,art,f};
   }
 
-  function paintLight(key){
+  function paintLight(key,artKey=key){
     light=key;
     stage.dataset.lightKey=key;
-    const {ui,roles,art,f}=palette(key);
+    const current=palette(key);
+    const {ui,roles,f}=current;
+    const {art,f:scene}=artKey===key?current:palette(artKey);
     const set=(k,v)=>{
       stage.style.setProperty('--'+k,v);
       if(rich && ['paper','card','text','edge','nav','navInk'].includes(k)){
@@ -63,11 +65,12 @@
       });
     }
     for (const k of ['peer','plus','minus'])set(k,roles[k]);
+    if(revisit80)set('stem',art.stem);
     set('leafEdge',art.leaf[2]);set('leafShine',art.leaf[0]);
     for(const [i,h] of art.hill.entries())set('hill'+i,h);
     set('zenith',art.sky[0]);set('haze',art.sky[2]);set('sun',art.sun);
     set('stubble',art.field[1]);
-    if(f)valley74(canvas,f);
+    if(scene)valley74(canvas,scene);
     document.body.style.background=f?.desk||'#dfe8e0';
     document.body.style.color=f?.outside||'#142f33';
     document.body.style.setProperty('--desk',f?.desk||'#dfe8e0');
@@ -83,7 +86,7 @@
     hull.children[1].setAttribute('stroke',art.grain[0]);
     hull.children[2].setAttribute('stroke',art.grain[2]);
     for(const b of choices78)b.setAttribute('aria-pressed',b.dataset.light===key);
-    $('#legend78 output').textContent=f?'光の見本　／　第'+f.w+'週　'+f.time:'固定色　／　田園と科学';
+    if(!revisit80)$('#legend78 output').textContent=f?'光の見本　／　第'+f.w+'週　'+f.time:'固定色　／　田園と科学';
     dress();
   }
 
@@ -119,5 +122,6 @@
   };
   new ResizeObserver(fit).observe($('#mat'));
   fit();
-  paintLight('33');
+  if(revisit80)revisit80.start(paintLight);
+  else paintLight('33');
 })();

@@ -2,6 +2,7 @@
 (()=>{
   const $=s=>document.querySelector(s);
   const board=$('#board'),dialog=$('dialog');
+  const seasonal=window.bloom89;
   const titles={A:'山霞との違い',B:'一粒から十代へ',C:'二十五季の時計',D:'まだ、山霞。'};
   const tests={A:'日付のみ',B:'日付と一行',C:'日付と時間軸',D:'一行と時間軸'};
   const cases=Object.keys(titles);
@@ -40,9 +41,13 @@
   const sweet=()=>values[crop.g-1];
   function load(id){
     scene=['now','next','last','expired','born','test'].includes(id)?id:'now';
+    if(seasonal){
+      if(scene==='test')scene='now';
+      if(view.length>1)view='D';
+    }
     trial=scene==='test';
     stage=scene==='expired'?'expired':scene==='born'?'record':'open';
-    crop=crops[scene]||(scene==='born'?crops.next:scene==='expired'?crops.last:crops.now);
+    crop=crops[scene]||(scene==='born'&&!seasonal?crops.next:scene==='expired'?crops.last:crops.now);
     draft='淡雪';variety=scene==='born'?draft:'';letter='';
 
     draw();
@@ -71,6 +76,7 @@
   }
   function landscape(){
     const season=atEnd()?'十六年目の冬':crop===crops.now?'十代目の秋':'十一代目の秋';
+    if(seasonal)return seasonal.picture(season,'まだ、山霞。',false);
     return `<div class="night">${rightArt.night(atEnd())}
       <div class="verse"><span>${season}</span><strong>まだ、山霞。</strong></div></div>`;
   }
@@ -123,6 +129,11 @@
       <p>山霞　／　第10世代　　甘み 48<br>品種を立てずに、行使期限を迎えました。</p>${dates()}
       <small>品種は山霞のまま。新しい標準は生まれていません。</small></div>
       <div class="choices">${act('roots','十代の歩みを読む')}${act('log','権利の履歴')}</div>`;
+    if(seasonal)return `<div class="vista">${seasonal.picture('品種の誕生日',esc(variety),true)}</div>
+      <div class="dates"><div><small>品種を立てた週</small><strong>${now()}</strong></div>
+      <div><small>甘みの標準</small><strong>山霞 75　→　新品種 ${standard()}</strong></div></div>
+      <div class="cue clip33"><span class="clip33">我が一筆　${esc(letter)||'（空欄）'}</span></div>
+      <div class="choices">${act('norm','二つの基準を比べる')}${act('future','後世の系譜で読む')}</div>`;
     return `<div class="archive"><small>品種の誕生日　／　${now()}</small>
       <h3 class="clip33">${esc(variety)}</h3>
       ${compare()}<p>甘みの標準　　山霞　75　　→　　新品種　${standard()}</p>
@@ -204,7 +215,9 @@
     $('#question').textContent=(trial?'期限の読み方を比較。補足の一行と時間軸だけを替えます。':'表紙は「まだ、山霞。」。手帳の計測面右上で、表紙・甘み・十代・時計を切り替えます。')+
       ' 上の場面ボタンで別の見本に切り替わり、入力と記録はリセットされます。';
     history.replaceState(null,'','#'+view+'-'+scene);
-    sync();fit();
+    sync();
+    seasonal?.paint(board,stage);
+    fit();
     if(focus&&origin){
       const el=$('[data-case="'+origin+'"] '+focus);
       if(el){el.focus({preventScroll:true});el.select?.();el.scrollIntoView({block:'nearest'})}
@@ -255,5 +268,6 @@
   });
   $('#blind').onchange=e=>document.body.classList.toggle('blind',e.target.checked);
   window.addEventListener('resize',fit);
+  seasonal?.setup(()=>draw());
   load(example);
 })();

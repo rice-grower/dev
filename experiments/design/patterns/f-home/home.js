@@ -87,6 +87,7 @@
       pos?(restored?'親を辿る途中で再開。折り目と最後の頁が残り、途中の道順は復元しません。':'［戻る］は一つ前へ。右上の折り目は初収穫へ。［この米と比べる］を選んだときだけ相手が替わります。'):
       taken?'採取済みです。［時を進める］で第40回の山霞駅へ。到着予定は翌年の第13週です。':'比較する項目を選び、［系譜を辿る］から初代の親へ。途中で手帳を閉じても元の項目に戻れます。';
     const area=board.querySelector('[data-format="'+source+'"]')||board;
+    window.path94?.paint(board);
     fit();if(focus)area.querySelector(focus)?.focus({preventScroll:true});
     $('#notice').textContent=closed?'手帳を閉じました':places[pos]+'　'+(pos?'折り目は山霞の初収穫':(ref||'比較なし')+(taken?'　採取済み':'　未採取'));
   }
@@ -135,5 +136,6 @@
     view=[...keys,'grid','full'].includes(k)?k:(study?.initial ?? 'C');
     reset(modes.includes(s)?s:'parent');
   }
+  window.path94?.setup(draw);
   addEventListener('resize',fit);addEventListener('hashchange',open);open();
 })();

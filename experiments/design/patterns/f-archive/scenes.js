@@ -93,7 +93,8 @@ const archiveViews=(()=>{
   }
   function landscape({records,item,chosen}){
     const trail=(d,side)=>line(d,'#152431',4)+line(d,'#ffe8a7',1.9,side?'5 5':'');
-    return svg(valley()+trail('M282 89Q170 72 101 121T282 279',false)+
+    const art=window.villageSeason?.landscape()??valley();
+    return svg(art+trail('M282 89Q170 72 101 121T282 279',false)+
       trail('M282 89Q394 72 463 121T282 279',true)+
       [101,463].map(x=>circle(x,121,6,'#ffe8a7','#453d42',2)).join('')+
       line('M282 269V295','#ffe8a7',2))+

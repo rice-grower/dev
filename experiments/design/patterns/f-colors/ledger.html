@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>種籾帳にも、季節が巡る。 ｜ 稲星霜 081</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ed;color:#192d42;font:15px/1.6 system-ui,sans-serif;--serif:"Hiragino Mincho ProN","YuMincho",serif}
+main{max-width:2520px;margin:auto}
+header,footer,figcaption,nav,figcaption div{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:24px min(3vw,48px)}
+h1,h2{font:600 clamp(24px,2vw,36px)/1.5 var(--serif);letter-spacing:.09em;margin:0}
+header p{margin:6px 0 0}
+small,time{font:14px ui-monospace,monospace;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+nav{gap:6px}
+button{font:inherit;background:transparent;border:1px solid #847762;border-radius:5px;padding:7px 18px;color:#243348;cursor:pointer}
+button[aria-pressed=true]{color:#fff6df;background:#23364d;border-color:#23364d}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 min(3vw,48px) 36px;gap:0 min(2vw,24px)}
+#morning{background:linear-gradient(110deg,#eee2d0,#e0e9da)}
+#evening{background:linear-gradient(110deg,#573d37,#121e39 85%);color:#fff4da}
+figure{margin:0;min-width:0}
+figcaption{padding:20px 0 14px;gap:6px 12px;justify-content:space-between}
+h2{font-size:clamp(18px,1.5vw,26px)}
+figcaption small{font:14px system-ui,sans-serif;letter-spacing:.08em}
+figcaption i{width:26px;height:26px;display:block;border-radius:50%;background:var(--sun);box-shadow:0 0 14px var(--sun)}
+a{color:inherit;text-underline-offset:4px}
+figure>a,img{display:block;width:100%}
+img{aspect-ratio:3/2;box-shadow:0 6px 18px #07102224}
+a:hover img{outline:2px solid currentColor;outline-offset:3px}
+footer{font-size:14px}
+@media(max-width:940px){section{grid-template-columns:1fr}figcaption div{gap:10px}}
+@media(max-width:500px){figcaption small{display:none}figcaption{font-size:13px}time{font-size:12px}}
+</style>
+<main>
+<header>
+  <div><small>稲 星 霜　 /　色彩手帳　081</small>
+    <h1>種籾帳にも、季節が巡る。</h1>
+    <p>稲華「初霜」　初恋・第12世代　／　23年目 第12週の在庫を固定し、光だけを替えています。</p>
+  </div>
+  <nav aria-label="左の頁"><button aria-pressed="true">ひと握りと一粒</button><button aria-pressed="false">稲と朱の丸</button></nav>
+</header>
+<section id="morning" aria-label="春と夏"></section>
+<section id="evening" aria-label="秋と冬"></section>
+<footer>絵を押すと原寸で開きます。［手帳を開く］で、同じ袋を選んだまま四季を替えられます。
+<a href="../../runs/81-mac/README.md">第81回　実験の記録 ↗</a></footer>
+</main>
+<script>
+const samples=[
+  ['spring','春の朝',8,'07:30','#e9845f'],
+  ['summer','夏の昼',21,'13:00','#fffcd8'],
+  ['autumn','秋の西日',33,'16:45','#ffbc69'],
+  ['winter','星霜の夜',45,'22:20','#fff3c7']
+];
+const buttons=document.querySelectorAll('nav button');
+function show(rice){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',!!i===rice));
+  for(const [i,section] of document.querySelectorAll('section').entries()){
+    section.innerHTML=samples.slice(2*i,2*i+2).map(([key,name,week,time,sun])=>{
+      const file='images/ledger'+(rice?'-rice':'')+'-'+key+'81.jpg';
+      return `<figure>
+        <figcaption><div><i style="--sun:${sun}"></i><h2>${name}</h2>
+          <time>${time}</time><small>光の見本　第${week}週</small></div>
+          <a href="../f-ledger/index.html?covers&amp;light=${week}${rice?'&amp;rice':''}" aria-label="${name}の手帳を開く">手帳を開く ↗</a>
+        </figcaption>
+        <a href="${file}"><img src="${file}" alt="${name}の種籾帳　初霜の${rice?'稲と採取済みの朱の丸':'ひと握りの種籾と一粒の線画'}"></a>
+      </figure>`;
+    }).join('');
+  }
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(!!i));
+show(false);
+</script>
+</html>

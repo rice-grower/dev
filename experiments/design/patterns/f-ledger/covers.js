@@ -76,6 +76,7 @@ const seedCovers=(()=>{
       <linearGradient id="sky35" x2="0" y2="1"><stop stop-color="#8eb4ba"/><stop offset="1" stop-color="#f8e3bb"/></linearGradient>
       <linearGradient id="pool35" x2="0" y2="1"><stop stop-color="#f8dec0"/><stop offset="1" stop-color="#89b0ad"/></linearGradient>
       </defs>
+      <g class="landscape35">
       <rect width="564" height="142" fill="url(#sky35)"/>
       <circle cx="346" cy="62" r="30" fill="#fff6dd"/>
       ${repeat(24,()=>`<ellipse cx="${rand()*562}" cy="${rand()*100}" fill="#fff9dc" rx="${14+rand()*85}" ry="${rand()*2}" opacity=".36"/>`)}
@@ -91,6 +92,7 @@ const seedCovers=(()=>{
       ${repeat(65,()=>{const x=rand()*228;return bloom(x,100-.45*x+rand()*64-42,5+rand()*10,rand()*64,rand()>.5?'#ffeae0':'#f2bbae','#a95149')})}
       ${bloom(200,48,12,12,'#f6b1aa','#b56838')+bloom(215,54,14,36,'#ffeae2','#ad6144')+bloom(228,48,8,12,'#ffc9bd','#9e5135')}
       ${repeat(25,()=>`<ellipse cx="${rand()*520}" cy="${rand()*190}" rx="4" ry="1.6" fill="#fff5eb" transform="rotate(-18 260 100)"/>`)}
+      </g>
       <rect y="210" width="564" height="72" fill="#855738"/>
       ${repeat(90,()=>`<path d="M${rand()*565-140} ${212+rand()*66}q98 -4 240 -1" stroke="${rand()>.4?'#eaca88':'#38231f'}" fill="none" opacity=".32"/>`)}
       <path d="M0 215H564" stroke="#f5ce8b" stroke-width="5"/>

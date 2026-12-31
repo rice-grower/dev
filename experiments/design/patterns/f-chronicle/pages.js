@@ -72,7 +72,7 @@ const bookPages=(()=>{
         const list=r.values.flatMap((v,i)=>v==null?[]:[taste[i][0]]);
         return item(r,`<span>${r.year}年目</span><b>${r.name}</b><span>${tag(r)}${list.length===1?list[0]+' '+num(r.values.find(v=>v!=null)):list.length?list.length+'項目':'—'}</span><span>${r.actual?'第'+r.harvest+'週':'作付済み'}</span>`,'class="line"');
       }).join('');
-    if(k==='B')return entries.map((r,i)=>item(r,`<span class="binding"></span><b>${r.year}年目</b>${print(i)}<span class="name">${r.name.replaceAll(' ','')}</span><small>${tag(r)}第${r.week}週</small>`)).join('');
+    if(k==='B')return entries.map((r,i)=>item(r,`<span class="binding"></span><b>${r.year}年目</b>${window.books91?.print(i)??print(i)}<span class="name">${r.name.replaceAll(' ','')}</span><small>${tag(r)}第${r.week}週</small>`)).join('');
     if(k==='C')return `<svg viewBox="0 0 564 312" aria-hidden="true">${txt(87,28,'◆ 目標　● 実績')}${series(5,i=>txt(180+i*70,28,i*25))}${txt(521,28,'差')}</svg>`+
       entries.map(r=>{
         const target=val(r),a=r.actual?.[axis],x=n=>10+2.8*n;
@@ -82,6 +82,6 @@ const bookPages=(()=>{
           (a!=null?circle(x(a),26,5,'#85e1ec')+circle(x(a),26,2,'#1e434b'):'');
         return item(r,`<span><small>${r.year}年目　${tag(r)}</small><br>${r.name}</span><svg viewBox="0 0 300 52" aria-hidden="true">${graph}</svg><i>${a!=null&&target!=null?delta(a,target):'—'}</i>`);
       }).join('');
-    return dawn+entries.map((r,i)=>item(r,`<b>${tag(r)}${r.year}年目</b><span>${r.name}</span>`,`class="tab" style="left:${16+(4-entries.length)*68+i*136}px"`)).join('');
+    return (window.books91?.cover()??dawn)+entries.map((r,i)=>item(r,`<b>${tag(r)}${r.year}年目</b><span>${r.name}</span>`,`class="tab" style="left:${16+(4-entries.length)*68+i*136}px"`)).join('');
   };
 })();

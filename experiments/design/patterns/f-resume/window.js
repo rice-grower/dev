@@ -120,15 +120,15 @@ const window45=(()=>{
     <svg width="564" height="168" overflow="hidden">${views.map(([,art],i)=>
       `<g data-pane="${i}" opacity="${i===index?1:0}">${art}</g>`).join('')}</svg>
     ${front}</svg>`;
-  return {names:views.map(([name])=>name),svg};
+  return {names:views.map(([name])=>name),svg,cup,pencil};
 })();
 
 // 栞が見えている間だけ自動送り。手帳の状態と窓の時刻は切り離す。
 const scenery45=(()=>{
-  const {names,svg}=window45;
+  const {names,svg}=window.desk93??window45;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const trainFirst=new URLSearchParams(location.search).get('window')==='train';
-  let index=trainFirst?1:0,playing=!reduced.matches,timer,fade;
+  let index=window.desk93?.start??(trainFirst?1:0),playing=!reduced.matches,timer,fade;
   const controls=()=>`<div class="scenery45" role="group" aria-label="窓の風景">
     <button data-slide="prev" aria-label="前の風景" title="前の風景">${icon('left',16)}</button>
     <span class="scene45"></span>

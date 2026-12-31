@@ -2,7 +2,8 @@
 (()=>{
   const $=q=>document.querySelector(q);
   const board=$('#board'),dialog=$('dialog');
-  const covers=new URLSearchParams(location.search).has('covers');
+  const seasons=typeof meal84==="undefined"?null:meal84;
+  const covers=!!seasons||new URLSearchParams(location.search).has('covers');
   let sheet='cover';
   const names=covers?harvestCovers.titles:{A:'収穫履歴と数表',B:'年表と六つの輪郭',C:'一作ずつ重ねて読む',D:'甘みの内訳から選ぶ'};
   const keys=Object.keys(names);
@@ -24,8 +25,8 @@
       </button>`).join('')+'</div>';
   }
   document.body.classList.toggle('adopted',!!formats);
-  $(covers?'a[href="?covers"]':formats?`a[href="?release=${release}"]`:'a[href="index.html"]').setAttribute('aria-current','page');
-  if(covers){
+  if(!seasons)$(covers?'a[href="?covers"]':formats?`a[href="?release=${release}"]`:'a[href="index.html"]').setAttribute('aria-current','page');
+  if(covers&&!seasons){
     $('.title span').textContent='稲星霜　 /　 MAC　38';
     $('h1').textContent='同じ膳に、ふたつの秋';
     $('#question').textContent='●が採取元。○の茶碗で比較相手を替えられます。右上のアイコンで朝・膳・試食帖・標本室へ。二作はそのまま。場面を替えると採取前に戻ります。';
@@ -155,7 +156,7 @@
     if(s.quantity)return `<section class="select29">${picking()}</section>`;
     const face=covers&&sheet==='cover';
     const format=covers?(sheet==='taste'?'C':'D'):k;
-    const body=face?harvestCovers.render(k,study):'<div class="body29">'+draw[format]()+'</div>';
+    const body=face?harvestCovers.render(k,study,seasons?.illustration):'<div class="body29">'+draw[format]()+'</div>';
     return `<section class="select29">${head()}${body}${footer()}</section>`;
   }
   function book(k){
@@ -202,6 +203,7 @@
       document.querySelectorAll('nav [data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===val));
     }
     history.replaceState(null,'','#'+view+'-'+start);
+    seasons?.paint(board);
     fit();
     if(focus)$(`[data-case="${source}"] ${focus}`)?.focus({preventScroll:true});
     $('#live').textContent=s.quantity?'仮選択 '+s.quantity+'単位':'起点 '+title(s.origin)+' '+study.status(s.origin)+(s.other?'、比較相手 '+title(s.other):'');
@@ -318,5 +320,6 @@
   document.body.classList.toggle('export',new URLSearchParams(location.search).has('export'));
   window.addEventListener('resize',fit);
   window.addEventListener('hashchange',load);
+  seasons?.setup(()=>draw());
   load();
 })();

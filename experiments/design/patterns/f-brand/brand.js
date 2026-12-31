@@ -7,6 +7,8 @@
   const segmenter=new Intl.Segmenter('ja',{granularity:'grapheme'});
   const count=s=>Array.from(segmenter.segment(s)).length;
   let view=location.hash.slice(1), draft='稲光こまち', state='edit';
+  const seasonal=window.brand88;
+  if(seasonal){view='D';draft=''}
   if(![...Object.keys(titles),'full','grid'].includes(view))view='D';
 
   // 稲・米粒は見本間で同じ版を使う。
@@ -42,6 +44,7 @@
     </div>`;
   }
   function sack(){
+    if(seasonal)return seasonal.sack(seal);
     return `<div class="sack">${namingArt.autumn()}
       <svg viewBox="0 0 564 272" aria-hidden="true" stroke-linejoin="round">
         <ellipse cx="280" cy="255" rx="110" ry="8" fill="#161616" opacity=".65"/>
@@ -122,6 +125,7 @@
     document.querySelectorAll('nav [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
     history.replaceState(null,'','#'+view);
     update();
+    seasonal?.paint(board,state);
     fit();
     if(source){
       const pane=$('[data-case="'+source+'"] .entry');
@@ -162,6 +166,7 @@
     draw(b.closest('[data-case]').dataset.case);
   });
   $('#blind').onchange=e=>document.body.classList.toggle('blind',e.target.checked);
+  seasonal?.setup(()=>draw());
   window.addEventListener('resize',fit);
   draw();
 })();

@@ -1,0 +1,38 @@
+/* 第83回。表紙Dの光を替える。別の表紙や子の予想は元の計器で開く。 */
+body{background:#f4f0e7;color:#23364b}
+#controls{max-width:1232px}
+#question a{color:#354c64}
+.toolbar button[aria-pressed=true]{background:#21364d}
+#board .caption[data-view]{display:none}
+.blind #board{filter:grayscale(1)}
+.blind #question{visibility:visible}
+#viewport{box-shadow:0 6px 24px #33231829}
+.notebook,.notebook :is(.bottom,.macbar,aside,.motif){background:var(--paper);color:var(--text);border-color:var(--edge)}
+.macbar em,.notebook .index-info,.bottom .push{border-color:var(--edge)}
+.macbar span:first-child{color:var(--edge)}
+.hour83{font:500 13px var(--mono);color:var(--sub);letter-spacing:.05em}
+aside p,.index-info,.motif .bookline{color:var(--sub)}
+.index-info b,.motif .bookline :is(strong,p){color:var(--text)}
+.notebook aside button{color:var(--text);background:var(--card);border-color:var(--edge)}
+.notebook aside button:is([aria-pressed=true],:enabled:hover),.notebook .bottom button:enabled:hover{background:var(--nav);color:var(--onNav)}
+.notebook .bottom [data-menu]:disabled{color:var(--sub);border:1px solid var(--edge);background:var(--paper)}
+.plate>rect{opacity:.27}
+.plate>text{fill:var(--sub)}
+.plate>path[stroke="#555"]{stroke:var(--stem)}
+.plate>path[stroke="#333"]{stroke:var(--leafEdge);fill:url(#blade83)}
+.plate>path[stroke="#777"],.plate>path[stroke="#666"]{stroke:var(--leafShine)}
+.plate>path[stroke="#282828"]{stroke:var(--stem);fill:url(#stalk83)}
+#hull path:first-child{fill:url(#rice83);stroke:var(--stem)}
+#hull path:nth-child(2){stroke:var(--husk)}
+.parents:has(.moon83){color:var(--ink);background:var(--body)}
+.parents:has(.moon83) :is(.heading,small,.instrument-name){color:var(--unit)}
+.parents:has(.moon83) .heading h2{color:var(--ink)}
+.parents:has(.moon83) :is(.status,.formats){border-color:var(--grid)}
+.parents:has(.moon83) :is(.controls>*,.heading button,.actions button){color:var(--ink);background:var(--face);border-color:var(--grid)}
+.parents:has(.moon83) :is(.sheet37 button[aria-pressed=true],.actions button:last-child:enabled){color:var(--body);background:var(--accent);box-shadow:none}
+.parents:has(.moon83) :is(.controls,.heading,.actions) button:enabled:hover{background:var(--ink);color:var(--body);text-decoration:underline}
+.parents:has(.moon83) :is(.controls,.heading,.actions) button:focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
+.parents:has(.moon83) button:disabled{color:var(--unit);opacity:.65}
+.art37:has(.moon83){--page37:var(--face);--ink37:var(--ink);--accent37:var(--accent)}
+.art37:has(.moon83) button.swap:enabled{color:var(--body);background:var(--accent);border-color:var(--face)}
+.art37:has(.moon83) button.swap:enabled:hover{color:var(--body);background:var(--ink)}

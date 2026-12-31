@@ -1,0 +1,54 @@
+/* 第85回。星座以外の表紙と二つの計測面は第39回のまま。 */
+body{background:#f4f0e7;color:#23364b}
+#light85,#light85>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+#light85{margin:0 auto;max-width:1232px;padding:16px;justify-content:space-between}
+#light85 strong{font:600 18px var(--serif)}
+#light85 button{font-size:14px;border:1px solid #526275;border-radius:5px;padding:6px 12px}
+#light85 button[aria-pressed=true]{background:#21364d;color:#fff}
+.blind85 #sheet{filter:grayscale(1)}
+body:has(.window) nav{display:none}
+body:has(.board39) .tools{padding:24px}
+.window{border-radius:0}
+.window,.window :is(header,footer,.motif,.rail){color:var(--text);background:var(--paper);border-color:var(--edge)}
+.window .lights i{background:var(--edge);border-color:var(--edge)}
+.window :is(.sub,.memory,.bookmark,.bookmark p,.hour85){color:var(--sub);border-color:var(--edge)}
+.window .hour85{font:500 13px var(--mono);margin-left:24px;letter-spacing:.04em}
+.window .rail .memory strong,.window .bookmark strong{color:var(--text)}
+.window .rail .waypoint:not([aria-current]){background:var(--card);color:var(--text);border-color:var(--edge)}
+.window .rail .waypoint[aria-current],.window footer .primary{color:var(--onNav);background:var(--nav);border-color:var(--nav)}
+.window footer button:disabled{color:var(--sub)}
+.window footer button:enabled:hover{background:var(--text);color:var(--paper)}
+.window footer section{color:#242424}
+.window button:focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
+.plate>rect{opacity:.27}
+.plate>text{fill:var(--sub)}
+.plate>path[stroke="#555"]{stroke:var(--stem)}
+.plate>path[stroke="#333"]{stroke:var(--leafEdge);fill:url(#blade85)}
+.plate>path[stroke="#777"],.plate>path[stroke="#666"]{stroke:var(--leafShine)}
+.plate>path[stroke="#282828"]{stroke:var(--stem);fill:url(#stalk85)}
+#hull path:first-child{fill:url(#rice85);stroke:var(--stem)}
+#hull path:nth-child(2){stroke:var(--husk)}
+.plate>path[fill=none]{stroke:var(--sub)}
+.metered main:has(.sky85){color:var(--ink);background:var(--body)}
+.panel39:has(.sky85) :is(.instrument,.lineage-nav small,.lineage-detail){color:var(--unit);border-color:var(--grid)}
+.panel39:has(.sky85) .lineage-detail b{color:var(--ink)}
+.panel39:has(.sky85) button{color:var(--ink);background:var(--face);border-color:var(--grid)}
+.panel39:has(.sky85) button[aria-pressed=true]{color:var(--body);background:var(--accent)}
+.panel39:has(.sky85) button:enabled:hover{background:var(--ink);color:var(--body)}
+.panel39:has(.sky85) button:disabled{opacity:.6}
+.panel39:has(.sky85) .pin39{color:var(--plus);border-color:var(--plus);background:var(--body)}
+.panel39:has(.sky85) .pin39:before{background:var(--plus)}
+/* 押せる四つの星だけに暗い芯。昼の継承線には輪郭を添える。 */
+.scene39:has(.sky85) .sky39{stroke:#101e39;stroke-width:4px}
+.scene39:has(.sky85) [data-row][aria-pressed=true] circle[r="24"]{stroke-width:2.5;filter:drop-shadow(0 0 2px #001439)}
+.scene39:has(.w21,.w8)>g:not([data-row])>path[fill="#ffe197"]{fill:#fffef5;stroke:#144275;stroke-width:1;paint-order:stroke}
+.scene39:has(.w21,.w8) .sky39:not(.brush39){fill:#fffdeb}
+.scene39:has(.w21,.w8) [data-row] circle[r="24"]{stroke:#fff}
+/* 薄明から西日まで、星と矢印だけを空へ溶かす。 */
+.scene39:has(.faint85) .sky85 image{opacity:.49}
+.scene39:has(.faint85) .distant85{opacity:.26}
+.scene39:has(.faint85) .faint85~g:not([data-row])>path[fill="#ffe197"]{stroke:none;opacity:.62}
+.scene39:has(.faint85):has(.w21) .faint85~g:not([data-row])>path[fill="#ffe197"]{opacity:.38}
+.scene39:has(.faint85) .sky39{stroke-width:2.6px}
+.scene39:has(.faint85):has(.w8,.w21) [data-row] .sky39{stroke:#fff6e099;fill:#132840;stroke-width:2px}
+.scene39:has(.faint85):has(.w21) :is([data-row="1"],[data-row="3"]) .sky39{fill:#fff;stroke:#054678;stroke-width:2.6px}

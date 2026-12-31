@@ -133,7 +133,7 @@ const timeCovers=(()=>{
       box(20,8,12,29,'none','#5b4637',1)+box(22,10,8,12,'#2a4b56')+box(22,37,8,7,'#213337'));
   }
   // 山霞駅。ホームの縁、レール、枕木の間隔は同じ消失点から取る。
-  function railway(seat){
+  function railway(seat,paint){
     const rand=rng(40);
     const summer=wash('summer40',['#267ab4','#75c6de','#e3edd4'])+box(0,0,564,110,'url(#summer40)')+
       cloud(267,63,.92,'#fffae7')+cloud(484,59,1.28,'#fffcef')+cloud(408,62,.62,'#fffbea')+
@@ -186,15 +186,17 @@ const timeCovers=(()=>{
       repeat(3,i=>path(`M47 ${94+i*8}L164 ${87+i*6}v5L47 ${101+i*8}Z`,wood,'#d28542',1))+
       path('M47 118L164 105 196 108 81 126 47 124Z','#75432a')+
       repeat(3,i=>line(`M${50+i*12} ${119+i*2}L${165+i*12} ${105+i*1.5}`,'#e39648',2.5));
+    if(paint)return paint({poles,track,train,platform,shelter,seat});
     return summer+poles+track+train+platform+shelter+(seat??bench)+
       repeat(21,i=>sprig(i*3,155,.5+rand(),i%2?'#286452':'#153e35'))+
       repeat(13,i=>flower(i*4.5,128+rand()*22,.36+rand()*.25,i%3?'#fff5ce':'#f28862'));
   }
-  function ticket(nodes,{s,o,stop}){
+  function ticket(nodes,{s,o,stop,station,week}){
     const ink='#234840',red='#af3929',paper='#f8edce';
     const gap=stop&&stop.at!==o.to?stop.at-s.now:0;
     const caption=gap?'最初の節目まで '+gap+'週':o.to===s.now?'今週の作業':o.id==='resume'?'元の予定を再開':'第一圃場';
-    return (s.plan?group('translate(0 34) scale(1 .774)',railway()):railway())+box(0,150,564,150,paper)+
+    const view=station?station.platform(railway,week(s.now)):railway();
+    return (s.plan?group('translate(0 34) scale(1 .774)',view):view)+box(0,150,564,150,paper)+
       repeat(47,i=>line(`M${i*14-70} 300l84 -150`,'#b19c5d22'))+
       line('M12 158H552M12 286H552','#ad915f')+
       text(24,178,'田 園 線　／　巡 り の 切 符',ink,14,'serif40','start')+

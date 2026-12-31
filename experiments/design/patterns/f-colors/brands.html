@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>うちの米です。 ｜ 稲星霜 088</title>
+<link rel="stylesheet" href="parents.css">
+<style>
+section{padding-bottom:26px}
+figure img{height:auto}
+@media(max-width:500px){figcaption small{display:inline;font-size:12px}}
+.spring{background:linear-gradient(120deg,#f8e4d9,#f1dce3)}
+.summer{background:linear-gradient(120deg,#deedda,#cee9ec)}
+.autumn{background:linear-gradient(120deg,#743e34,#422638);color:#fff4da}
+.winter{background:linear-gradient(120deg,#243a60,#0a1430);color:#fff4da}
+figcaption{padding:16px 0 12px}
+figure h2{font-size:clamp(18px,1.25vw,26px)}
+figure time{font-size:14px}
+header h1{letter-spacing:.1em}
+</style>
+<main>
+<header>
+  <div><small>稲 星 霜　 /　色彩手帳　088　　 三代目の看板　 /　 ブランド設立</small>
+    <h1>うちの米です。</h1>
+    <p>山霞の三代目、初霜。控えめな甘みを守ってきたこの枝に、「稲光こまち」の印を押す。</p>
+  </div>
+  <nav aria-label="見比べる範囲"><button aria-pressed="true">米袋を大きく</button><button aria-pressed="false">設立パネル</button><button aria-pressed="false">手帳の全景</button></nav>
+</header>
+<div id="pairs"></div>
+<footer>四季とも3年目 第33週の同じ手帳。挿絵を押すと画像を原寸で開きます。
+<a href="../../runs/88-mac/README.md">第88回　実験の記録 ↗</a></footer>
+</main>
+<script>
+const lights=[
+ ['spring','春の朝',8,'07:30','#ffa582','朝の光に、紙の繊維が透ける。'],
+ ['summer','夏の昼',21,'13:00','#f8ffe7','青田の前に白い袋。'],
+ ['autumn','秋の西日',33,'16:45','#ffbc69','西日を受けた穂と、朱の印。'],
+ ['winter','星霜の夜',45,'22:20','#fff3c7','月の下で、うちの米です。']
+];
+const buttons=document.querySelectorAll('nav button');
+function show(mode){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  const size=['width="1692" height="816"','width="1224" height="1336"','width="1200" height="800"'][mode];
+  document.querySelector('#pairs').innerHTML=lights.map(([key,name,week,time,sun,note])=>
+    '<section class="'+key+'" aria-label="'+name+'">'+['before','after'].map((state,i)=>{
+      const image='images/brand-'+['sack-','panel-',''][mode]+key+'-'+state+'88.jpg';
+      const title=i?'設立後　稲光こまち':'設立前　山霞・初霜';
+      return '<figure><figcaption><div><i style="--sun:'+sun+'"></i><h2>'+name+'</h2><time>'+time+'</time><small>'+title+'</small></div>'+
+        (i?'<span class="route">'+note+'</span>':'<a href="brand.html?light='+week+'#D" aria-label="'+name+'の手帳で印を試す">この光で印を試す ↗</a>')+
+        '</figcaption><a href="'+image+'"><img src="'+image+'" alt="'+name+'　'+title+'" '+size+'></a></figure>';
+    }).join('')+'</section>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>

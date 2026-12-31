@@ -121,6 +121,7 @@
       '目標の印を選べます。栞を読まなくても比較を続けられます。保存は画面内の見本です。';
     history.replaceState(null,'','#'+view+'-'+scene+(page==='compare'?'-compare':''));
     scenery45.refresh();
+    window.desk93?.paint(board);
     fit();
     const area=board.querySelector(`[data-format="${source}"]`)||board;
     if(focus)area.querySelector(focus)?.focus({preventScroll:true});
@@ -176,5 +177,6 @@
     view=[...formats,'grid','full'].includes(v)?v:panelOrder[0];
     resetScene(Object.hasOwn(examples,s)?s:'spring',t==='compare'&&formats.includes(view)?'compare':'note');
   }
+  window.desk93?.setup(draw);
   addEventListener('resize',fit);addEventListener('hashchange',open);open();
 })();

@@ -1,0 +1,35 @@
+/* 第95回　紙の地に今の光を受ける。絵葉書に刷った水田にはかけない。 */
+.toolbar a{color:#274b59}
+.toolbar button[aria-pressed=true]{background:#21364d;color:#fffbe9}
+.notebook .motif .plate{mix-blend-mode:normal}
+.motif .bookline p,.notebook .bottom span.push{color:var(--sub)}
+.notebook .motif h2,.notebook .index-info strong{color:var(--text)}
+.notebook aside button[aria-current=page]{background:var(--nav);color:var(--onNav)}
+.letter48{background:var(--body);color:var(--ink)}
+.letter48 :is(.instrument-name,.title48 small,.subject p,.foot48 small){color:var(--unit)}
+.letter48 .instrument-name:after{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 8px)}
+.letter48 :is(.title48 span,.cue48,.subject small){color:var(--memory);border-color:var(--grid)}
+.letter48 .foot48,.letter48 .foot48 button{border-color:var(--grid)}
+.letter48 .foot48 button{background:var(--face);color:var(--ink)}
+.letter48 .foot48 :is(.bright,button:enabled:hover){background:var(--nav);color:var(--onNav)}
+.letter48 .foot48 :focus-visible{outline-color:var(--ink)}
+.letter48 .paper,.letter48 .envelope{background:repeating-linear-gradient(75deg,#96623509 0 1px,transparent 1px 3px),linear-gradient(125deg,var(--slip88),#fff8e1 63%,var(--tint95))}
+.letter48 .postcard{background:linear-gradient(165deg,var(--slip88),#fffbea,var(--tint95))}
+.letter48 .paper h3:focus-visible{outline-color:#895633}
+.letter48 .landing{color:var(--ink)}
+#board[data-season="8"]{--tint95:#f7cdaf}
+#board[data-season="21"]{--tint95:#cbe0c5}
+#board[data-season="33"]{--tint95:#edb475}
+#board[data-season="45"]{--tint95:#a8bddb}
+#board[data-season="45"] .box95{filter:brightness(.83) saturate(.92)}
+.art48.D>svg.post95{transform:none}
+.route48 .post48{left:359px;top:58px;width:138px;height:246px}
+.route48 .delivery{top:127px;left:18px;filter:drop-shadow(2px 9px 7px #1113227a)}
+.route48 .delivery span.envelope{box-shadow:0 2px #e5d0af,0 4px #b28d69}
+.route48 .delivery span.postcard{box-shadow:0 3px #cebea0}
+.route48 :is(.post48,.delivery):focus-visible{outline:2px solid #fff9d6;box-shadow:0 0 0 5px #152843}
+.plate>rect{opacity:.33}
+.plate>path[stroke="#555"]{stroke:var(--stem)}
+.plate>path[stroke="#333"]{stroke:var(--edge88);fill:url(#leaf88)}
+.plate>path[stroke="#777"],.plate>path[stroke="#666"]{stroke:var(--shine88)}
+.plate>path[stroke="#282828"]{stroke:var(--stem);fill:url(#stem88)}

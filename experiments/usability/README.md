@@ -17,6 +17,10 @@
 - [五秒テスト](evaluation.md#五秒テスト)　最初に伝わる意味を調べる。
 - [初回クリックテスト](evaluation.md#初回クリックテスト)　最初の一手を発見できるか調べる。
 
+## [山霞駅で、手が止まった。](playtest/README.md)
+
+初見の操作を見届けてから、本人の言葉で一場面を辿る。[記録と共有の約束](playtest/README.md#consent)と[聞き手の影響](playtest/observer.md)も試遊前に読む。
+
 ## 関連する資料
 
 [品種確立の試遊案](../TRIAL.md) · [作成済みワイヤー](../design/SCREENS.md) · [横断チェックリスト](../design/INTERACTIONS.md)

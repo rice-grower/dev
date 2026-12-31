@@ -1,0 +1,68 @@
+/* 第82回。切符は同じ紙片。行き先の選択と週の進行は第40回のまま。 */
+body{background:#f4f0e7;color:#23364b}
+#controls{max-width:1232px}
+#question a{color:#354c64}
+.toolbar button[aria-pressed=true]{background:#21364d}
+#reset{margin-left:auto}
+#board .caption{display:none}
+.blind #board{filter:grayscale(1)}
+.blind #question{visibility:visible}
+#viewport{box-shadow:0 6px 24px #33231829}
+.notebook{background:var(--paper);color:var(--text)}
+.notebook :is(.bottom,.macbar,aside){background:var(--paper);color:var(--text);border-color:var(--edge)}
+.macbar em,.notebook .index-info{border-color:var(--edge)}
+.macbar span:first-child{color:var(--edge)}
+aside p,.index-info,.land div,.land small{color:var(--sub)}
+.index-info b{color:var(--text)}
+.notebook aside button{color:var(--text);background:var(--card);border-color:var(--edge)}
+.notebook aside button:hover{background:var(--nav);color:var(--onNav)}
+.notebook .bottom [data-menu]:disabled{color:var(--sub);border:1px solid var(--edge);background:var(--card)}
+.notebook .motif{background:var(--paper)}
+.notebook .land{background:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--edge) 40%,transparent) 31px 32px)}
+.time28{color:var(--ink);background:var(--body)}
+.time28 :is(.instrument-name,small){color:var(--unit)}
+.time28 :is(.preview28,.head){border-color:var(--grid)}
+.time28 button{background:var(--face);color:var(--ink);border-color:var(--grid)}
+.time28 button[aria-disabled=true]{color:var(--unit);background:var(--body)}
+.time28 button[aria-pressed=true],.preview28 [data-do=go],.route28>div:last-child{color:var(--body);background:var(--active);border-color:var(--active)}
+.time28 button[aria-pressed=true] .mark{color:var(--active);background:var(--body);border-color:var(--body)}
+.time28 button:not([aria-disabled=true]):hover{color:white;background:var(--over)}
+.time28 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.time28 .mark{border-color:currentColor}
+.route28>div{background:var(--face);border-color:var(--grid)}
+.route28>div+div:before{color:var(--ink)}
+.route28>div:last-child small{color:inherit}
+.cover40>svg [fill="#f8edce"]{fill:var(--ticket)}
+.cover40>svg [fill="#202020"]{fill:color-mix(in srgb,var(--body) 74%,#382f2d)}
+.cover40>svg [fill="#af3929"]{fill:#91351f}
+.cover40>svg [fill="#234840"]{fill:#243e41}
+.rail82{isolation:isolate}
+[data-season=spring] .floor82{filter:saturate(.9) brightness(1.05)}
+[data-season=summer] .floor82{filter:contrast(1.2) saturate(1.2)}
+[data-season=fall] :is(.roof82,.floor82,.seat82,.track82,.train82){filter:url(#evening82)}
+[data-season=night] :is(.floor82,.track82,.poles82){filter:url(#cold82)}
+[data-season=night] .roof82{filter:url(#night82)}
+[data-season=night] .seat82{filter:brightness(.92) saturate(1.32)}
+[data-season=night] .train82{filter:brightness(.82)}
+[data-season=night] .train82 [fill="#284756"]{fill:#ffda85}
+[data-season=night] .track82 [fill="#fff5d5"]{fill:#fff}
+.motif>svg circle[fill="#ececec"]{fill:var(--sun)}
+.motif>svg [stroke="#ccc"]{stroke:#fff8da80}
+.motif>svg [fill="#dedede"]{fill:var(--hill)}
+.motif>svg [fill="#bababa"]{fill:color-mix(in srgb,var(--hill) 60%,var(--near))}
+.motif>svg [fill="#929292"]{fill:color-mix(in srgb,var(--hill) 30%,var(--near))}
+.motif>svg [fill="#efefef"]{fill:var(--water)}
+.motif>svg [fill="#777"],.motif>svg [fill="#555"]{fill:var(--shade)}
+.motif>svg [fill="#444"],.motif>svg [fill="#383838"],.motif>svg [fill="#252525"]{fill:var(--near)}
+.motif>svg [stroke="#333"]{stroke:var(--near);fill:var(--ticket)}
+.motif>svg [stroke="white"]{stroke:#fffcdf99}
+.motif>svg [fill="#ebebeb"]{fill:var(--field)}
+.motif>svg [fill="#999"]{fill:var(--shade);opacity:.5}
+.motif>svg :is([id^="rice-"] [fill="#333"],[id^="rice-"] [fill="#444"]){fill:var(--shade)}
+.motif>svg [id^="rice-"] [fill="#666"]{fill:color-mix(in srgb,var(--shade),var(--field))}
+.motif>svg [id^="rice-"] [fill="#aaa"]{fill:var(--field)}
+.motif>svg [fill="#fafafa"]{fill:#ffdc77;stroke:#814820}
+.motif>svg [fill="#f5f5f5"]{fill:#cfa561}
+.motif>svg [stroke="#666"]{stroke:#896536}
+[data-season=night] .motif>svg [fill="#d5d5d5"]{fill:var(--water)}
+[data-season=night] .motif>svg [stroke="#444"]{opacity:0}

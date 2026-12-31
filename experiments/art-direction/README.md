@@ -24,6 +24,8 @@
 
 役割の調整なら0、作者の感想を聞くなら3、判断の記録なら5。何を描くかに戻ったときは[ビジュアル・ピラー](../graphics/theories/considerations/pillars.md)と[スタイルガイド](../graphics/methods/patterns/guide.md)を使う。描き方の手順は元の棚で更新する。
 
+「もう少し静かに」と依頼したいときは、[何を残し、どこで筆を置くか](../graphics/methods/patterns/restraint.md)へ。[侘び寂びの入口](../graphics/methods/design/wabi-sabi.md)で、描き手に任せる線と、紙面で守る情報を分けて考える。
+
 ## 案件棚　稲星霜の発注を読み返す
 
 [絵面は優しく、ロジックは無骨。](../../docs/visuals/PRINCIPLES.md)　／　[計測と収穫の記録](../../docs/visuals/HARVEST.md)

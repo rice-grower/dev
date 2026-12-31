@@ -157,7 +157,7 @@ const harvestCovers=(()=>{
     }
     return art[id];
   }
-  function render(k,study){
+  function render(k,study,seasonArt){
     function ticket(r,other){
       const mark=other?'○':'●';
       if(!r)return '<div class="empty38">＋ 比較相手を探す</div>';
@@ -171,7 +171,7 @@ const harvestCovers=(()=>{
       return ({A:label+sweet+stats,B:label+sweet+note,C:label+sweet+fact,D:label+sweet})[k];
     }
     const {origin,other}=study.s;
-    return `<div class="cover38 art${k}">${illustration(k,!!other)}
+    return `<div class="cover38 art${k}">${k==='D'&&seasonArt?seasonArt(!!other):illustration(k,!!other)}
       <div class="dish38">${ticket(origin,false)}</div>
       <button class="dish38" data-do="search" title="比較相手を探す" aria-description="比較相手を探す">${ticket(other,true)}</button></div>`;
   }

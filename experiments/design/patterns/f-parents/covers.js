@@ -143,13 +143,13 @@ const parentCovers=(()=>{
     return a+repeat(28,()=>dot(r()*564,126+r()*95,r()*1.6,'#ffed99'))+paper(8,'#ffe3a924');
   }
   const paints={A:hanging,B:specimen,C:measure,D:twilight};
-  function render(k,pair,active,role,methods,stamp,swap,cost){
+  function render(k,pair,active,role,methods,stamp,swap,cost,moon){
     const card=(s,i)=>`<button data-do="side${i}" class="parent-card" aria-pressed="${i===active}">
       <span class="ticket37"><span><b>${role[i]}</b>　${i?'由来を一つ抽選':'品種と作期を決める'}</span>
       ${s?`<span>${s.fav?stamp:''}<strong>${s.name}</strong>　${s.v} ・ 第${s.g}世代</span>
         <span>${methods[i]}<span class="push">${s.units===1?'最後の ':''}${cost(s)}</span></span>`:
         '<strong>＋　親を選ぶ</strong><span>未選択</span>'}</span></button>`;
-    return `<div class="art37 art-${k}"><svg aria-hidden="true" viewBox="0 0 564 228">${paints[k](pair)}</svg>
+    return `<div class="art37 art-${k}"><svg aria-hidden="true" viewBox="0 0 564 228">${k==='D'&&moon?moon(pair,ear):paints[k](pair)}</svg>
       ${pair.map(card).join('')}${swap}</div>`;
   }
   return {titles,render,picker};

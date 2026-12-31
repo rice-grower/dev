@@ -83,5 +83,5 @@ const post48=(()=>{
     type(42,124,'P O S T','#fff8ce',10)+rect(19,134,46,32,'#762624',2)+rect(22,137,40,26,'#fff1c7')+
     type(42,154,'稲便り','#5d332e',11))+
     series(32,()=>stalk(470+100*r(),326,.32+r()*.48,-9+r()*33,r()<.5?'#89402c':'#f3ac3e')));
-  return {spring:spring(),postbox,pressed,franks};
+  return {spring:spring(),postbox,pressed,franks,bicycle};
 })();
