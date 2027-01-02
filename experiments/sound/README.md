@@ -94,3 +94,7 @@ UI音は操作への返事、効果音は紙や道具などの手触りを中心
 ## [第115回　春の水音。](runs/115-spring/README.md)
 
 [七案通し](runs/115-spring/A-G.wav) ・ [春の縁側で聴く](runs/115-spring/index.html) ・ [冬から春へ G](runs/115-spring/winter-G.wav)。[G「小鳥、若草、最後の一滴」](runs/115-spring/G.wav)を採用。
+
+## [第116回の前に　山霞の冬越し。](runs/115-review/README.md)
+
+[秋から翌春までを比べる](runs/115-review/index.html)。第113〜115回の採用版を残し、冬の湯呑みから春の水音までの間を現行と１秒延長で聴き比べる。

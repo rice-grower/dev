@@ -1,5 +1,7 @@
 # ライグロ｜画面ラフとワイヤーフレームの進捗
 
+**第116回の前に　山霞の冬越し。**　[秋の二択から翌春へ](../../experiments/sound/runs/115-review/index.html) ・ [レビュー11項目の対応方針と確認範囲](../../experiments/sound/runs/115-review/README.md)。採取の朱の丸と冬の包み、春の在庫と記録を比較中。
+
 **第115回　春の水音。**　[春の縁側で七案を聴く](../../experiments/sound/runs/115-spring/index.html) ・ [冬から春へ G](../../experiments/sound/runs/115-spring/winter-G.wav) ・ [制作記録](../../experiments/sound/runs/115-spring/README.md)。[G「小鳥、若草、最後の一滴」](../../experiments/sound/runs/115-spring/G.wav)を採用。
 
 **第114回　冬を越す。**　[冬の縁側で七案を聴く](../../experiments/sound/runs/114-winter/index.html) ・ [制作記録](../../experiments/sound/runs/114-winter/README.md)。[G「遠い風、湯呑み、静けさ」](../../experiments/sound/runs/114-winter/G.wav)を採用。

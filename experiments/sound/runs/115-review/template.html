@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山霞の冬越し。｜稲星霜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#211e18;color:#fff4db;font:16px/1.6 "Hiragino Mincho ProN","Yu Mincho",serif}main{max-width:min(1200px,calc((100svh - 176px)*1.7778));min-width:min(100%,640px);margin:auto}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px}header{letter-spacing:.14em}small,footer{font-size:13px;color:#dcc7a5}article{position:relative}canvas{display:block;width:100%}aside{position:absolute;inset:0;background:linear-gradient(90deg,#1c140de0,transparent 80%);padding-left:7%;display:flex;justify-content:center;align-items:start;flex-direction:column}h1{font-weight:400;font-size:clamp(28px,5.4vw,70px);letter-spacing:.1em;margin:1% 0 4%}button{font:inherit;cursor:pointer;border:1px solid #a58c68;border-radius:4px;padding:8px 18px;background:#2b251bd9;color:inherit}button:hover{border-color:#fff4db}button:focus-visible{outline:3px solid #f3ca76}#begin,#options button{color:#35281c;background:#ffe8b6}nav{min-height:70px;border-bottom:1px solid #78664f}footer button{border:none;padding:4px}label{display:inline-flex;gap:5px;align-items:center}input{accent-color:#d69e46;width:70px}#options{display:flex;gap:10px}[hidden]{display:none!important}a{color:#edd6ac}output{font-size:clamp(15px,1.6vw,20px)}@media(max-width:640px){header,footer,nav{padding:9px}button{padding:7px 11px}#options{width:100%;justify-content:center}aside{background:linear-gradient(90deg,#211608e3,transparent)}small,footer{font-size:12px}header{font-size:14px}h1{margin-bottom:7px}nav{justify-content:center}footer{justify-content:center}}
+#options button{flex:1;white-space:nowrap;min-width:8em}#options button:hover{background:#fff5de}
+#fieldLabel{color:#efdcbb}#detail{font-size:16px;margin:8px 12px;padding:18px;background:#fcf1d8;color:#443928;border-left:5px solid #b1884c}
+#season{color:#ffe2a8}#extra{width:16px}#actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){#options button{min-width:0}output{width:100%;text-align:center}#season{font-size:14px}header{justify-content:center}footer{gap:7px}#detail{font-size:14px}}
+</style>
+<main><header>稲星霜　<small>第116回の前に　／　山霞の冬越し。</small><span id="season">１年目　秋　第33週</span></header>
+<article><canvas width="1672" height="941" aria-label="山霞を収穫した秋から、冬の縁側、春の水田へ"></canvas>
+<aside><small>１年目　秋　／　第33週</small><h1>山霞の冬越し。</h1><button id="begin" disabled>秋を迎える</button></aside></article>
+<nav><output aria-live="polite">収穫のあと、来年の種籾をどうするか選べます。</output>
+<div id="options" hidden><button id="skip">今は採らない</button><button id="take">２単位を採る</button></div><div id="actions" hidden><button id="book" aria-controls="detail" aria-expanded="false">収穫履歴</button><button id="again">秋の選択に戻る</button></div></nav>
+<section id="detail" hidden></section>
+<footer><label>田んぼ<input id="field" type="range" value="90" aria-label="田んぼの音量"></label><label>手帳<input id="fx" type="range" value="90" aria-label="手帳の音量"></label><button id="reset">最初に戻る</button><label><input id="extra" type="checkbox">冬の間を１秒延ばす</label><span>比較試作・選択はこの再生限り</span></footer></main>
+<script>@JS@</script></html>
