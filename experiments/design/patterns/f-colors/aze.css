@@ -1,0 +1,24 @@
+#lightbar{order:1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%}
+#lightbar label,#lightbar a{padding:4px 8px}
+#lightbar a:hover{text-decoration:underline}
+header nav,.caption:has(+ .frame .page.E),body:has(#sixNav:not([hidden])) #lightbar{display:none}
+#mono{width:auto}
+body:has(#mono[aria-pressed=true]) .page.E{filter:grayscale(1)}
+.page.E .view svg{display:block;width:100%;height:100%;fill:none;stroke:none}
+.page.E{color:var(--text);--lines:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px}
+.E[data-light="8"]{--text:#442e34;--grid:#86593f17;--sheet:#fff7e7;--shade:#f2dfce;--cover:#593747;--ink:#663647;--accent:#963a32;--beam:#ffdc9c}
+.E[data-light="21"]{--text:#143b44;--grid:#27756a1c;--sheet:#f6fff5;--shade:#d5eae5;--cover:#12484e;--ink:#10575a;--accent:#166164;--beam:#fff7b6}
+.E[data-light="33"]{--text:#492131;--grid:#ab59331f;--sheet:#fff2d5;--shade:#edb38c;--cover:#42233a;--ink:#752d36;--accent:#952d1c;--beam:#ffbb4d}
+.E[data-light="45"]{--text:#f4f3ff;--grid:#b5deff17;--sheet:#202e50;--shade:#101831;--cover:#070f25;--ink:#ccdcf5;--accent:#ffdf9d;--beam:#9bc7ff}
+.page.E .paper{background:var(--lines),linear-gradient(113deg,var(--sheet) 24%,var(--shade) 63%);box-shadow:0 3px #ab927b,0 6px var(--shade),0 8px #8d7b68,0 0 0 12px var(--cover),-8px 14px 32px #100c2880}
+.E .paper:before{background:linear-gradient(90deg,#ffffff18,transparent 39%,#26142e18 47%,#14082262 50%,transparent 56%)}
+.E .paper:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(130deg,var(--beam),transparent 35%,transparent 55%,var(--beam));opacity:.22}
+.E .pencil{background:linear-gradient(90deg,#84212a 25%,#ffb17c 26%,#e55337 32% 70%,#ac3023 72% 92%,#681326);box-shadow:inset 0 -10px #ffffff24,inset 0 -14px #f8c072;filter:drop-shadow(5px 4px 3px #13092080)}
+.E .photo{background:var(--sheet)}
+.E[data-light="45"] .photo{background:#abbcda}
+.E[data-light="45"] .photo img{filter:brightness(.79)}
+.E .firstMark,.E p{color:inherit}
+.E .firstMark:before{background:linear-gradient(80deg,currentColor 48%,transparent 49% 55%,currentColor 56%)}
+.E dl div{border-color:color-mix(in srgb,currentColor 32%,transparent)}
+.E[data-light="45"] .seed,.E[data-light="45"] .seed svg{color:#101831;outline-color:#455272}
+.E .seed:focus-visible{outline:3px solid var(--text);outline-offset:4px}

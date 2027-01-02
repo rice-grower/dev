@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稲星霜　｜　一年を、一日に。</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#faedce;background:#0d1627;font:16px "Hiragino Mincho ProN",serif}
+main{width:min(100%,155vh,1672px);margin:auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px}
+header{letter-spacing:.1em}small{color:#dfc491}canvas{display:block;width:100%;background:center/cover url(../100-mac/spring.png);aspect-ratio:16/9}
+canvas:fullscreen{object-fit:contain;background:#000}button,select,a{font:inherit;color:inherit;background:#16243a;border:1px solid #667285;padding:6px 12px;border-radius:4px;text-decoration:none;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#eddaac;color:#152238}input{accent-color:#e7c47f;width:100%;margin:0}
+nav{justify-content:center}output{font-variant-numeric:tabular-nums}footer{font-size:14px}
+@media(max-width:700px){body,footer{font-size:13px}button,select,a{padding:6px}}
+</style>
+<main><header><span>稲星霜　<small>一年を、一日に。</small></span><output id="clock"></output></header>
+<canvas id="view" width="1664" height="936" aria-label="同じ縁側から、春の水鏡、夏の青田、収穫の夕暮れ、十五夜、雪の田を巡る"></canvas>
+<nav><input aria-label="一年の再生位置" id="seek" type="range" min="0" max="71.99" step=".01" value="0"><button id="play">再生</button><button data-at="8">春の朝</button><button data-at="27">夏の昼</button><button data-at="46">秋の西日</button><button data-at="55">十五夜</button><button data-at="65">冬の夜</button>
+<select id="rate" aria-label="再生速度"><option value="1">等速</option><option value="2">2倍</option><option value="4">4倍</option></select>
+<button id="full">全画面</button></nav>
+<footer><span>第103回　48週 ／ 72秒　光の時刻は演出用</span><a href="narrator.mp4">語り部の二行・30秒版</a><a href="summer.mp4">夏まで二行を残す30秒版</a><a href="quiet.mp4">終幕を静かにした30秒版</a><a href="wind.mp4">横風の30秒版</a><a href="mist.mp4">雲散霧消の45秒版</a><a href="soft.mp4">移ろいの45秒版</a><a href="opening.mp4">夕暮れからの20秒版</a><a href="year.mp4">72秒版</a></footer></main>
+<script src="../../patterns/f-colors/colors.js"></script>
+<script src="../../patterns/f-colors/roles.js"></script>
+<script src="../../patterns/f-day/season.js"></script>
+<script src="year.js"></script>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>風だけが、残った。｜稲星霜　第109回</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f9f3e7;--ink:#332d26;--red:#a73e23;--line:#d9cbb2;--green:#355952;--serif:'Hiragino Mincho ProN','Yu Mincho',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'Hiragino Sans',sans-serif}
+.wrap{max-width:1220px;margin:auto;padding:clamp(15px,3vw,42px)}
+header,nav,.row,.actions,.ends,.label,.tools{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{border-bottom:1px solid #c6b493;padding-bottom:15px}
+.eyebrow{color:var(--red);font-size:12px;letter-spacing:.15em}
+h1{font:500 clamp(25px,3vw,38px) var(--serif);margin:7px 0 0;letter-spacing:.07em}
+button{font:inherit;cursor:pointer;color:inherit;background:#fffbf2;border:1px solid #ccba9c;border-radius:5px;padding:9px 13px}
+button:hover{border-color:var(--red)}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #b4752b;outline-offset:3px}
+nav{margin:18px 0 22px;display:grid;grid-template-columns:repeat(7,1fr)}
+nav button{padding:10px 0 9px;line-height:1.4;font-size:14px}
+nav b{display:block;font:23px Georgia,serif;color:var(--red);margin-bottom:4px}
+nav button[aria-pressed=true],#play{background:var(--red);color:white;border-color:var(--red)}
+nav button[aria-pressed=true] b{color:inherit}
+main{display:grid;grid-template-columns:1.63fr 1fr;gap:clamp(18px,3vw,40px)}
+.scene{position:relative;aspect-ratio:16/9;background:url(data:image/png;base64,ARTWORK) center/cover;border-radius:6px;overflow:hidden}
+.scene div{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#271912dc);padding:11% 4% 3%;color:#fff6e3;font:clamp(16px,1.7vw,22px) var(--serif);letter-spacing:.1em;display:flex;justify-content:space-between;align-items:baseline}
+time{font:15px ui-monospace,monospace;letter-spacing:0}
+.actions{margin:13px 0;flex-wrap:wrap;justify-content:flex-start}
+.actions label{margin-left:auto}
+input{accent-color:var(--red);cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;vertical-align:middle}
+.graph{position:relative;cursor:crosshair;overflow:hidden;background:#fffaf0;border-radius:4px;border:1px solid var(--line)}
+canvas{width:100%;height:118px;display:block}
+#cursor{position:absolute;width:2px;top:0;bottom:0;background:var(--red);pointer-events:none}
+.leg{font-size:12px;color:#675c4c;margin-top:5px}
+h2{margin:0;font:600 21px var(--serif);color:var(--green)}
+#desc{font-family:var(--serif);min-height:3em;margin:8px 0 2px}
+#reset{font-size:13px;padding:6px 10px;background:transparent}
+.field{margin-top:10px}
+.label{font-size:15px;font-weight:600}
+.val{font:600 17px ui-monospace,monospace;color:var(--red)}
+input[type=range]{display:block;margin:2px 0 0;width:100%;height:25px}
+.ends{color:#6e604e;font-size:12px}
+.tools{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.tools button{flex:1;font-size:14px;padding:9px 3px}
+#export{background:var(--green);color:white;border-color:var(--green)}
+#msg{color:#725335;font-size:13px;margin-top:6px;min-height:1.6em}
+#all[aria-pressed=true]{color:white;background:var(--green)}
+@media(max-width:830px){main{grid-template-columns:1fr;gap:16px}.wrap{max-width:665px}nav{gap:4px;margin:12px 0}nav button{font-size:11px;letter-spacing:-.05em;padding:7px 0}nav b{font-size:19px}.actions{gap:6px}.actions button{padding:8px;font-size:14px}#desc{min-height:0}header button{font-size:13px;padding:8px}.actions label{margin-left:0;font-size:13px}canvas{height:99px}}
+@media(max-width:550px){nav span{display:none}nav b{margin:0}.eyebrow{font-size:10px}h1{font-size:21px}#all{font-size:12px}.leg{font-size:11px}}
+</style>
+<div class="wrap">
+<header><div><div class="eyebrow">稲星霜　／　音の実験室　109</div><h1>風だけが、残った。</h1></div><button id="all">Ａ → Ｇ 通し聴き</button></header>
+<nav aria-label="案を選んで再生"></nav>
+<main><section>
+<div class="scene"><div><span id="phase">秋の田んぼ</span><time id="clock">0.0 / 8 s</time></div></div>
+<div class="actions"><button id="play">▶ 再生</button><button id="near">刈る１秒前から</button><button id="stop">停止</button><label><input type="checkbox" id="loop"> 繰り返す</label></div>
+<div class="graph"><canvas aria-label="上から風、穂擦れ、虫の声の音量の変化。３秒で刈り取り。"></canvas><i id="cursor"></i></div>
+<div class="leg">３秒で刈り取り。グラフを押すと、その位置から再生します。</div>
+</section>
+<aside>
+<div class="row"><h2 id="title"></h2><button id="reset">この案に戻す</button></div>
+<p id="desc"></p>
+<div id="sliders"></div>
+<div class="tools"><button id="save">設定を記憶</button><button id="load" disabled>呼び戻す</button><button id="export">WAV保存</button></div>
+<div id="msg" role="status"></div>
+</aside></main></div>
+<script>
+SOUND_ENGINE
+const encoded=SOURCES
+PLAYER_CODE
+</script></html>

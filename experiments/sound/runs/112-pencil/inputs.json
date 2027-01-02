@@ -1,0 +1,44 @@
+{
+  "A": {
+    "seconds": 3,
+    "caption": {
+      "description": "Very close dry realistic foley sound effect, a sharp hard 2H graphite pencil writing a tiny note in quick crisp scratchy angular strokes on the textured paper of a notebook. Brief natural gesture in first two seconds, then quiet. No page movement, music, voices, ambience or reverb."
+    }
+  },
+  "B": {
+    "seconds": 3,
+    "caption": {
+      "description": "Very close dry realistic foley sound effect, a soft blunt 4B graphite pencil flowing smoothly in a loose connected handwritten word, silky fine grain on the textured paper of a notebook. Brief natural gesture in first two seconds, then quiet. No page movement, music, voices, ambience or reverb."
+    }
+  },
+  "C": {
+    "seconds": 3,
+    "caption": {
+      "description": "Very close dry realistic foley sound effect, a single short light sweeping pencil stroke, less than half a second then absolute silence on the textured paper of a notebook. Brief natural gesture in first two seconds, then quiet. No page movement, music, voices, ambience or reverb."
+    }
+  },
+  "D": {
+    "seconds": 3,
+    "caption": {
+      "description": "Very close dry realistic foley sound effect, graphite pencil writing hesitantly, three separate little clusters of handwriting with thoughtful quiet pauses on the textured paper of a notebook. Brief natural gesture in first two seconds, then quiet. No page movement, music, voices, ambience or reverb."
+    }
+  },
+  "E": {
+    "seconds": 3,
+    "caption": {
+      "description": "Very close dry realistic foley sound effect, one delicate tick of a wood pencil tip contacting paper followed by two quick written strokes on the textured paper of a notebook. Brief natural gesture in first two seconds, then quiet. No page movement, music, voices, ambience or reverb."
+    }
+  },
+  "F": {
+    "seconds": 3,
+    "caption": {
+      "description": "Very close dry realistic foley sound effect, a short pencil scribble tapering to a feathery whisper as the graphite tip gently lifts off the paper on the textured paper of a notebook. Brief natural gesture in first two seconds, then quiet. No page movement, music, voices, ambience or reverb."
+    }
+  },
+  "G": {
+    "seconds": 3,
+    "caption": {
+      "description": "Very close dry realistic foley sound effect, soft 2B graphite pencil writing two or three fine short strokes, a half-second silent pause, then one single deliberate soft finishing stroke on the textured paper of a notebook. Brief natural gesture in first two seconds, then quiet. No page movement, music, voices, ambience or reverb."
+    }
+  }
+}

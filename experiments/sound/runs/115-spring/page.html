@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春の水音。｜稲星霜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#202f2c;color:#fff4da;font:16px/1.6 "Hiragino Mincho ProN","Yu Mincho",serif}
+main{max-width:1160px;margin:auto;padding:0 20px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:20px 0;letter-spacing:.12em}small,footer{font-size:13px;color:#e5dec4}article{display:grid;grid-template-columns:2.4fr 1fr;align-items:start;gap:24px}
+figure{margin:0;position:relative}img,canvas{width:100%;display:block}canvas{position:absolute;inset:0}h1{font-size:clamp(26px,3vw,44px);font-weight:400;margin:0 0 10px;letter-spacing:.12em}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid #8390a888;background:#34483f;padding:9px 16px;border-radius:4px}button:hover{background:#344967}button:focus-visible{outline:3px solid #ffa954}
+#list button{display:flex;align-items:center;gap:15px;width:100%;text-align:left;padding:13px;border:0;border-bottom:1px solid #8492ab66;border-radius:0;background:transparent}
+#list button:hover{background:#415744}#list button[aria-pressed=true]{background:#4d5745;box-shadow:inset 3px 0 #efb779}
+b{color:#eac088;font:italic 21px Georgia}#list button:after{content:"▷";margin-left:auto;font-size:13px;color:#ffdda5}
+#all{background:#f7d19b;color:#262536}#play{flex:1}.row{margin:10px 0}.row button{font-size:15px}
+progress{width:100%;height:6px;accent-color:#efb875;display:block;margin-top:14px}
+#status{color:#f4cf9d;font-size:15px}footer{border-top:1px solid #869ab64d;padding:12px 0;flex-wrap:wrap}
+label{display:flex;gap:10px;align-items:center}input{accent-color:#f2c68f;width:105px}footer button{padding:6px 12px}
+@media(max-width:820px){main{padding:0 12px}article{display:flex;flex-direction:column;gap:4px}section{width:100%}header{padding:9px 0}#list{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}#list button{font-size:14px;gap:7px;padding:9px 5px}#list button:after{content:none}#list button:last-child{grid-column:1/-1}.row button{padding:7px 4px;font-size:13px}.row{gap:4px}h1{margin:0}footer{margin-top:12px}small{font-size:11px}}
+</style>
+<main><header>稲星霜 <small>音の実験室　／　第115回</small></header>
+<article><section><figure><img src="data:image/jpeg;base64,@ART@" alt="桜と朝日が水田に映る春。手帳の上で籾が芽吹く。"><img id="snow" style="position:absolute;inset:0;opacity:0" src="data:image/jpeg;base64,@WINTER@" alt=""><canvas width="1440" height="810" aria-hidden="true"></canvas></figure>
+<progress max="8" value="0"></progress>
+<div class="row"><output id="status">春の縁側　／　一案８秒</output><small id="clock">0 / 8 秒</small></div>
+<div class="row"><button id="all">七案通し</button><button id="play">Ｇを聴く</button><button id="thaw">冬から春へ</button><button id="stop">停止</button></div></section>
+<section><h1>春の水音。</h1><div id="list"></div></section></article>
+<footer><label>空気と遠景<input id="bed" type="range" max="150" value="100"></label><label>近くの音<input id="cue" type="range" max="150" value="100"></label><label><input style="width:auto" type="checkbox" id="repeat">一案を反復</label><button id="reset">初期値</button><button id="save">選んだ案をWAV保存</button></footer></main>
+<script>@SCRIPT@</script></html>

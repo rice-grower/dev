@@ -10,7 +10,7 @@
 - [デザイン実験室](design/README.md)　画面構成、情報の見せ方、操作と復帰を比較する。
 - [グラフィックの実験室](graphics/README.md)　絵づくり・描画・素材管理の8領域、花火の7領域、[風景の8領域](graphics/subjects/environment/README.md)。[成果物別の索引](graphics/subjects/README.md)からも引ける。[元気な稲を描くための観察](graphics/subjects/rice/README.md#vigor)と[米・種籾・炊き上がりの八項目](graphics/subjects/grain/README.md)もここから。[稲の姿と画材](graphics/patterns/README.md)と[開演40秒の帽子](graphics/patterns/hanabi.md)は比較案。
 - [侘び寂びを試すとき、何を残すか](graphics/methods/design/wabi-sabi.md)　美学、監修、挿絵、紙面の四つから選ぶ。[三つの冬と採用の記録](design/runs/83-mac/README.md)で使い方を見比べる。
-- [音の実験室](sound/README.md)　音楽、操作音、効果音、環境音を含む八分野の専門知識を整理した。[秋の田んぼと朱の丸](sound/patterns/README.md)は試聴前の比較案。
+- [音の実験室](sound/README.md)　音楽、操作音、効果音、環境音を含む八分野の専門知識を整理した。[第104回　田んぼの声。](sound/runs/104-field/README.md)はタイトルの音響設計。[秋の田んぼと朱の丸](sound/patterns/README.md)は試聴前の比較案。
 
 ### 専門知識を場面から探す
 

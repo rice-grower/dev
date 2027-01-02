@@ -1,5 +1,13 @@
 # 色にも、役目がある。
 
+**第103回　縁側で、一年を一日に。**　[語り部の二行・30秒版](../../experiments/design/runs/103-mac/narrator.mp4) ・ [二行の12秒](../../experiments/design/runs/103-mac/narrator-copy.mp4) ・ [夏まで二行を残す30秒版](../../experiments/design/runs/103-mac/summer.mp4) ・ [春から秋の12秒](../../experiments/design/runs/103-mac/summer-copy.mp4) ・ [静かな終幕の30秒版](../../experiments/design/runs/103-mac/quiet.mp4) ・ [最後の6秒](../../experiments/design/runs/103-mac/quiet-end.mp4) ・ [横風の30秒版](../../experiments/design/runs/103-mac/wind.mp4) ・ [入りと消え際](../../experiments/design/runs/103-mac/wind-in-out.mp4) ・ [雲散霧消の7秒](../../experiments/design/runs/103-mac/mist-out.mp4) ・ [雲散霧消の全編](../../experiments/design/runs/103-mac/mist.mp4) ・ [移ろいの45秒版](../../experiments/design/runs/103-mac/soft.mp4) ・ [夕暮れからの20秒版](../../experiments/design/runs/103-mac/opening.mp4) ・ [72秒の動画・無音](../../experiments/design/runs/103-mac/year.mp4) ・ [五景を巡る](../../experiments/design/runs/103-mac/index.html) ・ [十枚で見る](../../experiments/design/runs/103-mac/frames.jpg) ・ [制作記録](../../experiments/design/runs/103-mac/README.md)。第74回の光の時計に縁側の五景と正式ロゴを重ねたタイトル演出の試作。
+
+**第102回　掌の中の、稲星霜。**　[七案と32px](../../experiments/design/runs/102-mac/seven.png) ・ [表示を切り替える](../../experiments/design/runs/102-mac/index.html) ・ [一粒の星空](../../experiments/design/runs/102-mac/sample.png) ・ [制作記録と原画](../../experiments/design/runs/102-mac/README.md)。アプリアイコンに[G2「実りの穂を添えて」](../../experiments/design/runs/102-mac/G2.png)を採用。
+
+**第101回　稲星霜の名を刻む。**　[七案を切り替える](../../experiments/design/runs/101-mac/index.html) ・ [十五夜で比較](../../experiments/design/runs/101-mac/seven.jpg) ・ [穂先の星と五景](../../experiments/design/runs/101-mac/five.jpg) ・ [制作記録](../../experiments/design/runs/101-mac/README.md)。正式タイトルロゴに**G案「穂先の星」英文縁取り版**を採用。
+
+**第100回　一粒から、星霜へ。**　[縁側の五景](../../experiments/design/runs/100-mac/index.html) ・ [収穫期の十五夜](../../experiments/design/runs/100-mac/moon.png) ・ [制作記録](../../experiments/design/runs/100-mac/README.md)。同じ縁側から描いたキービジュアル五景をすべて採用。マスターのお気に入りは十五夜。
+
 2026-12-30　稲光こまち ／ [第73回の実験記録](../../experiments/design/runs/73-mac/README.md) ／ Mac版のカラー化に使う共通案
 
 [色を替えて試す](../../experiments/design/patterns/f-colors/roles.html) · [田園と科学](../../experiments/design/patterns/f-colors/images/roles-B.png) · [同じ頁を白黒で](../../experiments/design/patterns/f-colors/images/roles-mono.png) · [デザインの基本理念](PRINCIPLES.md)
@@ -47,6 +55,12 @@
 [第95回](../../experiments/design/runs/95-mac/README.md)は[稲便りの封書と絵葉書](../../experiments/design/patterns/f-colors/letters.html)。紙の縁まで手帳を開いた季節の光が届く。絵葉書に刷られた田園線は雪の夜にも春のまま。**二通の四季の彩色を採用。**
 
 [第96回](../../experiments/design/runs/96-mac/README.md)は[星霜の文箱の三つの表紙](../../experiments/design/patterns/f-colors/cases.html)。藍の織り目、革の擦れ、黒漆と金粉に同じ季節の光を当てる。絵柄と光を替えても三冊の中身と書き出し日時はそのまま。**三つの表紙の四季の彩色を採用。**
+
+[第97回](../../experiments/design/runs/97-mac/README.md)で[畦の見開きの四季](../../experiments/design/patterns/f-colors/aze.html)を採用。未作付の田と手帳に四つの光を当て、写真には最初の春を残す。光の切替と週送りは独立。
+
+[第98回](../../experiments/design/runs/98-mac/README.md)は[はじまりの品種の四季](../../experiments/design/patterns/f-colors/zen.html)と六膳の湯気を採用。畦で選んだ光を六枚の札と詳細へ引き継ぐ。器の両端に色を乗せ、米の白さを残す。
+
+[第99回](../../experiments/design/runs/99-mac/README.md)は[月白を迎え直す店先](../../experiments/design/patterns/f-colors/shops.html)を比較中。暖簾の外の光と店内の行灯を種袋に重ねる。光を替えても栞の袋と半券の在庫を保つ。
 
 | 場所 | 一緒に替えるもの | 変えずに残すもの |
 | --- | --- | --- |

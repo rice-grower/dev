@@ -1,0 +1,57 @@
+/* 第98回　札の寸法と器の位置は第52回のまま。 */
+.zenLink,#steam,body:has(.six[data-light]) #lightbar a:not(.zenLink),
+.caption:has(+ .frame .six[data-light]){display:none}
+body:has(.six[data-light]) .zenLink,body:has(.six.list[data-light]) #steam{display:block}
+body:has(#sixNav:not([hidden])):has(.six[data-light]) #lightbar{display:flex}
+body:has(#mono[aria-pressed=true]) .six{filter:grayscale(1)}
+.six[data-light="8"]{
+ --face:#fff9ec;--rim:#edc8ba;--edge:#bb7d5c;--script:#412735;--skyText:#261d33;
+ --pool:#6f3d52;--lit:#ffe4c3;--hue:#ffbc8d;--vapour:#bd7370;--mist:.38;
+}
+.six[data-light="21"]{
+ --face:#f4fff9;--rim:#b9e2de;--edge:#649786;--script:#12333a;--skyText:#061d36;
+ --pool:#0a4654;--lit:#daf8ee;--hue:#76dfff;--vapour:#5c9eac;--mist:.26;
+}
+.six[data-light="33"]{
+ --face:#fff0cc;--rim:#f4b474;--edge:#af5222;--script:#431d26;--skyText:#fffae3;
+ --pool:#672337;--lit:#ffdc98;--hue:#ff9c40;--vapour:#fffbdf;--mist:.9;
+}
+.six[data-light="45"]{
+ --face:#1a2a50;--rim:#0e1836;--edge:#93afcf;--script:#fff8e9;--skyText:#fff8e9;
+ --pool:#101833;--lit:#c1daf9;--hue:#92c7ff;--vapour:#e0eeff;--mist:.68;
+}
+.six[data-light] .valley{position:absolute;inset:0;width:100%;pointer-events:none}
+.six[data-light] .headline{color:var(--skyText);isolation:isolate}
+.six[data-light].list .headline:before{content:"";position:absolute;inset:0 -52px -18px;z-index:-1;background:linear-gradient(#fff9e35c,transparent),radial-gradient(ellipse 230px 62px at 50% 48%,#fffae8d9,transparent),radial-gradient(ellipse 180px 54px at 10% 44%,#fff7dfed,transparent),radial-gradient(ellipse 200px 54px at 87% 44%,#fff7dfee,transparent)}
+.six:is([data-light="45"],[data-light="33"]).list .headline:before{background:linear-gradient(#180c364a,transparent),radial-gradient(ellipse 245px 68px at center,#1a10306e,transparent),radial-gradient(ellipse 168px 48px at 9% 44%,#070d2ad9,transparent),radial-gradient(ellipse 220px 54px at 88% 44%,#070d2ab8,transparent)}
+.six:is([data-light="45"],[data-light="33"]) .headline{text-shadow:0 2px 4px #0b071f}
+.six[data-light] .choice{
+ color:var(--script);border-color:var(--dye);
+ background:radial-gradient(ellipse 95px 75px at 50% 82%,color-mix(in srgb,var(--hue) 42%,transparent),transparent),
+ linear-gradient(122deg,var(--rim) -24%,var(--face) 26% 59%,var(--rim) 99%);
+ box-shadow:0 9px 16px #1710296e,inset 0 0 0 4px var(--face),inset 0 0 0 5px var(--edge);
+}
+.six[data-light] .choice:hover,.six[data-light] .choice:focus-visible{outline:3px solid var(--lit);outline-offset:1px;box-shadow:0 0 0 6px var(--pool),inset 0 0 0 3px var(--edge)}
+.six[data-light] :is(.choice,.plate){--dye:color-mix(in srgb,var(--tone) 75%,#0e151f)}
+.six[data-light="45"] :is(.choice,.plate){--dye:color-mix(in srgb,var(--tone) 30%,white)}
+.six[data-light] :is(.variety,.turn h3,.season){color:var(--dye)}
+.six[data-light] .season{border-color:var(--edge)}
+.six[data-light] .portrait:not(.bowl){filter:drop-shadow(0 3px 3px #12172b44)}
+.six[data-light] .portrait:not(.bowl):after{content:"";display:block;height:100%;background:linear-gradient(126deg,var(--hue),transparent 55%,var(--pool));opacity:.26}
+.six[data-light] .choice:before{content:"";position:absolute;bottom:54px;width:105px;height:20px;background:radial-gradient(ellipse,#31132659,transparent 70%)}
+.six[data-light] .bowl{
+ mix-blend-mode:normal;
+ clip-path:path("M4.5 32 C5 5 105 5 107.5 32 Q102 79 76 89 L76 95 Q57 106 36 95 L36 89 Q11 82 4.5 32Z");
+}
+.six[data-light] .bowl:after{content:"";display:block;height:100%;background:linear-gradient(105deg,var(--hue),transparent 33% 65%,var(--pool));opacity:.47}
+.six[data-light] .mist{position:absolute;bottom:147px;width:100px;height:66px;pointer-events:none;color:var(--vapour);filter:blur(1px);opacity:var(--mist)}
+body:has(#steam[aria-pressed=false]) .mist{display:none}
+.six[data-light].detail{color:var(--script);background:var(--rules),linear-gradient(130deg,var(--face) 38%,var(--rim))}
+.six[data-light].detail .headline,.six[data-light] .letter b{color:var(--script);text-shadow:none}
+.six[data-light] .measures{background:linear-gradient(140deg,var(--pool),#0c152a);color:#fff9ed}
+.six[data-light] .bar i{background:#ffffff32}
+.six[data-light] .bar b,.six[data-light] .tabline button[aria-pressed=true]{background:var(--lit);color:#101b2c}
+.six[data-light] .metrics th{color:var(--lit)}
+.six[data-light] .take{background:var(--pool)}
+.six[data-light="45"] .take,.six[data-light] .turn button:hover{background:var(--lit);color:var(--pool)}
+.six[data-light] .take:enabled:hover{filter:brightness(1.15)}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>田んぼの声。｜稲星霜</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vh 4vw;background:#101c24;color:#f6f0db;max-width:1080px;font:16px/1.65 'Hiragino Mincho ProN',serif}
+header,section,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+h1{font-size:1.45rem;font-weight:400;letter-spacing:.15em;margin:.35em 0}
+small,time,label,summary{font:14px/1.8 system-ui;color:#d8bd87}video{display:block;width:100%;max-height:56vh;background:#080e12}
+nav{margin:12px 0;gap:4px}button{background:#20333c;color:inherit;border:0;border-bottom:2px solid #48606b;flex:auto;font:inherit;padding:6px;cursor:pointer}
+button[aria-current=true]{color:#18232b;background:#dec794}time{font-variant-numeric:tabular-nums}strong{font-weight:400;color:#ecc984}
+p{margin:4px 0 14px}details{border-top:1px solid #48606b;padding-top:8px}summary{cursor:pointer}input{max-width:100%}label{display:block}
+@media(max-width:600px){button{font-size:14px}header{gap:0}p{min-height:5em}}
+</style>
+<header><h1>田んぼの声。</h1><small id="statusText">第104回　音の台本 ／ 無音</small></header>
+<video playsinline controls preload="auto" src="../../../design/runs/103-mac/narrator.mp4"></video>
+<nav aria-label="場面へ移動"></nav>
+<section><time></time><strong></strong></section><p></p>
+<details><summary>試聴用の素材を読み込む（端末内のみ）</summary>
+<label>四季の環境音　30秒 <input type="file" accept="audio/*"></label>
+<label>近くの穂擦れ　12秒 <input type="file" accept="audio/*"></label>
+<label><input type="checkbox" disabled> B　近くの穂擦れを重ねる</label>
+<small>audio フォルダの field-listen.wav と wind-listen.wav を選択。A は四季のみ。B は穂擦れの冒頭を仮配置します。音量は小さめから。</small>
+</details>
+<script>
+const $=q=>document.querySelector(q), v=$('video'), toggle=$('[type=checkbox]');
+const cues=[
+ [0,'夕暮れ','最初の十五夜','遠くで虫が鳴く。題字が集まるころ、手前の穂が左から右へそっと揺れる。'],
+ [6.25,'横風','文字がほどける','虫の声が引く。ひときわ近い穂擦れが、最後のひと文字を右へ運ぶ。'],
+ [9.9,'冬','湯気の向こう','枯れ草をかすめる風だけ。湯気に音はつけない。'],
+ [11.6,'春','朝になっても星は、','水路の細い流れ。向こう岸から小鳥が二度。言葉は目で読む。'],
+ [16.9,'夏','またたいている。','水の向こうに蝉の声。二行が消え始めても、蝉は鳴き続ける。'],
+ [21.9,'秋','実り','縁側の正面で一度だけ、重たい穂が擦れ合う。畦に虫の声が戻る。'],
+ [26.35,'十五夜','おかえり。','虫の声の中に、静かに題字が浮かぶ。もう風で文字を運ばない。']
+];
+const buttons=cues.map(([t,label])=>{
+ const b=document.createElement('button'); b.textContent=label;
+ b.onclick=()=>{v.currentTime=t}; $('nav').append(b);return b;
+});
+let last=-1;
+function draw(){
+ const t=v.currentTime,i=cues.findLastIndex(c=>c[0]<=t);
+ $('time').textContent=t.toFixed(2)+' / 30.00 秒';
+ if(last===i)return;
+ last=i;buttons.forEach((b,j)=>b.setAttribute('aria-current',i===j));
+ $('strong').textContent=cues[i][2];$('p').textContent=cues[i][3];
+}
+function tick(){draw();if(!v.paused)requestAnimationFrame(tick)}
+v.ontimeupdate=draw;v.onseeking=()=>{stop();draw()};draw();
+let ctx,master,active=[],buffers=[];
+function stop(){active.forEach(node=>node.stop());active=[]}
+function volume(){if(master)master.gain.value=v.muted?0:v.volume*.55}
+function sync(){
+ stop();
+ if(!buffers[0]||v.paused||v.seeking||v.readyState<3)return;
+ const now=ctx.currentTime,t=v.currentTime,rate=v.playbackRate;
+ function layer(buf,start,end,level,pan){
+  if(t>=end)return;
+  const src=ctx.createBufferSource(),gain=ctx.createGain(),stereo=ctx.createStereoPanner();
+  src.buffer=buf;src.playbackRate.value=rate;
+  src.connect(gain).connect(stereo).connect(master);
+  const begin=Math.max(t,start),when=now+(begin-t)/rate;
+  const points=Array.from({length:128},(_,i)=>begin+(end-begin)*i/127);
+  const duration=(end-begin)/rate;
+  gain.gain.setValueCurveAtTime(points.map(x=>level*Math.min(1,(x-begin)/.025,(end-x)/.4,
+   buf===buffers[0]?1:Math.sin(Math.PI*(x-start)/(end-start)))),when,duration);
+  stereo.pan.setValueCurveAtTime(points.map(x=>pan*(2*(x-start)/(end-start)-1)),when,duration);
+  src.start(when,begin-start,end-begin);active.push(src);
+ }
+ layer(buffers[0],0,30,1,0);
+ if(toggle.checked){layer(buffers[1],1,4,.32,.55);layer(buffers[1],6.25,9.9,.48,.75);layer(buffers[1],22,25,.28,0)}
+}
+v.onvolumechange=volume;v.onplaying=()=>{ctx?.resume();sync();tick()};
+v.onwaiting=v.onpause=v.onended=stop;v.onseeked=v.onratechange=sync;
+function mode(){
+ toggle.disabled=!(buffers[0]&&buffers[1]);
+ $('#statusText').textContent=!buffers[0]?'第104回　音の台本 ／ 無音':toggle.checked?'B　四季と穂擦れ':'A　四季のみ';
+ sync()
+}
+toggle.onchange=mode;
+document.querySelectorAll('[type=file]').forEach((input,i)=>input.onchange=async()=>{
+ const f=input.files[0];if(!f)return;
+ v.pause();input.disabled=true;
+ try{
+  if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);volume()}
+  await ctx.resume();
+  const buf=await ctx.decodeAudioData(await f.arrayBuffer());
+  if(Math.abs(buf.duration-[30,12][i])>.1)throw Error();
+  buffers[i]=buf;mode()
+ }catch{buffers[i]=null;toggle.checked=false;input.value='';mode();$('#statusText').textContent='長さと音声形式を確認してください'}
+ finally{input.disabled=false}
+});
+</script></html>

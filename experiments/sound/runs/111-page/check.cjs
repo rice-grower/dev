@@ -1,0 +1,31 @@
+const pp=require('puppeteer'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
+const tmp=path.resolve('../../../../tmp/komachi111')
+;(async()=>{
+ const browser=await pp.launch({headless:'shell',args:['--disable-background-networking','--mute-audio']})
+ try{
+  const p=await browser.newPage(),errors=[]
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message.slice(0,80))})
+  await p.setRequestInterception(true)
+  p.on('request',r=>/^(file|data|blob):/.test(r.url())?r.continue():r.abort())
+  const cdp=await p.createCDPSession()
+  await cdp.send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:tmp})
+  await p.setViewport({width:1280,height:860})
+  await p.goto(require('url').pathToFileURL(path.resolve('index.html')).href)
+ await p.screenshot({path:tmp+'/desk.png',fullPage:true})
+ await p.click('#save')
+ await p.evaluate(()=>{window.log=[];const orig=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){log.push(this.loop?'wind':selected);return orig.apply(this,a)}})
+ await p.click('#all')
+ await p.waitForFunction(()=>log.length===7)
+ assert.equal(await p.evaluate(()=>log.join('')),'ABCDEFG')
+ for(let i=0;i<5;i++){await p.focus('#r'+i);await p.keyboard.press('ArrowRight')}
+ await p.click('#ten')
+ await p.waitForFunction(()=>log.length===18&&$('state').textContent.includes('完了'))
+ assert.equal(await p.evaluate(()=>log.join('')),'ABCDEFGwindGGGGGGGGGG')
+ await p.click('#stop');await p.click('#reset')
+ assert(fs.readFileSync(tmp+'/111-G.wav').equals(fs.readFileSync('G.wav')))
+ await p.setViewport({width:375,height:812,isMobile:true})
+ await p.screenshot({path:tmp+'/mobile.png',fullPage:true})
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ assert.deepEqual(errors,[]);console.log('OK')
+ }finally{await browser.close()}
+})()

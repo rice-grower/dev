@@ -1,0 +1,41 @@
+{
+  "field": {
+    "seconds": 30,
+    "caption": {
+      "description": "Immersive stereo nature field recording montage, heard from one wooden veranda beside a rice paddy in rural Japan. Subtle, clear natural details and smooth sonic transitions. Entirely environmental sound effects. No music, no instruments, no speech, no people, no artificial sound design. No heavy wind or microphone noise."
+    },
+    "sections": [
+      {
+        "start": 0,
+        "end": 6.8,
+        "description": "Early autumn evening. Close soft dry rustling of ripe rice stalks brushing in a breeze, a few delicate intermittent crickets further away."
+      },
+      {
+        "start": 6.8,
+        "end": 11.6,
+        "description": "The chirps vanish. Hushed winter stillness with only a faint distant breeze softly stirring dry grass."
+      },
+      {
+        "start": 11.6,
+        "end": 16.9,
+        "description": "Spring morning. Clear gentle trickling of water in a tiny irrigation channel, a little songbird calls twice from a tree across the water."
+      },
+      {
+        "start": 16.9,
+        "end": 21.9,
+        "description": "Afternoon in summer. A distant chorus of Japanese cicadas buzzes in waves over the last soft notes of running water. Gentle, not piercing."
+      },
+      {
+        "start": 21.9,
+        "end": 30,
+        "description": "Soft close detailed swishes of golden rice heads brushing together again. Intermittent quiet crickets emerge as the wind subsides to a peaceful autumn night."
+      }
+    ]
+  },
+  "wind": {
+    "seconds": 12,
+    "caption": {
+      "description": "Isolated natural foley of a light breeze passing through tall dry rice stalks. Very detailed silky rustling, dry seed heads gently brushing together like fine paper in a quiet field, swelling and ebbing softly in small gusts. Dry close stereo recording from beside the plants. No music, no voices, no birds, no insects, no footsteps, no microphone rumble."
+    }
+  }
+}

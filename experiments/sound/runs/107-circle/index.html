@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一粒発起。｜稲星霜 第107回</title>
+<style>
+body{margin:0 auto;padding:4vh 6vw;max-width:620px;background:#faf4e6;color:#393629;font:17px/1.6 "Hiragino Mincho ProN",serif}
+small{letter-spacing:.12em;color:#666341}h1{font-weight:normal;letter-spacing:.14em;margin:12px 0}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:0;border-bottom:1px solid #cabf9f;padding:.6em .4em;text-align:left}
+#list button{width:100%}b{display:inline-grid;place-items:center;width:2em;height:2em;margin-right:1em;border:2px solid transparent;border-radius:51% 46% 50% 45%;font-weight:normal;color:#aa3923}
+button:hover,button:focus-visible,button.active{background:#f3e8ce}
+.active b{border-color:#ba432b;transform:rotate(-6deg)}
+nav{display:flex;gap:1em;align-items:center;flex-wrap:wrap;margin-bottom:1em}
+#all{background:#913c27;color:#fff;padding-inline:1em}
+audio{width:100%;margin-top:1em}
+</style>
+<small>稲星霜　／　音の実験室　107</small>
+<h1>一粒発起。</h1>
+<nav><button id="all">七案を順に聴く</button><button id="stop">止める</button><label><input id="repeat" type="checkbox"> 繰り返す</label></nav>
+<div id="list"></div>
+<audio controls preload="metadata" src="A-G.wav"></audio>
+<script>
+const player=document.querySelector('audio'),list=document.querySelector('#list')
+let current=-1
+function mark(i){Array.from(list.children).forEach((b,n)=>b.classList.toggle('active',i===n))}
+function play(i){
+ current=i
+ player.src=(i<0?'A-G':'ABCDEFG'[i])+'.wav'
+ player.play()
+}
+;['鉛筆で、くるり。','朱筆のひと払い','小さな落款','木の器にひと粒','紙の擦れと筆離れ','稲穂のささやき','朱筆が一周、ことん。'].forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<b>'+'ABCDEFG'[i]+'</b>'+name
+ b.onclick=()=>play(i)
+ list.append(b)
+})
+document.querySelector('#all').onclick=()=>play(-1)
+document.querySelector('#repeat').onchange=e=>player.loop=e.target.checked
+document.querySelector('#stop').onclick=()=>{player.pause();player.currentTime=0;mark(-1)}
+player.ontimeupdate=player.onplay=()=>mark(player.paused?-1:current<0?Math.floor(player.currentTime/2):current)
+player.onpause=()=>mark(-1)
+</script>
+</html>

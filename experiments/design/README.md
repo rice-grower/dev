@@ -1,5 +1,19 @@
 # ライグロのデザイン実験
 
+**第103回　縁側で、一年を一日に。**　[語り部の二行・30秒版](runs/103-mac/narrator.mp4) ・ [二行の12秒](runs/103-mac/narrator-copy.mp4) ・ [夏まで二行を残す30秒版](runs/103-mac/summer.mp4) ・ [春から秋の12秒](runs/103-mac/summer-copy.mp4) ・ [静かな終幕の30秒版](runs/103-mac/quiet.mp4) ・ [最後の6秒](runs/103-mac/quiet-end.mp4) ・ [横風の30秒版](runs/103-mac/wind.mp4) ・ [入りと消え際](runs/103-mac/wind-in-out.mp4) ・ [雲散霧消の7秒](runs/103-mac/mist-out.mp4) ・ [雲散霧消の全編](runs/103-mac/mist.mp4) ・ [移ろいの45秒版](runs/103-mac/soft.mp4) ・ [夕暮れからの20秒版](runs/103-mac/opening.mp4) ・ [72秒の動画・無音](runs/103-mac/year.mp4) ・ [五景を巡る](runs/103-mac/index.html) ・ [十枚で見る](runs/103-mac/frames.jpg) ・ [制作記録](runs/103-mac/README.md)。第74回の光の時計に縁側の五景と正式ロゴを重ねたタイトル演出の試作。
+
+**第102回　掌の中の、稲星霜。**　[七案と32px](runs/102-mac/seven.png) ・ [表示を切り替える](runs/102-mac/index.html) ・ [一粒の星空](runs/102-mac/sample.png) ・ [制作記録と原画](runs/102-mac/README.md)。アプリアイコンに[G2「実りの穂を添えて」](runs/102-mac/G2.png)を採用。
+
+**第101回　稲星霜の名を刻む。**　[七案を切り替える](runs/101-mac/index.html) ・ [十五夜で比較](runs/101-mac/seven.jpg) ・ [穂先の星と五景](runs/101-mac/five.jpg) ・ [制作記録](runs/101-mac/README.md)。正式タイトルロゴに**G案「穂先の星」英文縁取り版**を採用。
+
+**第100回　一粒から、星霜へ。**　[縁側の五景](runs/100-mac/index.html) ・ [収穫期の十五夜](runs/100-mac/moon.png) ・ [制作記録](runs/100-mac/README.md)。同じ縁側から描いたキービジュアル五景をすべて採用。マスターのお気に入りは十五夜。
+
+**第99回　暖簾の向こうに、月白。**　[店先の四季](patterns/f-colors/images/shops99.jpg) · [暖簾と種袋](patterns/f-colors/images/shops-view99.jpg) · [栞と半券](patterns/f-colors/images/shops-panel99.jpg) · [四季を並べる](patterns/f-colors/shops.html) · [冬の店先へ](patterns/f-colors/shop.html?light=45#E) · [理論と手法](runs/99-mac/README.md)。第57回の栞と半券を残し、月白を迎え直す店先の彩色を比較中。
+
+**第98回　六つの景色、六つの一膳。**　[六枚の札](patterns/f-colors/images/zen98.jpg) · [湯気と器](patterns/f-colors/images/zen-view98.jpg) · [月白の詳細](patterns/f-colors/images/zen-panel98.jpg) · [四季を並べる](patterns/f-colors/zen.html) · [星霜の夜に選ぶ](patterns/f-first/aze.html?light=45#six-E) · [理論と手法](runs/98-mac/README.md)。第52回の丸窓と器を残し、四季の彩色と六膳の湯気を採用。
+
+**第97回　畦に立って、最初の一行。**　[見開きの四季](patterns/f-colors/images/aze97.jpg) · [畦と水鏡](patterns/f-colors/images/aze-view97.jpg) · [手帳と赤鉛筆](patterns/f-colors/images/aze-panel97.jpg) · [四季を並べる](patterns/f-colors/aze.html) · [春から開く](patterns/f-first/aze.html?light=8#E) · [理論と手法](runs/97-mac/README.md)。第51回のE案。右頁の写真に春を残し、未作付の田と手帳の四季の彩色を採用。
+
 **第96回　三冊に、幾つもの季節を。**　[文箱の十二枚](patterns/f-colors/images/cases-view96.jpg) · [文箱のパネル](patterns/f-colors/images/cases-panel96.jpg) · [手帳の全景](patterns/f-colors/images/cases96.jpg) · [四季を並べる](patterns/f-colors/cases.html) · [冬の山霞駅で鞄を開く](patterns/f-colors/case.html?light=45#C-cover) · [理論と手法](runs/96-mac/README.md)。藍の風呂敷B、旅立ちの鞄C、月夜の蒔絵Dに同じ金具。**三つの表紙の四季の彩色を採用。**
 
 **第95回　田んぼのあなたへ、季節の便り。**　[丸ポストと便りの八枚](patterns/f-colors/images/letters-view95.jpg) · [稲便りのパネル](patterns/f-colors/images/letters-panel95.jpg) · [手帳の全景](patterns/f-colors/images/letters95.jpg) · [四季を並べる](patterns/f-colors/letters.html) · [冬のポストから取り出す](patterns/f-colors/mail.html?light=45#P-cover) · [理論と手法](runs/95-mac/README.md)。稲便りDの丸ポストから、穂を添えた封書Bと春の絵葉書C。**二通の四季の彩色を採用。**

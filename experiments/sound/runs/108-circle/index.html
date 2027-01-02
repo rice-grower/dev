@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朱の丸が閉じるとき。｜稲星霜　音の実験室 108</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-content:center;background:#241f22;color:#f9e4bf;font:17px 'Hiragino Mincho ProN','Yu Mincho',serif}
+main{width:min(100vw,150vh,1600px);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:#e7bf83 url(../../../design/runs/100-mac/autumn.png) center/cover}
+article{position:absolute;right:5%;top:5%;width:40%;height:90%;color:#433427;background:linear-gradient(96deg,#e2bf84 0%,#fff1cf 3%,#fff5da 38%,#f4dfb3 100%);box-shadow:0 3px #c0a472,0 6px #f6e1b9,0 10px #ad8358,0 1cqw 2.5cqw #30140988;transform:rotate(-1.1deg);text-align:center}
+article:before{content:'';position:absolute;inset:1cqw;border:1px solid #ad825277;pointer-events:none}
+article:after{content:'';position:absolute;inset:0;filter:url(#paper);opacity:.115;pointer-events:none}
+header{margin:3cqw 3.7cqw 0;padding-bottom:1cqw;display:flex;justify-content:space-between;font-size:1.52cqw;letter-spacing:.12em;border-bottom:1px solid #bfa379}
+h1{font-weight:500;font-size:3.7cqw;letter-spacing:.23em;margin:1.4cqw 0 .5cqw}
+small{font-size:1.55cqw;letter-spacing:.14em}
+#mark{display:block;width:23cqw;height:23cqw;margin:.6cqw auto .65cqw;overflow:visible}
+output{display:block;margin:0 3.7cqw;padding-top:1.3cqw;border-top:1px solid #bfa379;font-size:2.05cqw;letter-spacing:.15em}
+output.done{color:#a43221}
+nav{display:flex;justify-content:center;gap:2vw;padding:1em 0}
+button{font:inherit;color:inherit;cursor:pointer;padding:.55em .9em;border:1px solid #9c7957;background:none}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#773626;color:white}
+footer{text-align:center;font-size:14px;padding:0 1em 1em}
+@media(max-width:660px){button{font-size:14px;padding:.55em .35em}}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".44" numOctaves="3" stitchTiles="stitch"/></filter></svg>
+<main>
+<article>
+<header><span>農 業 手 帳</span><span>１年目　 第33週</span></header>
+<h1>山霞</h1><small>第２世代　／　自殖</small>
+<svg id="mark" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
+<g id="grain" transform="translate(32 32)"></g>
+<g id="pencil" fill="none" stroke="#585954"></g>
+<g id="ink" fill="none" stroke="#b7432a"></g>
+</svg>
+<output aria-live="polite">２単位を採取する</output>
+</article>
+</main>
+<nav><button data-key="B">Ｂ　朱筆</button><button data-key="G">Ｇ　朱筆と種籾</button><button data-key="BG">Ｂ → Ｇ</button><button id="reset">戻す</button></nav>
+<footer>音を選ぶと、山霞の種籾を２単位採る場面を再生します。保存は見本です。</footer>
+<audio preload="auto" src="../107-circle/B.wav" id="B"></audio>
+<audio preload="auto" src="../107-circle/G.wav" id="G"></audio>
+<audio preload="auto" src="compare.wav" id="BG"></audio>
+<script src="../../../design/patterns/f-husk/grain.js"></script>
+<script>
+// 第78回の採取印（f-album/assets/22-circle.svg）と同じ三本の筆跡。
+const strokes=['M43 7C21 -2 2 17 6 38C11 66 55 64 58 33Q60 10 33 6','M46 11C18 -6 -6 32 14 51Q33 69 52 49','M55 46Q66 19 44 6']
+const el=id=>document.getElementById(id)
+el('grain').innerHTML=riceHusk71.specimen(.157,'D',{fill:'#f6dfab',edge:'#573d23',ink:'#593c21',vein:'#947340'})
+for(const id of ['pencil','ink']){
+ el(id).innerHTML=strokes.map((d,i)=>'<path d="'+d+'" stroke-width="'+[id==='ink'?3.1:1.4,.86,1][i]+'" opacity="'+[1,.67,.63][i]+'"/>').join('')
+}
+const [base,edge,tip]=el('ink').children
+const trace=(path,start,end)=>{
+ const n=path.getTotalLength()
+ path.style.strokeDasharray=n+' '+n
+ path.style.strokeDashoffset=n*(1-end)
+ path.style.opacity=end>start?path.getAttribute('opacity'):0
+}
+const clamp=x=>Math.max(0,Math.min(1,x))
+const statusText=document.querySelector('output')
+function draw(t){
+ // 0.333秒で起筆点に戻り、重なる穂先を少し先まで抜く。
+ const p=clamp(t/.385)
+ const u=p*p*(3-2*p)
+ el('pencil').style.opacity=.5*(1-u)
+ el('pencil').firstChild.style.strokeDasharray='137 200'
+ el('pencil').lastChild.style.opacity=0
+ trace(base,0,u)
+ trace(edge,0,clamp((u-.03)/.68))
+ trace(tip,0,clamp((u-.72)/.28))
+ const done=t>=1/3
+ statusText.classList.toggle('done',done)
+ statusText.textContent=done?'２単位を採取済み':'２単位を採取する'
+}
+let raf,active
+const buttons=[...document.querySelectorAll('[data-key]')]
+function stop(){
+ cancelAnimationFrame(raf)
+ if(active){active.pause();active.currentTime=0;active=null}
+ buttons.forEach(b=>b.setAttribute('aria-pressed','false'))
+ draw(-1)
+}
+el('reset').onclick=stop
+buttons.forEach(button=>button.onclick=()=>{
+ stop()
+ const key=button.dataset.key
+ active=el(key)
+ const sound=active
+ sound.play().catch(()=>{if(sound===active)document.querySelector('footer').textContent='音を再生できませんでした。'})
+ function tick(){
+  const second=key==='BG'&&sound.currentTime>=3.5
+  const t=sound.currentTime-(second?3.5:0)
+  const current=key==='BG'?(second?'G':'B'):key
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(current===b.dataset.key)))
+  draw(t-(key==='BG'?1.25:0))
+  if(!sound.ended)raf=requestAnimationFrame(tick)
+ }
+ tick()
+})
+draw(-1)
+</script>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>稲星霜 ｜ 第99回　暖簾の向こうに、月白。</title>
+<link rel="stylesheet" href="../f-first/first.css">
+<link rel="stylesheet" href="../panel-picker.css">
+<link rel="stylesheet" href="../f-return/return.css">
+<link rel="stylesheet" href="../f-visit/visit.css">
+<link rel="stylesheet" href="../f-handful/page.css">
+<link rel="stylesheet" href="shop.css">
+<body>
+<header>
+  <div class="edition"><small>稲星霜　 /　 MAC　99</small><h1>暖簾の向こうに、月白。</h1></div>
+  <nav aria-label="光の見本">
+    <button data-light="8">春の朝　07:30</button><button data-light="21">夏の昼　13:00</button>
+    <button data-light="33">秋の西日　16:45</button><button data-light="45">星霜の夜　22:20</button>
+    <button id="mono" aria-pressed="false">白黒</button>
+  </nav>
+  <button id="ledger">種籾帳から</button>
+  <button id="reset">最初に戻す</button>
+  <a href="shops.html">四季を並べる ↗</a>
+</header>
+<main id="board"></main>
+<footer>光の見本　／　14年目の春で暦は固定。光を替えても在庫と栞はそのまま。再読み込みで初期化します。　<a href="../../runs/99-mac/README.md">比較の記録</a></footer>
+<dialog aria-labelledby="recordTitle">
+  <button class="close" aria-label="閉じる">×</button>
+  <small id="notice"></small><h2 id="recordTitle"></h2>
+  <div class="records">
+    <div id="entries" role="group" aria-label="月白の導入履歴"></div>
+    <div id="facts" aria-live="polite"></div>
+  </div>
+  <div class="actions"><button id="dismiss">戻る</button></div>
+</dialog>
+<script src="../f-six/varieties.js"></script>
+<script src="../f-leaf/blade.js"></script>
+<script src="../f-husk/grain.js"></script>
+<script src="../base.js"></script>
+<script src="../f-handful/handful.js"></script>
+<script src="../f-handful/page.js"></script>
+<script src="../panel-picker.js"></script>
+<script src="../f-visit/visit.js"></script>
+<script src="../f-return/return.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

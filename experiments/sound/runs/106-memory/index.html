@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>百代先で、あの朝を。｜稲星霜</title>
+<style>
+body{margin:0;background:#171c22;color:#eadaba;text-align:center;font:16px 'Hiragino Mincho ProN',serif;display:grid;place-content:center;min-height:100svh}
+main{width:min(100vw,157vh,1672px);position:relative}
+canvas{display:block;width:100%}
+button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #ae9766;padding:.65em;cursor:pointer}
+button:hover,button:focus-visible{color:white;outline:1px solid #e8cb90}
+button:disabled{opacity:.55;cursor:wait}
+nav{padding:12px 0;display:flex;justify-content:center;gap:4vw}
+#seed{position:absolute;left:58%;width:34%;top:46%;height:35%;border:none;border-radius:60px}
+#seed:hover,#seed:focus-visible{outline:2px solid #ae782e;background:#ffd46417}
+</style>
+<main><canvas width="1672" height="941" aria-label="春の縁側から、百代先の夕凪の系譜へ"></canvas>
+<button hidden id="seed" aria-label="嚆矢の一粒を開く"></button></main>
+<nav><button id="start" disabled>朝を迎える</button><button id="mute">音あり</button></nav>
+<div role="status"></div>
+<audio id="intro" preload="auto" src="morning.wav"></audio>
+<audio id="dew" preload="auto" src="../105-dew/G.wav"></audio>
+<script src="scene.js"></script>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おつかれさま、今年の田んぼ。｜稲星霜</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-content:center;background:#211e22;color:#f9e8cc;font:16px/1.55 "Hiragino Mincho ProN",serif}
+main{width:min(96vw,128vh,1440px);margin:13px 0}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-weight:500;font-size:clamp(19px,2.1vw,30px);margin:0}
+small,a{color:#e6c08f}
+canvas{display:block;width:100%;margin:13px 0;cursor:pointer}
+button{cursor:pointer;font:inherit;color:inherit;border:1px solid #86654c;border-radius:4px;background:none;padding:.6em 1em}
+button:hover,button[aria-pressed=true]{background:#853922;border-color:#d89267}
+button:disabled{opacity:.6}
+footer{margin:10px 0;font-size:14px;color:#e6caa9}
+input{accent-color:#b4572c}
+@media(max-width:690px){nav{gap:5px}button{font-size:13px;padding:.55em}footer{font-size:13px}}
+</style>
+<main>
+<header><h1>おつかれさま、今年の田んぼ。</h1><small>稲星霜　／　第110回</small></header>
+<canvas width="1672" height="941" aria-label="夕暮れの縁側。黄金色の田に刈り跡が現れ、紅葉が一枚落ちる。"></canvas>
+<nav>
+<button data-k="F" disabled>Ｆ　風の帰り道</button>
+<button data-k="G" disabled>Ｇ　最後のひと束</button>
+<button data-k="FG" disabled aria-pressed="true">Ｆ＋Ｇ　ひと束のあと</button>
+<button id="stop">停止</button>
+<label><input id="loop" type="checkbox"> 繰り返す</label>
+</nav>
+<footer><span id="msg">景色を準備中…</span><a id="video" href="FG.mp4">映像を開く ↗</a></footer>
+</main>
+<audio id="F" preload="auto" src="../109-wind/F.wav"></audio>
+<audio id="G" preload="auto" src="../109-wind/G.wav"></audio>
+<audio id="FG" preload="auto" src="FG.wav"></audio>
+<script>const urls=['../../../design/runs/100-mac/autumn.png','after.png']</script>
+<script src="scene.js"></script>
+<script>
+const buttons=[...document.querySelectorAll('[data-k]')],id=k=>document.getElementById(k)
+let current=null,frame,choice='FG'
+const message=s=>id('msg').textContent=s
+function reset(){
+ cancelAnimationFrame(frame)
+ if(current){current.pause();current.currentTime=0;current=null}
+ draw(0);message('音を選ぶか、景色を押すと再生します。')
+}
+function play(k){
+ reset();choice=k
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))
+ id('video').href=k+'.mp4'
+ const audio=current=id(k)
+ audio.loop=id('loop').checked
+ audio.play().catch(()=>{if(current===audio){cancelAnimationFrame(frame);message('下のリンクから映像を開いてください。')}})
+ function tick(){
+  const t=audio.currentTime
+  draw(t)
+  message(k+'　｜　'+(t<3?'収穫の前':t<3.75?'刈り取り':'収穫のあと')+'　　'+t.toFixed(1)+' / 8 秒')
+  if(!audio.ended)frame=requestAnimationFrame(tick)
+ }
+ tick()
+}
+ready.then(()=>{
+ reset()
+ buttons.forEach(b=>{b.disabled=false;b.onclick=()=>play(b.dataset.k)})
+ id('stop').onclick=reset
+ id('loop').onchange=()=>{if(current)current.loop=id('loop').checked}
+ c.canvas.onclick=()=>play(choice)
+}).catch(()=>message('景色を読み込めません。映像のリンクをご利用ください。'))
+</script></html>

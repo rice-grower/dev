@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六つの景色、六つの一膳。 ｜ 稲星霜 098</title>
+<link rel="stylesheet" href="parents.css">
+<style>
+section{gap:24px;padding-top:18px}figure img{width:100%;height:auto;display:block}
+@media(max-width:850px){section{grid-template-columns:1fr}}
+#grid{background:linear-gradient(160deg,#fff1da,#e7e1da 45%,#c0cadd)}
+header a,footer a{color:inherit;text-decoration:underline}
+</style>
+<main>
+<header><div><small>稲星霜　 /　 MAC　98</small><h1>六つの景色、六つの一膳。</h1>
+<p>丸窓から一膳へ。六品種の札を同じ順に並べました。各景で湯気を消して比べられます。</p></div>
+<nav><button data-mode="">六枚の札</button><button data-mode="-view">湯気と器</button><button data-mode="-panel">月白の詳細</button></nav></header>
+<section id="grid"></section>
+<footer><a href="../f-first/index.html#six-E">第52回の原画</a><span>各景を押すと六枚の札から選べます。</span></footer>
+</main>
+<script>
+const grid=document.querySelector('#grid');
+function show(mode){
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ grid.innerHTML=[[8,'春の朝','07:30'],[21,'夏の昼','13:00'],[33,'秋の西日','16:45'],[45,'星霜の夜','22:20']].map(([w,label,time])=>
+  `<figure><figcaption><h2>${label}</h2><time>${time}</time></figcaption><a href="../f-first/aze.html?light=${w}#six-E"><img alt="${label}の六枚の札を開く" src="images/zen${mode}-${({8:"spring",21:"summer",33:"autumn",45:"winter"})[w]}98.jpg"></a></figure>`).join('');
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.mode));
+show('');
+</script>
+</html>

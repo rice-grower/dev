@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一粒から、星霜へ。｜稲星霜</title>
+<style>
+body{margin:0;background:#101829;color:#ffefd4;font-family:serif}
+main{width:min(96%,1672px,149vh);margin:auto;padding:2vh 0}
+h1{font-size:clamp(18px,2vw,30px);font-weight:400;letter-spacing:.12em;margin:0 0 1em}
+img{width:100%;aspect-ratio:1672/941;object-fit:cover;display:block}
+nav{display:flex;flex-wrap:wrap;gap:.6em;margin:1em 0}
+a{color:inherit;padding:.45em .65em;text-decoration:none;border-bottom:1px solid #667488}
+a[aria-current],a:hover{background:#ffe2ad;color:#101829}
+</style>
+<main><h1>稲星霜　｜　一粒から、星霜へ。</h1>
+<img src="moon.png" alt="十五夜、穂にもひとつ星">
+<nav aria-label="縁側の五景"><a href="spring.png">春の朝、水鏡とひと芽</a><a href="summer.png">夏の昼、頁に赤とんぼ</a><a href="autumn.png">秋の西日、一粒に朱の丸</a><a href="moon.png">十五夜、穂にもひとつ星</a><a href="winter.png">冬の夕暮れ、種袋と湯気</a></nav></main>
+<script>
+const links=Array.from(document.querySelectorAll('nav a')), picture=document.querySelector('img');
+function select(link){
+  links.forEach(item=>item.removeAttribute('aria-current'));
+  link.setAttribute('aria-current','true');
+  picture.src=link.href;
+  picture.alt=link.textContent;
+}
+links.forEach(link=>link.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();select(link);
+});
+select(links[3]);
+</script></html>

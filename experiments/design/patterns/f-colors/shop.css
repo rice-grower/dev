@@ -1,0 +1,22 @@
+header nav{order:1;width:100%;gap:8px}
+.caption{display:none}
+body:has(#mono[aria-pressed=true]) .frame{filter:grayscale(1)}
+#board[data-light="8"]{--paper:#fff4e2;--shade:#edcdb6;--text:#452937;--accent:#66354a;--on:#fff8ed;--rim:#ae735a;--cloth:#2f3058}
+#board[data-light="21"]{--paper:#f4fff4;--shade:#bfdfd9;--text:#12383e;--accent:#0f5057;--on:#f8fff6;--rim:#56887e;--cloth:#123e60}
+#board[data-light="33"]{--paper:#ffefce;--shade:#f5b26d;--text:#40192b;--accent:#772733;--on:#fff7dd;--rim:#a35028;--cloth:#322044}
+#board[data-light="45"]{--paper:#243453;--shade:#101930;--text:#f6f6ff;--accent:#ffdfa1;--on:#151e39;--rim:#9eacca;--cloth:#101938}
+[data-key=E] .viewD{background:linear-gradient(130deg,var(--paper) 6%,var(--shade) 53%);color:var(--text)}
+.shop99{position:absolute;inset:0 0 0 auto;width:760px;height:800px;z-index:-2;pointer-events:none}
+[data-key=E] .viewD:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:464px;background:linear-gradient(118deg,var(--paper) 22%,var(--shade) 85%);clip-path:polygon(0 0,100% 0,99% 9%,99.5% 34%,98% 46%,98.5% 47%,97% 58%,98% 67%,96% 78%,97% 100%,0 100%)}
+[data-key=E] .viewD:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:url(../f-first/grain.svg);opacity:.18}
+[data-key=E] .order :is(.dateLine,.ancestor){border-color:var(--rim)}
+[data-key=E] .order :is(h2,.moon57,.slice57){color:var(--accent)}
+.moon57 .bowl{mix-blend-mode:normal;clip-path:path("M6 42C6 7 138 7 138 42Q133 99 98 115V123Q72 136 46 123V115Q13 104 6 42Z")}
+[data-key=E] .receipt57{background:linear-gradient(115deg,var(--paper) 44%,var(--shade));color:var(--text);border-color:var(--rim)}
+[data-key=E] .before57{background:var(--shade);border-color:var(--rim)}
+[data-key=E] .receipt57 .welcome{background:var(--accent);color:var(--on)}
+[data-key=E] .receipt57 .welcome:hover{filter:brightness(1.1)}
+[data-key=E] .ribbon57{background:repeating-linear-gradient(92deg,#ffffff08 0 1px,transparent 1px 4px),linear-gradient(95deg,var(--cloth),#223b5c)}
+[data-key=E] .viewD .formats,[data-key=E] .viewD .panel-picker .primary{background:var(--cloth)}
+[data-key=E] .viewD button:focus-visible{outline:3px solid var(--rim);outline-offset:3px}
+[data-key=E] .viewD .ancestor{color:var(--text)}

@@ -1,0 +1,44 @@
+{
+  "A": {
+    "seconds": 2.5,
+    "caption": {
+      "description": "Isolated realistic close-miked foley for a gentle game interface. Soft graphite pencil tip sliding over rough notebook paper in one quick round circle. Fine dry grainy scratch, lightly accented at closure. One gesture right at the start, under one second, then a natural decay into silence. Quiet dry studio, no background, no music, no voices, no repeated gestures."
+    }
+  },
+  "B": {
+    "seconds": 2.5,
+    "caption": {
+      "description": "Isolated realistic close-miked foley for a gentle game interface. Soft inked Japanese calligraphy brush sweeps a small circle in one fluid stroke on thick washi paper. Silky low swish, soft bristles under gentle pressure thinning away. One gesture right at the start, under one second, then a natural decay into silence. Quiet dry studio, no background, no music, no voices, no repeated gestures."
+    }
+  },
+  "C": {
+    "seconds": 2.5,
+    "caption": {
+      "description": "Isolated realistic close-miked foley for a gentle game interface. A tiny wooden Japanese artist's seal stamps a sheet of paper on a felt desk mat once. Soft compact woody padded tok with a little weight and almost no ring. One gesture right at the start, under one second, then a natural decay into silence. Quiet dry studio, no background, no music, no voices, no repeated gestures."
+    }
+  },
+  "D": {
+    "seconds": 2.5,
+    "caption": {
+      "description": "Isolated realistic close-miked foley for a gentle game interface. One single hard grain of unhusked rice drops a few centimeters into a small hollow wooden bowl. Tiny clear natural wooden tick with a much quieter little bounce, resonant mellow wood. One gesture right at the start, under one second, then a natural decay into silence. Quiet dry studio, no background, no music, no voices, no repeated gestures."
+    }
+  },
+  "E": {
+    "seconds": 2.5,
+    "caption": {
+      "description": "Isolated realistic close-miked foley for a gentle game interface. Thick handmade paper softly shifts under the hand, then a small ink brush lifts with a delicate tack and a tiny whisk of bristles. One gesture right at the start, under one second, then a natural decay into silence. Quiet dry studio, no background, no music, no voices, no repeated gestures."
+    }
+  },
+  "F": {
+    "seconds": 2.5,
+    "caption": {
+      "description": "Isolated realistic close-miked foley for a gentle game interface. A single ripe head of dry rice sways gently past another in a tiny puff of breeze. Crisp fine husks brushing, a soft airy granular rustle swelling and fading. One gesture right at the start, under one second, then a natural decay into silence. Quiet dry studio, no background, no music, no voices, no repeated gestures."
+    }
+  },
+  "G": {
+    "seconds": 2.5,
+    "caption": {
+      "description": "Isolated realistic close-miked foley for a gentle game interface. A single short flowing circular ink brush stroke on textured Japanese paper, followed immediately at the end by a single tiny rice seed landing in a wooden bowl with a gentle hollow tok. One gesture right at the start, under one second, then a natural decay into silence. Quiet dry studio, no background, no music, no voices, no repeated gestures."
+    }
+  }
+}

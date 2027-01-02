@@ -46,3 +46,51 @@ UI音は操作への返事、効果音は紙や道具などの手触りを中心
 2. 一つの理論と手法を選び、適用しない案も残す。無音が意味を持つときは音なしを含める。音量以外を比べるときは聴感音量を近づける。
 3. 鳴らす・止める契機は紙上で照合できる。素材の質感や聞こえは試聴、遅延・負荷・復帰は実機で確かめる。音声素材を用いる際は出所と利用条件も記録する。
 4. [ひな型](TEMPLATE.md)で案名を伏せた観察、自動検査、判断を分けて[実験記録](runs/README.md)に残す。採用した理由と、別の端末や遊び方で再検討する条件を書く。
+
+## 2027-01-01　[第104回　田んぼの声。](runs/104-field/README.md)
+
+[試作](production/02-prototype.md) ・ [ミキシング](production/05-mixing.md) ・ [音質のレビュー](review/03-mix.md)を仕入れた。語り部版の[音の台本](runs/104-field/index.html)で出入りを確認できる。四季の環境音に穂擦れを重ねた[B案「横風に乗って。」](runs/104-field/veranda.mp4)を採用。
+
+## 2027-01-01　[第105回　はじまりの、一滴。](runs/105-dew/README.md)
+
+[七案の聴き比べ](runs/105-dew/A-G.wav)。タイトルの朝露と「嚆矢の一粒」を同じ音でつなぐ。　[G「水滴と星の余韻」](runs/105-dew/G.wav)を採用。
+
+## 2027-01-02　[第106回　百代先で、あの朝を。](runs/106-memory/README.md)
+
+[映像17秒](runs/106-memory/memory.mp4) ・ [系譜で一粒に触れる](runs/106-memory/index.html)。朝露と嚆矢の一粒を同じ音でつなぐ演出を採用。
+
+## 2027-01-02　[第107回　一粒発起。](runs/107-circle/README.md)
+
+[七案を聴く](runs/107-circle/A-G.wav) ・ [一案ずつ繰り返す](runs/107-circle/index.html)。種籾を採ったとき、朱の丸が閉じる音。[G「朱筆が一周、ことん。」](runs/107-circle/G.wav)を採用。
+
+## 2027-01-02　[第108回　朱の丸が閉じるとき。](runs/108-circle/README.md)
+
+[ＢとＧを映像で聴き比べる](runs/108-circle/B-G.mp4) ・ [手元で切り替える](runs/108-circle/index.html)。[Gの演出](runs/108-circle/G.mp4)を採用。
+
+## [第109回　風だけが、残った。](runs/109-wind/README.md)
+
+[秋の田んぼの音響調整室](runs/109-wind/index.html) ・ [七案を通して聴く](runs/109-wind/A-G.wav)。３秒で刈り取り、風と穂擦れと虫の声の変化を比べる。
+
+## [第110回　おつかれさま、今年の田んぼ。](runs/110-harvest/README.md)
+
+[Ｆ＋Ｇ「ひと束のあと」](runs/110-harvest/FG.mp4)を採用。 [３案を比較](runs/110-harvest/index.html)。
+
+## [第111回　一枚、めくる。](runs/111-page/README.md)
+
+[七案の通し](runs/111-page/A-G.wav) ・ [調整室](runs/111-page/index.html)。農業手帳の紙と指の音。[G「使い込んだ和紙」](runs/111-page/G.wav)を採用。
+
+## [第112回　余白に、ひとこと。](runs/112-pencil/README.md)
+
+[鉛筆の七案](runs/112-pencil/A-G.wav) ・ [試聴室](runs/112-pencil/index.html) ・ [秋の手帳 G](runs/112-pencil/autumn-G.wav)。[G「少し間を置いて、最後の一筆」](runs/112-pencil/G.wav)を採用。
+
+## [第113回　今年の一粒。](runs/113-grain/README.md)
+
+[操作版](runs/113-grain/index.html) ・ [30秒の見本](runs/113-grain/autumn.mp4)。刈り取り、和紙、鉛筆、朱の丸を秋の縁側でつなぐ。演出を採用。
+
+## [第114回　冬を越す。](runs/114-winter/README.md)
+
+[七案通し](runs/114-winter/A-G.wav) ・ [冬の縁側で聴く](runs/114-winter/index.html)。[G「遠い風、湯呑み、静けさ」](runs/114-winter/G.wav)を採用。
+
+## [第115回　春の水音。](runs/115-spring/README.md)
+
+[七案通し](runs/115-spring/A-G.wav) ・ [春の縁側で聴く](runs/115-spring/index.html) ・ [冬から春へ G](runs/115-spring/winter-G.wav)。[G「小鳥、若草、最後の一滴」](runs/115-spring/G.wav)を採用。
